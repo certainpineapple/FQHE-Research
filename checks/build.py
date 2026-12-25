@@ -22,8 +22,12 @@ def fmt(x):
  x=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:m[1] if not m[2].startswith('http') else r'\href{'+m[2]+'}{'+m[1]+'}',x)
  x=''.join(v if i%2 else text(v) for i,v in enumerate(x.split('$')) for v in (['$'+v+'$'] if i%2 else [v]))
  return re.sub(r'\*\*(.*?)\*\*',r'\\textbf{\1}',x)
+def normalize(s):
+ s=s.replace(r'\lt ', '<').replace(r'\gt ', '>').replace('\\{}\n','\\\n')
+ # Read GitHub math spans and fenced equations in the local PDF renderer.
+ return re.sub(r'(?m)^```(?:math)?$', '$$',s).replace('$`','$').replace('`$','$')
 def render(p):
- s=p.read_text(encoding='utf8').splitlines()
+ s=normalize(p.read_text(encoding='utf8')).splitlines()
  out=[header,r'\hypersetup{pdftitle={'+fmt(s[0][2:])+'}}',r'{\color{sea}\large FQHE Research \quad / \quad '+p.stem[:2]+r'}\par\bigskip',r'{\LARGE\bfseries\color{navy}'+fmt(s[0][2:])+r'}\par',r'{\large\color{sea}'+fmt(s[2].strip('*'))+r'}\par\medskip']
  i=6
  while i<len(s):
