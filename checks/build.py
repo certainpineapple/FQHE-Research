@@ -166,23 +166,23 @@ def overview(titles):
  parts=['# FQHE Research · 分数量子霍尔研究',credit,
  '''## Overview
 
-In the composite fermion (CF) description of the fractional quantum Hall effect, two filled Λ levels give the Jain state at ν = 2/5. We construct an [**exact local parent Hamiltonian for the fully projected Jain 2/5 state**](papers/01-jain.en.md#parent) acting entirely within the electronic lowest Landau level (LLL). On the sphere, the Jain state is its unique densest zero mode for every even N ≥ 4.
+We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent) for every **fully projected Jain state** in the **two-level sequence ν = 2/(2p+1)** with positive effective field and integer p ≥ 1. The Hamiltonian acts entirely in the lowest Landau level (LLL). In the composite fermion (CF) description of the fractional quantum Hall effect, two Λ levels are filled and p is the exponent of the Jastrow factor. Even p gives fermions (2/5, 2/9, 2/13, …) and odd p gives bosons (2/3, 2/7, 2/11, …).
 
-**[Six-body correlations](papers/01-jain.en.md#clustering)** fix the ground state. The two- through five-body clustering conditions leave ⌊(N+2)/4⌋ rotational singlets. At 2/5, excluding [one multiplet at six-particle relative angular momentum m = 33](papers/01-jain.en.md#functional) selects the Jain state for N ≥ 6. The construction extends to the two-level Jain sequence ν = 2/(2p+1) for all integers p ≥ 1. A positive bulk gap in the thermodynamic limit remains unproved.
+**[Unique densest zero mode](papers/01-jain.en.md#parent)** · On the sphere, for every closed shell N = 2n ≥ 4, the projected state is the only zero mode at flux F = p(N−1)+n−2. There are no zero modes at lower flux. The [two- through five-body clustering conditions](papers/01-jain.en.md#clustering) alone leave ⌊(N+2)/4⌋ singlets at F. For N ≥ 6, excluding [one six-body multiplet](papers/01-jain.en.md#functional) at relative angular momentum **m = 15p+3** selects the Jain state. For the fermionic Jain 2/5 state this gives m = 33. The thermodynamic gap remains open.
 
-**[Quasihole counting at 2/5](papers/02-charged.en.md#singlehole)** reveals an extra branch. For N = 2n+1 electrons at flux 5n−1 with n ≥ 4, the two ordinary CF hole multiplets account for 2n+2 states. The local Hamiltonian has **3n zero modes**. The additional n−2 states form one multiplet in which a collective exciton accompanies the hole.
+**[Single quasihole at 2/5](papers/02-charged.en.md#singlehole)** · For N = 2n+1 electrons at flux 5n−1 with n ≥ 4, the local parent has **3n zero modes**. The two ordinary CF hole multiplets account for 2n+2 states. The remaining n−2 form a multiplet in which a collective exciton accompanies the hole.
 
-**[Eliminating the higher Landau level](papers/03-schur.en.md#kernel)** by taking the static Schur complement of the two-level Trugman–Kivelson interaction gives the same closed-shell Jain state and exactly **2n+2 single-quasihole zero modes**. The resulting interaction is long-ranged. The spectral width of its [irreducible five-body pseudopotentials](papers/03-schur.en.md#plane) stays bounded away from zero as relative angular momentum grows.
+**[Landau-level elimination at 2/5](papers/03-schur.en.md#kernel)** · The static Schur complement of the two-level Trugman–Kivelson interaction gives the same closed-shell state and exactly **2n+2 zero modes** in that single-hole sector. This effective interaction is long-ranged. The spectral width of its [irreducible five-body pseudopotentials](papers/03-schur.en.md#plane) stays bounded away from zero as relative angular momentum grows.
 
 ## 研究概述
 
-在分数量子霍尔效应的复合费米子（CF）图像中，Jain 2/5 态对应两条填满的 Λ 能级。我们在电子的最低朗道能级（LLL）内构造了[**完全投影 Jain 2/5 态的精确局域母哈密顿量**](papers/01-jain.md#parent)。在球面上，只要粒子数 N ≥ 4 且为偶数，Jain 态就是唯一最密零模。
+我们在最低朗道能级（LLL）内，为正有效磁场下的**整个两层 Jain 序列 ν = 2/(2p+1)** 构造了[**完全投影态的精确局域母哈密顿量**](papers/01-jain.md#parent)。在分数量子霍尔效应的复合费米子（CF）图像中，这一序列填满两条 Λ 能级，Jastrow 因子的幂次 p 取任意正整数。偶数 p 对应费米子（2/5、2/9、2/13 等），奇数 p 对应玻色子（2/3、2/7、2/11 等）。
 
-**[六体关联与基态唯一性](papers/01-jain.md#clustering)**　仅对二至五个粒子重合时波函数的消失阶数施加下界，仍会留下 ⌊(N+2)/4⌋ 个旋转单态。对于 N ≥ 6 的 Jain 2/5 态，只需再排斥[六粒子相对角动量 m = 33 通道中的一个多重态](papers/01-jain.md#functional)，就能唯一选出基态。该构造适用于整个两层 Jain 序列 ν = 2/(2p+1)，其中 p 为正整数。热力学极限下是否存在正的体能隙仍未证明。
+**[唯一最密零模](papers/01-jain.md#parent)**　球面上任意闭壳层 N = 2n ≥ 4，在磁通 F = p(N−1)+n−2 时只有一个零模，即完全投影的 Jain 态。更低磁通下没有零模。在目标磁通下，[二至五体重合阶约束](papers/01-jain.md#clustering)仍留下 ⌊(N+2)/4⌋ 个旋转单态。当 N ≥ 6 时，在相对角动量 **m = 15p+3** 处再排斥[一个六体多重态](papers/01-jain.md#functional)，就能唯一选出 Jain 态。费米子 2/5 态对应 m = 33。热力学极限下是否存在正的体能隙仍待证明。
 
-**[2/5 态的准空穴计数](papers/02-charged.md#singlehole)**　取 N = 2n+1 个电子、磁通 5n−1，n ≥ 4。在两条 Λ 能级中任选一层留下一个空穴，共有 2n+2 个态。局域母哈密顿量恰有 **3n 个零模**。多出的 n−2 个态组成一个多重态，对应一个空穴伴随一个集体激子。
+**[2/5 态的单准空穴计数](papers/02-charged.md#singlehole)**　取 N = 2n+1 个电子、磁通 5n−1，n ≥ 4。局域母哈密顿量恰有 **3n 个零模**。在两条 Λ 能级中任选一层留下一个空穴，共有 2n+2 个态。多出的 n−2 个态组成一个多重态，对应一个空穴伴随一个集体激子。
 
-**[消去高朗道能级后的局域性](papers/03-schur.md#kernel)**　对两条电子朗道能级上的 Trugman–Kivelson 相互作用取静态 Schur 补，闭壳层仍得到同一个 Jain 态，单准空穴扇区恰有 **2n+2 个零模**。消元产生了长程相互作用，即使相对角动量任意大，[不可约五体赝势](papers/03-schur.md#plane)的谱宽仍有正的下界。''',
+**[2/5 态的高朗道能级消元](papers/03-schur.md#kernel)**　对两条电子朗道能级上的 Trugman–Kivelson 相互作用取静态 Schur 补，闭壳层仍得到同一个 Jain 态，上述单准空穴扇区恰有 **2n+2 个零模**。消元产生了长程相互作用。即使相对角动量任意大，[不可约五体赝势](papers/03-schur.md#plane)的谱宽仍有正的下界。''',
  '## Papers · 研究稿',
  '**Three papers in English and Chinese** · [Reading guide](pdf/overview-en.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [References](CITATIONS.md) · [Checks](VERIFICATION.md)',
  '**三篇中英文研究稿** · [三页导读](pdf/overview-zh.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · [文献与范围](CITATIONS.md) · [复算与编译](VERIFICATION.md)']
@@ -193,12 +193,15 @@ In the composite fermion (CF) description of the fractional quantum Hall effect,
  parts+=['\n'.join(links),'[Human and AI contributions · 贡献说明](AI_CONTRIBUTIONS.md) — ChatGPT contributed to the derivations and writing. These working papers are open for review. 本辑为供复核的研究稿，ChatGPT 参与了推导与写作。','## Results',
  'Each result links to the proof in both languages. C(a,b) denotes a binomial coefficient. The first three pages of each collected PDF form a clickable index. 下面每项均可跳至中英文推导。C(a,b) 表示二项式系数。合订本前三页可点击跳转。']
  for i,name in enumerate(names):
-  parts.append(['### I · Closed shells · 闭壳层','### II · Charged sectors at 2/5 · 带电扇区','### III · Static elimination · 静态消元'][i])
+  parts.append(['### I · Two-level Jain sequence · 两层 Jain 序列','### II · Charged sectors at 2/5 · 2/5 态的带电扇区','### III · Static Schur complement · 静态 Schur 补'][i])
   if i==0:parts.append('**[Interaction · 相互作用](papers/01-jain.md#functional)**　[English](papers/01-jain.en.md#functional)\n\nFor k = 2, 3, 4, 5 exclude m below (p−1, 3p−1, 6p, 10p+1), respectively. At k = 6 impose the following condition at m = 15p+3 with Eq. (16) defining the coefficients. 二至五体排斥上述阈值以下的所有通道。六体只在 m = 15p+3 施加下式，系数定义见式 (16)。\n\n> (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0')
   if i==1:parts.extend([
-   'Start with a closed shell of N = 2n electrons at flux F₀ = 5n−4. We [recover the CF amplitudes](papers/02-charged.en.md#inversion) from the projected electronic wave function in the lowest quasihole and quasiparticle branches. Adding one flux quantum creates two quasiholes. Any [fixed positive local constraints](papers/02-charged.en.md#support) that individually annihilate every sufficiently large closed shell must retain extra zero modes beyond the lowest CF branch.',
-   '从 N = 2n 个电子、磁通 F₀ = 5n−4 的闭壳层出发。对最低的准空穴和准粒子分支，我们可以从投影后的电子波函数[反推出各个 CF 构型的振幅](papers/02-charged.md#inversion)。增加一个磁通量子会产生两个准空穴。只要[固定的局域正项](papers/02-charged.md#support)逐项湮灭所有充分大的闭壳层 Jain 态，最低 CF 分支之外就必然还有额外零模。',
-   '**B03** gives an exact count. **C01** gives a lower bound. B03 为精确计数，C01 为下界。'])
+   'Start with N = 2n electrons at flux F₀ = 5n−4. We can [recover the CF amplitudes](papers/02-charged.en.md#inversion) in the lowest quasihole and quasiparticle branches even when several flux quanta are added or removed, within the ranges in B02. Adding one quantum creates two quasiholes. For n ≥ 4, any [fixed positive local terms](papers/02-charged.en.md#support) that individually annihilate every sufficiently large closed shell must retain extra zero modes beyond the entire two-level CF image.',
+   '从 N = 2n 个电子、磁通 F₀ = 5n−4 的闭壳层出发。在 B02 给出的范围内，即使增减多个磁通量子，仍能从最低准空穴和准粒子分支的电子态[反推出 CF 振幅](papers/02-charged.md#inversion)。增加一个磁通量子产生两个准空穴。当 n ≥ 4 时，只要[固定的局域正项](papers/02-charged.md#support)逐项湮灭所有充分大的闭壳层 Jain 态，在全部两层 CF 投影像之外就必然还有额外零模。',
+   '**B03** counts the single-hole zero modes of the six-body model exactly. **C01** gives a two-hole lower bound for the broader class of local interactions. B03 精确计数六体模型的单准空穴零模，C01 给出更一般的局域相互作用下双准空穴零模数的下界。'])
+  if i==2:parts.extend([
+   'The kernel identity in D02 holds for every finite-dimensional positive semidefinite Hamiltonian. The counts at 2/5 and the long-range effects in D03–D04 concern the specific two-level Trugman–Kivelson interaction.',
+   'D02 的零模恒等式适用于任意有限维正半定哈密顿量。2/5 态的零模计数和 D03、D04 的长程效应则来自对两条简并朗道能级上指定的 Trugman–Kivelson 相互作用做静态消元。'])
   table=['| ID | English | 中文 |','|---|---|---|']
   for k in ids(i):
    a,t,b=results[k]
