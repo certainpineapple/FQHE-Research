@@ -1,0 +1,482 @@
+# Exact six-body parent Hamiltonians for the two-level Jain sequence
+
+*The positive effective field sequence*
+
+[Overview](../README.md) · [PDF](../pdf/01-jain.en.pdf)
+
+On the sphere, the fully projected two-level Jain state in a positive effective field is the unique densest zero mode. Clustering constraints on two through five particles leave a space whose dimension grows with particle number. A single linear relation within the first allowed six-particle channel selects the target state.
+
+For every positive integer $`p`$ and every closed shell $`N=2n\ge4`$, the low-order constraints at filling $`2/(2p+1)`$ leave $`\lfloor(N+2)/4\rfloor`$ singlets. A single multiplet in the six-particle sector $`m=15p+3`$ isolates the projected state. Equations (12), (16), (22) and (24) specify the interaction.
+
+## Geometry
+
+**A03 · The parameter curve and coefficient coordinates**
+
+Amplitudes for six and eight particles determine a six-body constraint. Sections on a cuspidal curve explain why this constraint singles out the target state among the candidates for every closed shell.
+
+### 1  What the algebra determines
+
+On the sphere, fill two composite-fermion levels in a positive effective magnetic field. Let $`N=2n\ge4`$, let $`p`$ be a positive integer, and denote the number of flux quanta by $`M_p=p(N-1)+n-2`$. We use the affine ratio $`z=v/u`$ of the single-particle spinor coordinates and suppress the common factor $`u^{M_p}`$ for each particle. Write $`\Delta=\prod_{i\lt j}(z_j-z_i)`$. Our target state is
+
+```math
+\Psi_p=\mathcal P_{\mathrm{LLL},M_p}[\Phi_2\Delta^p],\qquad \nu=\frac{2}{2p+1}. \tag{1}
+```
+
+Here $`\Phi_2`$ fills two shells at effective flux $`n-2`$, and $`\mathcal P`$ projects the entire product orthogonally. Even $`p`$ gives fermions and odd $`p`$ gives bosons. We use the fermionic $`2/5`$ state at $`p=2`$ as a check.
+
+**Result.** Given the realization of the two-level Jain parameter curve in electronic wave functions, two sets of amplitudes, for six and eight particles, determine one six-body constraint valid at every size. Applying it for all spectator configurations gives precisely the hyperplanes through the target point on the cuspidal curve. Together with the exclusion of low relative angular momenta for two through five particles, this leaves only $`\mathbb C\Psi_p`$ at the target flux and no zero modes at lower flux.
+
+The abstract algebra gives a space of functions with no linear term. A parametrization of the curve and three physical coefficients connect this space to the coincidence of six particles. The lowest-degree terms of the determinant allow at most two independent contributions from arbitrary spectator particles. Finally, we use the normalization of the cuspidal curve to count the required constraints and construct them individually. This derivation does not assume the six-body coefficients we seek.
+
+#### Limits of the multiplication table
+
+Set $`d=\lfloor(n+1)/2\rfloor`$. Over the complex numbers the original finite-dimensional algebra takes the form
+
+```math
+\begin{aligned} B_d&=\operatorname{span}\{1,\epsilon^j:2\le j\le d\}\subset\mathbb C[\epsilon]/(\epsilon^{d+1}),\\ F(x)&=(1-x\epsilon)e^{x\epsilon}=1-\sum_{j=2}^d \frac{j-1}{j!}\,x^j\epsilon^j .\end{aligned} \tag{2}
+```
+
+For every finite $`x`$, $`F(x)`$ is a unit, so $`b F(x)=0`$ implies that $`b\in B_d`$ must vanish. A second obstruction is more direct. Composing the embedding of the parameter space into the electronic Hilbert space with an arbitrary invertible transformation preserves the algebra up to isomorphism but can change derivatives at particle coincidences. Even $`N=6,8`$ give the same $`B_2`$ and already have different six-body amplitudes. Thus the multiplication table alone cannot determine the body order, relative angular momentum, or integer coefficients.
+
+We use a realization equipped with a parameter curve and a map to physical coefficients. For background on the rank-one quasi-invariant ring $`\mathbb C[x^2,x^3]`$, see [Etingof and Strickland](https://arxiv.org/pdf/math/0204104). The spectrum of the finite algebra has a single closed point. The physical states form a family of vectors in $`B_d`$. Substituting a nonzero complex number for $`\epsilon`$ does not define an evaluation homomorphism on this algebra.
+
+### 2  Local measurements as sections on the curve
+
+Fix the target $`p`$ and introduce an independent positive integer $`q`$ to vary the trial state. To put all states at the same flux with the same statistics and normalization, define
+
+```math
+\begin{gathered}Y_{n,p}(q)=\operatorname{monic}\!\left[\Delta^{p-q}\Psi_q\right],\qquad \widehat Y(X)=X^2Y_{n,p}(q),\\ X=3+\frac1q,\quad t=3+\frac1p,\quad W_n=\operatorname{span}_{q\ge1}Y_{n,p}(q).\end{gathered} \tag{3}
+```
+
+Here $`\operatorname{monic}`$ sets the coefficient of the root monomial defined in Section 3 to one. For $`q\gt p`$ we first divide out a common factor. Section 4 proves divisibility. The target is the line through $`\widehat Y(t)`$. For now take $`n\ge3`$. We treat four particles separately at the end.
+
+In the original variables, $`y=X/2,\ x=y/(1-ny/d)`$. Multiplying the coordinates in Eq. (2) by $`(1-ny/d)^d`$ gives the space spanned by $`1-ny`$ and $`y^2,\ldots,y^d`$. More precisely, each linear measurement $`\lambda\in W_n^*`$ gives a section $`f_\lambda(X)=\lambda(\widehat Y(X))`$, and
+
+```math
+\boxed{W_n^*\simeq V_n=\{f\in\mathbb C[X]_{\le d}:2f'(0)+nf(0)=0\}.} \tag{4}
+```
+
+Equation (4) includes a normalization convention for the physical states. Sections 3 and 4 establish this realization independently, without assuming the zero-mode properties of the Hamiltonian under construction. Readers starting from the original parameter curve may use Eq. (4) and the amplitude formulas of Section 3 directly.
+
+#### The geometric criterion
+
+For $`d\ge3`$, the curve in the $`x`$ coordinate is $`[1:x^2:x^3:\cdots:x^d]`$. Its local ring at the origin is generated by $`x^2,x^3`$. At nonzero finite points we can recover the parameter as $`x^3/x^2`$, and at infinity we can use $`x^{d-1}/x^d`$ as a coordinate. Thus the projective curve $`C`$ has a single ordinary cusp $`O`$. The quotient sheaf of the normalization $`\nu_C:\mathbb P^1\to C`$ has length one there, accounting for the missing linear term. This gives arithmetic genus one. The hyperplane line bundle $`\mathcal L`$ pulls back to $`\mathcal O_{\mathbb P^1}(d)`$.
+
+Let $`P_t`$ be the smooth point corresponding to the physical parameter. By [Riemann–Roch](https://stacks.math.columbia.edu/tag/0B5B) and [vanishing of first cohomology on curves](https://stacks.math.columbia.edu/tag/0E3A), $`h^0(C,\mathcal L)=d`$ and $`h^0(C,\mathcal L(-P_t))=d-1`$. Hence a model that singles out the target state must generate on $`W_n`$ the entire space
+
+```math
+\mathcal M_t=\{f\in V_n:f(t)=0\}. \tag{5}
+```
+
+The key is to decompose this space. Evaluation at the cusp gives the short exact sequence
+
+```math
+0\longrightarrow X^2(X-t)\,\mathbb C[X]_{\le d-3}\longrightarrow\mathcal M_t \xrightarrow{\ f\mapsto f(0)\ }\mathbb C\longrightarrow0 . \tag{6}
+```
+
+In physical terms we need $`d-2`$ independent constraints that also vanish at the cusp and one further constraint that does not. Section 6 identifies spectator amplitudes realizing these constraints.
+
+##### Normalization and the double zero
+
+If a function has zero constant term at the cusp, Eq. (4) forces the linear term to vanish as well. In the completed local ring the maximal ideal is $`x^2\mathbb C[[x]]`$. On the normalization this ideal corresponds to subtracting twice the origin. Thus the kernel sheaf of evaluation of $`\mathcal L(-P_t)`$ at $`O`$ is
+
+```math
+\nu_{C*}\!\left(\mathcal O_{\mathbb P^1}(d)(-2[0]-[t])\right).
+```
+
+This line bundle has degree $`d-3`$ and vanishing first cohomology, so evaluation remains surjective on global sections. Equivalently, imposing $`f(0)=f(t)=0`$ in Eq. (4) gives the left term of Eq. (6). The polynomial $`1-nX/2-(1-nt/2)X^2/t^2`$ takes the value one at the origin and vanishes at $`t`$, proving surjectivity.
+
+When $`d=2`$ the projective image of the parameter map is a line, so the description as a cuspidal embedding does not apply. The polynomial proofs of Eqs. (4)–(6) remain valid if spaces of polynomials of negative degree bound are taken to be zero. In Eq. (6), $`X=0`$ serves only for algebraic continuation.
+
+### 3  Electronic coordinates on the parameter curve
+
+Throughout we extract ordinary coefficients of labeled monomials, without Fock-state normalization. Group the particles consecutively into $`n`$ pairs. Fix the exponents of the first and last pairs to $`(0,p-1)`$ and $`(M_p-p+1,M_p)`$, respectively. Set $`b=n-2`$. For interior pair $`j`$ define two coefficient extractions
+
+```math
+\begin{aligned} b_j&=(2p+1)j-1,\qquad 1\le j\le b,\\ R_j&=[(b_j,b_j+p+1)],\qquad S_j=[(b_j+1,b_j+p)],\\ D_j&=S_j+(p+1)R_j .\end{aligned} \tag{7}
+```
+
+Brackets select the specified powers of the two variables and retain all other variables. Choosing $`R`$ throughout gives the root coefficient. Given a word $`\omega`$ in $`R,D`$, keep the endpoint exponents fixed and write $`K(\omega)`$ for the resulting number on $`Y_{n,p}(q)`$. Thus $`K(R^b)=1`$.
+
+With the total degree of each interior pair fixed, after removing $`\Delta^{p-1}`$ the operation $`D_j`$ amounts to setting the two variables in that pair equal. This choice gives small integers for the three six-body coordinates we need.
+
+#### Runs of coincident pairs
+
+An $`R`$ separates the contributions on its two sides. If the word contains at least one $`R`$, multiply the contributions from all runs of $`D`$ of length $`l`$. The individual factors and the special case of an all-$`D`$ word are
+
+```math
+\begin{aligned}R\,D^l R\text{ run}&:\quad (-2)^l(1+lX/2),\\ \text{run touching one end}&:\quad (-2)^l(1+l),\\ K(D^b)&=(-2)^b\frac{2nX-4}{X^2}.\end{aligned} \tag{8}
+```
+
+For example, $`K(DR)=K(RD)=-4`$, $`K(RDR)=-(X+2)`$, and $`K(DDR)=12`$. These scalar formulas require only the filled-shell determinant and monomial coefficient extraction. The calculation below also provides an independent check of Eq. (4).
+
+##### Correspondence with the original coordinates of the parameter algebra
+
+Write the pair amplitudes originally denoted by $`H_h`$ as $`\mathcal H_{n,h}`$ to distinguish them from the Hamiltonian below. Set $`\mathcal H_{n,0}=K(D^{n-2})`$. For the other amplitudes, starting at the last interior pair and moving back in steps of two, fix $`R`$ at a total of $`h`$ positions. Equation (8) gives
+
+```math
+\begin{aligned} \mathcal H_{n,0}&=(-2)^{n-2}\frac{ny-1}{y^2},\quad y=X/2,\\ \mathcal H_{n,h}&=K(D^{n-2h-1}R(DR)^{h-1})\\ &=(-2)^{n-2-h}(n-2h)(y+1)^{h-1},\qquad 1\le h<d.\end{aligned}
+```
+
+The two column vectors used in Section 5 are directly $`X^2(0,1,\mathcal H_{3,0})^{\mathsf T}`$ and $`X^2(1,\mathcal H_{4,1},\mathcal H_{4,0})^{\mathsf T}`$. Reflection in the eight-particle system takes $`DR`$ to $`RD`$, so the two have equal values. No coefficients of the six-body functional are needed in advance.
+
+##### Row weights from orthogonal projection on the sphere
+
+For the filled-shell determinant we may use the orbitals $`(\bar u,\bar v)u^{n-1-j}v^j`$, $`0\le j\lt n`$. The tensor product of spins $`1/2,(n-1)/2`$ gives precisely these two levels. Up to a common constant, projection replaces a single conjugate spinor coordinate by the corresponding partial derivative acting on the entire holomorphic product. This follows directly from the squared norm $`\binom{M}{a}^{-1}`$ of a single-particle monomial.
+
+If $`\Delta^q`$ assigns exponent $`a`$ to a particle, the two types of operator rows give output exponent $`a+\delta`$ with respective weights
+
+```math
+(\delta,w)=(j,M_q+1-a-j),\quad (j-1,a+j). \tag{9}
+```
+
+For each repeated shift $`0,\ldots,n-2`$ we can change the two rows to a basis with weights $`(1,a/q)`$. The leftmost shift $`-1`$ has weight $`a`$ and the rightmost shift $`n-1`$ has weight $`q(2n-1)-a`$. Fixing every even prefix sum of exponents to its root value saturates the bounds of Eq. (11) for those prefixes. Each Vandermonde assigns the two exponents $`2j,2j+1`$ to pair $`j`$. The two row shifts for an interior pair are $`j-1,j`$.
+
+After multiplication or division by the common power, each difference between pairs must contribute the power of the later variable, since any other choice increases some even prefix sum. For the symmetric polynomial $`\Psi_q/\Delta^{q-1}`$, the odd prefix bound and the total degree of an interior pair allow only $`(3j-1,3j+1)`$, $`(3j,3j)`$, and the reverse of the former. Write $`r,c`$ for the two coefficients. Multiplying back by $`\Delta^{p-1}`$ gives $`R=r,\ S=c-(p-1)r,\ D=c+2r`$. We can therefore compute $`R,D`$ at $`p=q`$ and use the result for any fixed $`p`$. The extreme coefficients at the two ends are unchanged as well.
+
+##### Coefficients for runs of coincident pairs
+
+For interior pair $`j`$, write the input exponents in order of increasing shift as $`2qj+w,2qj+q-w`$. For $`R`$ only $`w=0`$ contributes, with weight one. For $`S`$, moving one Vandermonde power gives $`w=1`$ with weight $`-q`$, and exchanging the two rows gives $`w=q`$ with weight $`-1`$. For $`D`$ we also add $`w=0`$ with weight $`q+1`$. At $`q=1`$ the two nonzero positions coincide, so their weights add.
+
+Between neighboring pairs, the two rows with the same shift give the difference in input exponents divided by $`q`$, namely $`1+u_j+u_{j+1}`$, where $`u_j=w_j/q`$. The two permutations of the first pair each contribute $`-q`$ times an ordinary column, with exponents zero and $`q-1`$. Together they give $`-2q`$ times the column at the mean exponent. Reflection gives the analogous result at the other end. The two endpoint differences are $`X/2+u_1,X/2+u_b`$. The all-$`R`$ coefficient is therefore nonzero. Dividing by it gives
+
+```math
+\left\langle (1+2u_1/X)\prod_{j=1}^{b-1}(1+u_j+u_{j+1})(1+2u_b/X)\right\rangle .
+```
+
+Angle brackets denote independent weighted sums at each position. An $`R`$ fixes $`u`$ to zero and thus separates the two neighboring runs. The first three moments for $`D`$ are $`\langle 1\rangle=0,\ \langle u\rangle=-2,\ \langle u^2\rangle=2-X`$.
+
+A run of $`D`$ of length $`l\ge1`$ has endpoint factors $`1+\alpha u_1,1+\beta u_l`$. The corresponding coefficient is $`2/X`$ at an outer boundary and one next to an $`R`$. On expanding the $`l+1`$ factors, each variable must occur at least once. If exactly one factor contributes its constant term, all remaining choices are forced. If none does, one variable occurs twice, with $`l`$ possible positions. Summing gives
+
+```math
+\begin{aligned}&(-2)^l[\alpha+\beta+(l-1)\alpha\beta]+l(2-X)(-2)^{l-1}\alpha\beta\\ &\qquad=(-2)^l[\alpha+\beta+(lX/2-1)\alpha\beta].\end{aligned} \tag{10}
+```
+
+Substituting the three possible combinations of endpoint coefficients gives Eq. (8). This includes the case with only one interior pair.
+
+#### Spanning the space of sections
+
+If the word contains an $`R`$, at most $`\lfloor(n-3)/2\rfloor=d-2`$ nonempty runs of $`D`$ have $`R`$ on both sides. Hence $`X^2K(\omega)`$ has degree at most $`d`$ and satisfies Eq. (4). Taking $`R(DR)^j`$ and padding with $`R`$ to length $`b`$ for $`0\le j\le d-2`$ gives $`X^2[-(X+2)]^j`$. These span $`X^2\mathbb C[X]_{\le d-2}`$. The all-$`D`$ word adds $`(-2)^b(2nX-4)`$, which is nonzero at the origin. This gives $`d`$ independent measurements, hence $`\dim W_n\ge d`$. Section 4 supplies a matching upper bound on the full space.
+
+[↑ Overview](../README.md)
+
+## Clustering
+
+**A02 · Upper bound on the full space and completeness of the candidate states**
+
+### 4  The full zero-mode space in the lowest Landau level
+
+For a subset $`I`$ of $`k`$ particles define the relative angular momentum by $`m=kM_p/2-J_I`$, where $`J_I`$ is the total spin of the group. Write $`\Pi_I(m\lt c)`$ for the orthogonal projector onto all lower channels, including every copy of each multiplet. Its kernel consists of polynomials vanishing to order at least $`c`$ along the diagonal where the $`k`$ particles coincide. Indeed, a highest-weight state of spin $`J_I`$ is a relative polynomial of total degree $`m`$ satisfying $`\sum_{i\in I}\partial_i f=0`$. Every nonzero linear combination across copies of that spin has exactly this vanishing order. The filtration by vanishing order is rotation invariant, so the criterion extends to entire multiplets.
+
+By Eq. (9), the shifts in increasing order are $`-1,0,0,1,1,\ldots,n-2,n-2,n-1`$. For any $`k`$ particles, each Vandermonde contributes at least $`\binom{k}{2}`$, and these particles must occupy distinct rows. Thus near the origin
+
+```math
+\operatorname{ord}_I\Psi_q\ \ge\ q\binom{k}{2}+\sum_{a=1}^{k}\delta_a^\uparrow . \tag{11}
+```
+
+A filled-shell state is a rotational singlet, so a rotation can move the origin to any point on the sphere. The two-body bound $`q-1`$ ensures divisibility by $`\Delta^{q-1}`$. After bringing all states to a common flux, we simply replace $`q`$ by $`p`$ in the bound. Taking the first two through six shifts gives
+
+```math
+\begin{aligned} H_0&=\sum_{k=2}^5g_k\sum_{|I|=k}\Pi_I(m<c_k),\qquad g_k>0,\\ (c_2,c_3,c_4,c_5)&=(p-1,3p-1,6p,10p+1),\qquad s=15p+3 .\end{aligned} \tag{12}
+```
+
+Omit subsets that do not exist. All $`Y_{n,p}(q)`$ belong to $`\ker H_0`$ and have six-particle vanishing order at least $`s`$. To rule out additional zero modes we need a bound independent of the trial states.
+
+#### Two successive clustering restrictions
+
+For any $`\Psi\in\ker H_0`$ write $`\Psi=\Delta^{p-1}P`$. Then $`P`$ is symmetric with individual degrees at most $`3n-3`$ and three-, four-, and five-particle vanishing orders at least $`2,6,11`$, respectively. The filtration below draws on [Read's pair restriction](https://arxiv.org/pdf/cond-mat/0601678#page=4) and [the cluster factors in the appendix of Ardonne, Kedem, and Stone](https://arxiv.org/pdf/cond-mat/0409369#page=22). Here we must work out how the degree bound interacts with the five-particle condition.
+
+Let $`k`$ be the largest number of disjoint pairs that can be made coincident without making the restriction of $`P`$ identically zero, and write $`h=n-k`$. Each layer at fixed $`k`$ contributes at most one state. The allowed values of $`h`$ are $`0,\ldots,\lfloor(n-1)/2\rfloor`$. Combining this with the preceding section gives
+
+```math
+\boxed{W_n=\ker H_0,\qquad \dim W_n=d=\left\lfloor\frac{n+1}{2}\right\rfloor .} \tag{13}
+```
+
+This completes the verification of Eq. (4). All zero modes are singlets, and all six-particle channels below $`s`$ are empty. The equality ensures that the geometric argument below accounts for every state, including any that might otherwise lie outside the parameter space.
+
+##### Proof of the upper bound on the full space
+
+If $`k=0`$, symmetry forces $`\Delta^2\mid P`$, exceeding the individual degree bound. For $`k\ge1`$ denote the pair centers by $`w_i`$ and the remaining $`2h`$ single particles by $`z_t`$. The four-particle condition, the impossibility of forming another pair among the single particles, and the three-particle condition give, respectively,
+
+```math
+P(w_1,w_1,\ldots,w_k,w_k,z)=\Delta(w)^6\Delta(z)^2\prod_{i,t}(w_i-z_t)^2\,T(w,z). \tag{14}
+```
+
+The polynomial $`T`$ is symmetric separately in the two sets of variables. Its degrees in $`w_i,z_t`$ are at most $`2h,k-h-1`$, respectively. When two centers and one single particle coincide, the extracted factors contribute order $`6+2+2=10`$, so the five-particle condition requires $`T|_{w_i=w_j=z_t}=0`$.
+
+Next divide the $`k`$ centers into groups and make the centers in each group coincide. Among partitions in decreasing order for which the restriction of $`T`$ is nonzero, choose the lexicographically largest, $`a_1\ge\cdots\ge a_g`$. Writing $`W_i`$ for the new group centers, the resulting polynomial must contain the factors
+
+```math
+\prod_{i<j}(W_i-W_j)^{2\min(a_i,a_j)}\prod_{i,t}(W_i-z_t)^{a_i-1}. \tag{15}
+```
+
+To prove the first multiplicity, bring two groups of sizes $`A\ge B`$ to a common point and then displace $`u`$ of their variables by the same small amount. The coefficient of order $`r`$ is a polynomial in $`u`$ of degree at most $`r`$, since a contribution involving $`j`$ distinct variables carries a factor $`\binom uj`$. For $`u=0,\ldots,B-1,A+1,\ldots,A+B`$ the partition is larger, so the coefficient vanishes. This gives $`2B`$ roots, hence the coefficient vanishes identically for $`r\lt 2B`$. For the second multiplicity, expand the variables of one group about $`z_t`$. Setting any two offsets to zero makes the result vanish, so every term contains at least $`a_i-1`$ distinct offsets.
+
+If $`h\gt 0`$, the degree bounds for a single particle and for the smallest group give, respectively,
+
+```math
+k-g\le k-h-1,\qquad 2a_g(g-1)+2h(a_g-1)\le 2ha_g .
+```
+
+The first gives $`g\ge h+1`$ and the second gives $`a_g(g-1)\le h`$. Thus $`g=h+1,\ a_g=1`$. After removing the mixed factors involving single particles, each group has at most $`2h`$ degrees left, and each of the other $`h`$ groups uses at least two. Of any two groups, at least one must have size one. The only partition is $`(n-2h,1^h)`$, all variable degrees are exhausted, and the quotient is constant. If $`h=0`$, the individual degrees of $`T`$ are already zero and the same conclusion follows directly.
+
+Finally, filter the space linearly by the maximum number of coincident pairs. On layer $`k`$, restrict to $`k`$ pairs, divide by the common factors in Eq. (14), and evaluate at the unique partition. The image has dimension at most one. If the image of a state is zero, the maximal-partition argument places it in layer $`k-1`$ already. By $`n-2h\ge1`$ there are at most $`d`$ allowed layers. This proof assumes neither total spin nor a Jack root configuration.
+
+[↑ Overview](../README.md)
+
+## Functional
+
+**A03 · Construction of the six-body functional**
+
+### 5  Determining the forbidden direction from two evaluations
+
+The lowest allowed total degree near a six-particle coincidence is $`s=15p+3`$. Expand the first six variables in a common scale and retain the relative polynomial of degree $`s`$, treating the other variables as coefficients. Define four ordinary labeled monomial coefficients of this polynomial
+
+```math
+\begin{aligned} \mathbf m_{ij}&=(0,p-1,2p+i,3p+1-i,4p+1+j,5p+2-j),\\ a_{ij}(f)&=[z^{\mathbf m_{ij}}]f,\qquad i,j\in\{0,1\} .\end{aligned} \tag{16}
+```
+
+A coefficient exceeding the flux bound is zero. Following Eq. (7), first form four combinations, retaining every $`a_{ij}`$ for now.
+
+```math
+\begin{aligned} A&=a_{00},& B&=a_{01}+(p+1)a_{00},\\ E&=a_{10}+(p+1)a_{00},& \widetilde C&=a_{11}+(p+1)(a_{01}+a_{10})+(p+1)^2 a_{00}.\end{aligned} \tag{17}
+```
+
+With the first pair fixed, these are $`R_1R_2,\ R_1D_2,\ D_1R_2,\ D_1D_2`$ in order. At $`N=6`$ the second interior position is already the endpoint. We still use the exponent definitions in Eqs. (16) and (17).
+
+#### Calibration at six and eight particles
+
+Fix $`q`$. At saturation of the six-particle total-degree bound, each Vandermonde must assign precisely $`0,\ldots,5`$ to these six particles, and their six row shifts must be
+
+```math
+-1,\ 0,\ 0,\ 1,\ 1,\ 2. \tag{18}
+```
+
+The first five rows exhaust their shift spaces. Write $`E_z=z\partial_z`$ for the Euler operator. After a change of basis, the first five rows may be taken as $`\partial_z,1,E_z,z,zE_z`$, while the last row is a linear combination of $`z^2,z^2E_z`$. Expanding the determinant along these six columns shows that the spectator minors can change only the coefficients of these two vectors. Even at $`N=6`$, the last row $`z^2(5q-E_z)`$ belongs to the same space.
+
+To match fluxes we multiply the internal part by $`\Delta_6^{p-q}`$. At lowest degree, differences across groups contribute only a common external factor. One may first work in the field of rational functions, since Eq. (11) guarantees a polynomial result. Thus for fixed $`p,q`$, even allowing all $`N`$ and arbitrary spectators, the six-body leading polynomials together span at most two dimensions. We compare different fluxes in the same affine coordinate ring.
+
+Now evaluate $`\widehat Y`$ twice. For six particles $`a_{00}=a_{10}=0`$, and the root coefficient is $`a_{01}=X^2`$. For eight particles fix the last pair at the root exponents. The formulas for one and two interior pairs in Eq. (8) give
+
+```math
+\begin{aligned} u(X)&=(A,B,\widetilde C)_{N=6}^{\mathsf T}=(0,X^2,8-12X)^{\mathsf T},\\ v(X)&=(A,B,\widetilde C)_{N=8}^{\mathsf T}=(X^2,-4X^2,32X-16)^{\mathsf T}.\end{aligned} \tag{19}
+```
+
+The columns are independent at $`X\ne0`$. By the two-dimensional bound just proved, they exhaust all possibilities at fixed physical $`q`$. Both satisfy $`E=-4A`$, so on every relevant leading term we can replace $`\widetilde C`$ by
+
+```math
+C=a_{11}+(p+1)a_{01}-4(p+1)a_{00}. \tag{20}
+```
+
+#### The forbidden vector from two-by-two minors
+
+Write the unknown constraint as $`l_A A+l_B B+l_C C=0`$. It must annihilate both columns of Eq. (19). Taking the two-by-two minors of the columns and removing their common factor gives
+
+```math
+\boxed{\frac{v(X)\times u(X)}{X^2}=\big(16(X-1),\,12X-8,\,X^2\big)^{\mathsf T}.} \tag{21}
+```
+
+Pair these three coefficients with $`(A,B,C)`$ and denote the resulting functional by $`L_X`$. As $`X`$ varies, the normal vector traces a conic in the dual projective plane, since its three coefficients are an invertible linear transformation of $`(1,X,X^2)`$. This conic is parametrized on the normalization. At $`X=0`$ the original columns lose rank and Eq. (21) gives the polynomial continuation.
+
+##### A local direction fixed by the first-order condition at the cusp
+
+For any fixed spectator coefficient extraction, write the three measurements on $`\widehat Y(X)`$ as a column $`w(X)`$ and the coefficients in Eq. (21) as a row $`l(X)`$. For infinitely many positive integers $`q`$ we have $`l(X)w(X)=0`$, so this is a polynomial identity. By Eq. (4), $`w'(0)=-nw(0)/2`$. Differentiating the identity once at the origin gives $`l(0)w(0)=l'(0)w(0)=0`$, or
+
+```math
+\begin{pmatrix}-16&-8&0\\16&12&0\end{pmatrix}w(0)=0 .
+```
+
+The determinant of the first two columns on the left is $`-64`$. Thus the six-body leading term of the cusp state can only point along $`(0,0,1)^{\mathsf T}`$, and both of the first two amplitudes contain the factor $`X^2`$. The all-$`D`$ measurement gives third component $`-4(-2)^{n-2}\ne0`$. This is precisely the extra direction to be measured in Section 6.
+
+Set $`X=t`$, multiply by $`p^2`$ to clear denominators, and return to the coordinates of Eq. (16). This gives
+
+```math
+\boxed{\begin{aligned} \ell_p=p^2L_t={}&(3p+1)^2a_{11}+(9p^3+43p^2+19p+1)a_{01}\\ &-4(p-1)^2(2p+1)a_{00} .\end{aligned}} \tag{22}
+```
+
+Uniqueness of this normal vector applies only to the three coordinates on the leading-term space allowed by the lower-order constraints. An extension to the full six-body multiplicity space may be modified by adding a functional that vanishes identically on the allowed space. Equation (20) eliminates $`a_{10}`$ to facilitate a term-by-term comparison with the original six-body model.
+
+##### Conversion for fermions at 2/5 and bosons at 2/3
+
+For $`p=2`$, $`s=33,\ t=7/2`$. Multiplying both columns by four gives $`(0,49,-136)`$ and $`(49,-196,384)`$. A vector orthogonal to both is $`(160,136,49)`$, so
+
+```math
+\begin{aligned}4L_{7/2}&=160A+136B+49C\\ &=160a_{00}+136(a_{01}+3a_{00})+49(a_{11}+3a_{01}-12a_{00})\\ &=49a_{11}+283a_{01}-20a_{00} .\end{aligned} \tag{23}
+```
+
+The three exponent tuples are $`(0,1,5,6,10,11)`$, $`(0,1,4,7,10,11)`$, and $`(0,1,4,7,9,12)`$, respectively. For $`p=1`$, $`s=18,\ t=4`$, giving $`16a_{11}+72a_{01}`$, which is eight times $`2a_{11}+9a_{01}`$. A nonzero overall factor leaves the projector unchanged.
+
+[↑ Overview](../README.md)
+
+## Parent
+
+**A01 · Uniqueness and maximal density**
+
+### 6  The six-body constraint generates exactly the hyperplanes through the target
+
+On the highest-weight space at six-body relative angular momentum $`s`$, take the Riesz representative of $`\ell_p`$ with respect to the spherical inner product. Let $`Q_I`$ be the orthogonal projector onto the full spin-$`3M_p-s`$ multiplet generated by this vector. If the spin or direction is absent, set the term to zero. Explicitly, first weight each labeled monomial by its inverse squared norm. Project onto the highest-weight subspace with the required statistics, then form the orthogonal projector onto the span of the resulting vector and its spin descendants. Our single-particle norm convention is $`\|z^a\|^2=\binom{M_p}{a}^{-1}`$. For the role of multiplicities in many-body pseudopotentials, see [Simon, Rezayi, and Cooper](https://arxiv.org/pdf/cond-mat/0701260#page=3).
+
+```math
+\boxed{H=H_0+g_6\sum_{|I|=6}Q_I,\qquad g_6>0.} \tag{24}
+```
+
+In $`W_n`$ the six-particle components below $`s`$ already vanish. The degree-$`s`$ term for six particles near the north pole is therefore exactly the highest-weight component. Equations (18)–(21) hold for arbitrary spectators, so the measurement $`L_t`$ vanishes identically on the target state. The target is a total-spin singlet, so rotating the spectators simultaneously extends the conclusion to the entire multiplet. Thus $`H\Psi_p=0`$. The derivative order, relative angular momentum, and functional are fixed, while the spherical normalization varies with flux.
+
+Pull the six-body constraint back to the parameter curve. For any spectator coefficient extraction $`\eta`$, the function
+
+```math
+f_\eta(X)=\eta\!\left[L_t\widehat Y(X)\right] \tag{25}
+```
+
+belongs to $`\mathcal M_t`$ in Eq. (5). Here we first take the degree-$`s`$ term in the first six particles and keep the operator parameter $`t`$ fixed. Only the parameter $`X`$ of the measured state varies. We now prove the reverse inclusion using the measurements prescribed by Eq. (6).
+
+#### First family of measurements for sections vanishing at the cusp
+
+Suppose $`d\ge3`$, equivalently $`n\ge5`$. Beyond the first six particles there are $`n-4`$ interior pairs left, and the right endpoint pair is fixed at the root exponents. On these interior pairs take $`R(DR)^j`$ and pad the rest with $`R`$, where $`0\le j\le d-3`$. The required length satisfies $`1+2j\le n-4`$. By Eq. (8),
+
+```math
+\eta_j(A,B,C)^{\mathsf T}=X^2[-(X+2)]^j\begin{pmatrix}1\\-(X+2)\\12\end{pmatrix}. \tag{26}
+```
+
+All coordinates here are evaluated on $`\widehat Y(X)`$. The first $`R`$ in the spectator word separates the two measured interior pairs from the rest. The three entries correspond respectively to the prefixes $`RRR,RDR,DDR`$. Substitution into Eq. (21) gives
+
+```math
+\begin{aligned}16(t-1)-(12t-8)(X+2)+12t^2&=(12t-8)(t-X),\\ f_{\eta_j}(X)&=(12t-8)(t-X)X^2[-(X+2)]^j .\end{aligned} \tag{27}
+```
+
+Since $`t\gt 3`$, the common constant is nonzero. Varying $`j`$ spans all of $`X^2(X-t)\mathbb C[X]_{\le d-3}`$. This also identifies the physical coefficient extractions realizing the sections, so the rank follows without numerical fitting.
+
+#### Second measurement for the value at the cusp
+
+Now take $`D`$ at every remaining interior pair and denote this choice by $`\eta_*`$. For $`n\ge4`$, Eq. (8) gives
+
+```math
+\begin{aligned}\eta_* A&=X^2(-2)^{n-4}(n-3),\\ \eta_* B&=X^2(-2)^{n-3}(n-2),\\ \eta_* C&=(-2)^{n-2}(2nX-4).\end{aligned} \tag{28}
+```
+
+At $`X=0`$ the first two terms vanish and only the third contributes. Thus
+
+```math
+f_{\eta_*}(0)=-4(-2)^{n-2}t^2\ne0. \tag{29}
+```
+
+For six particles, $`u(X)`$ gives the same result. For $`d=2`$ this single constraint suffices. Combining with Eq. (6) yields the central identity of the derivation
+
+```math
+\boxed{\operatorname{span}_{\eta}\{f_\eta\}=\mathcal M_t=\{f\in V_n:f(t)=0\}.} \tag{30}
+```
+
+The linear conditions generated by one local direction over all spectator configurations span exactly the space of linear functionals on the parameter space that annihilate the target vector. Taking their common kernel and using Eq. (13) gives
+
+```math
+\boxed{\ker H\big|_{M_p}=\mathbb C\,\Psi_p .} \tag{31}
+```
+
+This also relates the earlier algebraic selection operator to the physical Hamiltonian. On $`W_n`$ their constraints span the same codimension-one subspace of the dual. This does not determine their matrices, spectra, or action outside $`W_n`$.
+
+##### Comparison with the original algebraic selection equation
+
+Write $`x_*=(t/2)/(1-nt/(2d))`$ and let $`\mathscr D=\epsilon\partial_\epsilon`$ be the grading operator. The original selection equation uses
+
+```math
+\mathscr A_*=(1-x_*^2\epsilon^2)\mathscr D+x_*^2\epsilon^2+x_*^3\epsilon^3 .
+```
+
+Substituting Eq. (2) gives $`\mathscr A_*F(x_*)=0`$. In the basis ordered by degree the matrix is triangular with diagonal entries $`0,2,3,\ldots,d`$, so its kernel is precisely this line. Transporting the operator back to $`W_n`$ via the isomorphism in Eqs. (2)–(4), we obtain the image of its dual map
+
+```math
+\operatorname{im}(\mathscr A_*^\vee)=\operatorname{Ann}(\widehat Y(t))=\operatorname{span}_{\eta}\{f_\eta\}.
+```
+
+The first equality follows from finite-dimensional duality and the second is Eq. (30). Thus every linear condition in the original equation can be realized by the same six-body functional with different spectator measurements. Making $`\mathscr A_*`$ positive semidefinite alone does not guarantee such a local realization.
+
+##### Four particles and lower flux
+
+For $`n=2`$ the upper bound in Eq. (13) is one and there are no interior pairs. With the root exponents fixed at both ends, the mean exponents of the ordinary columns at the repeated shift differ by $`2q+1`$. Changing basis to weights $`1,a`$ gives a contribution $`-2q`$ from each endpoint. Up to a common nonzero factor and a sign from the row order, the root coefficient is $`4q^2(2q+1)`$. Hence the state is unique without a six-body term.
+
+Suppose a lower nonnegative flux admits a nonzero zero mode $`P_{\rm low}`$ of $`H_0`$. The affine polynomials $`P_{\rm low}`$ and $`(\prod_i z_i)P_{\rm low}`$ both obey the individual degree bounds at the target flux and retain the vanishing bounds along every diagonal. Both must be total-spin singlets and hence have the same total degree $`NM_p/2`$. Yet their degrees differ by $`N`$, a contradiction. Positive semidefiniteness then excludes zero modes of $`H`$ at lower flux as well.
+
+
+### 7  Six-body constraints within the first allowed channel
+
+Consider models that penalize only entire lower channels at each body order and arbitrary directions within the first $`m`$ that actually occurs at that order. Take $`N\ge8`$ and divide the $`k`$-particle leading term by $`\Delta_k^{p-1}`$. The remaining polynomial is symmetric and translation invariant. Its degree and the relevant dimensions are given below. Dimensions refer to the common affine polynomial space. A finite flux cutoff may exclude additional vectors.
+
+|Particles|Degree after removing the common factor|Dimension bound from lower-order constraints|Dimension occupied by the target|
+|---|---|---|---|
+|2|0|1|1|
+|3|2|1|1|
+|4|6|2|2|
+|5|11|1|1|
+|6|18|3|2 ($`N\ge10`$)|
+
+For two through five particles the target fills the first channel. At six particles the three allowed directions have coordinates $`A,B,C`$, and the target occupies only two dimensions across all sizes. This leaves exactly one universal forbidden local direction. We verify the dimension bounds and their saturation below.
+
+##### Local dimension bounds from coincident pairs
+
+The two-particle constants and the three-particle translation-invariant symmetric quadratics each span one dimension. For four particles, if two pairs can coincide, the restriction contains the sixth power of the center difference. If at most one pair can coincide, the factors between the center and the two single particles and between the single particles use $`4+2=6`$ degrees. Each layer contributes at most one dimension. If no pair can coincide, the required factor $`\Delta_4^2`$ already has degree twelve.
+
+For five particles, if at most one pair can coincide, the degree is at least twelve. With two pairs the extracted factors use $`6+4=10`$ degrees. The translation-invariant linear quotient symmetric in the two centers is proportional to $`w_1+w_2-2z`$.
+
+For six particles, if at most one pair can coincide, the degree is at least twenty. The three-pair layer exhausts all eighteen degrees and has dimension at most one. The layer with two pairs and two single particles uses $`6+8+2=16`$ degrees. The translation-invariant quadratic quotients symmetric separately in the two groups are spanned by
+
+```math
+(w_1-w_2)^2,\quad (z_1-z_2)^2,\quad (w_1+w_2-z_1-z_2)^2 .
+```
+
+The five-particle condition requires the quotient to vanish at $`w_1=w_2=z_1`$. This imposes one independent condition, leaving two dimensions. Thus the total dimension is at most three. In Eq. (19), $`u(4)`$ and $`u(7/2)`$ are independent and adjoining $`v(7/2)`$ gives dimension three. Here we fix $`p`$, vary only the auxiliary $`q`$, and allow the six-particle polynomials to be embedded in the local space at the eight-particle flux. Thus $`A,B,C`$ are indeed local coordinates. The relation $`E=-4A`$ holds throughout the constrained leading-term space.
+
+##### Full four-particle support and two-dimensional six-particle support
+
+The nonzero root coefficient ensures that the two-, three-, and five-particle terms attain the degrees in the table. For four particles use $`R_1,D_1`$ to read off two coordinates. Take all remaining interior pairs to be $`R`$ for the first measurement and $`D`$ for the second. For $`n\ge4`$, Eq. (8) gives the columns
+
+```math
+\begin{pmatrix}1\\-4\end{pmatrix},\qquad \begin{pmatrix}(-2)^{n-3}(n-2)\\{}(-2)^{n-2}(2nt-4)/t^2\end{pmatrix}.
+```
+
+Up to a nonzero factor their determinant is $`2nt-4-2(n-2)t^2`$. At $`n=4`$ it equals $`-4(t-1)^2`$ and it decreases strictly with increasing $`n`$, so the columns are independent.
+
+For six particles Eq. (18) already gives an upper bound of two. For $`n\ge5`$ the ratios $`B/A`$ of the columns in Eqs. (26) and (28) are $`-(t+2)`$ and $`-2(n-2)/(n-3)`$, respectively. The first is less than $`-5`$ and the second is at least $`-3`$, so the target occupies two dimensions. At six and eight particles we need only one column of Eq. (19) from each size. Neither small system individually needs to occupy two dimensions.
+
+**Scope.** This proves the result within the first allowed channel. Lower-body projectors at higher relative angular momenta may still give other constraints. We have not established a general minimum body order, a thermodynamic gap, quasihole counting, or analogous results for other Jain sequences.
+
+[↑ Overview](../README.md)
+
+## Transfer
+
+**A04 · Two transfer matrices and amplitudes of selected configurations**
+
+Take $`p=2`$ and retain $`R_j,S_j,D_j=S_j+3R_j`$ from Eq. (7), with the root coefficient normalized to one.
+Let $`X=3+1/q`$ and set
+```math
+u=(X,2-X),\qquad v=(X,X-2)^{\mathsf T},\qquad
+M_R=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+M_S=\begin{pmatrix}-5-X&X\\-X&X-2\end{pmatrix}.
+```
+**Proposition.** For every interior word $`\omega\in\{R,S\}^{n-2}`$,
+```math
+K(\omega)=X^{-2}uM_{\omega_1}\cdots M_{\omega_{n-2}}v,\qquad n\ge3.
+```
+**Proof.** By linearity it suffices to compare words in $`R,D`$. Write $`E=M_D+2I`$, where $`M_D=M_S+3M_R`$. Then
+```math
+E=X\begin{pmatrix}-1&1\\-1&1\end{pmatrix},\qquad E^2=0,\qquad
+M_D^l=(-2)^l(I-lE/2).
+```
+Take $`e=(1,0)^{\mathsf T}`$. Direct multiplication gives
+```math
+\begin{aligned}
+e^{\mathsf T}M_D^le&=(-2)^l(1+lX/2),\\{}
+uM_D^le/X=e^{\mathsf T}M_D^lv/X&=(-2)^l(1+l),\\{}
+uM_D^{n-2}v/X^2&=(-2)^{n-2}(2nX-4)/X^2 .
+\end{aligned}
+```
+Since $`M_R=ee^{\mathsf T}`$, each $`R`$ splits the product. The three formulas give the interior runs, endpoint runs, and the all-$`D`$ word, respectively, agreeing term by term with Eq. (8). This completes the proof.
+
+This representation covers only the family of coefficients for which the specified prefix bounds are simultaneously saturated. It does not give a bond-dimension-two matrix product representation of the full wave function.
+
+[↑ Overview](../README.md)
+
+## Contributions and acknowledgments
+
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
+
+ChatGPT contributed to the mathematical construction, proofs, literature checks, and writing. For the division of work and scope of verification, see [AI contributions](../AI_CONTRIBUTIONS.md) and [Verification](../VERIFICATION.md).

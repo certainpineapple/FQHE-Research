@@ -2,76 +2,62 @@
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-[Overview](#overview) · [结果索引 / Results](#results) · [文献 / Sources](CITATIONS.md) · [核验 / Verification](VERIFICATION.md) · [贡献 / Contributions](AI_CONTRIBUTIONS.md)
+**Three papers in English and Chinese** · [Reading guide](pdf/overview-en.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [Sources](CITATIONS.md) · [Checks](VERIFICATION.md)
+
+**三篇中英文研究稿** · [三页导读](pdf/overview-zh.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · [文献与范围](CITATIONS.md) · [复算与编译](VERIFICATION.md)
 
 ## Overview
 
-**三篇研究稿，十五项结果。** 第一篇给出完全投影的两层 Jain 态的母哈密顿量。第二篇在同一模型中改变粒子数和磁通，区分 CF 占据计数与电子零模计数。第三篇从含两个电子朗道能级的模型出发，分析消去高能级后保留的零模和产生的长程效应。
+**At filling 2/(2p+1), one six-body multiplet selects the fully projected Jain state.** The lower clustering constraints alone leave floor((N+2)/4) singlets. At 2/5 the local parent and static elimination agree at closure but give **3n and 2n+2** single-hole zero modes, respectively, for 2n+1 electrons with n ≥ 4.
 
-| 研究稿 · Manuscript | 在线阅读 | 下载 |
-|---|---|---|
-| **I**　两层 Jain 序列的精确六体母哈密顿量 | [正文](papers/01-jain.md) · [哈密顿量](papers/01-jain.md#parent) | [PDF](pdf/01-jain.pdf) |
-| **II**　完全投影 Jain 态的带电激发与局域约束 | [正文](papers/02-charged.md) · [局域性假设](papers/02-charged.md#locality) | [PDF](pdf/02-charged.pdf) |
-| **III**　高朗道能级消元与五体赝势的长程尾部 | [正文](papers/03-schur.md) · [非局域性检验](papers/03-schur.md#sphere) | [PDF](pdf/03-schur.pdf) |
+**在 2/(2p+1) 序列上，增加一个六体多重态的排斥，便能从 floor((N+2)/4) 个候选单态中唯一选出完全投影 Jain 态。** 在 2/5，两种母模型有相同的闭壳零模。到了 2n+1 个电子的单空穴扇区，局域模型有 **3n** 个零模，静态消元有 **2n+2** 个，差一套 L = (n−3)/2 的多重态，n ≥ 4。
 
-The three papers study exact projection on the sphere. [I](papers/01-jain.md) constructs a parent interaction for the positive-effective-field two-level Jain sequence. [II](papers/02-charged.md) distinguishes the lowest composite-fermion configurations from the larger zero-mode space at filling 2/5. [III](papers/03-schur.md) derives a second parent by static elimination and quantifies the resulting loss of locality. The proofs are in Chinese. Each manuscript includes an English abstract.
+| Paper | English PDF | 中文 PDF | Online · 在线阅读 |
+|---|---|---|---|
+| I | [Exact six-body parent Hamiltonians for the two-level Jain sequence](pdf/01-jain.en.pdf) | [两层 Jain 序列的精确六体母哈密顿量](pdf/01-jain.pdf) | [English](papers/01-jain.en.md) · [中文](papers/01-jain.md) |
+| II | [Charged excitations and local constraints for the fully projected Jain state](pdf/02-charged.en.pdf) | [完全投影 Jain 态的带电激发与局域约束](pdf/02-charged.pdf) | [English](papers/02-charged.en.md) · [中文](papers/02-charged.md) |
+| III | [Landau-level elimination and the long-range tail of the five-body pseudopotential](pdf/03-schur.en.pdf) | [高朗道能级消元与五体赝势的长程尾部](pdf/03-schur.pdf) | [English](papers/03-schur.en.md) · [中文](papers/03-schur.md) |
 
-### I　闭壳层 · Closed shells
-
-取 $`N=2n\ge4`$，$`p`$ 为正整数。将两层满壳行列式乘以 $`p`$ 次 Jastrow 因子后，对整个乘积作 LLL 正交投影。偶数 $`p`$ 对应费米子，奇数 $`p`$ 对应玻色子。目标磁通为 $`N_\phi=p(N-1)+n-2`$。
-
-```math
-\nu=\frac{2}{2p+1},\qquad
-\dim\ker H_0=\left\lfloor\frac{N+2}{4}\right\rfloor,\qquad
-\ker H=\mathbb C\Psi_p .
-```
-
-二至五体重合约束留下全部候选态。六体项在 $`m=15p+3`$ 中只排斥一个多重态。直接查模型可按式 (12)、(16)、(22)、(24) 阅读。需要理解六体方向的来源时，从 [参数曲线](papers/01-jain.md#geometry) 开始。
-
-### II　离开闭壳 · Charged sectors
-
-以下取费米 $`2/5`$。固定 $`N=2n`$ 加一个磁通得到两个 CF 空穴。在固定局域正项的假设下，$`n\ge4`$ 时有
-
-```math
-\underbrace{\binom{n+2}{2}}_{\text{lowest CF branch}}
-<
-\underbrace{\binom{2n+2}{2}}_{\text{full two-level image}}
-<
-\underbrace{\binom{2n+2}{2}+4n-8}_{\text{lower bound on zero modes}} .
-```
-
-最后一个数是下界。单个空穴则须从同一闭壳加一个电子和三个磁通。对第一篇的六体模型，这个扇区可以完整分类。允许局域项之间相互抵消时，见 [C02 的附加假设](papers/02-charged.md#locality)。
-
-### III　消元的代价 · Static elimination
-
-把全部电子投影到 LLL 的算符记作 $`P`$。静态 Schur 补 $`S`$ 满足 $`\ker S=P\ker H_{\rm TK}`$。全体系消元允许两个相距无限远的电子簇仍然影响彼此的能量。五体检验给出
-
-```math
-\delta=\frac{54130344250743}{935358180945625}=0.0578712469\ldots
-```
-
-球面检验固定五个电子并增加磁通。这里的常数度量远距离能量不可加性，不代表固定填充下的激发能隙。
+[Human and AI contributions · 贡献说明](AI_CONTRIBUTIONS.md) — ChatGPT contributed to the derivations and writing. These working papers are open for review. 本辑为供复核的研究稿，ChatGPT 参与了推导与写作。
 
 ## Results
 
-编号标识结论。点击编号直接进入相应推导。每篇内的章节和公式按局部编号引用。
+Each result links to the proof in both languages. C(a,b) denotes a binomial coefficient. The first three pages of each collected PDF form a clickable index. 下面每项均可跳至中英文推导。C(a,b) 表示二项式系数。合订本前三页可点击跳转。
 
-| 编号 | 结论 | 范围 |
+### I · Closed shells · 闭壳层
+
+**[Interaction · 相互作用](papers/01-jain.md#functional)**　[English](papers/01-jain.en.md#functional)
+
+For k = 2, 3, 4, 5 exclude m below (p−1, 3p−1, 6p, 10p+1), respectively. At k = 6 impose the following condition at m = 15p+3 with Eq. (16) defining the coefficients. 二至五体排斥上述阈值以下的所有通道。六体只在 m = 15p+3 施加下式，系数定义见式 (16)。
+
+> (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0
+
+| ID | English | 中文 |
 |---|---|---|
-| [A01](papers/01-jain.md#parent) | 六体母哈密顿量，唯一性与最密性 | 全部正整数 $`p`$，$`n\ge2`$ |
-| [A02](papers/01-jain.md#clustering) | 聚类约束的核、维数和生成族 | 目标磁通，包含所有总角动量扇区 |
-| [A03](papers/01-jain.md#geometry) | 尖点曲线与[六体选择泛函](papers/01-jain.md#functional) | 使用参数族在电子多项式中的具体实现 |
-| [A04](papers/01-jain.md#transfer) | 传递矩阵与指定 Slater 振幅 | 一般参数的段公式见式 (8)，二维矩阵取 $`p=2`$ |
-| [B01](papers/02-charged.md#injection) | 两层 CF 投影的单射性 | 加 $`d`$ 个磁通，$`n\ge d+2`$ |
-| [B02](papers/02-charged.md#inversion) | 最低 CF 构型的反演 | 加减一个磁通，$`n\ge3`$ |
-| [B03](papers/02-charged.md#singlehole) | 单空穴的三个多重态，共 $`3n`$ 维 | 六体模型，$`2n+1`$ 个电子，$`n\ge4`$ |
-| [B04](papers/02-charged.md#singleparticle) | 单准粒子投影非零与零模排除 | 零模排除在此取 $`n\ge4`$ |
-| [B05](papers/02-charged.md#excitons) | 额外两套多重态的 CF 激子构造 | 双空穴，$`n\ge4`$ |
-| [C01](papers/02-charged.md#support) | 局域正项强制的额外零模下界 | 固定局域条件，所有充分大的闭壳 |
-| [C02](papers/02-charged.md#locality) | 允许正负抵消时的简并障碍 | 固定体数与相对角动量截断，跨磁通采用同一代数分支 |
-| [D01](papers/03-schur.md#elimination) | TK 模型的静态消元 | 两条简并电子朗道能级 |
-| [D02](papers/03-schur.md#kernel) | Schur 补的零模等于原零模的投影像 | 有限维正半定算符 |
-| [D03](papers/03-schur.md#sphere) | 南北极电子簇的混合能量差 | 固定五电子的球面极限 |
-| [D04](papers/03-schur.md#plane) | 不可约五体赝势的谱宽下界 | 平面 $`V_1=1`$，每个 $`m\ge200`$ |
+| A01 | [**Unique densest zero mode**](papers/01-jain.en.md#parent) · On the sphere with N = 2n ≥ 4 and integer p ≥ 1, the fully projected two-level Jain state is the unique zero mode at flux F = p(N−1)+n−2. No zero mode exists below F. Even p gives fermions and odd p gives bosons. | [**唯一最密零模**](papers/01-jain.md#parent) · 球面上 N = 2n ≥ 4，p 为正整数。磁通 F = p(N−1)+n−2 时，完全投影的两层 Jain 态是唯一零模。更低磁通无零模。偶 p 为费米子，奇 p 为玻色子。 |
+| A02 | [**Full clustering kernel**](papers/01-jain.en.md#clustering) · At the target flux, the two- through five-body constraints leave exactly floor((N+2)/4) singlets. The projected states at integer q ≥ 1, rescaled by Δ to the power p−q, span this kernel. All higher clustering bounds of the same sequence leave it unchanged. | [**聚类约束的完整核**](papers/01-jain.md#clustering) · 在目标磁通，二至五体约束恰好留下 floor((N+2)/4) 个旋转单态。它们由各正整数 q 的投影态乘以 Δ 的 p−q 次幂张成。加入同一系列的全部重合阶下界也不会缩小这个空间。 |
+| A03 | [**Rank of the six-body constraint**](papers/01-jain.en.md#geometry) · Let d = floor((N+2)/4). For N ≥ 6 the dual consists of polynomials of degree at most d satisfying 2f′(0)+nf(0) = 0. Six-body measurements span precisely the subspace with f(3+1/p) = 0 and hence have rank d−1. | [**六体条件的秩**](papers/01-jain.md#geometry) · 取 d = floor((N+2)/4)。当 N ≥ 6 时，候选空间的对偶由次数至多 d、满足 2f′(0)+nf(0) = 0 的多项式表示。六体测量恰好张满 f(3+1/p) = 0 的子空间，秩为 d−1。 |
+| A04 | [**Selected amplitudes**](papers/01-jain.en.md#transfer) · For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-normalized amplitude indexed by an R,S word in Eq. (7). This representation covers a specified family of paired exponents. | [**指定构型的振幅**](papers/01-jain.md#transfer) · p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个固定的 2 × 2 矩阵相乘给出。该表示只覆盖指定的成对指数构型。 |
 
-ChatGPT 实质参与研究与写作。各项证明及其假设见正文，复算程序覆盖的具体步骤见 [Verification](VERIFICATION.md)。
+### II · Charged sectors at 2/5 · 带电扇区
+
+Closed shell · 闭壳层　N = 2n, F₀ = 5n−4.　**B03** gives an exact count. **C01** gives a lower bound. B03 为精确计数，C01 为下界。
+
+| ID | English | 中文 |
+|---|---|---|
+| B01 | [**Injectivity on two levels**](papers/02-charged.en.md#injection) · For effective flux m ≥ 0 and N ≥ m+4, multiplication by the squared Jastrow factor followed by exact projection is injective on the full two-level CF space, for even or odd N. | [**两层投影的单射性**](papers/02-charged.md#injection) · 有效磁通 m ≥ 0，电子数 N ≥ m+4 时，任意两层 CF 态乘两重 Jastrow 因子再完全投影，所有线性独立关系都保留。奇偶粒子数均适用。 |
+| B02 | [**Inverting the lowest CF branches**](papers/02-charged.en.md#inversion) · Starting with 2n electrons, the lowest branch has dimension C(n+d+1,2d) for d added flux quanta with 1 ≤ d ≤ n+1, and C(n+3−d,2d) for d removed with n ≥ 3d and d ≥ 1. The electronic state determines all CF amplitudes in either branch. | [**最低 CF 分支的反演**](papers/02-charged.md#inversion) · 从 2n 个电子的闭壳加 d 个磁通，最低分支维数为 C(n+d+1,2d)，1 ≤ d ≤ n+1。减 d 个磁通时为 C(n+3−d,2d)，n ≥ 3d、d ≥ 1。两侧均能从电子态恢复 CF 系数。 |
+| B03 | [**Complete single-hole kernel**](papers/02-charged.en.md#singlehole) · For N = 2n+1, F = 5n−1 and n ≥ 4 the six-body model has exactly 3n zero modes. A hole in the upper level, a hole in the lower level and a hole with a collective exciton give one multiplet each at L = (n+1)/2, (n−1)/2 and (n−3)/2, respectively. | [**单空穴的全部零模**](papers/02-charged.md#singlehole) · 六体模型在 N = 2n+1、F = 5n−1、n ≥ 4 时恰有 3n 个零模。L = (n+1)/2、(n−1)/2、(n−3)/2 各一套，分别来自上层洞、下层洞和带集体激子的空穴。 |
+| B04 | [**No single-quasiparticle zero mode**](papers/02-charged.en.md#singleparticle) · At N = 2n+1, F = 5n−2 and n ≥ 4 the six-body kernel is trivial. Projection preserves all n+3 states of the lowest CF configuration (n−1,n+1,1) at L = (n+2)/2. Their energy ordering remains undetermined. | [**单粒子扇区无零模**](papers/02-charged.md#singleparticle) · N = 2n+1、F = 5n−2、n ≥ 4 时，六体模型的核为零。最低 CF 构型 (n−1,n+1,1) 投影后保留 L = (n+2)/2 的 n+3 个态。此结论不确定它们的能谱排序。 |
+| B05 | [**Two extra exciton branches**](papers/02-charged.en.md#excitons) · At N = 2n ≥ 8 and F = 5n−3 a coherent promotion from the second to the third CF level produces zero modes at L = n−2 and n−3. They supply 4n−8 independent directions modulo the full two-level image. | [**两条额外激子支**](papers/02-charged.md#excitons) · N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第三层，可在全部两层投影像之外构造 L = n−2 和 n−3 两套零模，共 4n−8 个独立方向。 |
+| C01 | [**Two-hole lower bound**](papers/02-charged.en.md#support) · If fixed positive local terms individually annihilate every sufficiently large closed shell, adding one flux at N = 2n ≥ 8 gives at least C(2n+2,2)+4n−8 zero modes. The lowest CF branch contains only C(n+2,2) states. | [**双空穴零模下界**](papers/02-charged.md#support) · 若固定局域正项逐项湮灭所有充分大的闭壳态，则 N = 2n ≥ 8 加一磁通后，零模数至少为 C(2n+2,2)+4n−8。最低 CF 分支只有 C(n+2,2) 个态。 |
+| C02 | [**Degeneracy with signed terms**](papers/02-charged.en.md#locality) · With fixed body and angular momentum cutoffs and one algebraic branch across fluxes, the closed-shell eigenstate condition for all large n forces degeneracies of at least 3n for one hole and C(2n+2,2)+4n−8 for two holes at large n. The common energy need not be minimal. | [**允许正负抵消时的简并**](papers/02-charged.md#locality) · 固定体数和相对角动量上限，跨磁通使用同一代数分支。若所有充分大的闭壳态都是本征态，则充分大时单空穴至少有 3n 个态同能，双空穴至少有 C(2n+2,2)+4n−8 个态同能。该能量未必最低。 |
+
+### III · Static elimination · 静态消元
+
+| ID | English | 中文 |
+|---|---|---|
+| D01 | [**Static effective operator**](papers/03-schur.en.md#elimination) · For the two-level Trugman–Kivelson interaction, minimizing over higher-level components at fixed lowest-level amplitude gives S = A − B D⁺ B†, with D⁺ the Moore–Penrose inverse. The full norm is unconstrained. | [**静态有效算符**](papers/03-schur.md#elimination) · 对两条简并电子朗道能级的 TK 相互作用，固定最低层分量并对其余分量极小化，得到 S = A − B D⁺ B†。这里 D⁺ 是广义逆。该极小化没有固定全态的范数。 |
+| D02 | [**Exact kernel after elimination**](papers/03-schur.en.md#kernel) · For finite positive semidefinite H, ker S = P(ker H). In the two-level TK model this gives a unique projected Jain state at closure and the two ordinary hole multiplets, totaling 2n+2 states, in the single-hole sector. | [**消元后的精确零模**](papers/03-schur.md#kernel) · 有限维正半定 H 满足 ker S = P(ker H)。在两层 TK 模型中，闭壳只剩一个投影 Jain 态，单空穴保留两个普通洞多重态，共 2n+2 个态。 |
+| D03 | [**Nonadditivity at infinite separation**](papers/03-schur.en.md#sphere) · For five electrons in two clusters at opposite poles, the mixed energy difference tends to 54130344250743 / 935358180945625, about 0.05787125, at infinite separation. This fixed-particle limit does not measure a thermodynamic gap. | [**无限远仍有能量差**](papers/03-schur.md#sphere) · 固定五个电子，球面南北两簇相距趋于无穷时，混合能量差趋于 54130344250743 / 935358180945625，约为 0.05787125。这里固定粒子数，不能据此读出热力学能隙。 |
+| D04 | [**Persistent five-body spectral width**](papers/03-schur.en.md#plane) · With planar V₁ = 1, subtracting all lower-body contributions leaves spectral width greater than 0.05787 in every connected five-body block at relative angular momentum m ≥ 200. Even separate scalar shifts in each block cannot restore exponential decay. | [**五体谱宽不衰减**](papers/03-schur.md#plane) · 平面取 V₁ = 1，扣除全部低体贡献后，每个相对角动量 m ≥ 200 的不可约五体块谱宽均大于 0.05787。即使逐块平移能量，也无法得到指数衰减的尾部。 |

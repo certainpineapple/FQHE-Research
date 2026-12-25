@@ -29,8 +29,31 @@ python -B checks/tail.py
 
 III 中两种方法都得到 54130344250743 / 935358180945625。大角动量结论使用正文的单调包络估计，CSV 中逐行列出的值仅供复算。
 
-## 阅读与编译
+## Reading and building · 阅读与编译
 
-正文 Markdown 是排版源。使用已安装 ctex、amsmath、mathrsfs 和中文字体的 XeLaTeX，执行 `python -B checks/build.py` 生成三份带书签 PDF。脚本只处理本辑现有的 Markdown 语法。首版抽查每篇首页、内页和末页，并检查公式排版警告及作者元数据。
+[English guide](pdf/overview-en.pdf) · [中文导读](pdf/overview-zh.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [中文合订本](pdf/FQHE-zh.pdf)
+
+Both editions include all proofs. In a collected PDF, click a result on the opening three pages to reach its proof. The left running header returns to that paper’s index. The printed page numbers follow each individual paper. The guide contains only the three result pages.
+
+两种语言均含完整证明。合订本前三页列出结论，点击编号或同一行的标题跳到相应证明，点击正文页左上角返回该篇索引。页脚沿用单篇页码。独立导读只收三页结果。
+
+| Paper | English source | 中文排版源 |
+|---|---|---|
+| I | [Jain](source/01-jain.en.md.in) | [两层序列](source/01-jain.md.in) |
+| II | [Charged sectors](source/02-charged.en.md.in) | [带电扇区](source/02-charged.md.in) |
+| III | [Schur complement](source/03-schur.en.md.in) | [静态消元](source/03-schur.md.in) |
+
+Edit the source files above and [result statements](checks/results.txt). With XeLaTeX, ctex, amsmath, mathrsfs and Chinese fonts available, run the following from the repository root. This regenerates the PDFs, README, online articles and PNG pages.
+
+修改上表源文件及[结论表](checks/results.txt)。安装含 ctex、amsmath、mathrsfs 和中文字体的 XeLaTeX 后，在仓库根目录执行以下命令。脚本会重新生成 PDF、首页、在线正文和逐页预览。
+
+```sh
+python -m pip install pymupdf pillow
+python -B checks/build.py
+```
+
+## Scope of checks
+
+Run the six Python commands above with assertions enabled. For I the scripts check the symbolic six-body normal and selected identities of the parameter curve. For II they check the six-variable translation kernel at degree 18 and three coefficient coordinates. For III they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and bound the tail. The CSV samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
 
 The scripts check selected algebraic identities and exact arithmetic. The general dimension bound, cross-flux argument, injectivity and asymptotic estimates require review of the proofs. The collection has no whole-paper formal verification.

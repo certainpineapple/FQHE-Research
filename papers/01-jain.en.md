@@ -1,0 +1,91 @@
+# Exact six-body parent Hamiltonians for the two-level Jain sequence
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
+
+Select a result to jump to its proof. The pages below reproduce the typeset paper. Use the PDF or source to search and copy text.
+
+**[A01 · Unique densest zero mode](#parent)**
+
+On the sphere with N = 2n ≥ 4 and integer p ≥ 1, the fully projected two-level Jain state is the unique zero mode at flux F = p(N−1)+n−2. No zero mode exists below F. Even p gives fermions and odd p gives bosons.
+
+**[A02 · Full clustering kernel](#clustering)**
+
+At the target flux, the two- through five-body constraints leave exactly floor((N+2)/4) singlets. The projected states at integer q ≥ 1, rescaled by Δ to the power p−q, span this kernel. All higher clustering bounds of the same sequence leave it unchanged.
+
+**[A03 · Rank of the six-body constraint](#geometry)**
+
+Let d = floor((N+2)/4). For N ≥ 6 the dual consists of polynomials of degree at most d satisfying 2f′(0)+nf(0) = 0. Six-body measurements span precisely the subspace with f(3+1/p) = 0 and hence have rank d−1.
+
+**[A04 · Selected amplitudes](#transfer)**
+
+For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-normalized amplitude indexed by an R,S word in Eq. (7). This representation covers a specified family of paired exponents.
+
+**Six-body condition**  Exclude every channel below the two- through five-body thresholds (p−1, 3p−1, 6p, 10p+1), respectively. At six-body m = 15p+3 exclude a single multiplet. The labeled coefficients in the condition below are defined in Eq. (16).
+
+> (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0
+
+[2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
+
+[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer)
+
+## Geometry
+
+**A03 · The parameter curve and coefficient coordinates**
+
+![Page 2](../pages/01-jain.en/02.png)
+
+![Page 3](../pages/01-jain.en/03.png)
+
+![Page 4](../pages/01-jain.en/04.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+
+![Page 5](../pages/01-jain.en/05.png)
+
+![Page 6](../pages/01-jain.en/06.png)
+
+## Clustering
+
+**A02 · Upper bound on the full space and completeness of the candidate states**
+
+![Page 7](../pages/01-jain.en/07.png)
+
+![Page 8](../pages/01-jain.en/08.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+
+## Functional
+
+**A03 · Construction of the six-body functional**
+
+![Page 9](../pages/01-jain.en/09.png)
+
+![Page 10](../pages/01-jain.en/10.png)
+
+## Parent
+
+**A01 · Uniqueness and maximal density**
+
+![Page 11](../pages/01-jain.en/11.png)
+
+![Page 12](../pages/01-jain.en/12.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+
+![Page 13](../pages/01-jain.en/13.png)
+
+![Page 14](../pages/01-jain.en/14.png)
+
+## Transfer
+
+**A04 · Two transfer matrices and amplitudes of selected configurations**
+
+![Page 15](../pages/01-jain.en/15.png)
+
+![Page 16](../pages/01-jain.en/16.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
