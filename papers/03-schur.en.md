@@ -1,6 +1,6 @@
 # Landau-level elimination and the long-range tail of the five-body pseudopotential
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [Source](../source/03-schur.en.md.in)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
@@ -42,7 +42,7 @@ With planar V₁ = 1, subtracting all lower-body contributions leaves spectral w
 
 ![Page 4](../pages/03-schur.en/04.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [Source](../source/03-schur.en.md.in)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
 
 ![Page 5](../pages/03-schur.en/05.png)
 
@@ -56,7 +56,7 @@ With planar V₁ = 1, subtracting all lower-body contributions leaves spectral w
 
 ![Page 8](../pages/03-schur.en/08.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [Source](../source/03-schur.en.md.in)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
 
 ![Page 9](../pages/03-schur.en/09.png)
 
@@ -66,8 +66,8 @@ With planar V₁ = 1, subtracting all lower-body contributions leaves spectral w
 
 ![Page 12](../pages/03-schur.en/12.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [Source](../source/03-schur.en.md.in)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
 
 ![Page 13](../pages/03-schur.en/13.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [Source](../source/03-schur.en.md.in)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)

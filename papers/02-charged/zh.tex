@@ -1,0 +1,606 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{完全投影 Jain 态的带电激发与局域约束}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+\begin{document}
+
+{\color{sea}\large FQHE Research \quad / \quad 02}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}Charged sectors and local constraints at filling 2/5}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\medskip
+{\color{sea}\bfseries 主要结论}\par
+\begingroup\normalsize\setlength{\parskip}{.52em}
+取费米 $2/5$ 闭壳，$N=2n$，$F_0=5n-4$。$C(a,b)=\binom ab$。\par
+
+\textbf{\color{navy}B01\quad 两层投影的单射性}\quad 有效磁通 $m \ge  0$，电子数 $N \ge  m+4$ 时，任意两层 CF 态乘两重 Jastrow 因子再完全投影，所有线性独立关系都保留。奇偶粒子数均适用。\par
+
+\textbf{\color{navy}B02\quad 最低 CF 分支的反演}\quad 从 2n 个电子的闭壳加 d 个磁通，最低分支维数为 $\binom{n+d+1}{2d}$，$1 \le  d \le  n+1$。减 d 个磁通时为 $\binom{n+3-d}{2d}$，$n \ge  3d$、$d \ge  1$。两侧均能从电子态恢复 CF 系数。\par
+
+\textbf{\color{navy}B03\quad 单空穴的全部零模}\quad 六体模型在 $N = 2n+1$、$F = 5n-1$、$n \ge  4$ 时恰有 $3n$ 个零模。$L = (n+1)/2$、$(n-1)/2$、$(n-3)/2$ 各一套，分别来自上层洞、下层洞和带集体激子的空穴。\par
+
+\textbf{\color{navy}B04\quad 单粒子扇区无零模}\quad $N = 2n+1$、$F = 5n-2$、$n \ge  4$ 时，六体模型的核为零。最低 CF 构型 $(n-1,n+1,1)$ 投影后保留 $L = (n+2)/2$ 的 $n+3$ 个态。此结论不确定它们的能谱排序。\par
+
+\textbf{\color{navy}B05\quad 两条额外激子支}\quad $N = 2n \ge  8$、$F = 5n-3$ 时，将第二层的一个 CF 相干地提升到第三层，可在全部两层投影像之外构造 $L = n-2$ 和 $n-3$ 两套零模，共 $4n-8$ 个独立方向。\par
+
+\textbf{\color{navy}C01\quad 双空穴零模下界}\quad 若固定局域正项逐项湮灭所有充分大的闭壳态，则 $N = 2n \ge  8$ 加一磁通后，零模数至少为 $\binom{2n+2}{2}+4n-8$。最低 CF 分支只有 $\binom{n+2}{2}$ 个态。\par
+
+\textbf{\color{navy}C02\quad 允许正负抵消时的简并}\quad 固定体数和相对角动量上限，跨磁通使用同一代数分支。若所有充分大的闭壳态都是本征态，则充分大时单空穴至少有 $3n$ 个态同能，双空穴至少有 $\binom{2n+2}{2}+4n-8$ 个态同能。该能量未必最低。\par
+\endgroup
+\par\vfill{\footnotesize 研究稿，供复核。ChatGPT 参与推导与写作。}\clearpage
+
+\setlength{\parskip}{.4em}
+同一个零模空间中，最低 CF 回旋能构型、前两层全部构型和局域约束允许的电子态有不同的计数。先用投影的逆映射分辨这些空间，再讨论哪些额外态受局域条件保护。\par
+At fixed electron number, one extra flux produces two CF holes. For fixed local positive penalties we give a lower bound on the excess over the full two-level image. The exact single-hole classification uses the specific six-body Hamiltonian. The final section treats signed interactions under stronger uniformity assumptions. Equation numbers restart in SingleHole, SingleParticle, Excitons and Locality.\par
+
+\papersection{Inversion}{B02 · 加减磁通后的最低 CF 分支}
+球面、完全极化电子、正有效磁场、对整个乘积做最低朗道能级正交投影。取 $N=2n$，闭壳磁通 $F_0=5n-4$。若加一个磁通，在有效磁通 $n-1$ 的最低两层有 $n,n+2$ 个轨道。所有两层构型共有 $\binom{2n+2}{2}$ 个候选。若要求最低层填满，只在第二层留两个洞，则有 $\binom{n+2}{2}$ 个候选。减去一个磁通时，前三层有 $n-2,n,n+2$ 个轨道，最低回旋能构型为 $(n-2,n,2)$。\par
+\textbf{结论一　局域零模的限制。} 只要使用下文定义的固定局域正项，并使任意充分大的闭壳 Jain 态成为零模，加一通量就必须保留全部两层 CF 态。对任意 $n\ge4$，还至少保留两条额外的角动量多重态。令 $V_L$ 为自旋 $L$ 表示，它们合计为\par
+\paperformula[1]{
+  V_{n-2}\oplus V_{n-3},\qquad \dim=4n-8=2N-8.
+}
+上式说的是商空间中的下界。额外态的实际数目可以更大。原六体模型也满足下述逐项条件。结合两层投影的单射性，\par
+\paperformula[2]{
+  \boxed{\dim\ker H_{N,F_0+1}\ \ge\ \binom{N+2}{2}+2N-8,\qquad N\ge8.}
+}
+\textbf{结论二　最低 CF 构型可以直接读出。} 对 $n\ge3$，加、减一通量时的最低 CF 构型在全投影后均无损失。把准空穴侧的电子两两合并，把准粒子侧的电子分成两组三个、其余两个一组，提取对应的最低反对称系数即可恢复 CF 数据。两侧的表示均为\par
+\paperformula[3]{
+  \bigwedge^2 V_{(n+1)/2}=V_n\oplus V_{n-2}\oplus\cdots,\qquad \dim=\binom{n+2}{2}.
+}
+在原六体模型的加一通量零模内，可以精确取商得到这一最低分支。准粒子侧的这些试探态均有正的三体罚能。本文不推断能谱次序、热力学能隙，或某个微扰是否给出精确的 CF 本征态。\par
+
+\subsubsection*{\normalsize\color{navy}固定局域正项的含义}
+对每个体数 $k$ 和相对次数 $t$，在齐次、平移不变的相对多项式上固定若干线性零条件。球面磁通改变时，把相同的条件限制到每元次数不超过 $F$ 的多项式上。每条条件取球面内积的 Riesz 对偶，连同完整旋转多重态形成正项，并对所有 $k$ 元子集求和。允许球面度量、正耦合常数、旋转归一化随磁通改变。要求每条固定条件在所有充分大的闭壳上都生效并湮灭目标态。也允许任意多种固定体数和通道。\par
+原模型对三、四、五体分别排除 $t<5,12,21$，另在六体 $t=33$ 施加一条固定振幅条件。若针对每个磁通重新选择禁戒子空间，允许正负项相互抵消，或只要求态形成一条低能带，则需要另作分析。这里的零模指所有正项共同湮灭的态。\par
+
+\subsection*{\large\color{sea}2　把电子波函数写成一阶微分行}
+令 $P_s=2(s-1)$，$\Delta_s=\prod_{i<j}(z_j-z_i)$，$T=z\partial_z$。将单粒子行楔积映为电子多项式，\par
+\paperformula[4]{
+  \mathcal P_s(D_1\wedge\cdots\wedge D_s)=\det[D_i(z_j)]\,\Delta_s^2.
+}
+各导数只作用在右边的 Jastrow 因子。有效磁通记为 $m$，电子磁通为 $P_s+m$。用 $E_m(P)$ 表示\par
+\paperformula[5]{
+  \begin{aligned}D&=A+B\partial_z,\quad \deg A\le m+1,\quad\deg B\le m+2,\\
+  [z^{m+1}]A&=-P[z^{m+2}]B.\end{aligned}
+}
+当 $P=P_s$ 时，式 (5) 正是两层投影行空间，维数 $2m+4$。也可取下列基，最右一行是边界条件。\par
+\paperformula[6]{
+  z^j\ (0\le j\le m),\quad z^j\partial_z\ (0\le j\le m+1),\quad z^{m+1}(P-T).
+}
+
+\subsubsection*{\normalsize\color{navy}核对球面投影与边界}
+两壳单粒子行可写成 $\bar u f_0+\bar v g_0$，其中 $f_0,g_0$ 在仿射图上次数不超过 $m+1$。球面整体投影把共轭坐标变成齐次偏导，略去相同的非零常数后\par
+\paperformula{
+  A=(P_s+m+1)f_0-z f_0'+g_0',\qquad B=g_0-zf_0 .
+}
+最高系数满足式 (5)。若两者都为零，则 $g_0=zf_0$，继而 $(P_s+m+2)f_0=0$。维数相同，所以得到整个行空间。最低 $\Lambda$ 层对应 $B=0$，第二层用 $B$ 即可辨识。位移 $r$ 的行把输入幂 $q$ 变成 $q+r$，例如 $z^r c(T)$ 的权重为 $c(q)$。\par
+记不截断 $A,B$ 次数的所有行生成的电子空间为 $\mathcal U_s$，其中齐次次数 $t$ 的部分为 $\mathcal U_{s,t}$。这里每个元素都只用有限个多项式行。两个操作对后面至关重要。\par
+\textbf{固定旁观者。} 任一 $\mathcal U_N$ 的 $k$ 体切片落在 $\mathcal U_k$。展开行列式并先让外部导数作用。内部的交叉因子仍是对称多项式，由对称张量极化可写成 $\prod_i q(z_i)$ 的线性组合。吸收它只需把行改为 $D\circ q$，其中 $q$ 表示乘法算子。内部导数打在 $q$ 上的项已包含在复合中。\par
+\textbf{球面旋转。} $\mathcal U_s$ 对 $\sum_i\partial_i$ 及 $\sum_i(Fz_i-z_i^2\partial_i)$ 封闭。把生成元移过行列式，交换子仍是一阶行。对 $\Delta_s^2$ 作用时只余零或 $(F-P_s)\sum z_i$ 倍的原式，同样可吸收到行中。因而每元次数不超过 $F$ 的部分是旋转子表示。这里用的是所考察球面自己的 $F$。\par
+
+\subsection*{\large\color{sea}3　用电子合并系数读出 CF 构型}
+把电子按 $r_1,\ldots,r_c$ 分组，在每组内先除掉该组自己的 Vandermonde，再将组内电子坐标设为 $w_i$。记此操作为 $R_{\bf r}$，各中心先取互异的一般值。记 $C$ 为二阶行 $A+B\partial+C\partial^2$ 的最高导数系数。\par
+
+\subsubsection*{\normalsize\color{navy}两条局部恒等式}
+只含一阶行的一对，或只有一个二阶行的三元组，在最低反对称次数给出以下作用在行指标上的交替求值泛函，整体符号由行序固定。\par
+\paperformula[7]{
+  \begin{aligned}r=2:\ &4(A+\tfrac12 B')\wedge B,\\
+  r=3:\ &132(A+\tfrac9{11}B')\wedge B\wedge C.\end{aligned}
+}
+
+\subsubsection*{\normalsize\color{navy}核对三个整数和交叉因子}
+在中心零取一对。行 $(1,\partial)$ 和 $(z\partial,\partial)$ 对 $\Delta_2^2$ 作用，再除 $\Delta_2$，分别得 $4,2$。三元组达到次数三时，位移必须为 $-2,-1,0$。在仅有一条二阶行的项中，位移零可用 $1$ 或 $z\partial$。按式 (4) 计算\par
+\paperformula{
+  \frac{\det[1,\partial,\partial^2]\Delta_3^2}{\Delta_3}=132,\qquad \frac{\det[z\partial,\partial,\partial^2]\Delta_3^2}{\Delta_3}=108 .
+}
+行列表记号代表在三个坐标上逐列取相应算子。也可在 $(0,1,2)$ 处计算这两个常数。若一阶导数打到组外因子，最低阶中出现两个相同的 $B$ 求值，交替积为零。二阶导数打到外部则不能提供必需的位移 $-2$。多个三元组中，每组至少需要一条二阶行才能达到三次，总数恰好时每组用一条。所有外部因子最终给出 $\prod_{i<j}(w_j-w_i)^{2r_i r_j}$。\par
+
+\subsubsection*{\normalsize\color{navy}加 $d$ 个磁通}
+令 $1\le d\le n+1$，有效磁通 $m=n-2+d$。填满第一层 $n+d-1$ 个轨道，在第二层的 $n+d+1$ 个轨道中占 $b=n+1-d$ 个。取 $b$ 对和 $2d-2$ 个单粒子，对中心排列在前。每对必须用一个 $B$，恰好用尽所有第二层的行。余下的求值在填满的第一层上给出中心的普通 Vandermonde。于是\par
+\paperformula[8]{
+  R_{\bf r}\Psi_{\rm QH}\ \propto\ \prod_{i<j}(w_j-w_i)^{2r_i r_j+1}\det[B_a(w_j)]_{a,j=1}^{b}.
+}
+对于一般线性组合，右侧行列式按同一线性组合延拓。$B$ 在第二层上同构到次数不超过 $n+d$ 的多项式。交替求值多项式能逐项恢复输入外幂系数，故全投影单射，像的维数为 $\binom{n+d+1}{2d}$。\par
+
+\subsubsection*{\normalsize\color{navy}减 $d$ 个磁通}
+当 $n\ge3d$ 且 $d\ge1$ 时，有效磁通 $m=n-2-d$。最低两层分别填满 $n-d-1,n-d+1$ 个轨道，第三层 $n+3-d$ 个轨道放 $2d$ 个 CF。取 $2d$ 个三元组及 $n-3d$ 对，其中心依此次序排列。每一条第三层行都供给一个 $C$。第三层到 $C$ 的映射同构到次数不超过 $m+4=n+2-d$ 的多项式。\par
+
+\subsubsection*{\normalsize\color{navy}第三层最高导数及剩余行列式}
+把前三层写成二次共轭自旋坐标乘三个次数 $m+2$ 的齐次多项式。在仿射图上，二阶主系数为 $z^2 f_0-z f_1+f_2$，整体常数略去。它张成次数不超过 $m+4$ 的多项式，核正好是带一份 $u\bar u+v\bar v$ 的低两层。故限制在真正第三层上可逆。\par
+剩余低两层共有 $2c$ 行，$c=n-d$。式 (5) 给 $\deg B\le c,\deg A\le c-1,\ A_{c-1}=-P_N B_c$。中心 $w_i$ 的两个泛函是 $B(w_i)$ 和 $A(w_i)+b_i B'(w_i)$，其中三元组取 $b_i=9/11$，对取 $b_i=1/2$。先用 $B$ 的前 $c$ 个系数消去这些 $B$ 求值，出现一个 $\Delta_c(w)$。余下 $B=\beta\prod_i(z-w_i)$。对 $A$ 的低 $c-1$ 个系数再做插值，最后一个系数由首项比较给出 $-P_N+\sum b_i$。故总行列式正比于\par
+\paperformula{
+  \left(P_N-\sum_i b_i\right)\Delta_c(w)^2,\qquad \sum_i b_i=\tfrac{n}{2}+\tfrac{3d}{22}<4n-2.
+}
+因子与第三层占据无关且非零。这里用拉格朗日插值取最高次系数，即 $\sum_i A(w_i)/\prod_{j\ne i}(w_i-w_j)=[z^{c-1}]A$。\par
+\paperformula[9]{
+  R_{\bf r}\Psi_{\rm QP}\ \propto\ \prod_{i<j}(w_j-w_i)^{2r_i r_j+2}\det[C_a(w_j)]_{a,j=1}^{2d}.
+}
+因此该构型在全投影后亦单射，维数为 $\binom{n+3-d}{2d}$。该证明的充分范围是 $n\ge3d$。更小粒子数并未由此判定。任一非零向量都有非零三体相对次数三分量，故与原三体正项的核交为零。\par
+
+\subsubsection*{\normalsize\color{navy}一通量时的共同角动量}
+两侧都相当于在自旋 $(n+1)/2$ 的壳层里放两个相同费米子或两个洞。旋转等变性和上述单射给出式 (3)。两侧的激发能不由这一表示同构决定。\par
+
+\subsection*{\large\color{sea}4　额外零模与最低分支的提取}
+记原六体模型加一个磁通的零模空间为 $Z$，只在第二层留两个洞的空间为 $C_{\rm low}$。将所有电子分成 $n$ 对。\par
+\paperformula[10]{
+  R_+(\Psi)=R_{(2,\ldots,2)}(\Psi)/\Delta_n(w)^{10}.
+}
+原四体条件使两对合并时至少有十二次零点，除去两个组内差后至少剩十次。每个中心的次数至多 $2F-2$，再扣掉 $10(n-1)$ 只余二。所以 $R_+$ 把 $Z$ 映到每元次数不超过二的对称多项式空间 $S_n$。它有 $\binom{n+2}{2}$ 个基向量，对应指数为零、一、二的三类变量的个数。\par
+由式 (8)，最低构型给出的结果正是 $\det B_a(w_j)/\Delta_n(w)$，张满 $S_n$。只要 $C_{\rm low}\subseteq Z$，就得到\par
+\paperformula[11]{
+  \boxed{Z=C_{\rm low}\oplus\ker(R_+|_Z),\qquad \Pi_+=(R_+|_{C_{\rm low}})^{-1}R_+.}
+}
+第一项与第二项一般不正交。这里的核包括两层内部其他构型经扣除最低分支后的方向，也包括两层外额外方向。直接对电子态做配对即可计算商空间坐标，反演时把结果乘回 $\Delta_n$，按交替幂次展开为第二层轨道外幂系数，最后按式 (8) 选定的归一化重新投影。无需先对角化零模空间。\par
+将同一思路用于式 (9)，对第三层的交替求值系数也能作线性反演。给任意电子输入时，可先在合并后的多项式空间投到公式右侧的像，再反演。所得幂等映射一般依赖所有电子，既不保证固定体数，也不自动对应物理正交投影。\par
+
+\papersection{Injection}{B01 · 全部两层态的单射性}
+
+\subsection*{\large\color{sea}5　控制任意粒子数的两层投影}
+后面需要奇数个旁观者的情形。这里把原两层单射论证写成不要求偶数的形式。令 $s$ 为电子数，$m\ge0$，$a=m+2$，$P_s=2(s-1)$。\par
+\paperformula[12]{
+  s\ge a+2\quad\Longrightarrow\quad \mathcal P_s:\bigwedge^s E_m(P_s)\longrightarrow\mathbb C[z_1,\ldots,z_s]\quad\text{单射}.
+}
+当 $s>2a$ 时定义域为零。其余情况下，引入两份次数小于 $a$ 的多项式 $f,g$，使\par
+\paperformula[13]{
+  \kappa=P_s-a/2,\qquad \kappa f=A+B'/2,\quad g=B+zf.
+}
+边界关系保证 $g$ 的最高次抵消，$\kappa>0$，故这是可逆换基。由式 (7)，合并一对相当于用 $4\kappa f(w)\wedge g(w)$ 内乘输入外幂。若投影多项式为零，任意多对的这种电子合并系数都为零。\par
+
+\subsubsection*{\normalsize\color{navy}保留未配对电子的两个分量}
+取 $h$ 对互异中心，记 $W(z)=\prod_{i=1}^h(z-w_i)$，还剩 $q=s-2h$ 个电子。外幂内乘所得张量落在所有求值泛函共同核的外幂中。将其每个变量的两个分量都除以 $W$，记为 $G_h$。余下行的两个分量次数至多 $a-h-1$。消掉共同非零因子后，其投影行成为\par
+\paperformula[14]{
+  \kappa f-\tfrac12 B'+U(z)B+B\partial_z,\qquad B=g-zf,\qquad U=\tfrac72 W'/W.
+}
+每个剩余坐标与每个电子对的交叉因子为四次，导数给出 $4W'/W$，求导 $WB$ 再扣去 $W'/(2W)$。这也直接证明式 (14) 适用于一次性合并多对。\par
+从 $h=\lfloor s/2\rfloor$ 逆推。若 $q=0$，$G_h$ 是零标量。若 $q=1$ 则以下 Vandermonde 整除条件自动成立。若 $q\ge2$，由所有 $G_{h+1}=0$，同一点不同分量上的收缩为零，同分量则由反对称性为零。因此\par
+\paperformula[15]{
+  G_h=\Delta_q R,\qquad \deg_{z_j}R\le r=a-s+h.
+}
+若 $r<0$ 就结束这一层。否则 $h\ge r+2$，正好有足够的互异标记点。\par
+
+\subsubsection*{\normalsize\color{navy}留数如何恢复两个分量}
+把输入张量与 Jastrow 因子的坐标分成 $x,y$ 两份。在第 $i$ 个二分量上，用 $f_i$ 表示取第一分量，用 $B_i=(-x_i,1)$ 表示线性收缩。式 (14) 的完整写法是先施加\par
+\paperformula{
+  \prod_i\left[\kappa f_i+\left(-\tfrac12\partial_{x_i}+\partial_{y_i}+U(x_i)\right)B_i\right]\left(\Delta_q(x)R(x)\Delta_q(y)^2\right),
+}
+再令 $x=y=z$ 并除以 $\Delta_q(z)^3$。导数包括对 $B_i$ 自己的作用。证明这个映射对每元次数至多 $r$ 的任意张量都单射，只需 $U$ 至少有 $r+2$ 个正留数的简单极点。对变量数做归纳，零个变量显然。\par
+在第一个变量取某个固定极点 $w_i$ 的留数，只剩 $B_1 R|_{x_1=w_i}$。其余变量上的作用仍同形，因 Vandermonde 与 Jastrow 的交叉因子给 $U(t)$ 增加 $3/[2(t-w_i)]$，原有极点都保留了。由少一个变量时的单射性，这个收缩在每个标记点都为零。它关于第一变量的次数至多为 $r+1$，故 $B_1R\equiv0$。再将第一变量固定在一般值，剩下 $\kappa f_1R$ 同样由归纳为零。两个收缩逐点线性独立，所以 $R=0$。当只剩一个未配对电子时这一论证 也适用。\par
+由此逐层回到 $G_0=0$，得到式 (12)。对 $s=N=2n$，$m=n-2+d$，条件恰为 $n\ge d+2$。于是全部两层空间 $C_d=\mathcal P_N(\bigwedge^N E_m(P_N))$ 有维数 $\binom{N+2d}{2d}$。\par
+
+\papersection{Support}{C01 · 闭壳局部支撑与额外零模下界}
+
+\subsection*{\large\color{sea}6　一个足够大的闭壳已经包含所有固定次数的局部行}
+这里是从闭壳条件推到任意磁通的关键。固定 $k,t$。从一个 $M=2r$ 粒子闭壳态中固定外部 $M-k$ 个电子的轨道，保留内部 $k$ 个变量齐次次数 $t$ 的部分。让外部轨道遍历并取张成，记为 $S_{k,t}(M)$。\par
+\paperformula[16]{
+  \boxed{S_{k,t}(M)=\mathcal U_{k,t}\quad\text{当 }r\text{ 充分大时}.}
+}
+左侧包含于右侧已由第 2 节给出。为证反包含，设一个线性泛函 $\lambda$ 在所有这些切片上都为零。要证 $\lambda$ 在全部次数 $t$ 的行列式上为零。以下只处理 $\mathcal U_{k,t}$ 非平凡的情形。\par
+
+\subsubsection*{\normalsize\color{navy}选取右复合特别简单的基}
+记闭壳行空间 $V=E_{r-2}(P_M)$，维数 $M$。闭壳是其顶外幂的像。写 $e_j=z^j,\ f_j=\partial_z\circ z^j$，二者位移分别是 $j,j-1$。除最高边界外可选基\par
+\paperformula[17]{
+  e_0,\ldots,e_{r-2},\quad f_0,\ldots,f_{r-1},\quad (P_M+r)e_{r-1}-f_r.
+}
+右复合乘法 $z^b$ 仅将下标加 $b$。用 $R_b$ 记这个单行操作，用 $D_b$ 记在一个外幂内逐行操作一次再求和。单部件 $b$ 表示右复合一个幂，分拆 $\mu$ 的多个部件表示先后作用。负下标暂允许 Laurent 行。一个 $k$ 行楔积对 $\Delta_k^2$ 的总次数是 $k(k-1)$ 加位移之和。取\par
+\paperformula[18]{
+  D=t-k(k-1)+k,\qquad T_0=D+1,\qquad r\ge 3k+T_0+2.
+}
+若 $D<0$，没有可贡献的行。否则所有相关内部行都在基的低下标部分，每行下标不超过 $D$。整个论证不会遇到内部上端。$r$ 的范围是方便证明的充分界。\par
+
+\subsubsection*{\normalsize\color{navy}把内外耦合展开为幂和}
+内部用 $z$，外部用 $w$，令 $p_b(z)=\sum_i z_i^b$，其中 $p_b$ 是幂和。交叉因子在内部原点展开为\par
+\paperformula[19]{
+  \prod_{i,j}(w_j-z_i)^2=\left(\prod_j w_j^{2k}\right)\sum_\mu\frac{(-2)^{\ell(\mu)}}{z_\mu}p_\mu(z)p_{-\mu}(w),\qquad z_\mu=\prod_{b\ge1}b^{m_b}m_b!.
+}
+这里 $\mu$ 遍历分拆，$m_b$ 是部件 $b$ 的重数，$p_\mu$ 是对应幂和的乘积。固定次数 $t$ 后只需 $|\mu|\le D$。因为每行最多降一次，任何更高的项都没有贡献。行列式作用在幂和与 Jastrow 的乘积上，相当于对外幂先施加 $D_\mu=\prod_{b\in\mu}D_b$，然后作用在 Jastrow 上。这是右复合的乘法法则，已包含所有导数修正。\par
+
+\subsubsection*{\normalsize\color{navy}外部行的独立性}
+令 $*I$ 是 $k$ 个基行 $I$ 的有符号补集，符号由顶外幂决定。对内部施加 $\lambda$，余下的外部行张量是\par
+\paperformula[20]{
+  \sum_{\mu,I}\frac{(-2)^{\ell(\mu)}}{z_\mu}\lambda(\mathcal P_k(D_\mu I))\,D_{-\mu}(*I).
+}
+在外部行上还须统一右复合 $w^{2k}$。再把外部电子结果乘 $\prod_j w_j^{T_0}$，即每行统一变成 $w^{T_0} D_{\rm row}\circ w^{2k}$。这是 Laurent 行上的单射，所有负次均被消去。最高边界变为\par
+\paperformula{
+  w^{r-1+2k+T_0}(P_M-2k-w\partial_w),
+}
+其中 $P_M-2k=P_{M-k}$。所以所有外部行都在 $E_{r-2+2k+T_0}(P_{M-k})$。式 (18) 正好保证式 (12) 适用。由于每个外部电子系数均为零，式 (20) 这个外幂张量本身必为零。\par
+
+\subsubsection*{\normalsize\color{navy}有符号补集使每个分拆都给出正项}
+把式 (20) 投回没有负下标的外部行。单行负移位一旦越过零，后续负移位无法回来。最高边界经任何一次负移位都进入基内。因此这个投影等于每次负移位都作截断。截断单行矩阵是严格降次的，迹为零。将基 (17) 形式上视为正交基。对任一单行矩阵 $R$ 的逐行和 $\rho(R)$，补集恒等式给出\par
+\paperformula[21]{
+  *^{-1}\rho_{M-k}(R)*=(\operatorname{tr}R)I-\rho_k(R^{\mathsf T}).
+}
+它可由 $\bigwedge^k V$ 与 $\bigwedge^{M-k} V$ 到顶外幂的配对求导得到。对低下标行，截断负移位的转置正是正移位。式 (18) 确保所需的所有转置都作用在这一区域。\par
+令 $v_I=\lambda(\mathcal P_k I)$，只保留目标次数的坐标。对固定 $\mu$，内部的 $\lambda(\mathcal P_k(D_\mu I))$ 组成 $D_\mu^{\mathsf T}v$，外部补集给 $(-1)^{\ell(\mu)} D_\mu$。空分拆贡献恒等矩阵。于是\par
+\paperformula[22]{
+  \left(I+\sum_{0<|\mu|\le D}\frac{2^{\ell(\mu)}}{z_\mu}D_\mu D_\mu^{\mathsf T}\right)v=0.
+}
+括号内是恒等矩阵加实半正定矩阵，必可逆。此处的正定性只用来证明列独立，不把形式行度量当作电子内积。故 $v=0$，得到式 (16)。\par
+
+\subsubsection*{\normalsize\color{navy}对任意固定局域规则的推论}
+取任一固定的 $k,t$ 最高权零条件，选足够大的闭壳。逐项半正定性要求该条件湮灭每一个局部切片的相应最高权分量。由式 (16)，$\mathcal U_{k,t}$ 中的每个最高权向量本身就是切片的线性组合。其平移不变性由 $\sum\partial_i$ 决定，换球面磁通仍成立。因此同一条件在较小磁通的 $\mathcal U_{k,t}$ 最高权部分上也为零。\par
+任一 $\mathcal U_N$ 中满足电子次数上限的态，其所有切片和旋转分量都仍在相应的 $\mathcal U_k$。逐项应用前一段，得到\par
+\paperformula[23]{
+  \boxed{\mathcal U_N\cap\{\deg_{z_i}\le F\ \forall i\}\ \subseteq\ \ker H_{N,F}.}
+}
+这里逐个通道取大闭壳即可，不要求所有通道同时达到式 (18) 的界。若直接假设在所有加磁通扇区保留全部两层 CF 态，也可绕过本节的闭壳支撑证明。每个有限行组合在足够大的有效磁通上都可嵌入两层行空间，固定的局域条件于是同样给出式 (23)。\par
+
+\subsection*{\large\color{sea}7　把更高磁通中的态放回当前球面}
+固定 $N=2n$、$d\ge1$、$n\ge d+3$，令 $P=2(N-1)$，$m=n-2+d$，$F=P+m$，$L=E_m(P)$。将有效磁通增一，单粒子行空间多出两行\par
+\paperformula[24]{
+  E_{m+1}(P)=L\oplus\langle a,b\rangle,\qquad a=z^{m+1},\quad b=z^{m+2}(P-T).
+}
+现在取一个辅助行空间 $K=E_{m-1}(P+1)$。这个 $P+1$ 只是给辅助行定义的边界参数。它使 $K\subset L$，而且把 $K$ 中任一行右复合乘法 $z$ 后仍在 $L$。特别地，最末行变为\par
+\paperformula{
+  z^m(P+1-T)\circ z=z^{m+1}(P-T).
+}
+用 $\rho$ 表示在外幂上把每行分别右复合 $z$ 再求和。对 $X\in\bigwedge^{N-1}K$，构造\par
+\paperformula[25]{
+  \boxed{\Theta_X=b\wedge X+2a\wedge\rho X,\qquad \Psi_X=\mathcal P_N(\Theta_X).}
+}
+
+\subsubsection*{\normalsize\color{navy}最高电子轨道的消失}
+对最后一个坐标 $w$ 展开\par
+\paperformula[26]{
+  \prod_{i<N}(w-z_i)^2=w^P-2w^{P-1}\sum_{i<N}z_i+\cdots .
+}
+$L$ 中任一行最高只给 $w^F$。$b$ 消掉 $w^P$，再作用于 $w^{P-1}$ 给 $w^{F+1}$，其系数是 $-2\mathcal P_{N-1}(\rho X)$。这里 $\sum z_i$ 在导数右边，恰对应逐行右复合。第二项的 $a$ 直接给 $+2\mathcal P_{N-1}(\rho X)$。两项有同一展开符号，严格抵消。由反对称性，每个电子都满足当前的次数上限 $F$。\par
+式 (23) 因此保证所有 $\Psi_X$ 都是当前磁通的零模。另一方面，在高一通量的输入空间中，$\Theta_X$ 的 $b$ 分量正是 $X$，而当前两层输入全在 $\bigwedge^N L$。由 $n\ge d+3$，高一通量也满足式 (12)。故映射\par
+\paperformula[27]{
+  \bigwedge^{N-1}K\longrightarrow \ker H_{N,F}/C_d,\qquad X\longmapsto [\Psi_X]
+}
+是单射。在还未补全旋转多重态时，就已得到 $\binom{2n+2d-2}{2d-1}$ 个独立的额外方向。\par
+
+\subsubsection*{\normalsize\color{navy}由最高权得到整个自旋多重态}
+升算符为平移导数，作用在行上即 $[\partial,D_{\rm row}]$，在外幂上记为 $D_+$。$K$ 在此作用下封闭。按位移 $r_0$ 给 $K$ 的行赋权 $(m-1)/2-r_0$。纯乘法链和由最末行反复求交换子所得的链，分别长 $m$ 和 $m+2$，恰是 $V_{(m-1)/2}$ 与 $V_{(m+1)/2}$ 的升算符与权重。\par
+由 $[\partial,b]=(m+3)z^{m+1}(P-T)-Pa$、$[\partial,a]=(m+1)z^m$ 以及 $[D_+,\rho]=(N-1)I$，在当前输入外幂取商后得到\par
+\paperformula[28]{
+  [D_+\Theta_X]=[\Theta_{D_+X}].
+}
+多出的 $a$ 项因 $2(N-1)=P$ 消掉，其他余项都在 $\bigwedge^N L$。设 $X$ 各行总位移为 $S$，则两侧的权重差为\par
+\paperformula[29]{
+  \underbrace{\tfrac{Nm}2-(m+2)-S}_{\text{电子权重}}-\underbrace{\left(\tfrac{(N-1)(m-1)}2-S\right)}_{\text{辅助权重}}=\tfrac{n-d-3}2.
+}
+若 $\bigwedge^{N-1}K$ 按上述抽象自旋分解为 $\bigoplus_j a_jV_j$，商空间中至少包含\par
+\paperformula[30]{
+  \bigoplus_j a_j V_{j+(n-d-3)/2}.
+}
+这里仅把独立的最高权向量送进商空间，再用\textbf{当前磁通}的旋转补齐各多重态。没有把两个磁通的降算符等同起来。\par
+当 $d=1$ 时，$m=n-1$、$\dim K=N$，$\bigwedge^{N-1}K$ 与 $K$ 对偶，同样含有 $V_{(n-2)/2}$ 和 $V_{n/2}$ 各一次。加上权重差 $(n-4)/2$ 后正是式 (1)。\par
+与背景文献的区别是，\href{https://arxiv.org/abs/1910.07725}{Bandyopadhyay 等} 研究未投影的多能级 Jain 母模型。本文只处理单分量完全投影问题。\href{https://arxiv.org/abs/0908.0747}{Tőke 与 Jain} 讨论了另一种模型中微扰对准空穴带的影响，本稿没有借用其谱结论。\par
+
+\papersection{SingleHole}{B03 · 单准空穴的精确分类}
+球面，完全极化费米子，正有效场。沿用两层 Jain 的六体母模型，电子磁通记作 $F=N_\phi$，CF 有效磁通为 $m=F-2(N-1)$。从 $\Lambda_0$ 开始编号。前两层各有 $m+1,m+3$ 个轨道。对非负有效磁通，两层的净空位数为\par
+\paperformula[1]{
+  \boxed{N_{\rm hole}=2m+4-N=2F+8-5N.}
+}
+从 $N=2n,\ F_0=5n-4,\ m_0=n-2$ 的满壳出发。每加一个电子，所附两重涡旋使有效磁通相对电子磁通少增加两单位。要把两层的总容量增加两个，同时多放一个电子，应加一单位\textbf{有效磁通}，即三单位电子磁通。\par
+\par{\centering\fit{\begin{tabular}{lllll}\toprule
+从满壳加一个电子 & 终态 $F$ & 终态 $m$ & 两层净空位 & 最小 CF 回旋能的占据\\
+\midrule
+电子磁通加一 & $5n-3$ & $n-3$ & -3 & $(n-2,n,3)$\\
+电子磁通加二 & $5n-2$ & $n-2$ & -1 & $(n-1,n+1,1)$\\
+电子磁通加三 & $5n-1$ & $n-1$ & 1 & $(n,n+1,0)$\\
+\bottomrule\end{tabular}}\par}
+
+\subsection*{\large\color{sea}2　第三套多重态的来源}
+令 $N=2n+1,\ F=5n-1$。对所有 $n\ge4$，该模型的整个零模空间为下式，$V_L$ 表示一套总角动量 $L$ 的多重态，每套有 $2L+1$ 个磁分量。\par
+\paperformula[2]{
+  \boxed{Z_{2n+1,5n-1}\simeq V_{(n+1)/2}\oplus V_{(n-1)/2}\oplus V_{(n-3)/2},\qquad\dim Z=3n.}
+}
+\par{\centering\fit{\begin{tabular}{llll}\toprule
+前三层占据 & 对应的 CF 过程 & 独立新增 $L$ & 维数\\
+\midrule
+$(n,n+1,0)$ & 第二层留一个洞 & $(n+1)/2$ & $n+2$\\
+$(n-1,n+2,0)$ & 第一层留一个洞 & $(n-1)/2$ & $n$\\
+$(n,n,1)$ & 第二层两个洞，第三层一个粒子 & $(n-3)/2$ & $n-2$\\
+\bottomrule\end{tabular}}\par}
+前两行是纯单洞。第三行是单洞上再加一次 $\Lambda_1\to\Lambda_2$ 的集体激发。表中各行只列相比前面新增的独立方向。第三行的投影前维数为 $(n+4)\binom{n+2}{2}$，只需其中一个特定的相干组合及其旋转。它不等于说整个构型都是零模。精确零能也不能决定加入微扰后的能量先后。\par
+
+\subsection*{\large\color{sea}3　额外激子的零模性}
+从第二层最高权单洞出发。第一层填满，第二层的轨道 $U_s$ 占 $s=0,\ldots,n$，空出 $s=n+1$。把第三层轨道记作 $V_s^{\rm CF}$。只在这一节中，用最高阶导数的系数为 $z^s$ 的归一化。对每个已占的 $U_s$ 分别做一次替换，保持原来的行位置，再等权求和，\par
+\paperformula[3]{
+  \mathcal E:\quad U_s\longmapsto V_{s+3}^{\rm CF},\quad 0\le s\le n.
+}
+单粒子自旋增加一，轨道编号增加三，合计 $M$ 降二。取 $L=(n-3)/2$ 分量。比如九电子有五项，分别从 $U_0,\ldots,U_4$ 升到 $V_3^{\rm CF},\ldots,V_7^{\rm CF}$。用正交归一球面轨道时，权重须相应换算。\par
+
+\subsubsection*{\normalsize\color{navy}零点怎样补回来}
+令 $P=2(N-1),\ J^2=\prod_{i<j}(z_j-z_i)^2$。完全投影后，第一层为乘法行 $z^r$，第二层为 $U_s=z^s\partial-Ps z^{s-1}/(m+2)$。第三层为 $z^s\partial^2$ 加至多一阶的修正。只看多出来的二阶项，式 (3) 等价于把各行依次右复合 $z^3\partial$ 再求和。对同一对电子，两端的导数给相反符号，合起来有\par
+\paperformula{
+  \sum_i z_i^3\partial_i J^2=2J^2\sum_{i<j}\frac{z_i^3-z_j^3}{z_i-z_j}=2J^2\sum_{i<j}(z_i^2+z_i z_j+z_j^2).
+}
+所以额外导数没有留下极点。右边的对称多项式可以吸收到一阶行中，局部零点仍满足母模型的所有排斥。单项提升没有这一保证。之所以能超出两层单洞，是因为吸收多项式后，单行可暂时超过当前球面的轨道上限，各项相加时越界的电子幂次相消。\par
+
+\subsubsection*{\normalsize\color{navy}严格证明投影后独立于两个普通空穴}
+记 $T=z\partial$，$E_b(p)$ 为所有 $A+B\partial$，其中 $\deg A\le b+1,\deg B\le b+2,A_{b+1}=-pB_{b+2}$。当前两层行空间为 $E_m(P)$，其投影像记作 $C$。取 $K=E_{m-1}(P+1)$，维数 $2n=N-1$。令 $X$ 为其顶外幂的一个非零基向量。则 $z^m\wedge X$ 正是上述单洞输入，相差一个常数。记 $\rho(D)$ 表示在外幂上逐行右复合 $D$ 再相加，$\mathcal P$ 表示行列式作用于 $J^2$。\par
+设 $S=z^2(P-T)$。对 $D=A+B\partial\in K$，$D\circ S$ 和提升行的二阶部分相消，其余一阶行属于 $E_m(P)$。又有 $\sum_i S_iJ^2=-2\sum_{i<j}z_i z_j J^2$，以及 $K\circ z\subset E_m(P)$。因此模去 $C$ 得\par
+\paperformula[4]{
+  \mathcal P\mathcal E(z^m\wedge X)\equiv\mathcal P\big[b\wedge X+2a\wedge\rho(z)X\big],\qquad a=z^{m+1},\quad b=z^{m+2}(P-T).
+}
+在多一单位磁通的行空间 $E_{m+1}(P)=E_m(P)\oplus\langle a,b\rangle$ 中，右侧输入的 $b$ 分量为 $X$，不在普通两层输入内。两层投影单射条件是 $N\ge b_{\rm flux}+4$，此处为 $2n+1\ge n+4$，故 $n\ge3$ 时商空间中非零。升算符为 $[\partial,\cdot]$，对顶外幂 $X$ 为零。对式 (4) 的右边，$[\partial,b]=(m+3)z^{m+1}(P-T)-Pa$，与 $[\partial,\rho(z)]=(N-1)I$ 产生的 $a$ 项抵消。其余项在 $C$ 内。故这是商空间中 $M=(n-3)/2$ 的最高权。\par
+
+\subsubsection*{\normalsize\color{navy}两层投影单射与局部排斥的依据}
+对 $E_b(P)$ 令 $a=b+2,\ \kappa=P-a/2,\ f=(A+B'/2)/\kappa,\ g=B+zf$，得到两份次数小于 $a$ 的多项式。对 $\Psi/J^2$ 取一对坐标的简单极点留数，行内乘为 $4\kappa f(w)\wedge g(w)$。取 $j$ 对后剩 $q=N-2j$ 个行变量，每个分量可除去 $W(x)=\prod(x-w_i)$。由多对往少对逆推，若多取一对时为零，剩余交替张量在任何两点相等时为零，故还能除去 Vandermonde，余下每元次数至多 $r=a-N+j$。若非负，$N\ge a+2$ 给 $j\ge r+2$。\par
+提出上述因子后每个变量的行多出 $(7/2)(W'/W)B$。在 $j$ 个极点分别取留数可恢复 $B=g-xf$ 收缩，因其次数至多 $r+1$。对剩余变量归纳时，已有极点留数只会增加 $3/2$，不会消失。再固定该变量的一般值，可恢复 $f$ 收缩。两分量均被恢复，故电子像为零迫使原始输入为零。这一论证适用于奇数粒子。\par
+任一局部一阶行只允许最低位移 $-1,0,0,1,1,2,2,\ldots$，与内团的 $J^2$ 合计给三、四、五体下界 $5,12,21$。六体最低次数 33 的两种行列式用 $\partial,1,z\partial,z,z^2\partial$ 再加 $z^2$ 或 $z^3\partial$，直接代入第 4 节给出的六体泛函都为零。外部的交叉因子可在局部按对称多项式展开，极化为逐行右复合同一乘法，不提高导数阶数。\par
+
+\subsection*{\large\color{sea}4　零模维数的上界}
+以下是针对本项目给定母模型的推导。三、四、五体分别排斥相对次数低于 $5,12,21$ 的全部通道。六体在相对次数 33 惩罚一条线性泛函，方括号表示未归一化的有序指数系数，\par
+\paperformula{
+  49[0,1,5,6,10,11]+283[0,1,4,7,10,11]-20[0,1,4,7,9,12].
+}
+写 $\Psi=J^2R$。在 $x=y=w$ 取 $(y-x)R$ 的值，称作取一对留数。这等价于测电子对相对角动量一的振幅，再除去已知的公共因子。\par
+
+\subsubsection*{\normalsize\color{navy}最多取 $n$ 对时，数据至多 $3n$ 维}
+设对非零态最多能取 $k=n-h$ 对而仍非零，剩 $s=2h+1$ 名未配对 CF，记其坐标为 $z$。中心坐标为 $w$。多对留数可写为\par
+\paperformula[5]{
+  \begin{aligned}\operatorname{Res}^{k} R&=\Delta(w)^2\Delta(z)T(w;z),\\
+  \deg_{w_i}T&\le 2h+2,\qquad \deg_{z_j}T\le d=n-1-2h=k-h-1.\end{aligned}
+}
+三体条件消去中心与其余粒子之间的极点，四体条件给中心差的平方。剩余单坐标间不能再有极点，由交替性可提出 Vandermonde。中心的单次上限是 $2m+2$，单坐标的是 $m$，扣除已提出的因子即得 (5)。$T$ 对两类变量分别对称。五体条件给 $T(w_i=w_j=z_a)=0$。次数非负要求 $k\ge h+1$。\par
+令 $W_i(x)=\prod_{j\ne i}(x-w_j)$。把 $s$ 个单坐标分别放在各中心，每个中心至多放两个。若中心 $i$ 放 $a_i$ 个，定义\par
+\paperformula[6]{
+  D_{\mathbf a}=\frac{T(w;\ w_1^{[a_1]},\ldots,w_k^{[a_k]})}{\prod_i W_i(w_i)^{a_i}},\qquad 0\le a_i\le2,\quad \sum_i a_i=2h+1.
+}
+方括号上标表示重复代入。依次对最后一个尚未插值的单坐标做插值。其余坐标至多用满 $h$ 个中心，仍有 $k-h=d+1$ 个点，故这些数据唯一决定 $T$。\par
+当 $h=0$，只有一个标记 $i$。五体零点保证 $D_i$ 为多项式。其对 $w_i$ 至多二次，对其他 $n-1$ 个变量分别至多一次，且对这些变量对称。故该级至多 $3n$ 维。其自旋内容嵌入 $V_1\otimes \operatorname{Sym}^{n-1}V_{1/2}=V_1\otimes V_{(n-1)/2}$。耦合得到的正是式 (2) 的三套。要排除其余方向，须证取 $n$ 对在零模上单射。\par
+
+\subsubsection*{\normalsize\color{navy}六体给出的交换关系}
+假设最先非零的级别有 $h\ge1$。由于更多对的留数全零，本级的六体方程是齐次的。它使 (6) 的分母完全消去，并给出\par
+\paperformula[7]{
+  \begin{gathered}\deg_{w_i}D_{\bf a}\le1+(1-h)a_i,\\
+  D_{\ldots,2,0,\ldots}\big|_{w_i=w_j}=\frac{10}{7}\,D_{\ldots,1,1,\ldots}\big|_{w_i=w_j}.\end{gathered}
+}
+
+\subsubsection*{\normalsize\color{navy}局部系数与消去分母}
+先取 $k-2$ 对外部留数。六体内部取两对 $w,v$，保留两个单点 $x,y$。令 $c=(w+v)/2$。将两对留数乘 $(y-x)/(v-w)^2$，在六点相遇处的四次首项分解为\par
+\paperformula{
+  C(x-w)(x-v)(y-w)(y-v)+(y-x)^2\big[A(w-v)^2+B(x-c)(y-c)\big].
+}
+对称性、五体零点与三对留数决定这一形式。原六体泛函为 $49C+136A-6B$。contact.py 在六元对称次数 18 的 74 个候选上取平移核，直接验证三维空间上这一恒等式。这里再取一对留数就是 $k+1$ 对，故 $C=0$。令 $x=y=t$，去掉 $(y-x)^2$ 和公共因子，取 $w-t,v-t$ 的 Taylor 系数。得到 $7[T]_{20}=5[T]_{11}$，因为两系数分别为 $A+B/4,-2A+B/2$。\par
+对单坐标取中心值并归一化后，这两个系数的比例给出 (7)。具体地，先把两个单坐标都放在 $w_i$，另一中心移开微量 $\epsilon$，分子首项为 $[T]_{20}\epsilon^2$。若各放一人，五体零点和平移展开使分子首项为 $-[T]_{11}\epsilon^2/2$，同时分母换号。故得 $10/7$。\par
+为检验分母，令两中心为 $c+u,c-u$，放在两中心上的单坐标共有 $r\le4$ 个，偏移为 $\xi$。按中心交换展开 $F_0(\xi)+u^2F_2(\xi)+O(u^4)$。五体零点使 $F_0$ 含 $\prod_a\xi_a$。若 $r\ge2$，令其中两单点为 $c$，六体关系使 $F_2(0,0,\ldots)$ 正比于 $F_0$ 中这两单点一次项的系数，故对其余偏移至少消失 $r-2$ 次。对 $r=3,4$，单点对称性依次排除常数或常数及一次项。因此代入后分子至少含 $u^r$。逐个消去所有中心差。对 $w_i$ 的次数上限为 $2h+2+a_i d-a_i(k-1)-(s-a_i)$，化简即 (7)。\par
+若 $h\ge2$，带两个标记的次数上限为负，故全零。带一个标记的次数至多为零，任取两个单标记中心相碰，由 (7) 得零。由于不依赖这两个变量，它恒为零。\par
+
+\subsubsection*{\normalsize\color{navy}关键一步，三个未配对 CF 为何无法再给一套}
+只剩 $h=1,\ k=n-1$。所有 $D$ 对每个 $w$ 至多一次。用 $U_{ij}$ 表示在 $i$ 放两个标记、$j$ 放一个。用 $Q_{ijr}$ 表示在三个不同中心各放一个。对最后一个单点，次数最多 $k-2$，Lagrange 插值中 $k-1$ 次幂的系数必须为零。因此\par
+\paperformula[8]{
+  U_{ij}+U_{ji}+\sum_{r\ne i,j}Q_{ijr}=0.
+}
+把每个中心的一次式看成一个自旋 $1/2$。交换 $i,r$ 的操作为 $\tau_{ir}$，记 $P_{ir}=(1+\tau_{ir})/2$，它投影到这两个自旋的三重态。两个变量交换对称且各至多一次的部分由对角值唯一确定。式 (7) 因此等价于 $Q_{ijr}=(7/10)P_{ir}U_{ij}$。又有 $U_{ji}=\tau_{ij}U_{ij}$。将 (8) 与 $U_{ij}$ 做内积，取使变量交换为酉的张量积内积，立即得到\par
+\paperformula[9]{
+  \boxed{2\Vert P_{ij}U_{ij}\Vert^2+\frac7{10}\sum_{r\ne i,j}\Vert P_{ir}U_{ij}\Vert^2=0.}
+}
+每项非负，所以 $U_{ij}$ 对 $i,j$ 以及 $i,r$ 的交换都反对称。当 $n\ge4$ 时总可以选出第三个中心 $r$。这要求三个二分量指标完全反对称，但 $\bigwedge^3\mathbb C^2=0$。故所有 $U,Q$ 全零。至此取 $n$ 对的映射单射。第一至三节构造达到 $3n$ 上界，证毕。\par
+
+\subsubsection*{\normalsize\color{navy}更低磁通的排除}
+固定同一粒子数，若低磁通存在零模，取其非零最高权波函数。作为仿射多项式，它也能放进高一单位磁通的空间。平移导数仍为零，所有局部最高权系数限制相同，因而仍是零模。其 $M$ 至少增加 $N/2$。单空穴扇区零模的最大 $L$ 只有 $(n+1)/2<N/2$。故再少一单位或更多磁通均不可能有零模。\par
+
+\papersection{SingleParticle}{B04 · 单准粒子投影和零模排除}
+闭壳有 $2n$ 个电子，磁通为 $5n-4$。单准粒子和单空穴的电子数均为奇数，分别取\par
+\paperformula[1]{
+  \begin{array}{c|c|c|c} &N&F=N_\phi&m=F-2(N-1)\\
+  \hline\mathrm{QP}&2n+1&5n-2&n-2\\
+  \mathrm{QH}&2n+1&5n-1&n-1\end{array}
+}
+前两条 $\Lambda$ 层一共容纳 $2m+4$ 人。单准粒子处前三层各有 $n-1,n+1,n+3$ 个轨道。最低 CF 回旋能的占据和总角动量为\par
+\paperformula[2]{
+  \boxed{(n-1,n+1,1),\qquad L_{\rm CF}=\frac{n+2}{2},\qquad 2L_{\rm CF}+1=n+3.}
+}
+满壳总角动量为零，升得更高只会使额外粒子的角动量变大。若要得到比 (2) 更小的角动量，CF 展开中就必须有前两层的洞，至少两名 CF 在高层。这里计算的是整个乘积乘两重涡旋后精确投影到最低朗道能级的态。\par
+
+\subsection*{\large\color{sea}2　投影后仍能直接读出第三层的轨道}
+把一组三名电子放在中心 $w_0$，剩下 $n-1$ 对分别放在 $w_1,\ldots,w_{n-1}$。每组先除去自己的费米 Vandermonde，再使组内坐标重合。记此操作为 $\mathcal R$，组大小为 $r_0=3,\ r_i=2$。第三层行在投影后写作 $A+B\partial+C\partial^2$，其最高导数系数 $C$ 是次数不超过 $n+2$ 的自由多项式。对式 (2) 的任意叠加，直接得到\par
+\paperformula[3]{
+  \boxed{\mathcal R\Psi_C=\mathrm{const}\cdot C(w_0)\prod_{i<j}(w_j-w_i)^{2r_i r_j+2},\qquad \mathrm{const}\ne0.}
+}
+这同时给了两个结论。任意非零的第三层轨道都能由电子态恢复，因此没有投影损失。另一方面，三名电子只剩最小的三次反对称零点，必定触发母模型的三体相对角动量 3 排斥。对整个 $n+3$ 维裸准粒子空间成立。\par
+
+\subsubsection*{\normalsize\color{navy}式 (3) 的求值过程}
+设 $P=2(N-1)=4n$。前两层一阶行 $A+B\partial$ 满足 $\deg A\le n-1,\deg B\le n,\ A_{n-1}=-P B_n$。三人组要达到最低次数，必须用掉唯一的二阶行。对 $\Delta_3^2$ 直接作用可得两种系数，行 $(1,\partial,\partial^2)$ 给 132，行 $(z\partial,\partial,\partial^2)$ 给 108。故局部泛函为 $132(A+9B'/11)\wedge B\wedge C$。两人组为 $4(A+B'/2)\wedge B$。跨组因子给 $\prod_{i<j}(w_j-w_i)^{2r_i r_j}$。导数若打到外部，最低阶中要么缺少二阶导数，要么出现重复的 $B$ 求值，交替积为零。\par
+在 $2n$ 个低层行上留下 $n$ 组 $B(w_i),A(w_i)+b_iB'(w_i)$，其中 $b_0=9/11,\ b_i=1/2$。先插值消去 $B$ 的前 $n$ 个系数，余下 $B=\beta\prod(x-w_i)$。再插值消去 $A$ 的前 $n-1$ 个系数，首项边界给出行列式\par
+\paperformula{
+  \mathrm{const}'\cdot\left(4n-\frac9{11}-\frac{n-1}{2}\right)\Delta(w)^2.
+}
+括号对 $n\ge2$ 非零。第三层最高权行是 $\partial^2$，旋转后最高导数系数张满全部 $n+3$ 个轨道。\par
+
+\subsubsection*{\normalsize\color{navy}整个单准粒子扇区也没有零模}
+这里用到本篇 SingleHole 部分的配对上界。相同 $N$ 下，高一磁通的单空穴扇区所有零模都满足 $L\le(n+1)/2$。若当前磁通存在非零零模，取其最高权仿射多项式，在高一磁通上仍满足平移导数为零及同一组局部系数条件，但 $M$ 增加 $N/2=(2n+1)/2$。这已超过上述上界。因此对 $n\ge4$ 和全部正耦合，\par
+\paperformula[4]{
+  \ker H_{2n+1,5n-2}=0.
+}
+
+\papersection{Excitons}{B05 · 两套额外多重态的激子构造}
+球面上 $N=2n\ge8$，电子磁通为 $F=5n-3$。这是费米 $2/5$ 闭壳加一个磁通。有效磁通 $m=F-2(N-1)=n-1$。以下从零开始给三条 $\Lambda$ 能级编号，简并度依次是 $n,n+2,n+4$。\par
+从最低两条 $\Lambda$ 层的两个洞出发，把第二层的一个 CF 提到第三层，就有三个洞和一个高层 CF。把这个提升加在各个可占的轨道上，按下文的相对系数组合，即得到仍然通过全部原局域条件的态。本篇 Support 部分保证的两条额外多重态都能这样构造。额外性按对全部两层投影像取商来定义。\par
+\par{\centering\fit{\begin{tabular}{lll}\toprule
+提升前占据 & 提升后占据 & 提升后整组投影前维数\\
+\midrule
+$(n,n,0)$ & $(n,n-1,1)$ & $\binom{n+2}{3}(n+4)$\\
+$(n-1,n+1,0)$ & $(n-1,n,1)$ & $n\binom{n+2}{2}(n+4)$\\
+\bottomrule\end{tabular}}\par}
+维数统计的是全部 Slater 行列式。特定叠加能成为零模，不代表表内整组都能。能量为零指电子母模型的精确零能，CF 回旋能这里只用来排列试探构型。\par
+
+\subsection*{\large\color{sea}2　每个被提升的 CF 都降低两个单位的磁量子数}
+每层的单粒子角动量为 $j_\ell=m/2+\ell$，轨道编号 $s=0,\ldots,2j_\ell$ 对应 $m_z=j_\ell-s$。记 $e_r,U_s,V_s$ 分别为三层的纯轨道，采用第 3 节的多项式归一化。定义单粒子替换\par
+\paperformula[1]{
+  U_s\mapsto V_{s+3}\quad(0\le s\le n),\qquad e_r\mapsto0.
+}
+对一个 Slater 行列式，一次只替换一个占据的 $U_s$，保持原行位置，再把所有结果相加，记为 $\mathcal E$。输入不占 $U_{n+1}$，否则目标编号越界。每项磁量子数改变 $j_2-(s+3)-(j_1-s)=-2$。在正交归一的 CF 轨道下，替换系数必须随轨道归一化改变。\par
+
+\subsubsection*{\normalsize\color{navy}第一条多重态}
+取第一层满，第二层占 $U_0,\ldots,U_{n-1}$。记该输入为 $A$。第二层空着最后两个轨道，原来的 $M=L_z=n$。提升后为 $M=n-2$。乘完整 $\Delta^2$ 再投影，所得态在两层空间取商后正是 $L=n-2$ 最高权。需要纯自旋代表时，对投影态再取 $L=n-2$ 分量。\par
+
+\subsubsection*{\normalsize\color{navy}第二条多重态}
+取第一层只空 $e_{n-2}$，第二层只空 $U_{n+1}$，记该输入为 $B$。另取第一层满，第二层空 $U_{n-1},U_{n+1}$，记为 $D$。二者均按第一层在前、层内轨道编号递增的行序。提升前 $M=n-1$。令 $P=2(N-1)$，取\par
+\paperformula[2]{
+  W=B+(-1)^m\eta D,\qquad \eta=\frac{m(P+m+2)}{(m+1)(m+2)}.
+}
+同样施加 $\mathcal E$ 再乘 $\Delta^2$ 全投影，取商后得到 $L=n-3$ 最高权。这里给出的是一套充分构造。不同 CF 占据组的投影像可以交叠，不据此推论哪一组是唯一来源。\par
+
+\subsection*{\large\color{sea}3　整组提升的零模性}
+写 $z=v/u$，$T=z\partial_z$，$J^2=\prod_{i<j}(z_i-z_j)^2$。全投影后的单粒子行作用在 $J^2$ 上。最低层给乘法 $e_r=z^r$。第二层和第三层分别给一阶、二阶行。采用以下约定来固定各纯层轨道的相对常数，\par
+\paperformula[3]{
+  U_s=z^s\partial_z-\frac{Ps}{m+2}z^{s-1},\qquad V_s=z^s\partial_z^2+\text{至多一阶的项}.
+}
+$s=0$ 时常数修正取零。第二层的公式可从最末行 $z^{m+1}(T-P)$ 反复与平移导数取交换子得到。第三层的低阶项由纯第三层球面轨道确定，不影响下面的抵消。\par
+
+\subsubsection*{\normalsize\color{navy}唯一需要检查的是多出来的那一次导数}
+将每个未提升的投影行记为 $D=A(z)+B(z)\partial_z$。把 $U_s$ 换成 $V_{s+3}$ 与把 $D$ 右复合 $z^3\partial_z$，二者的二阶导数系数都是 $z^{s+3}$。第一层右复合后也至多一阶。因此去掉一阶行组成的项后，提升的总效应等于让原行列式作用到\par
+\paperformula[4]{
+  \begin{aligned}\sum_i z_i^3\partial_i J^2&=2J^2\sum_{i<j}\frac{z_i^3-z_j^3}{z_i-z_j}\\&=2J^2\sum_{i<j}(z_i^2+z_i z_j+z_j^2).\end{aligned}
+}
+单个被激发的 CF 对其余电子的涡旋求导，会损失一阶零点。相干相加时，同一对电子的两端给出 $z_i^3-z_j^3$，正好补回那一阶。等价地，统一作微小坐标变化 $z\to z+\xi z^3$，式 (4) 是两重涡旋因子的一阶变化。\par
+剩余对称多项式可以吸收到各行中。例如把同一行右复合单变量乘法 $q$，只会得到 $Aq+Bq'+Bq\partial_z$。故整个投影激发态都能由每个电子至多一阶的局部行写出。原六体模型的低阶排斥和六体振幅关系在这个行空间上共同成立。本篇 Support 部分第 6 节推导了推广到固定局域正项的条件。\par
+这同时解释了为何局部看起来仍有两层结构，而在当前磁通上会有额外态。被吸收的多项式提高了部分单粒子行的次数，可能超过当前两层 CF 壳的轨道上限。总电子波函数仍在原磁通内，因为出发点就是该磁通的合法三层 CF 轨道。\par
+
+\subsection*{\large\color{sea}4　确认读到的就是所构造的两条额外多重态}
+这一节只用于检验“是哪两条”。式 (4) 已说明为什么保留。记 $E_m(P)$ 为当前两层投影行空间，$C$ 为它的 $N$ 粒子投影像。取 $K=E_{m-1}(P+1)$。这里 $E_a(b)$ 包括 $A+B\partial$ 中 $\deg A\le a+1$、$\deg B\le a+2$ 且 $A_{a+1}=-b B_{a+2}$ 的行。对单行算子 $R$，$\rho(R)$ 表示分别右复合到外幂的一行并求和。记 $\mathcal P$ 为将行列式作用到 $J^2$ 的映射。\par
+
+\subsubsection*{\normalsize\color{navy}展开核对单粒子边界与本篇 Support 部分的第 25 式}
+对任意 $X\in\bigwedge^{N-1}K$，采用带标记最低层行 $e_m$ 的输入 $e_m\wedge X$。令 $S=z^2(P-T)$。它把次数至多 $P$ 的输入映为次数至多 $P+1$ 的多项式。因而 $D\circ S$ 对 $D\in K$ 输出次数至多 $P+m$，且二阶系数是 $-z^3 B$。与提升后的行相加，留下的一阶行属于 $E_m(P)$。严格地说，一阶行把每个次数至多 $P$ 的多项式映入次数至多 $P+m$，其位移不能超过 $m+1$，最高位移还须在输入幂 $P$ 处消失，恰为此边界条件。于是\par
+\paperformula[5]{
+  \mathcal P\mathcal E(e_m\wedge X)\equiv -\mathcal P(e_m\wedge\rho(S)X)\pmod C.
+}
+由式 (4)，$\sum_i S_iJ^2=-2\sum_{i<j}z_i z_j J^2$。把该恒等式插到完整行列式右边，两次乘 $z$ 都在 $X$ 上的项落在 $C$ 内，因为 $K\circ z\subset E_m(P)$。剩下的项给出\par
+\paperformula[6]{
+  -\mathcal P(e_m\wedge\rho(S)X)\equiv\mathcal P\left[z^{m+2}(P-T)\wedge X+2z^{m+1}\wedge\rho(z)X\right]\pmod C.
+}
+右侧正是 Support 部分的第 25 式。本篇 Support 部分在高一个磁通上用两层投影单射证明了非零性。式 (5)、(6) 把同一个商空间方向改写成当前磁通中的普通 CF 激发。\par
+最后给 $K$ 选取适配升算符的两条链，第一条为 $e_0,\ldots,e_{m-1}$，另一条为\par
+\paperformula[7]{
+  U'_s=z^s\partial_z-\frac{P+1}{m+1}s z^{s-1},\qquad 0\le s\le m+1 .
+}
+在 $K$ 中分别拿掉一条链的末行，得到两个辅助单洞最高权。拿掉 $U'_{m+1}$ 后插入 $e_m$，所得行列式就是 $A$，相差至多一个整体符号。拿掉 $e_{m-1}$ 后插入 $e_m$，只有 $U'_m=U_m-\eta e_{m-1}$ 那一行的修正不被已占行消掉，按规定行序展开即式 (2)。本篇 Support 部分的权重平移给出 $n-2$ 与 $n-3$。\par
+
+\papersection{Locality}{C02 · 允许正负抵消的固定局域规则}
+\textbf{结论。} 沿用固定体数、固定相对角动量上限、旋转不变的局域定义，在不同球面上采用同一套代数型小簇消元规则。若任意充分大的闭壳投影 Jain 态都是精确本征态，那么所有两层 CF 空穴态以及一批额外态都必须简并。允许局域项有负号、不同体数之间相互抵消、整体移动能量零点，都没有解决这个问题。这个结论使用本篇的局域切片定理，下文列出所需命题和新的归约证明。\par
+
+\subsection*{\large\color{sea}1　结论适用于哪些哈密顿量}
+令 $F=N_\phi$。闭壳为 $N=2n,F=5n-4$。对 $k$ 个电子，局部总自旋记为 $J$，相对角动量 $m=kF/2-J$。考虑\par
+\paperformula{
+  H_{N,F}=b_{N,F}\mathbf1+ \sum_{k=2}^{K}\sum_{\# I=k}h_{k,F}^{(I)},\qquad h_{k,F}=\bigoplus_{m\le T_k} h_{k,m}(F)\otimes\mathbf1_{J}.
+}
+每个重数矩阵可以任意混合同一个 $m$ 的内部方向。$K,T_k$ 有固定上限，与粒子数、磁通无关。一体旋转标量已并入 $b_{N,F}$。这里的严格局域指有限阶接触赝势。LLL 投影本来就有磁长尺度的波函数尾部。\par
+本题用到两个层次的结论。\textbf{单个大闭壳的结论}允许任意随 $F$ 改变的矩阵。在这个磁通上，所有项必须分别湮灭其允许的局部投影行。\textbf{跨磁通的结论}另要求使用同一个局部规则。充分假设是固定最高权多项式基中的矩阵元在大 $F$ 上取同一代数函数分支。\par
+这个假设覆盖对 \href{https://arxiv.org/pdf/1702.00706\#page=13}{Chen、Bandyopadhyay、Seidel 的球面 TK 模型} 做固定大小的簇 Schur 补，并做有限次代数运算、固定截断或减去低体数重复贡献的方案。固定 $k,m$，在 $M=kF/2-m$ 计算局部块，若有 $p$ 名电子在第二电子层，轨道编号和只有 $m+p$。因此矩阵阶数在大磁通时稳定，升降系数、范数比和接触矩阵元都是代数函数。正半定块的秩最终稳定，可在固定非零子式上构造广义逆。由此得到同一分支的代数矩阵元。这个理由不适用于体数随 $N$ 增长的全体系 Schur 补。\par
+以下推导没有采用频率滤波，也没有把 CF 角动量写进相互作用。它不排除无限串赝势、无统一体数上限、保留辅助自由度、只要求近似基态等其他问题。把总空穴数 $2F+8-5N$ 直接乘在 $V_1$ 前面，或按磁通模 5 单独换模型，也超出了这里的同一局部规则。\par
+
+\subsection*{\large\color{sea}2　从投影行得到的两个输入}
+写 $\Delta_s=\prod_{i<j\le s}(z_j-z_i)$。定义\par
+\paperformula{
+  \mathcal U_s=\operatorname{span}\left\{ \det[D_i(z_j)]\,\Delta_s^2:\quad D_i=A_i(z)+B_i(z)\partial_z \right\},
+}
+其中 $A_i,B_i$ 为任意多项式。记总次数 $t$ 的部分为 $\mathcal U_{s,t}$，最高权部分为 $W_{s,t}=\mathcal U_{s,t}\cap\ker\sum_i\partial_i$，全部交替最高权多项式空间为 $V_{s,t}$。普通两层投影 CF 态属于 $\mathcal U_s$。反向需要满足单行的球面边界，因而电子多项式已经满足球面次数上限时，仍可能多出其他态。\par
+\textbf{切片与旋转。} 固定部分电子的轨道系数后，剩余电子仍属于相应 $\mathcal U$。这是因为先让外部导数作用，内部的对称交叉因子可极化成 $\prod_j q(z_j)$ 的线性组合，再将每行右复合乘法 $q$。总升降算符和一阶行的交换子仍是一阶行，作用于 $\Delta^2$ 的额外对称幂和也可逐行吸收。因此 $\mathcal U_s$ 对平移和球面旋转封闭。任意三电子的最低局部次数至少是 $6+(-1)+0+0=5$，禁止 $m=3$。\par
+\textbf{闭壳的局部张成。} 使用本篇第 5、6 节的结论。固定 $s,t$，对足够大的闭壳 $M=2r$，在投影 Jain 态中让另外 $M-s$ 名电子的轨道系数任意变化，所得内部 $s$ 电子的总次数 $t$ 切片恰好张成 $\mathcal U_{s,t}$。原证明的充分界为 $D=t-s(s-1)+s\ge0,\ r\ge3s+D+3$。若 $D<0$，空间为空。\par
+简述该输入的证明。闭壳是两层全部一阶行的顶外幂。将内外交叉因子在内部原点按幂和分拆 $\mu$ 展开，固定次数时只有有限项。内部用右复合正幂的逐行和 $D_\mu$，外部用相应负幂的逐行和。对于消灭所有切片的泛函，其外部行张量经清除负幂后可用两层投影单射性还原。再以有符号补集换回内部行，单次负移位在这里变成负的转置。与交叉因子里的符号合并后，泛函坐标 $v$ 满足\par
+\paperformula{
+  \left(\mathbf1+\sum_{0<|\mu|\le D}\frac{2^{\ell(\mu)}}{z_\mu} D_\mu D_\mu^{\mathsf T}\right)v=0,\qquad z_\mu=\prod_b b^{m_b}m_b! .
+}
+矩阵正定，故 $v=0$。这条张成性质只依赖波函数，完全没有要求待检验的哈密顿量逐项为正。\par
+
+\subsection*{\large\color{sea}3　用互不相交的三电子检测排除不同体数的抵消}
+假设闭壳 $J_N$ 是 $H_{N,F}$ 的精确本征态，能量任意。先取最高体数 $k=K$。选 $3k$ 个电子，分成 $k$ 个三人组，记第 $i$ 组为 $(z_i,u_i,v_i)$。在中心 $w_i$ 对这三个变量的泰勒次数 $0,1,2$ 取交替系数。也就是令 $d_w^a f=f^{(a)}(w)/a!$，取\par
+\paperformula{
+  \mathcal D_i=\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma) \,d_{w_i,z_i}^{\sigma(0)}d_{w_i,u_i}^{\sigma(1)}d_{w_i,v_i}^{\sigma(2)}, \qquad\mathcal D=\prod_{i=1}^k\mathcal D_i .
+}
+这是三电子相对次数 3 的检测。它在未被扰动的任一三人组上都给零。对本征方程两边作用 $\mathcal D$，能量项为零。任意少于 $k$ 体的项至少漏掉一个三人组，也给零。只剩恰好在每组各选一个电子的 $k$ 体项。交换组内标签时，原态和检测各改变一次符号，所以 $3^k$ 种选择贡献完全相同。于是\par
+\paperformula{
+  \mathcal D\,h_{k,F}^{(z_1,\ldots,z_k)}J_N=0.
+}
+这里对选择的粒子标签嵌入同一对称的 $k$ 体算符。一个单独标记子集的输出可以不再对所有粒子交替，故必须保留上式定义的交替检测。\par
+对外部电子取系数。簇算符守恒 $L_z$，也守恒所选 $3k$ 个电子的总次数。结合第 2 节，对任何\textbf{事先固定的有限批} $P\in\mathcal U_{3k}$，所有足够大的闭壳都有\par
+\paperformula[1]{
+  \mathcal D\,h_{k,F}^{(z)}P=0.
+}
+下一步需要证明这组测量能够识别 $h_{k,m}(F)$ 在 $W_{k,m}$ 上的每一个矩阵元。只数测量方程的个数还不够。\par
+
+\subsection*{\large\color{sea}4　局域测量的完备性}
+\textbf{先处理平面极限。} 记 $Z=\sum_i z_i/k,\ x_i=z_i-Z$。在平面多项式表示中，平移不变的旋转标量在固定 $Z$ 时逐个处理相对齐次次数 $m$，保留质心多项式不动。把任意待检验限制记为\par
+\paperformula{
+  A=(A_0,\ldots,A_T)\in\bigoplus_{m\le T}\operatorname{Hom}(W_{k,m},V_{k,m}), \qquad T=T_k .
+}
+考虑任意 $p\in W_{k,m}$。取互异、非零、总和为零的 $w_1,\ldots,w_k$，并令 $G(z)=\prod_i(z-w_i)^4$。要构造一个 $3k$ 人输入，令式 (1) 在平面上正好测出 $(A_m p)(w_1,\ldots,w_k)$。\par
+把 $p$ 写成 $k$ 行行列式之和，逐个构造。取 $R=T+2k$。在原点附近，前 $k$ 行设成 $D_a\circ G^{-1}$ 的多项式泰勒截断，保留系数到 $R$ 次。另 $2k$ 行在原点的系数全部消失到 $R$ 次。对于每个标记点 $w_i$，指定两条专用行的局部形式为\par
+\paperformula{
+  (z-w_i),\qquad (z-w_i)\partial_z .
+}
+在该点其余所有行的系数均消失到至少三阶。以上条件分别作用在 $A(z),B(z)$ 上，只指定有限个泰勒系数。原点和各标记互异，由一元 Hermite 插值可以同时实现。以这些多项式行作用于 $\Delta_{3k}^2$ 得到 $P\in\mathcal U_{3k}$。\par
+在每对旁观者 $u_i,v_i$ 上，两条专用行贡献的最低项为\par
+\paperformula{
+  (u_i-w_i)(v_i-w_i)(\partial_{v_i}-\partial_{u_i})(v_i-u_i)^2 =4(u_i-w_i)(v_i-w_i)(v_i-u_i).
+}
+其余分配要么有某个旁观者泰勒次数超过 2，要么在该对留下至少四次。因而交替检测中两个旁观者必须分别占用次数 1 和 2，活跃电子只剩次数 0。旁观者之间的交叉项给 $\prod_{i<j}(w_j-w_i)^8$，活跃电子得到 $\prod_a G(z_a)$，正好被预先右复合的逆因子消去。活跃行的导数打在交叉因子上的贡献已经包含在右复合内。\par
+截断精度也足够。检测点的活跃质心 $Z=0$。相对次数至多 $T$，活跃电子在全部检测中最多再承受 $2k$ 阶导数。只需原点总次数不超过 $R$ 的输入。即使先考虑所有错误分配，原点消失阶大于 $R$ 的行系数也不会被其他列的导数消掉。于是平面上得到\par
+\paperformula{
+  \mathcal D\,h_k^{(z)}P=C(w)\,(A_m p)(w_1,\ldots,w_k),\qquad C(w)\ne0 .
+}
+在总和为零的超平面上，互异非零的点形成稠密开集。相对多项式在这些点的取值确定整个多项式。取各 $W_{k,m}$ 的有限基，再对每个输出空间选择有限多个独立取值点，就构造出了一个对所有 $A$ 都单射的有限测量矩阵。\par
+\textbf{再回到球面。} 对测试中出现的有限个总次数 $t$，取 $F$ 大于这些次数，轨道边界不截去任何相关单项式。最高权空间仍由 $\sum_i\partial_i$ 的核给出。把相对最高权 $p_m$ 延伸到总次数 $t$ 时，可以选取\par
+\paperformula{
+  \left(\frac{J_-}{kF}\right)^{t-m}p_m,\qquad \frac{J_-}{kF}=Z-\frac{1}{kF}\sum_i z_i^2\partial_i .
+}
+这组基在 $F\to\infty$ 时趋于 $Z^{t-m}p_m$，正是质心与相对坐标分解的基。其换基与逆换基在 $1/F=0$ 附近连续。第 2 节的封闭性保证属于 $\mathcal U_k$ 的输入只调用 $A_m$，不调用它在其他方向的延拓。这里取极限的是\textbf{测量矩阵的基变换}，没有假设未知的作用强度有极限。\par
+平面测量矩阵的某个满列秩子式非零，故同一个子式在所有充分大的有限球面上仍然非零。式 (1) 迫使 $A=0$。这样最高体数的项已逐个湮灭闭壳，可以从本征方程删去，再令 $k=K-1,\ldots,2$ 重复。最终得到\par
+\paperformula{
+  \boxed{h_{k,m}(F)|_{W_{k,m}}=0\quad \text{对所有保留的 }k,m}
+}
+在足够大的闭壳磁通逐一成立。这里没有用到厄米性或正性。证明是渐近的，没有给出适用于任意截断的最小粒子数。\par
+
+\subsection*{\large\color{sea}5　从闭壳推到准空穴，以及跨尺寸稳定性}
+最高权的平移不变条件与 $F$ 无关。在固定多项式基中，若 $h_{k,m}(F)|_{W_{k,m}}$ 的矩阵元是大 $F$ 上同一分支的代数函数，那么它在无穷多个闭壳磁通 $5n-4$ 上取零，必在大磁通区间恒为零。可将非零代数函数的最小多项式清分母，其常数项为非零多项式，只能容许有限个这样的零点。\par
+再用切片与旋转封闭性，得到任意充分大磁通上\par
+\paperformula{
+  \boxed{\mathcal U_N\cap\{\deg_{z_i}\le F\ \text{对所有 }i\} \ \subseteq\ker(H_{N,F}-b_{N,F}\mathbf1).}
+}
+\textbf{单 QH。} 取 $N=2n+1,F=5n-1$。前两层的容量为 $(n,n+2)$。上层洞 $(n,n+1)$ 与下层洞 $(n-1,n+2)$ 同能，此外还至少有一支集体激子。三支角动量为\par
+\paperformula{
+  L=\frac{n+1}{2},\qquad\frac{n-1}{2},\qquad\frac{n-3}{2}.
+}
+这三支的独立性沿用本篇 SingleHole 部分第 3 节。对充分大尺寸，至少 $3n$ 个态简并。希望只保留最高层洞时目标为 $n+2$ 态，即使接受两层单洞共 $2n+2$ 态也仍有额外方向。\par
+\textbf{双 QH。} 取 $N=2n,F=5n-3$。两层内可以有 $(n,n),(n-1,n+1),(n-2,n+2)$ 三种占据。沿用本篇 Support 部分第 7 节的显式额外态，保守下界为\par
+\paperformula{
+  \dim\ker(H-b\mathbf1)\ge\binom{2n+2}{2}+4n-8 .
+}
+这里用的是把高一磁通的一个两层多项式组合移回当前电子次数上限的构造。简记 $m=F-2(N-1),P=2(N-1),T=z\partial_z$，$E_b(P)$ 为满足 $\deg A\le b+1,\deg B\le b+2,A_{b+1}=-PB_{b+2}$ 的行。令 $a=z^{m+1}, b'=z^{m+2}(P-T)$，$X$ 取自 $\bigwedge^{N-1}E_{m-1}(P+1)$，$\rho(z)$ 为逐行右复合 $z$ 再求和。将\par
+\paperformula{
+  b'\wedge X+2a\wedge\rho(z)X
+}
+作用于 $\Delta_N^2$，两项的 $F+1$ 次系数相消，结果属于 $\mathcal U_N$。根据高一磁通的两层投影单射性，它不会退回普通的两层像，因为输入中有独立的 $b'$ 分量。补全旋转产生额外 $V_{n-2}\oplus V_{n-3}$。同一构造在单 QH 时取一个顶外幂，给出上一段的第三支。\par
+这条限制比逐项正约束更强。如果允许哈密顿量在带电扇区出现更低的其他本征值，那些不同能量的本征态与整块 CF 像正交，仍然不能产生目标的高重叠低能带。\par
+
+\papersection{Credits}{贡献与致谢 · Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT 参与数学构造、证明、文献核对和写作。具体分工及核验范围见 AI contributions 和 Verification。\par
+
+\end{document}

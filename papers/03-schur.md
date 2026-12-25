@@ -1,6 +1,6 @@
 # 高朗道能级消元与五体赝势的长程尾部
 
-[Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [Source](../source/03-schur.md.in)
+[Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [LaTeX](03-schur/zh.tex)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
@@ -42,7 +42,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 4 页](../pages/03-schur/04.png)
 
-[Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [Source](../source/03-schur.md.in)
+[Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [LaTeX](03-schur/zh.tex)
 
 ![第 5 页](../pages/03-schur/05.png)
 
@@ -56,10 +56,10 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 8 页](../pages/03-schur/08.png)
 
-[Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [Source](../source/03-schur.md.in)
+[Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [LaTeX](03-schur/zh.tex)
 
 ![第 9 页](../pages/03-schur/09.png)
 
 ![第 10 页](../pages/03-schur/10.png)
 
-[Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [Source](../source/03-schur.md.in)
+[Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [LaTeX](03-schur/zh.tex)

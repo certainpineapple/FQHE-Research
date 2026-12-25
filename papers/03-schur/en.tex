@@ -1,0 +1,287 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{Landau-level elimination and the long-range tail of the five-body pseudopotential}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+\begin{document}
+
+{\color{sea}\large FQHE Research \quad / \quad 03}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}Static elimination in the two-level model}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\medskip
+{\color{sea}\bfseries Results}\par
+\begingroup\normalsize\setlength{\parskip}{.52em}
+
+\textbf{\color{navy}D01\quad Static effective operator}\quad For the two-level Trugman–Kivelson interaction, minimizing over higher-level components at fixed lowest-level amplitude gives $S = A - B D^+ B^\dagger$, with $D^+$ the Moore–Penrose inverse. The full norm is unconstrained.\par
+
+\textbf{\color{navy}D02\quad Exact kernel after elimination}\quad For finite positive semidefinite H, $\ker S = P(\ker H)$. In the two-level TK model this gives a unique projected Jain state at closure and the two ordinary hole multiplets, totaling $2n+2$ states, in the single-hole sector.\par
+
+\textbf{\color{navy}D03\quad Nonadditivity at infinite separation}\quad For five electrons in two clusters at opposite poles, the mixed energy difference tends to 54130344250743 / 935358180945625, about 0.05787125, at infinite separation. This fixed-particle limit does not measure a thermodynamic gap.\par
+
+\textbf{\color{navy}D04\quad Persistent five-body spectral width}\quad With planar $V_1 = 1$, subtracting all lower-body contributions leaves spectral width greater than 0.05787 in every connected five-body block at relative angular momentum $m \ge  200$. Even separate scalar shifts in each block cannot restore exponential decay.\par
+\endgroup
+\medskip{\color{sea}\bfseries Single-hole counts for the two parents}\par
+At $N=2n+1,\ F=5n-1,\ n\ge4$, the local model of Paper I has one more multiplet than global static elimination. Its spin is $(n-3)/2$ and its dimension is $n-2$. See B01 and B03 in Paper II.
+\par\vfill{\footnotesize Working paper for review. ChatGPT contributed to the derivations and writing.}\clearpage
+
+\setlength{\parskip}{.4em}
+The kernel of the static Schur complement is exactly the projection of the original zero-mode space. Electron clusters at opposite poles yield a nonzero mixed energy difference even at infinite separation.\par
+For the two-level Trugman–Kivelson interaction specified below, the connected five-body pseudopotential on the plane retains a spectral width greater than 0.05787 for every $m\ge200$ after all lower-body terms are subtracted. The sphere test holds the electron count fixed at five. Section numbers restart in each geometry.\par
+
+\papersection{Elimination}{D01 · Static elimination and the variational formula}
+Write $F=N_\phi=2Q_{\rm mono}$ and $m=F-2(N-1)$. The two electronic Landau levels have single-particle angular momenta $F/2,F/2+1$. The electronic lowest Landau level (LLL) projector $P$ requires every electron to occupy the lowest level, and $Q=1-P$. The composite-fermion (CF) levels $\Lambda_0,\Lambda_1$ have $m+1,m+3$ orbitals, respectively. We eliminate electronic excitations without restricting the number of CF levels occupied in the trial determinants used as diagnostics.\par
+The input $H$ is the Trugman–Kivelson (TK) contact interaction in two degenerate electronic Landau levels. We use the \href{https://arxiv.org/pdf/1702.00706\#page=13}{spherical operators of Chen, Bandyopadhyay, and Seidel, Eqs. (28)–(33)}. Throughout, we take the energies inside the brackets in Eq. (32), dropping the overall factor $1/(4\pi)$. The relative weights of the four sets of two-body channels are unchanged.\par
+In block form, let $x$ be the prescribed LLL component and $y$ the higher-level component to be determined. We impose only $\|x\|=1$.\par
+\paperformula{
+  H=\begin{pmatrix}A&B\\
+  B^\dagger&D\end{pmatrix},\qquad \langle x,Sx\rangle=\min_{y\in Q\mathcal H}\langle x+y,H(x+y)\rangle .
+}
+Since $H\ge0$, every $v\in\ker D$ satisfies $\langle v,Hv\rangle=0$, which implies $Hv=0$ and hence $Bv=0$. Thus $B^\dagger x\in\operatorname{im}D$, and we can complete the square using the Moore–Penrose inverse $D^+$. The minimum-norm lift and the effective Hamiltonian are\par
+\paperformula{
+  W x=x-D^+ B^\dagger x,\qquad \boxed{S=A-BD^+B^\dagger=W^\dagger H W}.
+}
+The two terms in the lift lie in the ranges of $P,Q$, respectively. The operator $S$ is rotationally invariant and satisfies $0\le S\le A$. If an LLL operator $T$ satisfies $\langle x,Tx\rangle\le\langle x+y,H(x+y)\rangle$ for all $x,y$, minimizing the right-hand side gives $T\le S$. In this order the original two-level model uniquely determines the largest effective positive operator. The construction takes no Jain wave function, target angular momentum, or overlap as input.\par
+\textbf{Physical interpretation.} Write $H=C^\dagger C$, where $C$ collects all weighted two-body contact amplitudes at once, and set $C_P=CP,\ C_Q=CQ$. Then\par
+\paperformula{
+  S=C_P^\dagger(1-\Pi_{\operatorname{im}C_Q})C_P .
+}
+For a given LLL state, higher-level components can cancel some contact amplitudes. All electron pairs share the same many-body amplitude $y$. For two electrons, the only penalized LLL channel, $J=F-1$, corresponds to a single penalty vector in the original model with a higher-level component. Its contact amplitude can be canceled completely, so $S_{2,F}=0$ for $F\ge 2$. With more electrons, the cancellations for different pairs must be compatible. This compatibility condition generates effective many-body interactions. Direct compression to $PHP$ leaves only $V_1$ with a positive coefficient. Applying this operator to the normalized projected Jain state gives norms of 1.3125 and 1.55854 for the four- and six-electron closed shells, respectively.\par
+\textbf{Scope.} The two electronic Landau levels are degenerate in the input model. The minimization fixes the LLL amplitude while allowing the norm of the full wave function to vary. To preserve a positive eigenenergy $E$ of the original model, elimination instead gives $A-B(D-E)^{-1}B^\dagger$, which can be used directly when the inverse exists. See \href{https://arxiv.org/pdf/2105.02058\#page=5}{Dusson, Sigal, and Stamm, Eqs. (1.15)–(1.16)}. The positive spectrum discussed below is that of the static operator $S$. The usual large-cyclotron-energy limit drives $S$ back to $PHP$. We have no expansion with a fixed finite body order and a fixed set of short-range pseudopotentials.\par
+
+\papersection{Kernel}{D02 · The zero-mode space and its projected image}
+The minimum is zero if and only if a zero-energy state of the full model has LLL component exactly $x$. Hence for every finite particle number and flux,\par
+\paperformula{
+  \boxed{\ker S=P(\ker H)}.
+}
+This equality still holds if some zero modes of the full model lie entirely in the range of $Q$ and are invisible to the projection. The right-hand side is an image, so its dimension is the dimension of the original kernel minus that of $\ker H\cap Q\mathcal H$.\par
+Let $J=\prod_{i<j}(u_i v_j-v_i u_j)$. The zero modes of the original two-level TK model are $J^2\Phi$, where $\Phi$ ranges over all antisymmetric states in the lowest two levels at effective flux $m$. See \href{https://arxiv.org/pdf/1702.00706\#page=8}{Eqs. (18)–(19) of the original paper} and its \href{https://arxiv.org/pdf/1702.00706\#page=14}{discussion of the orbital boundaries on the sphere}.\par
+This result also follows directly on the sphere. For each particle, multiply the lowest-level contribution by $u\bar u+v\bar v=1$ to put both levels in bidegree $(F+1,1)$. After removing a common smooth factor in an affine chart, the numerator has degree at most one in each $\bar z_i$. Zero contact energy requires all terms linear in the relative coordinates to vanish. Since this condition holds at every physical configuration, we may treat $z,\bar z$ as independent polynomial variables.\par
+Set $z_i=z_j$. The remainder is antisymmetric in the two antiholomorphic variables and can only be proportional to $\bar z_i-\bar z_j$. The first-order contact condition sets its coefficient to zero. The coefficient linear in $z_i-z_j$ is symmetric in the two antiholomorphic variables and has the form $a+b(\bar z_i+\bar z_j)+c\bar z_i\bar z_j$. It vanishes identically on the antiholomorphic diagonal, so all three coefficients vanish. We can therefore divide out $(z_i-z_j)^2$ for each pair, leaving precisely an antisymmetric two-level state at effective flux $m$. Conversely, antisymmetry supplies one additional order of vanishing, proving the reverse inclusion.\par
+It follows that\par
+\paperformula{
+  \ker S=\{\,P(J^2\Phi):\Phi\in\bigwedge^N(\Lambda_0\oplus\Lambda_1)\,\}.
+}
+Requiring a single lift to a zero mode of the full TK model excludes the extra states that satisfy only the original local six-body constraints. If a trial state containing an exciton in a higher $\Lambda$ level becomes a zero mode upon projection, it must admit a representation as the projection of a two-level state. It cannot supply an independent direction.\par
+For closed shells of two filled levels in the forward-flux sequence, the nonvanishing result of the first paper ensures that the unique filled-shell state has a nonzero projection. Static elimination therefore also gives the projected Jain state as the unique zero mode.\par
+
+\papersection{Sphere}{D03 · Nonadditivity of the energy at opposite poles of the sphere}
+\textbf{Result.} Confine three electrons near the north pole and two near the south pole. Even as the sphere radius tends to infinity, changing the relative angular momentum of the southern pair changes the energy cost of a local rearrangement at the north pole. In units with LLL $V_1=1$ in the planar limit of the original model, this difference is $0.057871246922776\ldots$. The global static Schur complement thus violates energy additivity at large separations.\par
+\textbf{Scope.} We hold the number of electrons fixed at five and increase the flux at fixed magnetic length. This test directly constrains the family of operators indexed by particle number and flux. We use four normalized LLL trial states to probe locality. The quantities computed are expectation values. They cannot be interpreted as quasiparticle interactions or spectral gaps in a liquid at fixed filling $2/5$. We derive the two-pole test here. The original paper supplies only the input interaction.\par
+
+\subsection*{\large\color{sea}1. Canceling the two local energies with four states}
+We use the \href{https://arxiv.org/pdf/1702.00706\#page=13}{spherical formulas of Chen, Bandyopadhyay, and Seidel, Eqs. (30)–(33)}, dropping the overall factor $1/(4\pi)$ in Eq. (32). Write $F=N_\phi=2s$. The electronic LLL and first excited Landau level have angular momenta $s,s+1$, respectively, and the sphere has radius $R=\sqrt{s}\,\ell_B$. The projector $P$ requires all electrons to occupy the LLL, and $Q=1-P$. We consider only\par
+\paperformula{
+  S=PHP-PHQ(QHQ)^+QHP,\qquad \langle x|S|x\rangle=\min_{Py=x}\langle y|H|y\rangle .
+}
+On the right-hand side, $x$ has unit norm and the full lift $y$ need not be normalized. Even if $QHQ$ is singular, positivity guarantees that the minimum exists and yields the Moore–Penrose inverse in the formula above.\par
+Label single-particle orbitals by $(\ell,r)$, where $\ell=0,1$ indexes the electronic level. Use $m_z=s+\ell-r$ at the north pole and $m_z=-s-\ell+r$ at the south pole. For fixed finite $r$ an orbital occupies a region around the corresponding pole with radius of order the magnetic length. Choose the following four local states and normalize each one.\par
+\par{\centering\fit{\begin{tabular}{lll}\toprule
+Location & Label & LLL wave function or orbital occupation\\
+\midrule
+Three electrons at the north pole & $a_1$ & Occupy $r=0,1,2$, with total $M_A=3s-3$\\
+Three electrons at the north pole & $a_0$ & $J_3^3\prod_{i=1}^3u_i^{F-6}$\\
+Two electrons at the south pole & $b_1$ & Occupy $r=0,1$, with relative angular momentum 1 and total $M_B=-F+1$\\
+Two electrons at the south pole & $b_0$ & $J_2^3\prod_{i=1}^2v_i^{F-3}$, with relative angular momentum 3\\
+\bottomrule\end{tabular}}\par}
+Here $J_k=\prod_{i<j\le k}(u_i v_j-v_i u_j)$. The states $a_0,b_0$ have triple zeros and are individually annihilated by their respective local TK interactions. For large $F$ the orbitals at opposite poles are orthogonal. We take wedge products in the normalized Fock basis. The four trial states have the same electron number, flux, and particle count at each pole.\par
+\paperformula{
+  E_{ij}(F)=\langle a_i\wedge b_j|S|a_i\wedge b_j\rangle,\qquad \delta(F)=(E_{11}-E_{01})-(E_{10}-E_{00}).
+}
+If the energy of two infinitely separated clusters consists only of their individual local energies and a constant independent of their internal configurations, then $E_{ij}=e_i^{A}+e_j^{B}+C+o(1)$ and hence $\delta(F)\to0$. Any intercluster interaction that vanishes with separation must satisfy this condition. The mixed difference cancels both independent self-energies and the common energy offset of the sector.\par
+
+\subsection*{\large\color{sea}2. Elimination for two noninteracting blocks}
+In the full two-level, three-electron space at the north pole, take the $M_A=3s-3$ block $A_F$. Its LLL sector has the single basis vector $a_1$. At the south pole take the two-electron $M_B=-F+1$ block $B_F$, whose LLL sector likewise contains only $b_1$. The two-level blocks have dimensions 19 and 6, respectively. Assign $d=r-\ell$ to each orbital at either pole. The two blocks consist precisely of the Slater states with $\sum d=3,1$, respectively. Since $d\ge-1$ near either pole, the block sizes do not grow with $F$.\par
+The block $A_F$ is positive definite for sufficiently large $F$. By the structure of the two-level TK zero modes, a three-electron zero mode must contain $J_3^2$, which contributes total degree 6. The minimum sum of $d$ over three distinct two-level orbitals is $-1+0+0=-1$. The minimum total degree is thus 5, ruling out degree 3. Section 5 independently verifies positive definiteness in the limit by an exact determinant calculation.\par
+In $B_F$, the state $b_1$ has only one positive-energy eigencomponent. The remainder lies in the kernel. Equations (31b) and (32) of the original paper give the positive energy $\mu_F$ and its weight $w_F$ as\par
+\paperformula{
+  \mu_F=\frac{6(2s+1)(6s-1)}{16s^2-1},\qquad w_F=\frac{s(2s+1)(4s+1)}{6(s+1)^2(6s-1)}.
+}
+Thus $\mu_F\to9/2,\ w_F\to 2/9$. Define\par
+\paperformula{
+  f_F=\langle a_1|A_F^{-1}|a_1\rangle,\quad g_F=\langle a_1|(A_F+\mu_F I)^{-1}|a_1\rangle.
+}
+For a positive definite operator $K$, fix the amplitude along a unit vector $x$ to be one, so $\langle x|y\rangle=1$. The minimum of the quadratic form is $1/\langle x|K^{-1}|x\rangle$. Set $K=A_F\otimes I+I\otimes B_F$. The LLL sector of this block is one-dimensional, so fixing this amplitude fixes the entire LLL component. Decomposing $b_1$ into its zero- and positive-energy components gives the four decoupled energies\par
+\paperformula{
+  e_{11}=\frac1{(1-w_F)f_F+w_Fg_F},\quad e_{10}=\frac1{f_F},\quad e_{01}=e_{00}=0.
+}
+For $e_{10}$, the southern state $b_0$ is itself a zero mode, so we can independently choose the optimal lift at the north pole. For $e_{01}$, take $a_0$ at the north pole and $\Pi_{\ker B_F}b_1/(1-w_F)$ at the south pole to obtain zero interaction energy in the original model. For $e_{00}$, use the two LLL zero modes directly.\par
+Since $0<g_F<f_F$, the connected difference is strictly positive even in the decoupled system,\par
+\paperformula{
+  d_F=e_{11}-e_{10}= \frac{w_F(f_F-g_F)}{f_F[(1-w_F)f_F+w_Fg_F]}>0 .
+}
+\textbf{Physical origin.} The southern state $b_1$ needs a higher-level admixture to cancel the contact energy completely. Its minimum-norm zero-energy lift has squared norm $1/(1-w_F)>1$. If the northern state retains a positive energy, the extra norm of the southern lift amplifies that energy. Joint minimization balances the two costs. The global constraint fixes the pure LLL amplitude only once, so eliminating higher levels in two independent systems generally fails to preserve energy additivity.\par
+
+\subsection*{\large\color{sea}3. Lower bounds on the full sphere}
+We must still rule out the possibility that including all other orbitals in the minimization eliminates the difference. We obtain lower bounds by retaining selected positive terms of the original Hamiltonian.\par
+Decompose the positive TK terms by the sum $M$ of the two electronic magnetic quantum numbers. Keep only the northern terms with $M\ge F-4$, denoted by $H_N$, and the southern terms with $M\le -F+1$, denoted by $H_S$. Each electron satisfies $-s-1\le m_z\le s+1$, so the northern terms involve only orbitals with $m_z\ge s-5$ and the southern terms only orbitals with $m_z\le -s+2$. These sets are disjoint for large $F$, and\par
+\paperformula{
+  H\ \ge\ H_N+H_S .
+}
+In the northern three-electron block with total $M_A=3s-3$, every pair has $M$ at least $F-4$ because the third electron contributes at most $s+1$. The southern two-electron block has exactly $-F+1$. The retained operator therefore equals $A_F\otimes I+I\otimes B_F$ on this product block. Specifying the particle counts and total $M$ at each pole and leaving all other orbitals empty defines the block. Both the retained operator and $P$ preserve it. Its orthogonal complement contributes only nonnegative energy.\par
+This proves $E_{11}\ge e_{11}$ on the full sphere, even if the elimination includes all higher-level and equatorial orbitals. Similarly, retaining only $H_N$ and fixing the two external electrons in $b_0$ gives $E_{10}\ge e_{10}$. Positivity suffices for the other two terms.\par
+
+\subsection*{\large\color{sea}4. Upper bounds on the full sphere and the large-separation limit}
+Embed the four decoupled lifts of Section 2 into the full sphere as trial vectors $y_{ij}$. The northern orbitals in these lifts all have $r\le6$ and the southern orbitals all have $r\le3$. Interactions within the individual poles give exactly $e_{ij}$. It remains to estimate the contributions from pairs spanning the poles.\par
+Let $T_F$ be the trace of the full positive two-body TK operator compressed to the subspace with one electron in the northern orbitals specified above and the other in the southern orbitals. The norm of the compression is at most its trace. Since there are $3\times2=6$ pairs spanning the poles,\par
+\paperformula{
+  0\le E_{ij}-e_{ij}\le6T_F\|y_{ij}\|^2 .
+}
+Each pole uses only a fixed number of orbitals with small $r$. Set $x=|u|^2$. Northern orbitals contain $u^{F-O(1)}$ and southern orbitals contain $v^{F-O(1)}$. Conjugate coordinates, finitely many derivatives, and normalization reduce the exponents by at most fixed amounts and introduce only polynomial factors in $F$. The TK interaction is a derivative contact interaction, so each term in the trace across the poles is bounded by a constant times the integral of $F^p [x(1-x)]^{F-c}$. Thus for some fixed $p,c$ we have $T_F=O(F^p4^{-F})$.\par
+By the positive definite limit obtained in the next section and the fact that $1-w_F\to7/9$, the norms of the four trial lifts are uniformly bounded. Hence\par
+\paperformula{
+  \boxed{\lim_{F\to\infty}\delta(F)=\lim_{F\to\infty}d_F>0}.
+}
+The upper and lower bounds already allow the full five-electron, two-level space before the limit is taken. We assume no uniform spectral gap for the global higher-level block $QHQ$ and never interchange a singular inverse with the large-separation limit.\par
+
+\subsection*{\large\color{sea}5. Two independent exact calculations}
+The first method applies the angular momentum lowering operator repeatedly to highest-weight electron pairs on the sphere. At the north pole the single-particle lowering coefficient is $\sqrt{(r+1)(F+2\ell-r)}$. Dividing by $\sqrt F$ gives the limit $\sqrt{r+1}$. Each orbital requires only finitely many lowering steps, so every matrix element converges continuously to its planar value. We take the two-body input from the \href{https://arxiv.org/pdf/1702.00706\#page=4}{disk and sphere normalizations in the original paper}.\par
+The second method integrates the planar contact energy directly. Set $z=(x+iy)/(\sqrt{2}\ell_B)$, remove the common Gaussian factor, and use the unnormalized orbitals\par
+\paperformula{
+  p_{0r}=z^r,\qquad p_{1r}=\bar z z^r-\partial_z z^r .
+}
+Both families of orbitals have squared norm $r!$. For an orbital pair $i,j$ define $D_t^{ij}=(\partial_t p_i)p_j-p_i(\partial_t p_j)$. Antisymmetry cancels terms from differentiating the common Gaussian. The two-body matrix is\par
+\paperformula{
+  h_{ij,kl}=2\!\int\!\frac{d^2z}{\pi}\,e^{-2|z|^2} \sum_{t=z,\bar z}\overline{D_t^{ij}}D_t^{kl}.
+}
+We fix the overall constant by setting the energy of the LLL relative-angular-momentum-one channel to one. For each radial integral we use $\int d^2z\, e^{-2|z|^2}|z|^{2m}/\pi=m!/2^{m+1}$. Once the Slater matrix is assembled, multiplying it on the left by the inverse orbital norm matrix allows all calculations to use rational arithmetic. The two methods agree and give\par
+\paperformula{
+  \det A_\infty=\frac{732783573862348642515}{4503599627370496}>0,\qquad f_\infty=\frac{2500}{531},\qquad g_\infty=\frac{1568535692}{9140806215}.
+}
+Since the matrix is positive semidefinite, a nonzero determinant guarantees positive definiteness. We also checked the joint elimination directly by solving the linear system with $19\times6=114$ components. Substitution gives\par
+\paperformula{
+  e_{10}\longrightarrow0.212400,\qquad e_{11}\longrightarrow\frac{1617922700055}{5986292358052}=0.2702712469\ldots ,
+}
+\paperformula{
+  \boxed{\delta_\infty=\frac{54130344250743}{935358180945625} =0.057871246922776\ldots}.
+}
+
+\papersection{Plane}{D04 · A rigorous lower bound on the irreducible five-body term in the plane}
+\textbf{Result.} The bare static Schur complement cannot produce an exponentially decaying sequence of pseudopotentials. In units with $V_1=1$, after subtracting all lower-body terms, the five-body pseudopotential in the multiplicity space of every $m\ge 200$ still has a normalized direction with expectation value greater than $0.05787$ and another direction with exactly zero expectation value. No shift of the energy origin can make it decay exponentially. Here $m$ is the relative angular momentum of the entire cluster.\par
+
+\subsection*{\large\color{sea}1. Static elimination and irreducible pseudopotentials}
+We restrict the electrons to two degenerate Landau levels and take the \href{https://arxiv.org/pdf/1702.00706\#page=13}{TK interaction of Chen, Bandyopadhyay, and Seidel} as $H$. For the sphere we use the energies inside the brackets in Eq. (32). In the planar limit the two-electron $V_1$ coefficient in the pure LLL is one. The results on the projected model, the five-body tail, and curvature are derived in this project. The original paper treats the model before full projection.\par
+Let $P$ project all electrons into the LLL and set $Q=1-P$. Write the corresponding blocks as $A=PHP,\ B=PHQ,\ D=QHQ$. For any particle set $I$, retain only the TK interactions internal to that set and define\par
+\paperformula{
+  S_I=A_I-B_I D_I^+B_I^\dagger,\qquad \langle x,S_Ix\rangle=\min_{P_I y=x}\langle y,H_Iy\rangle .
+}
+Positivity and completion of the square give $\ker S_I=P_I\ker H_I$. Thus the global static complement preserves the unique projected Jain zero mode at every closed shell. In the single-quasihole sector it retains all holes in the two $\Lambda$ levels. This step uses the injectivity argument for projection in Paper II, B01. Any zero mode of $H$ lying entirely in the higher-level sector is lost under projection.\par
+To reproduce $S_I$ at every particle number with a single set of interactions, define the connected terms recursively over subsets by $C_I=S_I-\sum_{J\subsetneq I}C_J$. Embed each subset operator by tensoring with the identity on all other particles. For two electrons, higher-level components can completely cancel the only penalized LLL channel $m=1$, so $S_1=S_2=0$. It follows that\par
+\paperformula{
+  C_5=S_{12345}-\sum_{|I|=4} S_I+\sum_{|I|=3} S_I.
+}
+The operators at all particle numbers uniquely determine this decomposition. If equivalence is required only on selected low-energy states near filling $2/5$, other decompositions are possible. We first study this unique direct expansion and then consider changing the coefficients.\par
+
+\subsection*{\large\color{sea}2. A finite energy cost for two independent clusters}
+On the plane we use the guiding-center oscillator representation. The angular momentum degree of an orbital $(\ell,r)$ is $r-\ell$, with $\ell=0,1$. The TK interaction acts only on the relative guiding center of an electron pair and its electronic Landau-level indices, preserving the guiding center of the pair’s center of mass. The positive eigenvalues of the planar two-body contact matrix are\par
+\paperformula{
+  \frac{5+\sqrt{17}}4,\quad\frac92,\quad 1,\quad\frac{5-\sqrt{17}}4.
+}
+Thus $\Omega=\|H_{ij}\|=9/2$. The contact matrix vanishes when the relative guiding-center quantum number exceeds 3. Indeed, the physical relative degrees of the two-body highest-weight states are $-1,0,1$, and electronic Landau-level excitations add at most two quanta. In the reproduction package, poles.py and contact\_check.py construct these small blocks from angular momentum and contact integrals, respectively.\par
+For the three-electron cluster $A$ take the normalized LLL state $a=\Delta_3/\|\Delta_3\|$, and for the two-electron cluster $B$ take $b=\Delta_2/\|\Delta_2\|$, where $\Delta_s=\prod_{i<j}(z_j-z_i)$. Their internal angular momenta are 3 and 1, respectively. Each LLL block is one-dimensional. In the two-level space, including the guiding-center center-of-mass mode, the blocks have dimensions 19 and 6. Denote the TK blocks by $H_A,H_B$. Each preserves its center-of-mass occupation, so we can use the full small blocks when applying the inverses to vectors with zero center-of-mass occupation. Direct calculation gives\par
+\paperformula{
+  \begin{aligned} &H_A>0,\quad H_B^2 b=\mu H_B b,\quad\mu=9/2,\quad w=\langle b,H_B b\rangle/\mu=2/9,\\
+  &f=\langle a,H_A^{-1}a\rangle=2500/531,\qquad g=\langle a,(H_A+\mu)^{-1}a\rangle =\frac{1568535692}{9140806215}. \end{aligned}
+}
+For a positive definite matrix $T$, fixing the amplitude along a unit vector $x$ to one gives a minimum energy of $1/\langle x,T^{-1}x\rangle$. When only contacts within each cluster are retained, $T=H_A\otimes1+1\otimes H_B$. Decomposing $b$ into its components at two-body energies $0,\mu$ gives\par
+\paperformula{
+  e_A=1/f=0.212400,\quad e_B=0,\qquad e_{AB}=\frac{1}{(1-w)f+wg}=0.270271246922776\ldots .
+}
+\paperformula{
+  \boxed{\delta=e_{AB}-e_A=\frac{54130344250743}{935358180945625} =0.057871246922776\ldots>0.}
+}
+\textbf{Physical origin.} For the isolated pair, eliminating higher levels cancels the contact interaction in the relative-angular-momentum-one channel completely. At fixed LLL amplitude one, this requires a lift with squared norm at least $1/(1-w)=9/7$. If the other cluster has a positive energy that cannot be canceled, taking the tensor product of the two optimal lifts multiplies that energy by $9/7$. Global minimization can readjust the balance but still incurs the extra cost $\delta$. Even without direct interactions between the clusters, the constraint on the amplitude for all electrons to occupy the LLL simultaneously couples the clusters.\par
+The two-pole test on the sphere gave the same number. We now show that it occurs in every planar pseudopotential block at large $m$ and survives subtraction of all three- and four-body terms.\par
+
+\subsection*{\large\color{sea}3. A fermionic state in each block of large relative angular momentum}
+Temporarily label the five electrons and choose a partition $a_*=(A,B)$ with $|A|=3,|B|=2$. There are ten such partitions. Let $b_i^\dagger$ be the guiding-center raising operator and define\par
+\paperformula{
+  v_{a_*}=\sqrt{5/6}\,(\mathbf 1_A-\tfrac35\mathbf1),\qquad x_{a_*}=\frac{(v_{a_*}\cdot b^\dagger)^n}{\sqrt{n!}}\,(a_A\otimes b_B), \qquad m=n+4 .
+}
+The unit vector $v$ is orthogonal to the total center-of-mass direction. It describes the relative motion of the two cluster centers of mass and is orthogonal to the internal relative motion of each cluster. Thus $x_{a_*}$ is normalized and has zero center-of-mass occupation. Sum the ten terms with their permutation signs to obtain\par
+\paperformula{
+  X=\frac1{\sqrt{10}}\sum_{a_*}\sigma_{a_*}x_{a_*},\quad D_X=\|X\|^2,\qquad x=X/\sqrt{D_X}.
+}
+Here $\sigma$ is the sign of the permutation obtained by concatenating $A,B$ in that order, with each group sorted in increasing order. We use $\alpha,\beta$ as shorthand for partitions. To evaluate the expectation of $C_5$ in $x$, we must control both possible cancellations from fermionic exchange between partitions and the participation of arbitrary additional higher-level orbitals in the elimination.\par
+\textbf{Overlap between partitions.} In the labeled two-level space of fixed physical degree $m$, let $\Pi_\alpha$ project onto the subspace with exactly $n$ quanta in mode $v_\alpha$. The total guiding-center degree is $m+j$ with $0\le j\le5$, leaving at most nine quanta in all other modes combined. For distinct partitions, $|v_\alpha\cdot v_\beta|=2/3$ or $1/6$. For $n\ge 9$ we have\par
+\paperformula{
+  \|\Pi_\alpha\Pi_\beta\|\le \eta_n=\sum_{\ell=0}^9\binom n\ell\binom9\ell(2/3)^{n-\ell},\qquad \left\|\sum_\alpha\Pi_\alpha\right\|\le1+d_n,\quad |D_X-1|\le d_n,\quad d_n=9\eta_n .
+}
+It suffices to rotate two modes. With all spectator modes fixed, the input is $|n,t\rangle$ with $0\le t\le9$. When we project onto states still having $n$ quanta in the first rotated mode, each term in the amplitude has absolute value $\binom n\ell\binom t\ell c^{n+t-2\ell}(1-c^2)^\ell$, where $c=|v_\alpha\cdot v_\beta|$. Bounding the terms separately gives the first inequality. Arrange the embeddings of the ten subspaces into a row operator and multiply by its adjoint. The product has the same nonzero spectrum as the block Gram matrix. The diagonal blocks of the Gram matrix are identities, and the sum of the norms of the off-diagonal blocks in each row is at most $9\eta_n$.\par
+\textbf{Contacts between clusters.} For $i\in A,j\in B$, the unit vector $u=(e_i-e_j)/\sqrt2$ of the pair satisfies $|u\cdot v_\alpha|^2=5/12$. Let $R_{ij}$ project onto occupations at most 3 in this relative mode. Then\par
+\paperformula{
+  \|R_{ij}\Pi_\alpha\|^2\le \tau_n=\sum_{r=0}^3\frac{\binom{n+9}{9}\binom{n+9}{r}^2}{\binom nr} (7/12)^{n-r}.
+}
+Again rotate only two modes. The squared normalization factor for the transition from $|n,t\rangle$ to $|r,n+t-r\rangle$ is $\binom{n+t}{t}/\binom{n+t}{r}$. In the expansion, at least $n-r$ of the original $n$ quanta must move into the direction orthogonal to $u$. The sum of the absolute values of the remaining binomial coefficients is at most $\binom{n+t}{r}$. Fixing the spectator modes and total degree separates distinct inputs into orthogonal blocks, so a uniform bound over $0\le t\le9$ suffices. Both errors are bounded by a polynomial times an exponentially decaying factor.\par
+
+\subsection*{\large\color{sea}4. Bounding the full elimination before subtracting lower-body terms}
+In the labeled space, extend each $H_{ij}$ by zero on the exchange-symmetric two-particle subspace. This preserves positivity, center-of-mass conservation, and the range of the contact interaction. For a given $I$, fix the input $x$ with the all-electron LLL projector and include only interactions within $I$. This is equivalent to embedding $S_I$ in the five-electron space. Different electronic Landau-level components outside $I$ do not couple, and the fermionic antisymmetrizer within $I$ commutes with $H_I,P$, so the extra components can be discarded. We can also fix the total angular momentum to $m$.\par
+Let $H_I^\alpha$ contain only the pairs in $I$ whose members belong to the same cluster, and let $S_I^\alpha$ be its Schur complement. Define $e_{I\alpha}=\langle x_\alpha,S_I^\alpha x_\alpha\rangle$. If $I$ contains the entire triple but only part or none of the pair, the value is $e_A$. If it contains both clusters, the value is $e_{AB}$. In every other case there are at most two disjoint pairs, each admitting a zero-energy lift for any LLL input, so the value is zero. Averaging over partitions gives\par
+\paperformula{
+  \bar e_5=e_{AB},\qquad \bar e_4=\frac25 e_A,\qquad \bar e_3=\frac1{10} e_A .
+}
+\textbf{Lower bound.} For each intracluster pair, $H_{ij}$ commutes with $\Pi_\alpha$. Applying the norm bound for the sum of subspace projectors to each pair separately and summing gives\par
+\paperformula{
+  \sum_\alpha \Pi_\alpha H_I^\alpha\Pi_\alpha\le (1+d_n)H_I .
+}
+For any lift with $Py=X$ we have $P\Pi_\alpha y=\Pi_\alpha X$. Hence the expectation on the left is bounded below by the sum of the quadratic forms of $S_I^\alpha$ evaluated on the respective $\Pi_\alpha X$. Let $h=\binom{|I|}{2}$. Then $0\le S_I^\alpha\le PH_I^\alpha P\le h$. For each partition, $\|\sqrt{10}\Pi_\alpha X-\sigma_\alpha x_\alpha\|\le d_n$. Applying the triangle inequality for the seminorm of a positive quadratic form and the root-mean-square bound, then dividing by $D_X$, gives\par
+\paperformula{
+  L_k=\frac{[\bar e_k-2d_n\sqrt{h\bar e_k}]_+}{(1+d_n)^2} \le\langle x,S_Ix\rangle,\qquad k=|I|.
+}
+No cutoff has been imposed on the higher-level amplitudes being optimized. The lower bound holds even when their norm is large.\par
+\textbf{Upper bound.} For each partition, take the exact minimum-norm lift $y_\alpha$ with only intracluster contacts retained. It preserves the occupation of $v_\alpha$. A uniform bound of $Y=4$ on the squared norms suffices. For a single triple, the joint triple and pair, and two independently lifted pairs, the respective squared norms or bounds are $1.60594,\ 2.02297,\ \le(9/7)^2$. The first two follow by taking the norms of the inverse-matrix solutions in Section 2. For the last case, each two-body zero-energy lifting operator has squared norm at most $9/7$, so the bound also holds for entangled inputs.\par
+Use the signed sum of these lifts as a trial vector. For each partition, the diagonal contribution from contacts between clusters is at most $h\Omega Y\tau_n$. For an off-diagonal term, if a pair belongs to the same cluster in the partition on the left, commuting $\Pi_\alpha$ through $H_{ij}$ gives the bound $\Omega Y\eta_n$. Otherwise the contact range gives the bound $\Omega Y\sqrt{\tau_n}$. Thus for $d_n<1$,\par
+\paperformula{
+  \langle x,S_Ix\rangle\le U_k= \frac{\bar e_k+h\Omega Y\{\tau_n+9(\eta_n+\sqrt{\tau_n})\}}{1-d_n}.
+}
+\textbf{Five-body bound.} Substitution into the subset expansion gives\par
+\paperformula{
+  L_5-5U_4+10L_3\le\langle x,C_{5,m}x\rangle\le U_5-5L_4+10U_3 .
+}
+\par{\centering\fit{\begin{tabular}{lll}\toprule
+Planar $m$ & Lower bound (rounded down) & Upper bound (rounded up)\\
+\midrule
+140 & 0.04983677 & 0.06858380\\
+160 & 0.05779143 & 0.05797767\\
+180 & 0.05787052 & 0.05787222\\
+200 & 0.05787124 & 0.05787126\\
+\bottomrule\end{tabular}}\par}
+For $n\ge32$ the ratios of each summand at successive values of n in $\eta_n,\tau_n$ are bounded above by $\frac23\frac{n+1}{n-8}$ and $\frac7{12}\frac{n+10}{n+1}(\frac{n+10}{n+7})^2$, respectively. Both bounds are less than one, so the last row also controls all larger $m$. The script tail.py verifies the bounds using rational arithmetic and upper bounds on square roots. In particular,\par
+\paperformula{
+  \boxed{\lim_{m\to\infty}\langle x_m,C_{5,m}x_m\rangle=\delta,\qquad \liminf_{m\to\infty}\|C_{5,m}\|\ge\delta .}
+}
+At the same $m$, multiplying $\Delta_5^3$ by any nonzero translation-invariant symmetric homogeneous polynomial of degree $m-30$ gives an exact zero direction. Products of the degree-two and degree-three power sums in relative coordinates realize all the large degrees needed here. Every pair in such a state already has zero LLL contact energy. Consequently, even after subtracting an arbitrary scalar at each $m$, the lower limit of the remaining operator norm is at least $\delta/2$. The proof does not claim that all eigenvalues tend to the same number.\par
+
+\papersection{Credits}{Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT contributed to the mathematical construction, proofs, literature checks, and writing. See AI contributions and Verification for the division of work and scope of verification.\par
+
+\end{document}

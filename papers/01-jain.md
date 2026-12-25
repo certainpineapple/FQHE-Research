@@ -1,6 +1,6 @@
 # 两层 Jain 序列的精确六体母哈密顿量
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [Source](../source/01-jain.md.in)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
@@ -40,7 +40,7 @@ p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个�
 
 ![第 4 页](../pages/01-jain/04.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [Source](../source/01-jain.md.in)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
 
 ![第 5 页](../pages/01-jain/05.png)
 
@@ -58,7 +58,7 @@ p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个�
 
 ![第 8 页](../pages/01-jain/08.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [Source](../source/01-jain.md.in)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
 
 ## Parent
 
@@ -76,8 +76,8 @@ p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个�
 
 ![第 12 页](../pages/01-jain/12.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [Source](../source/01-jain.md.in)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
 
 ![第 13 页](../pages/01-jain/13.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [Source](../source/01-jain.md.in)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)

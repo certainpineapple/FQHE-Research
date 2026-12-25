@@ -37,20 +37,37 @@ Both editions include all proofs. In a collected PDF, click a result on the open
 
 两种语言均含完整证明。合订本前三页列出结论，点击编号或同一行的标题跳到相应证明，点击正文页左上角返回该篇索引。页脚沿用单篇页码。独立导读只收三页结果。
 
-| Paper | English source | 中文排版源 |
+| Paper | English LaTeX | 中文 LaTeX |
 |---|---|---|
-| I | [Jain](source/01-jain.en.md.in) | [两层序列](source/01-jain.md.in) |
-| II | [Charged sectors](source/02-charged.en.md.in) | [带电扇区](source/02-charged.md.in) |
-| III | [Schur complement](source/03-schur.en.md.in) | [静态消元](source/03-schur.md.in) |
+| I | [Jain](papers/01-jain/en.tex) | [两层序列](papers/01-jain/zh.tex) |
+| II | [Charged sectors](papers/02-charged/en.tex) | [带电扇区](papers/02-charged/zh.tex) |
+| III | [Schur complement](papers/03-schur/en.tex) | [静态消元](papers/03-schur/zh.tex) |
 
-Edit the source files above and [result statements](checks/results.txt). With XeLaTeX, ctex, amsmath, mathrsfs and Chinese fonts available, run the following from the repository root. This regenerates the PDFs, README, online articles and PNG pages.
+Each file contains a complete paper, including the preamble and the opening result page. With XeLaTeX, ctex, amsmath, mathrsfs and Chinese fonts installed, run `xelatex en.tex` or `xelatex zh.tex` twice in the paper directory to build one edition with bookmarks. The [original Markdown files](source/) are archived snapshots.
 
-修改上表源文件及[结论表](checks/results.txt)。安装含 ctex、amsmath、mathrsfs 和中文字体的 XeLaTeX 后，在仓库根目录执行以下命令。脚本会重新生成 PDF、首页、在线正文和逐页预览。
+每个文件都含完整的导言区、首页结论和正文。安装 XeLaTeX、ctex、amsmath、mathrsfs 和中文字体后，在单篇目录中连续运行两次 `xelatex zh.tex` 或 `xelatex en.tex`，即可得到带书签的对应版本。[原 Markdown 稿](source/) 留作存档。
+
+The [build script](checks/build.py) adds clickable result links, renders the online pages and records build details in `logs/`. Run it at the repository root. A full build also regenerates both guides, both collected volumes and the README.
+
+[编译脚本](checks/build.py) 给单篇 PDF 添加从结论到证明的跳转，生成在线正文和逐页预览，并将编译记录写入 `logs/`。在仓库根目录执行以下命令可全量重建，包括双语导读、合订本和仓库首页。
 
 ```sh
 python -m pip install pymupdf pillow
 python -B checks/build.py
 ```
+
+To rebuild both editions of Paper I or just the Chinese edition of Paper II, use the corresponding command below. A partial build updates only the selected papers. Run a full build before publishing.
+
+下面两条命令分别编译第一篇的中英两版和第二篇的中文版。单篇编译只更新选中的稿件与预览，发布前请全量编译。
+
+```sh
+python -B checks/build.py 01-jain
+python -B checks/build.py 02-charged --lang zh
+```
+
+When revising a result, update both TeX files and the [online result index](checks/results.txt). Its section keys match the first argument of `\papersection` in each edition.
+
+修改结论时，请同步更新两份 TeX 稿和[在线结论表](checks/results.txt)。表中的章节标识对应两版 `\papersection` 的第一个参数。
 
 ## Scope of checks
 

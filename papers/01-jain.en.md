@@ -1,6 +1,6 @@
 # Exact six-body parent Hamiltonians for the two-level Jain sequence
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
@@ -40,7 +40,7 @@ For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-nor
 
 ![Page 4](../pages/01-jain.en/04.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
 
 ![Page 5](../pages/01-jain.en/05.png)
 
@@ -54,7 +54,7 @@ For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-nor
 
 ![Page 8](../pages/01-jain.en/08.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
 
 ## Functional
 
@@ -72,7 +72,7 @@ For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-nor
 
 ![Page 12](../pages/01-jain.en/12.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
 
 ![Page 13](../pages/01-jain.en/13.png)
 
@@ -86,6 +86,6 @@ For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-nor
 
 ![Page 16](../pages/01-jain.en/16.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [Source](../source/01-jain.en.md.in)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)

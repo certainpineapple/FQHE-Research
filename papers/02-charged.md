@@ -1,6 +1,6 @@
 # 完全投影 Jain 态的带电激发与局域约束
 
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [Source](../source/02-charged.md.in)
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
@@ -48,7 +48,7 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 ![第 4 页](../pages/02-charged/04.png)
 
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [Source](../source/02-charged.md.in)
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
 ![第 5 页](../pages/02-charged/05.png)
 
@@ -66,7 +66,7 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 ![第 8 页](../pages/02-charged/08.png)
 
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [Source](../source/02-charged.md.in)
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
 ![第 9 页](../pages/02-charged/09.png)
 
@@ -80,7 +80,7 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 ![第 12 页](../pages/02-charged/12.png)
 
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [Source](../source/02-charged.md.in)
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
 ![第 13 页](../pages/02-charged/13.png)
 
@@ -98,7 +98,7 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 ![第 16 页](../pages/02-charged/16.png)
 
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [Source](../source/02-charged.md.in)
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
 ## Locality
 
@@ -112,8 +112,8 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 ![第 20 页](../pages/02-charged/20.png)
 
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [Source](../source/02-charged.md.in)
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
 ![第 21 页](../pages/02-charged/21.png)
 
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [Source](../source/02-charged.md.in)
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)

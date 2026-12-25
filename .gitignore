@@ -4,4 +4,8 @@ checks/tail.csv
 *.aux
 *.log
 *.out
+*.synctex.gz
+/papers/*/zh.pdf
+/papers/*/en.pdf
+/logs/
 .DS_Store

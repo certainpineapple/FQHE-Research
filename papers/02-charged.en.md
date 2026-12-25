@@ -1,6 +1,6 @@
 # Charged excitations and local constraints for the fully projected Jain state
 
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [Source](../source/02-charged.en.md.in)
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
@@ -48,7 +48,7 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 ![Page 4](../pages/02-charged.en/04.png)
 
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [Source](../source/02-charged.en.md.in)
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
 ![Page 5](../pages/02-charged.en/05.png)
 
@@ -66,7 +66,7 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 ![Page 8](../pages/02-charged.en/08.png)
 
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [Source](../source/02-charged.en.md.in)
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
 ![Page 9](../pages/02-charged.en/09.png)
 
@@ -80,7 +80,7 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 ![Page 12](../pages/02-charged.en/12.png)
 
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [Source](../source/02-charged.en.md.in)
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
 ![Page 13](../pages/02-charged.en/13.png)
 
@@ -90,7 +90,7 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 ![Page 16](../pages/02-charged.en/16.png)
 
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [Source](../source/02-charged.en.md.in)
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
 ## SingleParticle
 
@@ -108,7 +108,7 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 ![Page 20](../pages/02-charged.en/20.png)
 
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [Source](../source/02-charged.en.md.in)
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
 ![Page 21](../pages/02-charged.en/21.png)
 
@@ -122,7 +122,7 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 ![Page 24](../pages/02-charged.en/24.png)
 
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [Source](../source/02-charged.en.md.in)
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
 ![Page 25](../pages/02-charged.en/25.png)
 
@@ -130,4 +130,4 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 ![Page 27](../pages/02-charged.en/27.png)
 
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [Source](../source/02-charged.en.md.in)
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)

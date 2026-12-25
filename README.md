@@ -2,7 +2,7 @@
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-**Three papers in English and Chinese** · [Reading guide](pdf/overview-en.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [Sources](CITATIONS.md) · [Checks](VERIFICATION.md)
+**Three papers in English and Chinese** · [Reading guide](pdf/overview-en.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [References](CITATIONS.md) · [Checks](VERIFICATION.md)
 
 **三篇中英文研究稿** · [三页导读](pdf/overview-zh.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · [文献与范围](CITATIONS.md) · [复算与编译](VERIFICATION.md)
 
@@ -12,11 +12,11 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 **在 2/(2p+1) 序列上，增加一个六体多重态的排斥，便能从 floor((N+2)/4) 个候选单态中唯一选出完全投影 Jain 态。** 在 2/5，两种母模型有相同的闭壳零模。到了 2n+1 个电子的单空穴扇区，局域模型有 **3n** 个零模，静态消元有 **2n+2** 个，差一套 L = (n−3)/2 的多重态，n ≥ 4。
 
-| Paper | English PDF | 中文 PDF | Online · 在线阅读 |
-|---|---|---|---|
-| I | [Exact six-body parent Hamiltonians for the two-level Jain sequence](pdf/01-jain.en.pdf) | [两层 Jain 序列的精确六体母哈密顿量](pdf/01-jain.pdf) | [English](papers/01-jain.en.md) · [中文](papers/01-jain.md) |
-| II | [Charged excitations and local constraints for the fully projected Jain state](pdf/02-charged.en.pdf) | [完全投影 Jain 态的带电激发与局域约束](pdf/02-charged.pdf) | [English](papers/02-charged.en.md) · [中文](papers/02-charged.md) |
-| III | [Landau-level elimination and the long-range tail of the five-body pseudopotential](pdf/03-schur.en.pdf) | [高朗道能级消元与五体赝势的长程尾部](pdf/03-schur.pdf) | [English](papers/03-schur.en.md) · [中文](papers/03-schur.md) |
+| Paper | English PDF | 中文 PDF | Online · 在线阅读 | LaTeX |
+|---|---|---|---|---|
+| I | [Exact six-body parent Hamiltonians for the two-level Jain sequence](pdf/01-jain.en.pdf) | [两层 Jain 序列的精确六体母哈密顿量](pdf/01-jain.pdf) | [English](papers/01-jain.en.md) · [中文](papers/01-jain.md) | [EN](papers/01-jain/en.tex) · [中文](papers/01-jain/zh.tex) |
+| II | [Charged excitations and local constraints for the fully projected Jain state](pdf/02-charged.en.pdf) | [完全投影 Jain 态的带电激发与局域约束](pdf/02-charged.pdf) | [English](papers/02-charged.en.md) · [中文](papers/02-charged.md) | [EN](papers/02-charged/en.tex) · [中文](papers/02-charged/zh.tex) |
+| III | [Landau-level elimination and the long-range tail of the five-body pseudopotential](pdf/03-schur.en.pdf) | [高朗道能级消元与五体赝势的长程尾部](pdf/03-schur.pdf) | [English](papers/03-schur.en.md) · [中文](papers/03-schur.md) | [EN](papers/03-schur/en.tex) · [中文](papers/03-schur/zh.tex) |
 
 [Human and AI contributions · 贡献说明](AI_CONTRIBUTIONS.md) — ChatGPT contributed to the derivations and writing. These working papers are open for review. 本辑为供复核的研究稿，ChatGPT 参与了推导与写作。
 
