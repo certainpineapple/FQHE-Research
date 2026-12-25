@@ -1,0 +1,23 @@
+# 文献与结论范围 · Sources and scope
+
+[Overview](README.md) · [核验记录](VERIFICATION.md)
+
+## I　两层序列
+
+- [Regnault、Bernevig 与 Haldane，第 4 页](https://arxiv.org/pdf/0901.2121#page=4) 给出 Jain 根构型下受挤压单态空间的维数猜想。A02 直接计算的是聚类条件定义的核。这里没有以两个维数表达式相同代替空间等价的证明。
+- [Chen 与 Yang，表 I](https://arxiv.org/pdf/2006.15814#page=7) 已给出费米 2/5 态的消失阶序列。A01 的附加信息是首个允许六体通道内的方向。
+- [Sreejith 等，第 2 页](https://arxiv.org/pdf/1809.06325#page=2) 在玻色 2/3 模型中研究过同一相对角动量内的四体线性组合。第一篇给出六体选择规则。没有证明六体是所有可能构造中的最低体数。
+- [Read 的配对限制](https://arxiv.org/pdf/cond-mat/0601678#page=4) 和 [Ardonne、Kedem 与 Stone 的分组方法](https://arxiv.org/pdf/cond-mat/0409369#page=22) 提供聚类空间过滤的背景。[多体赝势的重数](https://arxiv.org/pdf/cond-mat/0701260#page=3) 解释了固定相对角动量后仍可选择方向的原因。
+
+## II　带电扇区
+
+- [未投影 Jain 序列](https://arxiv.org/abs/1910.07725) 涉及多个电子朗道能级。第二篇的电子态只在 LLL 内。
+- [Junwei He 关于完全投影 2/5 态的二体和三体限制](https://github.com/OpenRSI-Foundation/physics-commons/issues/716) 是闭壳低体数问题。C01、C02 关注跨磁通使用局域规则时带电扇区的简并性。二者的假设和所求结论不同。
+- B03、B04 使用 I 的具体母模型。C01 使用 II 的固定局域正项定义。C02 有额外的跨尺寸假设。计数不确定正能激发的能谱顺序。
+
+## III　静态消元
+
+- [Chen、Bandyopadhyay 与 Seidel](https://arxiv.org/pdf/1702.00706#page=13) 给出输入的球面相互作用和轨道约定。静态 Schur 补的零模恒等式是一般的正半定分块矩阵事实。
+- [能量依赖的 Feshbach–Schur 映射](https://arxiv.org/pdf/2105.02058#page=5) 用于区分零能消元和正能本征值问题。D03、D04 只对文中指定的裸静态消元给出非局域性结论。
+
+The papers distinguish the projected and unprojected models, an exact zero-mode count and a rank lower bound, and a fixed-particle separation limit and a thermodynamic gap. No priority claim is made by this index.

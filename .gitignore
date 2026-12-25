@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+checks/tail.csv
+*.aux
+*.log
+*.out
+.DS_Store
