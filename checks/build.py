@@ -173,18 +173,32 @@ def web(i,en,stem,title,d,chapter,chapters):
  parts.append(nav)
  (base/'papers'/(stem+'.md')).write_text('\n\n'.join(parts)+'\n','utf8')
 
-# Stable result IDs with a complete Lean entry point and an audited statement.
-lean_results = {'A01', 'A02', 'A03'}
+# Include an ID only when the published Lean proofs cover its full statement.
+lean_results = {
+ 'A01': 'N = 2n ≥ 4, p ≥ 1',
+ 'A02': 'N = 2n ≥ 4, p ≥ 1',
+ 'A03': 'N = 2n ≥ 6, p ≥ 1',
+}
+
+def lean_coverage():
+ count, total = len(lean_results), len(results)
+ intro = (f'**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **{count} of {total} results**. '
+          f'本仓库列出的 **{total} 项成果**中，以下 **{count} 项**已公开完整的 Lean 证明。')
+ table = ['| ID | Result | 结论 | Range · 适用范围 (n, p ∈ ℤ) |', '|---|---|---|---|']
+ for key, scope in lean_results.items():
+  zh, en = results[key][1]
+  table.append(f'| [{key}](lean/COVERAGE.md#{key.lower()}) | {en} | {zh} | {scope} |')
+ return intro + '\n\n' + '\n'.join(table)
 
 def overview(titles):
  parts=['# FQHE Research · 分数量子霍尔研究',credit,
  '''## Overview
 
-[Jain parent Hamiltonians](papers/01-jain.en.md) · [Charged sectors](papers/02-charged.en.md) · [Static elimination](papers/03-schur.en.md) · [Laughlin orbital entanglement](papers/04-laughlin-oes.en.md) · [Lean 4 · A01–A03](lean/README.md)
+[Jain parent Hamiltonians](papers/01-jain.en.md) · [Charged sectors](papers/02-charged.en.md) · [Static elimination](papers/03-schur.en.md) · [Laughlin orbital entanglement](papers/04-laughlin-oes.en.md) · [Lean 4 · Build and audit · 编译与核验](lean/README.md)
 
-We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent) for every **fully projected Jain state** in the **two-level sequence ν = 2/(2p+1)** at nonnegative effective flux and integer p ≥ 1. The Hamiltonian acts entirely in the lowest Landau level (LLL). In the composite fermion (CF) description of the fractional quantum Hall effect, two Λ levels are filled and p is the exponent of the Jastrow factor. Even p gives fermions (2/5, 2/9, 2/13, …) and odd p gives bosons (2/3, 2/7, 2/11, …).
-
-**[Unique densest zero mode](papers/01-jain.en.md#parent)** · On the sphere, for every closed shell N = 2n ≥ 4, the projected state is the only zero mode at flux F = p(N−1)+n−2. There are no zero modes at lower flux. The [two- through five-body clustering conditions](papers/01-jain.en.md#clustering) alone leave ⌊(N+2)/4⌋ singlets at F. For N ≥ 6, excluding [one six-body multiplet](papers/01-jain.en.md#functional) at relative angular momentum **m = 15p+3** selects the Jain state. For the fermionic Jain 2/5 state this gives m = 33. Whether this model has a positive thermodynamic gap is unknown.
+We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent) for every **fully projected Jain state** in the **two-level sequence ν = 2/(2p+1)** at nonnegative effective flux and integer p ≥ 1. The Hamiltonian acts entirely in the lowest Landau level (LLL). In the composite fermion (CF) description of the fractional quantum Hall effect, two Λ levels are filled and p is the exponent of the Jastrow factor. Even p gives fermions (2/5, 2/9, 2/13, …) and odd p gives bosons (2/3, 2/7, 2/11, …).''',
+ lean_coverage(),
+ '''**[Unique densest zero mode](papers/01-jain.en.md#parent)** · On the sphere, for every closed shell N = 2n ≥ 4, the projected state is the only zero mode at flux F = p(N−1)+n−2. There are no zero modes at lower flux. The [two- through five-body clustering conditions](papers/01-jain.en.md#clustering) alone leave ⌊(N+2)/4⌋ singlets at F. For N ≥ 6, excluding [one six-body multiplet](papers/01-jain.en.md#functional) at relative angular momentum **m = 15p+3** selects the Jain state. For the fermionic Jain 2/5 state this gives m = 33. Whether this model has a positive thermodynamic gap is unknown.
 
 **[Four multiplets and local contact operators](papers/01-jain.en.md#reduction)** · For 2/5 the four multiplets at (k,m) = (3,3), (4,10), (5,20), (6,33) suffice. The [explicit contact derivatives](papers/01-jain.en.md#contact) reproduce this reduced Hamiltonian on the whole LLL. The full model has the same zero modes at positive couplings. [Exact tables](checks/contact_tables/)
 
