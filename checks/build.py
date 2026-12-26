@@ -173,11 +173,14 @@ def web(i,en,stem,title,d,chapter,chapters):
  parts.append(nav)
  (base/'papers'/(stem+'.md')).write_text('\n\n'.join(parts)+'\n','utf8')
 
+# Stable result IDs with a complete Lean entry point and an audited statement.
+lean_results = {'A01', 'A02', 'A03'}
+
 def overview(titles):
  parts=['# FQHE Research · 分数量子霍尔研究',credit,
  '''## Overview
 
-[Jain parent Hamiltonians](papers/01-jain.en.md) · [Charged sectors](papers/02-charged.en.md) · [Static elimination](papers/03-schur.en.md) · [Laughlin orbital entanglement](papers/04-laughlin-oes.en.md)
+[Jain parent Hamiltonians](papers/01-jain.en.md) · [Charged sectors](papers/02-charged.en.md) · [Static elimination](papers/03-schur.en.md) · [Laughlin orbital entanglement](papers/04-laughlin-oes.en.md) · [Lean 4 · A01–A03](lean/README.md)
 
 We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent) for every **fully projected Jain state** in the **two-level sequence ν = 2/(2p+1)** at nonnegative effective flux and integer p ≥ 1. The Hamiltonian acts entirely in the lowest Landau level (LLL). In the composite fermion (CF) description of the fractional quantum Hall effect, two Λ levels are filled and p is the exponent of the Jastrow factor. Even p gives fermions (2/5, 2/9, 2/13, …) and odd p gives bosons (2/3, 2/7, 2/11, …).
 
@@ -231,7 +234,8 @@ We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent
   table=['| ID | English | 中文 |','|---|---|---|']
   for k in ids(i):
    a,t,b=results[k]
-   table.append(f'| {k} | [**{t[1]}**](papers/{name}.en.md#{a.lower()}) · {b[1]} | [**{t[0]}**](papers/{name}.md#{a.lower()}) · {b[0]} |')
+   label = f'{k} · [Lean](lean/COVERAGE.md#{k.lower()})' if k in lean_results else k
+   table.append(f'| {label} | [**{t[1]}**](papers/{name}.en.md#{a.lower()}) · {b[1]} | [**{t[0]}**](papers/{name}.md#{a.lower()}) · {b[0]} |')
   parts.append('\n'.join(table))
  (base/'README.md').write_text('\n\n'.join(parts)+'\n','utf8')
 

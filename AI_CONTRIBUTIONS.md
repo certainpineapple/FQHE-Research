@@ -14,4 +14,10 @@ Xiang-Jian Hou formulated research questions, directed the physical investigatio
 
 For A05 in Paper I, ChatGPT contributed to the construction of explicit local generators, the extension from 2/5 to the two-level sequence including zero effective flux, and the arithmetic checks. For A06 and A07 this included reducing the interaction to selected multiplets and deriving the contact formulas. For Paper IV it included the Jack coefficient restriction, the two saturation proofs, the quotient-ring recursion, and the exact checks. The AI reviews of these drafts are internal checks.
 
+## Lean 4
+
+ChatGPT 参与了 [A01、A02、A03](lean/COVERAGE.md) 的 Lean 证明编写、整理和公理检查。物理命题与形式化定义的对应关系可按编号逐项复核。
+
+ChatGPT contributed to writing, organizing and auditing the Lean proofs of [A01, A02 and A03](lean/COVERAGE.md). The coverage table links each physical claim to its formal statements for review.
+
 [Overview](README.md)

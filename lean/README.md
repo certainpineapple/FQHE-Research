@@ -1,0 +1,40 @@
+# Lean 4 · Two-level Jain states · 两层 Jain 态
+
+[Overview](../README.md) · [Statements and sources · 命题与源码](COVERAGE.md) · [Audit.lean](Audit.lean)
+
+| ID | Result · 结论 | Import · 入口 |
+|---|---|---|
+| [A01](COVERAGE.md#a01) | Unique densest zero mode · 唯一最密零模 | [FQHEResearch.Results.A01](FQHEResearch/Results/A01.lean) |
+| [A02](COVERAGE.md#a02) | Full clustering kernel · 聚类约束的完整核 | [FQHEResearch.Results.A02](FQHEResearch/Results/A02.lean) |
+| [A03](COVERAGE.md#a03) | Rank of the six-body constraint · 六体条件的秩 | [FQHEResearch.Results.A03](FQHEResearch/Results/A03.lean) |
+
+## Build and check · 编译与核验
+
+With Elan installed, run the following from the repository root. The project pins Lean 4.19.0 and its dependencies in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json).
+
+安装 Elan 后，在仓库根目录执行以下命令。首次构建时下载锁定版本的依赖和 Mathlib 缓存。
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The [default module](FQHEResearch.lean) imports all three entries. The separate audit resolves the 26 exported declarations and checks their transitive axiom dependencies along with those of every imported project theorem, including private lemmas. It rejects `sorryAx` and any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+
+[默认模块](FQHEResearch.lean)导入全部三项。最后一条命令单独核验 26 个公开声明及工程内所有已导入的定理，包括私有引理。检查沿证明依赖追溯，只允许上述三条公理，遇到 `sorryAx` 会报错。
+
+## Inspect a result · 查看单项定理
+
+```lean
+import FQHEResearch.Results.A01
+
+#check FQHEResearch.Results.A01.original_Eq31
+#check FQHEResearch.Results.A01.original_Eq31_four
+#print axioms FQHEResearch.Results.A01.original_Eq31
+```
+
+The files in [Results/](FQHEResearch/Results/) re-export declarations under stable result IDs. The underlying proofs share modules in [FQHEResearch/](FQHEResearch/). The [coverage table](COVERAGE.md) records the hypotheses, physical interpretation and source for each entry. Its links to the papers are reading aids.
+
+成果编号对应固定的导入路径。各项共用证明模块，文件名中的编号只反映该模块的来源。请按[对照表](COVERAGE.md)核对每项的假设、物理含义和 Lean 声明。论文重排时只需更新对应的阅读链接。

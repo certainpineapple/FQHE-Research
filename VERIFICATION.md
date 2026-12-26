@@ -2,6 +2,14 @@
 
 [Overview](README.md) · [贡献说明](AI_CONTRIBUTIONS.md)
 
+## Lean 4 · A01–A03
+
+[逐项命题与源码 · Statements and sources](lean/COVERAGE.md) · [编译和公理检查 · Build and audit](lean/README.md)
+
+A01、A02 和 A03 覆盖各自所列的全部闭壳层及正整数 p。默认构建导入三项证明。单独运行 [Audit.lean](lean/Audit.lean) 可检查公开声明及所有导入的工程定理依赖的公理。
+
+A01, A02 and A03 cover every closed shell in their respective ranges and every positive integer p. The default build imports all three proofs. Run the separate audit to check the axioms used by the public entries and all imported project theorems.
+
 ## 核验与复算脚本 · Reproducible checks
 
 正文是解析研究稿。以下 14 个复算脚本使用 Python 3.12，符号计算使用 SymPy 1.14.0。有限算例用于复核推导中的具体步骤。
