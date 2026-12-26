@@ -24,7 +24,15 @@ p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个�
 
 **[A05 · 固定截断下六体最小性](#minimality)**
 
-固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，若旋转不变、最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。
+固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，若旋转不变、最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。各体数共同截断时，T ≥ 15p+3 才能用六体选出目标，低于该值时任何体数都不够。
+
+**[A06 · 四个多重态与等核精简](#reduction)**
+
+任意磁通，保留原二体项，在三至六体相对角动量 3p−3、6p−2、10p、15p+3 处各罚一个多重态，正耦合下与完整模型等核。p = 1、2 时二体项为空，要求从 N = 4 起每个闭壳均为唯一零模的固定正投影清单至少需要四项。
+
+**[A07 · 显式局域接触算符](#contact)**
+
+在 2/5，3、10、20、33 阶重合导数的球面积分逐项等于精简模型的多重态投影，等式在整个 LLL 成立。给出一般 p 的算符与归一化。完整低通道模型与精简模型可以不同谱。
 
 **六体条件**　对每个子集，分别排斥低于 (p−1, 3p−1, 6p, 10p+1) 的二至五体通道。在六体 m = 15p+3 处只排斥一个多重态。以下等式使用式 (16) 定义的标号单项式系数。
 
@@ -32,7 +40,7 @@ p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个�
 
 [2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
 
-[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer) · [Minimality](#minimality)
+[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer) · [Minimality](#minimality) · [Reduction](#reduction) · [Contact](#contact)
 
 ## Geometry
 
@@ -101,5 +109,39 @@ p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个�
 ![第 18 页](../pages/01-jain/18.png)
 
 ![第 19 页](../pages/01-jain/19.png)
+
+![第 20 页](../pages/01-jain/20.png)
+
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+
+## Reduction
+
+**A06 · 四个禁戒多重态与等核精简**
+
+![第 21 页](../pages/01-jain/21.png)
+
+## Contact
+
+**A07 · 接触积分与正交投影的算符恒等式**
+
+![第 22 页](../pages/01-jain/22.png)
+
+![第 23 页](../pages/01-jain/23.png)
+
+![第 24 页](../pages/01-jain/24.png)
+
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+
+![第 25 页](../pages/01-jain/25.png)
+
+![第 26 页](../pages/01-jain/26.png)
+
+![第 27 页](../pages/01-jain/27.png)
+
+![第 28 页](../pages/01-jain/28.png)
+
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+
+![第 29 页](../pages/01-jain/29.png)
 
 [Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)

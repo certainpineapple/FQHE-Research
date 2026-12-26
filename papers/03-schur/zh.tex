@@ -43,9 +43,9 @@
 
 \textbf{\color{navy}D01\quad 静态有效算符}\quad 对两条简并电子朗道能级的 TK 相互作用，固定最低层分量并对其余分量极小化，得到 $S = A - B D^+ B^\dagger$。这里 $D^+$ 是广义逆。该极小化没有固定全态的范数。\par
 
-\textbf{\color{navy}D02\quad 消元后的精确零模}\quad 有限维正半定 H 满足 $\ker S = P(\ker H)$。在两层 TK 模型中，闭壳只剩一个投影 Jain 态，单空穴保留两个普通洞多重态，共 $2n+2$ 个态。\par
+\textbf{\color{navy}D02\quad 消元后的精确零模}\quad 有限维正半定 $H$ 满足 $\ker S=P(\ker H)$。两层 TK 模型在 $n\ge2$ 的闭壳只剩一个投影 Jain 态。单空穴扇区 $N=2n+1,F=5n-1$ 在 $n\ge2$ 时保留两个普通洞多重态，共 $2n+2$ 态。\par
 
-\textbf{\color{navy}D03\quad 无限远仍有能量差}\quad 固定五个电子，球面南北两簇相距趋于无穷时，混合能量差趋于 54130344250743 / 935358180945625，约为 0.05787125。这里固定粒子数，不能据此读出热力学能隙。\par
+\textbf{\color{navy}D03\quad 无限远仍有能量差}\quad 以平面极限 $V_1=1$ 为单位，固定五个电子，球面南北两簇相距趋于无穷时，混合能量差趋于 54130344250743 / 935358180945625，约为 0.05787125。这里固定粒子数，不能据此读出热力学能隙。\par
 
 \textbf{\color{navy}D04\quad 五体谱宽不衰减}\quad 平面取 $V_1 = 1$，扣除全部低体贡献后，每个相对角动量 $m \ge  200$ 的不可约五体块谱宽均大于 0.05787。即使逐块平移能量，也无法得到指数衰减的尾部。\par
 \endgroup
@@ -58,7 +58,7 @@
 The static Schur complement preserves projected zero modes. For the specified two-level Trugman–Kivelson interaction, a mixed energy difference survives infinite separation. The five-body connected pseudopotential has spectral width above 0.05787 for every $m\ge200$ in planar units. The sphere test keeps five electrons fixed. Section numbers restart in each geometry.\par
 
 \papersection{Elimination}{D01 · 静态消元与变分公式}
-记 $F=N_\phi=2Q_{\rm mono}$，$m=F-2(N-1)$。电子两层的单粒子角动量是 $F/2,F/2+1$，电子 LLL 投影 $P$ 要求所有电子都在最低层，$Q=1-P$。CF 的 $\Lambda_0,\Lambda_1$ 则有 $m+1,m+3$ 个轨道。消去的是电子激发，不限制诊断用 CF 行列式可以占据的层数。\par
+记 $F=N_\phi=2Q_{\rm mono}$，$m_*=F-2(N-1)$。电子两层的单粒子角动量是 $F/2,F/2+1$，电子 LLL 投影 $P$ 要求所有电子都在最低层，$Q=1-P$。当 $m_*\ge0$ 时，CF 的 $\Lambda_0,\Lambda_1$ 则有 $m_*+1,m_*+3$ 个轨道。消去的是电子激发，不限制诊断用 CF 行列式可以占据的层数。\par
 输入 $H$ 是两条简并电子朗道能级上的 Trugman–Kivelson 接触相互作用。采用 \href{https://arxiv.org/pdf/1702.00706\#page=13}{Chen、Bandyopadhyay、Seidel 的球面算符，式 (28)–(33)}。能量采用式 (32) 方括号内的数值，统一省略外面的 $1/(4\pi)$。四组两体通道的相对权重保持原值。\par
 写成分块矩阵，令 $x$ 是给定的 LLL 振幅，$y$ 是待确定的高层振幅。只规定 $\|x\|=1$。\par
 \paperformula{
@@ -83,15 +83,15 @@ The static Schur complement preserves projected zero modes. For the specified tw
   \boxed{\ker S=P(\ker H)}.
 }
 若 $Q$ 内另有不可见的完整零模，等式仍成立。右边取像，其维度应扣掉 $\ker H\cap Q\mathcal H$。\par
-令 $J=\prod_{i<j}(u_i v_j-v_i u_j)$。两层 TK 原模型的零模是 $J^2\Phi$，其中 $\Phi$ 取有效磁通 $m$ 下最低两层任意反对称态。参见 \href{https://arxiv.org/pdf/1702.00706\#page=8}{原文式 (18)–(19)} 和\href{https://arxiv.org/pdf/1702.00706\#page=14}{球面边界讨论}。\par
+令 $J=\prod_{i<j}(u_i v_j-v_i u_j)$。当 $m_*\ge0$ 时，两层 TK 原模型的零模是 $J^2\Phi$，其中 $\Phi$ 取有效磁通 $m_*$ 下最低两层任意反对称态。参见 \href{https://arxiv.org/pdf/1702.00706\#page=8}{原文式 (18)–(19)} 和\href{https://arxiv.org/pdf/1702.00706\#page=14}{球面边界讨论}。\par
 这个结论在球面也可直接看出。把每粒子的最低层乘上恒等因子 $u\bar u+v\bar v=1$，则两层统一为双次数 $(F+1,1)$。在仿射图中除掉公共光滑因子，分子在每个 $\bar z_i$ 上至多一次。零接触能要求相对坐标的一次项全部消失。把 $z,\bar z$ 视为独立多项式变量是合法的，因为条件在所有物理坐标上成立。\par
-取 $z_i=z_j$。余式在两个反全纯变量上反对称，只能正比于 $\bar z_i-\bar z_j$，其系数由一次接触条件置零。关于 $z_i-z_j$ 的一次系数则在两个反全纯变量上对称，形式是 $a+b(\bar z_i+\bar z_j)+c\bar z_i\bar z_j$。它在反全纯对角线上恒为零，故也恒等于零。每对都能整除掉 $(z_i-z_j)^2$，留下恰好有效磁通 $m$ 的两层反对称态。反向包含由反对称性再贡献一次消失得到。\par
-于是\par
+取 $z_i=z_j$。余式在两个反全纯变量上反对称，只能正比于 $\bar z_i-\bar z_j$，其系数由一次接触条件置零。关于 $z_i-z_j$ 的一次系数则在两个反全纯变量上对称，形式是 $a+b(\bar z_i+\bar z_j)+c\bar z_i\bar z_j$。它在反全纯对角线上恒为零，故也恒等于零。每对都能整除掉 $(z_i-z_j)^2$，留下恰好有效磁通 $m_*$ 的两层反对称态。反向包含由反对称性再贡献一次消失得到。\par
+具体地，除去 $J^2$ 后的逐粒子双次数为 $(m_*+1,1)$。当 $m_*=-1$ 时只剩 $(0,1)$，当 $m_*\le-2$ 时商空间为零。以下物理两层公式取 $m_*\ge0$，一般核恒等式无此限制。\par
 \paperformula{
   \ker S=\{\,P(J^2\Phi):\Phi\in\bigwedge^N(\Lambda_0\oplus\Lambda_1)\,\}.
 }
 要求存在同一个完整 TK 零模的提升，排除了只满足原六体局部条件的额外态。若某个含高 $\Lambda$ 激子的试探态投影后是零模，它必能重写成两层态的投影，无法贡献新方向。\par
-由第一篇的非零性，在正向两层闭壳上，唯一满壳态的投影非零，因此静态消元也给出唯一的投影 Jain 零模。\par
+闭壳 $N=2n,F=5n-4$ 时 $m_*=n-2$，由第一篇知唯一满壳态投影非零。单空穴 $N=2n+1,F=5n-1$ 时 $m_*=n-1$，共有 $2n+2$ 个轨道。两者对 $n\ge2$ 均满足第二篇 B01 的单射条件 $N\ge m_*+4$。故单空穴的两个洞多重态全部保留。$n=1$ 时，电子空间 $\bigwedge^3 V_2=V_3\oplus V_1$ 不含下层洞的自旋零表示，此处 $V_j$ 表示自旋 $j$。\par
 
 \papersection{Sphere}{D03 · 球面两极的能量不可加性}
 \textbf{结论。} 把三名电子局限在北极附近，两名电子局限在南极附近。球半径趋于无穷后，改变南极一对电子的相对角动量，仍会改变北极一次局部重排的能量代价。用原模型平面极限中的 LLL $V_1=1$ 定标，差值为 $0.057871246922776\ldots$。全局静态 Schur 补不满足远距离能量可加性。\par
@@ -138,7 +138,7 @@ $A_F$ 在充分大 $F$ 时正定。按两层 TK 零模结构，三电子零模�
 \paperformula{
   d_F=e_{11}-e_{10}= \frac{w_F(f_F-g_F)}{f_F[(1-w_F)f_F+w_Fg_F]}>0 .
 }
-\textbf{物理原因。} 南极的 $b_1$ 需要混入高层振幅才可完全消掉接触能。它的零能提升范数平方为 $1/(1-w_F)>1$。如果北极局部态有正的剩余能量，南极提升的额外范数就会放大这项能量。联合最小化在两处代价间折中。全局只固定一次纯 LLL 振幅，因而两个独立体系的消元一般不满足能量可加性。\par
+\textbf{物理原因。} 南极的 $b_1$ 需要混入高层振幅才可完全消掉接触能。其最小范数零能提升的范数平方为 $1/(1-w_F)>1$。如果北极局部态有正的剩余能量，南极提升的额外范数就会放大这项能量。联合最小化在两处代价间折中。全局只固定一次纯 LLL 振幅，因而两个独立体系的消元一般不满足能量可加性。\par
 
 \subsection*{\large\color{sea}3　完整球面的下界}
 还需排除其余所有轨道参与最小化后消除差值的可能。这里用原哈密顿量的正项逐项给出下界。\par
@@ -185,20 +185,21 @@ $A_F$ 在充分大 $F$ 时正定。按两层 TK 零模结构，三电子零模�
 }
 
 \papersection{Plane}{D04 · 平面不可约五体项的严格下界}
-\textbf{结论。} 裸静态 Schur 补给不出这样的序列。用 $V_1=1$ 定标，逐一扣除所有低体项后，五体赝势在每个 $m\ge 200$ 的重数空间里，仍有一个归一化方向的期望值大于 $0.05787$，还有另一个方向严格为零。任意平移能量零点都无法使其指数衰减。这里 $m$ 是整个电子簇的相对角动量。\par
+\textbf{结论。} 裸静态 Schur 补给不出指数衰减的赝势序列。用 $V_1=1$ 定标，逐一扣除所有低体项后，五体赝势在每个 $m\ge 200$ 的重数空间里，仍有一个归一化方向的期望值大于 $0.05787$，还有另一个方向严格为零。任意平移能量零点都无法使其指数衰减。这里 $m$ 是整个电子簇的相对角动量。\par
 
 \subsection*{\large\color{sea}1　静态消元与不可约赝势}
-电子限制在两条简并朗道能级。取 \href{https://arxiv.org/pdf/1702.00706\#page=13}{Chen、Bandyopadhyay、Seidel 的 TK 相互作用} $H$，球面数值采用式 (32) 括号里的能量。平面极限中纯 LLL 的两电子 $V_1$ 系数为 1。本文对投影模型、五体尾和曲率的推论由本项目给出。原论文讨论的是未完全投影的模型。\par
+电子限制在两条简并朗道能级。取 \href{https://arxiv.org/pdf/1702.00706\#page=13}{Chen、Bandyopadhyay、Seidel 的 TK 相互作用} $H$，球面数值采用式 (32) 括号里的能量。平面极限中纯 LLL 的两电子 $V_1$ 系数为 1。下文研究静态消元后的五体尾。原论文讨论的是未完全投影的模型。\par
+在平面上先固定粒子数和物理总角动量的本征值。每粒子的回旋指标只取两个值，故导引中心指标之和也有上界，每块均为有限维。TK 相互作用与 LLL 投影分别保持这些块。以下极小化和广义逆都在各块内部进行。\par
 令 $P$ 要求全部电子都在 LLL，$Q=1-P$。按此分块记 $A=PHP,\ B=PHQ,\ D=QHQ$。对任意粒子集合 $I$ 只保留它内部的 TK 相互作用，定义\par
 \paperformula{
   S_I=A_I-B_I D_I^+B_I^\dagger,\qquad \langle x,S_Ix\rangle=\min_{P_I y=x}\langle y,H_Iy\rangle .
 }
-由正性完成平方，$\ker S_I=P_I\ker H_I$。所以整体静态补对任意闭壳保留唯一的投影 Jain 零模，单 QH 则完整保留两条 $\Lambda$ 层的洞。这一步调用第二篇 B01的投影单射论证。若 $H$ 的零模全在高层，投影后会被舍去。\par
+正性与配方给 $\ker S_I=P_I(\ker H_I)$。回到球面，D02 和第二篇 B01 表明，$n\ge2$ 时闭壳只保留唯一的投影 Jain 态，单空穴保留两条 $\Lambda$ 层的全部洞态。完全落在高层的零模投影为零。\par
 要让同一套相互作用还原每个粒子数的 $S_I$，按子集递推 $C_I=S_I-\sum_{J\subsetneq I}C_J$。所有子集算符都用其余粒子上的恒等算符嵌入。两电子唯一受罚的 LLL 通道 $m=1$ 可以用高层成分完全抵消，所以 $S_1=S_2=0$。于是\par
 \paperformula{
   C_5=S_{12345}-\sum_{|I|=4} S_I+\sum_{|I|=3} S_I.
 }
-这个分解由所有粒子数的算符唯一确定。若只要求在 $2/5$ 附近的某些低能态上等效，就不必采用这个分解。下文先讨论这个唯一的直接展开，再讨论重选系数。\par
+这个分解由所有粒子数的算符唯一确定。若只要求在 $2/5$ 附近的某些低能态上等效，就不必采用这个分解。下面固定这一逐体数分解，允许每个相对角动量块分别加一个标量。\par
 
 \subsection*{\large\color{sea}2　两个完全独立的电子团已经有有限代价}
 平面用导引中心谐振子表示，单电子标号 $(\ell,r)$ 的角动量次数为 $r-\ell$，$\ell=0,1$。TK 只作用在电子对的相对导引中心及电子 LL 标号上，保留对的导引中心质心。平面两体接触矩阵的正能量为\par

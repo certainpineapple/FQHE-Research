@@ -92,19 +92,19 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
-## SingleParticle
-
-**B04 · Projection of a single quasiparticle and exclusion of zero modes**
-
 ![Page 17](../pages/02-charged.en/17.png)
 
 ![Page 18](../pages/02-charged.en/18.png)
 
+## SingleParticle
+
+**B04 · Projection of a single quasiparticle and exclusion of zero modes**
+
+![Page 19](../pages/02-charged.en/19.png)
+
 ## Excitons
 
 **B05 · Exciton construction of the two extra multiplets**
-
-![Page 19](../pages/02-charged.en/19.png)
 
 ![Page 20](../pages/02-charged.en/20.png)
 
@@ -112,11 +112,11 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 
 ![Page 21](../pages/02-charged.en/21.png)
 
+![Page 22](../pages/02-charged.en/22.png)
+
 ## Locality
 
 **C02 · Fixed local rules allowing cancellations between signs**
-
-![Page 22](../pages/02-charged.en/22.png)
 
 ![Page 23](../pages/02-charged.en/23.png)
 
@@ -129,5 +129,9 @@ With fixed body and angular momentum cutoffs and one algebraic branch across flu
 ![Page 26](../pages/02-charged.en/26.png)
 
 ![Page 27](../pages/02-charged.en/27.png)
+
+![Page 28](../pages/02-charged.en/28.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)

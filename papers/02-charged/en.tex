@@ -63,7 +63,7 @@ Within a single zero-mode space, the configurations of lowest composite-fermion 
 At fixed electron number, one extra flux produces two CF holes. For fixed local positive penalties we give a lower bound on the excess over the full two-level image. The exact single-hole classification uses the specific six-body Hamiltonian. The final section treats signed interactions under stronger uniformity assumptions. Equation numbers restart in SingleHole, SingleParticle, Excitons and Locality.\par
 
 \papersection{Inversion}{B02 · The lowest CF branches upon adding or removing flux}
-We work on the sphere with fully polarized electrons and positive effective field, projecting the entire product orthogonally onto the lowest Landau level. Take $N=2n$ at closed-shell flux $F_0=5n-4$. Adding one flux quantum gives effective flux $n-1$ and $n,n+2$ orbitals in the first two levels, respectively. All two-level configurations give $\binom{2n+2}{2}$ candidates. Filling the lowest level and leaving both holes in the second gives $\binom{n+2}{2}$ candidates. Removing one flux quantum gives $n-2,n,n+2$ orbitals in the first three levels and lowest-cyclotron-energy occupation $(n-2,n,2)$.\par
+We work on the sphere with fully polarized electrons and nonnegative effective flux, projecting the entire product orthogonally onto the lowest Landau level. Take $N=2n\ge4$ at closed-shell flux $F_0=5n-4$. Adding one flux quantum gives effective flux $n-1$ and $n,n+2$ orbitals in the first two levels, respectively. All two-level configurations give $\binom{2n+2}{2}$ candidates. Filling the lowest level and leaving both holes in the second gives $\binom{n+2}{2}$ candidates. For $n\ge3$, removing one flux quantum gives $n-2,n,n+2$ orbitals in the first three levels and lowest-cyclotron-energy occupation $(n-2,n,2)$.\par
 \textbf{Result 1. Constraints on local zero modes.} Suppose the fixed positive local terms defined below have the Jain state as a zero mode for every sufficiently large closed shell. Adding one flux quantum must then retain all two-level CF states. For every $n\ge4$, at least two additional angular momentum multiplets survive. Writing $V_L$ for the spin-$L$ representation, their direct sum is\par
 \paperformula[1]{
   V_{n-2}\oplus V_{n-3},\qquad \dim=4n-8=2N-8.
@@ -132,7 +132,7 @@ Let $1\le d\le n+1$, with effective flux $m=n-2+d$. Fill the $n+d-1$ orbitals in
 For a general linear combination extend the determinant on the right by the same linear combination. On the second level, $B$ is an isomorphism onto polynomials of degree at most $n+d$. The alternating evaluation polynomial recovers the input exterior-power coefficients term by term, so full projection is injective and its image has dimension $\binom{n+d+1}{2d}$.\par
 
 \subsubsection*{\normalsize\color{navy}Removing $d$ flux quanta}
-For $n\ge3d$ and $d\ge1$ the effective flux is $m=n-2-d$. Fill the first two levels with $n-d-1,n-d+1$ orbitals, respectively, and put $2d$ CFs in the $n+3-d$ orbitals of the third. Take $2d$ triples followed by $n-3d$ pairs, with centers in this order. Each third-level row supplies one $C$. The map from the third level to $C$ is an isomorphism onto polynomials of degree at most $m+4=n+2-d$.\par
+For $n\ge3d$ and $d\ge1$ the effective flux is $m=n-2-d\ge0$, including $m=0$ at $(n,d)=(3,1)$. Fill the first two levels with $n-d-1,n-d+1$ orbitals, respectively, and put $2d$ CFs in the $n+3-d$ orbitals of the third. Take $2d$ triples followed by $n-3d$ pairs, with centers in this order. Each third-level row supplies one $C$. The map from the third level to $C$ is an isomorphism onto polynomials of degree at most $m+4=n+2-d$.\par
 
 \subsubsection*{\normalsize\color{navy}The leading derivative in the third level and the remaining determinant}
 Represent the first three levels by the three quadratic conjugate spinor monomials times three homogeneous polynomials of degree $m+2$. In the affine chart the principal second-order coefficient is $z^2 f_0-z f_1+f_2$ up to an overall constant. Its range spans the polynomials of degree at most $m+4$, and its kernel consists precisely of the lower two levels with a factor of $u\bar u+v\bar v$. Restriction to the third level itself is therefore invertible.\par
@@ -358,6 +358,17 @@ The following derivation uses the specific parent model of this project. The thr
 \paperformula{
   49[0,1,5,6,10,11]+283[0,1,4,7,10,11]-20[0,1,4,7,9,12].
 }
+
+\subsubsection*{\normalsize\color{navy}Minimum local degree and highest weights}
+For a nonzero homogeneous slice in $r$ particles write $\Psi=\Delta_r P$ with the internal Vandermonde $\Delta_r$. The three lower bounds for $P$ are $2,6,11$. Merge the largest number $k$ of pairs giving a nonzero restriction and let $u=r-2k$ be the number of singletons. As in Paper I, Eqs. (14) and (15), remove $\Delta(w)^6\Delta(z)^2\prod_{i,j}(w_i-z_j)^2$. For the resulting quotient take the lexicographically largest nonvanishing partition of the centers into $g$ groups of decreasing sizes $b_i$. Each group uses at least $b_i-1$ degrees per singleton and each pair of groups at least $2\min(b_i,b_j)$. When $k=0$, put $g=0$ and use $\Delta(z)^2\mid P$. Hence
+\paperformula{\begin{aligned}
+ \deg P&\ge 3k(k-1)+u(u-1)+2ku+u(k-g)+g(g-1)\\
+ &=\begin{cases}
+ 3l(l-1)+(g-h)(g-h-1),&r=2l,\\
+ 3l^2-1+(g-h-1)^2,&r=2l+1,
+ \end{cases}\qquad k=l-h .
+\end{aligned}}
+For $r=6$, restoring $\deg\Delta_6=15$ gives a minimum degree of at least $18+15=33$. The lower constraints survive common translation and homogeneous decomposition, so this holds at every center and for every spectator coefficient. Write $f_j(w)$ for the degree-$j$ Taylor term about $w$. Then $\sum_i\partial_i f_{33}(w)=\partial_w f_{32}(w)=0$, so the degree-33 term is already a highest weight. The descendants at this relative degree contribute distinct powers $w^j$ with nonzero factors by the translation formula of Paper I, A07. Requiring the functional above to vanish for all $w$ excludes precisely the selected multiplet.\par
 Write $\Psi=J^2R$. Evaluating $(y-x)R$ at $x=y=w$ will be called taking a pair residue. This measures the amplitude of pair relative angular momentum one and removes known common factors.\par
 
 \subsubsection*{\normalsize\color{navy}At most $3n$ dimensions of data for a maximum of $n$ pairs}
@@ -372,7 +383,7 @@ Let $W_i(x)=\prod_{j\ne i}(x-w_j)$. Place the $s$ singletons at the centers, wit
   D_{\mathbf a}=\frac{T(w;\ w_1^{[a_1]},\ldots,w_k^{[a_k]})}{\prod_i W_i(w_i)^{a_i}},\qquad 0\le a_i\le2,\quad \sum_i a_i=2h+1.
 }
 A bracketed superscript denotes repeated substitution. Interpolate successively in the last singleton yet to be interpolated. The other coordinates can fill at most $h$ centers to capacity, leaving $k-h=d+1$ points. These data therefore determine $T$ uniquely.\par
-For $h=0$ there is just one mark $i$. The five-body zero ensures that $D_i$ is a polynomial. It is at most quadratic in $w_i$ and at most linear in each of the other $n-1$ variables, in which it is symmetric. Thus this level has dimension at most $3n$. Its spin content embeds in $V_1\otimes \operatorname{Sym}^{n-1}V_{1/2}=V_1\otimes V_{(n-1)/2}$. Angular momentum coupling gives exactly the three multiplets of Eq. (2). To exclude more directions we must prove that taking $n$ pairs is injective on zero modes.\par
+For $h=0$ there is just one mark $i$. The five-body zero ensures that $D_i$ is a polynomial. It is at most quadratic in $w_i$ and at most linear in each of the other $n-1$ variables, in which it is symmetric. Thus this level has dimension at most $3n$. Its spin content embeds in $V_1\otimes \operatorname{Sym}^{n-1}V_{1/2}=V_1\otimes V_{(n-1)/2}$. This tensor product contains each multiplet of Eq. (2) once. We have only a multiplicity upper bound until the corresponding states are constructed. To exclude more directions we must prove that taking $n$ pairs is injective on zero modes.\par
 
 \subsubsection*{\normalsize\color{navy}Exchange relation from the six-body condition}
 Suppose the first nonzero level has $h\ge1$. All higher pair residues vanish, so the six-body equation at this level is homogeneous. It cancels the entire denominator of (6) and gives\par
@@ -386,7 +397,20 @@ First take $k-2$ external pair residues. Inside the six-electron group take two 
 \paperformula{
   C(x-w)(x-v)(y-w)(y-v)+(y-x)^2\big[A(w-v)^2+B(x-c)(y-c)\big].
 }
-Symmetry, the five-body zero, and the three-pair residue determine this form. The original six-body functional is $49C+136A-6B$. The script contact.py takes the kernel of the translation derivative on 74 symmetric degree-18 candidates in six variables and directly verifies this identity on the three-dimensional space. One more residue would give $k+1$ pairs, so $C=0$. Set $x=y=t$, remove $(y-x)^2$ and the common factors, and take the Taylor coefficients in $w-t,v-t$. This gives $7[T]_{20}=5[T]_{11}$ because the two coefficients are $A+B/4,-2A+B/2$, respectively.\par
+To check the change of basis, write $S$ for the degree-18 quotient of the degree-33 term by $\Delta_6$. At generic spectator positions the nonvanishing external factors contribute a common scalar. Put
+\paperformula{S(w,w,v,v,x,y)=(v-w)^6\prod_{t=x,y}(t-w)^2(t-v)^2 G .}
+The three-pair restriction gives $G|_{x=y}=C(x-w)^2(x-v)^2$. Subtract the $C$ term of the displayed quartic. Symmetry gives a factor $(y-x)^2$. The remaining translation-invariant quadratic is symmetric within each pair of variables and vanishes at $w=v=x$, leaving just the $A,B$ terms above. The letters $A,B,C$ refer to coordinates in this section.\par
+Write $S(0,0,a,b,x,y)=(abxy)^2L(a,b,x,y)$. By the four- and five-body conditions, the symmetric degree-ten polynomial $L$ has total degree at least two in any two variables and at least five in any three. Its degree-two part in $a,b$ is therefore
+\paperformula{(a^2+b^2)\{d_0(x^3y^5+x^5y^3)+d_1x^4y^4\}+ab\{e_0(x^3y^5+x^5y^3)+e_1x^4y^4\}.}
+Compare the coefficients of $v^6$ and $v^{12}x^2y^4$ in $S(0,0,v,v,x,y)$, using symmetry of $L$. This yields
+\paperformula{2d_0+e_0=B,\quad 2d_1+e_1=C-2B,\quad 2d_0+d_1=A+B/4.}
+The first five variables use at least eleven degrees, so $f=[y^7]S$ is translation invariant. We have $f(0,0,t,t,x)=Bt^6x^2(x-t)^2(x-t/2)$. Comparing the $\epsilon^2$ terms of $f(0,0,t,t,t+\epsilon)=f(0,0,\epsilon,-t,-t)$ gives $Bt^9/2=-2d_0t^9$. Extracting the first two powers $0,1$ in $\Delta_6 S$ leaves $(abxy)^4\Delta_4 L$. At the required minimum degree in $a,b$, only $(b-a)x^2y^2(y-x)$ contributes from $\Delta_4$. Thus Eq. (16) of Paper I gives
+\paperformula{\begin{aligned}
+ a_{00}&=d_0=-B/4,\qquad a_{01}=d_1-d_0=A+B,\\
+ a_{11}&=e_1-d_1-e_0+d_0=C-3A-6B,\\
+ 49a_{11}+283a_{01}-20a_{00}&=49C+136A-6B .
+\end{aligned}}
+The program \texttt{contact.py} checks this identity independently. One more residue would give $k+1$ pairs. Hence $C=0$ and $A=3B/68$. Remove $(y-x)^2$ and the common factors before setting $x=y=t$. The coefficients $[T]_{20}$ and $[T]_{11}$ in $w-t,v-t$ are proportional to $A+B/4,-2A+B/2$ with the same scale. Thus $7[T]_{20}=5[T]_{11}$.\par
 Evaluating the singletons at centers and normalizing gives (7) from the ratio of these coefficients. Specifically, first put both singletons at $w_i$ and displace the other center by $\epsilon$. The numerator has leading term $[T]_{20}\epsilon^2$. With one singleton at each center, the five-body zero and translation expansion give leading term $-[T]_{11}\epsilon^2/2$ in the numerator, while the denominator reverses sign. Hence $10/7$.\par
 To check the denominator, take centers $c+u,c-u$, with a total of $r\le4$ singletons assigned to them and offsets $\xi$. Expand by center exchange symmetry as $F_0(\xi)+u^2F_2(\xi)+O(u^4)$. The five-body zero makes $F_0$ divisible by $\prod_a\xi_a$. If $r\ge2$, set two of the singletons to $c$. The six-body relation makes $F_2(0,0,\ldots)$ proportional to the coefficient in $F_0$ linear in each of these two singleton offsets, so it vanishes to order at least $r-2$ in the remaining offsets. For $r=3,4$, singleton symmetry excludes the constant term or both constant and linear terms, respectively. Thus after substitution the numerator contains at least $u^r$. Cancel the center differences one at a time. The degree bound in $w_i$ is $2h+2+a_i d-a_i(k-1)-(s-a_i)$, which simplifies to (7).\par
 For $h\ge2$ the degree bound with two marks is negative, so these data vanish. With one mark the degree is at most zero. Bringing any two singly marked centers together gives zero by (7). Independence of both variables makes the result identically zero.\par
@@ -403,7 +427,9 @@ Regard the linear polynomial space at each center as spin $1/2$. Let $\tau_{ir}$
 Each term is nonnegative, so $U_{ij}$ is antisymmetric under exchange of $i,j$ and under exchange of $i,r$. For $n\ge4$ a third center $r$ can always be chosen. This would require three two-component indices to be totally antisymmetric, but $\bigwedge^3\mathbb C^2=0$. Hence all $U,Q$ vanish. Taking $n$ pairs is now injective. The constructions in Sections 1–3 attain the upper bound $3n$, completing the proof.\par
 
 \subsubsection*{\normalsize\color{navy}Excluding lower flux}
-At the same particle number, suppose a lower flux admits a zero mode and take a nonzero highest-weight wave function. Its affine polynomial also fits at one higher flux. The translation derivative still vanishes, and all local highest-weight coefficient constraints remain the same, so it is still a zero mode. Its $M$ increases by at least $N/2$. In the single-hole sector the largest $L$ among zero modes is only $(n+1)/2<N/2$. Thus no zero modes exist at one or more units below that flux.\par
+Take $r=2n+1$ in the degree bound above and restore $\Delta_r$. Every nonzero homogeneous zero mode must satisfy
+\paperformula{\deg\Psi\ge n(2n+1)+3n^2-1=5n^2+n-1.}
+A nonzero rotation-invariant kernel contains a highest weight of degree $NF/2-L\le NF/2$. This gives $L\le(n+1)/2$ at $F=5n-1$. At $F\le5n-2$ one has $NF/2\le5n^2+n/2-1$, a contradiction. This exclusion uses only the complete lower channels at orders three through five.\par
 
 \papersection{SingleParticle}{B04 · Projection of a single quasiparticle and exclusion of zero modes}
 A closed shell has $2n$ electrons and flux $5n-4$. The single-quasiparticle and single-hole sectors both have odd electron number, with parameters respectively\par
@@ -434,7 +460,7 @@ On the $2n$ lower-level rows there remain $n$ sets of $B(w_i),A(w_i)+b_iB'(w_i)$
 The expression in parentheses is nonzero for $n\ge2$. The third-level highest-weight row is $\partial^2$. After rotation the leading derivative coefficients span all $n+3$ orbitals.\par
 
 \subsubsection*{\normalsize\color{navy}Absence of zero modes in the entire single-quasiparticle sector}
-Use the pairing bound from SingleHole. At the same $N$ and one higher flux, all single-hole zero modes satisfy $L\le(n+1)/2$. If a nonzero zero mode existed at the current flux, its highest-weight affine polynomial would still have zero translation derivative and satisfy the same local coefficient conditions at one higher flux. But $M$ would increase by $N/2=(2n+1)/2$, exceeding the bound. Thus for $n\ge4$ and all positive couplings,\par
+By the total degree bound at the end of B03, at $F=5n-2$ the required degree exceeds the highest-weight ceiling by $n/2$. Thus for $n\ge4$ and arbitrary positive couplings,\par
 \paperformula[4]{
   \ker H_{2n+1,5n-2}=0.
 }
@@ -597,7 +623,7 @@ We use the construction that brings a two-level polynomial combination at one hi
   b'\wedge X+2a\wedge\rho(z)X
 }
 to $\Delta_N^2$. The coefficients of degree $F+1$ in the two terms cancel, leaving a result in $\mathcal U_N$. By injectivity of two-level projection at one higher flux, it lies outside the ordinary two-level image because the input has an independent $b'$ component. Completing the rotations gives the extra $V_{n-2}\oplus V_{n-3}$. In the single-QH case the same construction uses a top wedge and yields the third branch above.\par
-This obstruction is stronger than the one for termwise positive constraints. Even if the Hamiltonian admits lower eigenvalues in the charged sectors, the corresponding eigenstates at different energies are orthogonal to the entire CF image and therefore cannot yield the desired low-energy band with high overlap.\par
+C02 allows cancellations and requires fixed cutoffs and algebraic dependence across fluxes. It applies at sufficiently large sizes. The degeneracy proof does not require Hermiticity. For a Hermitian Hamiltonian, any lower-energy eigenstate in a charged sector is orthogonal to the common eigenspace above and has zero overlap with the projected CF states in it.\par
 
 \papersection{Credits}{Contributions and acknowledgments}
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par

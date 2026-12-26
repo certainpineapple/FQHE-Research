@@ -12,11 +12,11 @@ For the two-level Trugman–Kivelson interaction, minimizing over higher-level c
 
 **[D02 · Exact kernel after elimination](#kernel)**
 
-For finite positive semidefinite H, ker S = P(ker H). In the two-level TK model this gives a unique projected Jain state at closure and the two ordinary hole multiplets, totaling 2n+2 states, in the single-hole sector.
+For finite positive semidefinite H, ker S = P(ker H). For n ≥ 2 the two-level TK model retains a unique projected Jain state at closure and both ordinary hole multiplets (2n+2 states) at N = 2n+1, F = 5n−1.
 
 **[D03 · Nonadditivity at infinite separation](#sphere)**
 
-For five electrons in two clusters at opposite poles, the mixed energy difference tends to 54130344250743 / 935358180945625, about 0.05787125, at infinite separation. This fixed-particle limit does not measure a thermodynamic gap.
+In planar units V₁ = 1, for five electrons in two clusters at opposite poles, the mixed energy difference tends to 54130344250743 / 935358180945625, about 0.05787125, at infinite separation. This fixed-particle limit does not measure a thermodynamic gap.
 
 **[D04 · Persistent five-body spectral width](#plane)**
 

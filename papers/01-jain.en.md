@@ -24,7 +24,15 @@ For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-nor
 
 **[A05 · Six-body minimality at fixed cutoff](#minimality)**
 
-Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every sufficiently large closed shell, any rotationally invariant interaction of order at most five having the projected Jain state as an eigenstate gives the same energy to all ⌊(N+2)/4⌋ singlets of A02. The coefficients may have either sign and vary independently with size.
+Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every sufficiently large closed shell, any rotationally invariant interaction of order at most five having the projected Jain state as an eigenstate gives the same energy to all ⌊(N+2)/4⌋ singlets of A02. The coefficients may have either sign and vary independently with size. With a common cutoff, six bodies suffice at T ≥ 15p+3. Below that value no body order suffices.
+
+**[A06 · Four multiplets with the same kernel](#reduction)**
+
+At any flux, retain the pair exclusions and one multiplet per order from three through six at 3p−3, 6p−2, 10p and 15p+3. Positive couplings give the original kernel. For p = 1, 2 the pair term is absent and four is minimal for a fixed list of positive multiplet projectors selecting the unique zero mode from N = 4 onward.
+
+**[A07 · Explicit local contact operators](#contact)**
+
+At 2/5, integrated contact terms of derivative orders 3, 10, 20 and 33 reproduce the reduced multiplet projectors throughout the LLL. Explicit operators and norms are given for every p. The full and reduced spectra can differ.
 
 **Six-body condition**  Exclude every channel below the two- through five-body thresholds (p−1, 3p−1, 6p, 10p+1), respectively. At six-body m = 15p+3 exclude a single multiplet. The labeled coefficients in the condition below are defined in Eq. (16).
 
@@ -32,7 +40,7 @@ Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every suffic
 
 [2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
 
-[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer) · [Minimality](#minimality)
+[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer) · [Minimality](#minimality) · [Reduction](#reduction) · [Contact](#contact)
 
 ## Geometry
 
@@ -68,11 +76,11 @@ Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every suffic
 
 ![Page 10](../pages/01-jain.en/10.png)
 
+![Page 11](../pages/01-jain.en/11.png)
+
 ## Parent
 
 **A01 · Uniqueness and maximal density**
-
-![Page 11](../pages/01-jain.en/11.png)
 
 ![Page 12](../pages/01-jain.en/12.png)
 
@@ -82,11 +90,11 @@ Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every suffic
 
 ![Page 14](../pages/01-jain.en/14.png)
 
+![Page 15](../pages/01-jain.en/15.png)
+
 ## Transfer
 
 **A04 · Two transfer matrices and amplitudes of selected configurations**
-
-![Page 15](../pages/01-jain.en/15.png)
 
 ## Minimality
 
@@ -115,5 +123,39 @@ Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every suffic
 ![Page 24](../pages/01-jain.en/24.png)
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+
+![Page 25](../pages/01-jain.en/25.png)
+
+## Reduction
+
+**A06 · Four forbidden multiplets and the zero-mode space**
+
+![Page 26](../pages/01-jain.en/26.png)
+
+![Page 27](../pages/01-jain.en/27.png)
+
+## Contact
+
+**A07 · Contact integrals and orthogonal projectors**
+
+![Page 28](../pages/01-jain.en/28.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+
+![Page 29](../pages/01-jain.en/29.png)
+
+![Page 30](../pages/01-jain.en/30.png)
+
+![Page 31](../pages/01-jain.en/31.png)
+
+![Page 32](../pages/01-jain.en/32.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+
+![Page 33](../pages/01-jain.en/33.png)
+
+![Page 34](../pages/01-jain.en/34.png)
+
+![Page 35](../pages/01-jain.en/35.png)
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)

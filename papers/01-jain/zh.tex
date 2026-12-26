@@ -54,7 +54,7 @@
 {\large\color{sea}Exact six-body parent Hamiltonians for the two-level Jain sequence}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\medskip
 {\color{sea}\bfseries 主要结论}\par
-\begingroup\normalsize\setlength{\parskip}{.52em}
+\begingroup\small\setlength{\parskip}{.34em}
 
 \textbf{\color{navy}A01\quad 唯一最密零模}\quad 球面上 $N = 2n \ge  4$，p 为正整数。磁通 $F = p(N-1)+n-2$ 时，完全投影的两层 Jain 态是唯一零模。更低磁通无零模。偶 p 为费米子，奇 p 为玻色子。\par
 
@@ -65,6 +65,8 @@
 \textbf{\color{navy}A04\quad 指定构型的振幅}\quad $p = 2$、$n \ge  3$ 时，式 (7) 的每个 R、S 串的归一化系数都由两个固定的 $2 \times  2$ 矩阵相乘给出。该表示只覆盖指定的成对指数构型。\par
 
 \textbf{\color{navy}A05\quad 固定截断下六体最小性}\quad 固定正整数 $p$ 和相对角动量上限 $T$。对每个充分大的闭壳层，若旋转不变、最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 $\lfloor(N+2)/4\rfloor$ 个单态。允许正负抵消和逐尺寸选取系数。\par
+\textbf{\color{navy}A06\quad 四项精简}\quad 各取一个三至六体多重态，保留二体排斥，在每个磁通与原模型等核。$p=1,2$ 时四项在固定正投影清单中最少。\par
+\textbf{\color{navy}A07\quad 局域接触算符}\quad $2/5$ 的 $3,10,20,33$ 阶接触导数逐项还原精简模型。给出所有 $p$ 的公式。\par
 \endgroup
 \medskip{\color{sea}\bfseries 相互作用}\par
 所有耦合均为正。对每个子集排斥低于以下阈值的完整通道，再在六体 $m=15p+3$ 处排斥由 $\ell_p$ 的对偶向量生成的一个多重态。
@@ -74,14 +76,14 @@
 \par\vfill{\footnotesize 研究稿，供复核。ChatGPT 参与推导与写作。}\clearpage
 
 \setlength{\parskip}{.4em}
-在球面上，正向有效场的两层完全投影 Jain 态是唯一最密零模。二至五体的重合约束留下一个维数随粒子数增长的空间。六体首个允许通道内部的一条线性关系恰好选出目标态。\par
-对于每个正整数 $p$ 和每个闭壳层 $N=2n\ge4$，填充 $\nu=2/(2p+1)$ 时，低体数约束留下 $\lfloor(N+2)/4\rfloor$ 个旋转单态。在六体 $m=15p+3$ 处排斥一个多重态就能唯一选出投影态。式 (12)、(16)、(22)、(24) 给出相互作用。固定有限赝势截断后，即使允许不同体数的项相消，最高五体的相互作用在充分大的闭壳层上也无法解除这组简并，见 A05。\par
+在球面上，非负有效磁通的两层完全投影 Jain 态是唯一最密零模。二至五体的重合约束留下一个维数随粒子数增长的空间。六体首个允许通道内部的一条线性关系恰好选出目标态。\par
+对于每个正整数 $p$ 和每个闭壳层 $N=2n\ge4$，填充 $\nu=2/(2p+1)$ 时，低体数约束留下 $\lfloor(N+2)/4\rfloor$ 个旋转单态。当 $N\ge6$ 时，在六体 $m=15p+3$ 处排斥一个多重态就能唯一选出投影态。式 (12)、(16)、(22)、(24) 给出相互作用。固定有限赝势截断后，即使允许不同体数的项相消，最高五体的相互作用在充分大的闭壳层上也无法解除这组简并，见 A05。\par
 
 \papersection{Geometry}{A03 · 参数曲线与系数坐标}
 六、八粒子的振幅决定一条六体条件。尖点曲线上的截面说明，为什么这条条件能从任意闭壳层的候选空间中唯一选出目标态。\par
 
 \subsection*{\large\color{sea}1　参数代数与物理约束}
-球面上取正向有效磁场，填满两个复合费米子能级。令 $N=2n\ge4$，$p$ 是正整数，$M_p=p(N-1)+n-2$ 为磁通量子数。用单粒子自旋坐标的仿射比值 $z=v/u$，省略公共的 $u^{M_p}$ 因子。记 $\Delta=\prod_{i<j}(z_j-z_i)$。目标态为\par
+球面上取有效磁通 $2Q^*=n-2\ge0$，填满两个复合费米子能级。令 $N=2n\ge4$，$p$ 是正整数，$M_p=p(N-1)+n-2$ 为磁通量子数。用单粒子自旋坐标的仿射比值 $z=v/u$，省略公共的 $u^{M_p}$ 因子。记 $\Delta=\prod_{i<j}(z_j-z_i)$。目标态为\par
 \paperformula[1]{
   \Psi_p=\mathcal P_{\mathrm{LLL},M_p}[\Phi_2\Delta^p],\qquad \nu=\frac{2}{2p+1}.
 }
@@ -124,11 +126,11 @@ $\operatorname{monic}$ 表示第 3 节定义的根单项式系数置一。在 $q
 在物理上，需要 $d-2$ 条在尖点也消失的独立条件，另加一条在尖点不消失的条件。第 6 节会找出实现它们的旁观粒子振幅。\par
 
 \subsubsection*{\normalsize\color{navy}正规化与二重零点}
-尖点处的函数若常数项为零，式 (4) 强制一次项也为零。用局部环写，极大理想是 $x^2\mathbb C[[x]]$，作为正规化上的理想对应减去两倍原点。因此 $\mathcal L(-P_t)$ 在 $O$ 取值的核层为\par
+尖点处的函数若常数项为零，式 (4) 强制一次项也为零。局部环的极大理想是 $(x^2,x^3)$，完备化后为 $x^2\mathbb C[[x]]$，作为正规化上的理想对应减去两倍原点。因此 $\mathcal L(-P_t)$ 在 $O$ 取值的核层为\par
 \paperformula{
   \nu_{C*}\!\left(\mathcal O_{\mathbb P^1}(d)(-2[0]-[t])\right).
 }
-这个线丛次数为 $d-3$，一阶上同调为零，故取全局截面仍满射。也可直接在式 (4) 中同时令 $f(0)=f(t)=0$，得到式 (6) 左项。多项式 $1-nX/2-(1-nt/2)X^2/t^2$ 在零点为一且在 $t$ 为零，证明满射。\par
+推前符号内的线丛在正规化 $\mathbb P^1$ 上次数为 $d-3$。推前得到秩一无挠层，在尖点处的理想需要两个生成元，故在那里不局部自由。当 $d\ge2$ 时，$H^1(\mathbb P^1,\mathcal O(d-3))=0$。正规化是有限映射，推前后仍有相同的消失结论，故取全局截面仍满射。也可直接在式 (4) 中同时令 $f(0)=f(t)=0$，得到式 (6) 左项。多项式 $1-nX/2-(1-nt/2)X^2/t^2$ 在零点为一且在 $t$ 为零，证明满射。\par
 当 $d=2$ 时，参数映射的射影像是一条直线，不能套用尖点嵌入的叙述。式 (4) 至 (6) 的多项式证明仍成立，约定负次数多项式空间为零。式 (6) 中的 $X=0$ 只用于代数延拓。\par
 
 \subsection*{\large\color{sea}3　给参数曲线标上电子坐标}
@@ -188,7 +190,7 @@ $\operatorname{monic}$ 表示第 3 节定义的根单项式系数置一。在 $q
 \papersection{Clustering}{A02 · 全空间上界和竞争态的完备性}
 
 \subsection*{\large\color{sea}4　最低朗道能级中的完整零模空间}
-对 $k$ 个粒子组成的子集 $I$，相对角动量定义为 $m=kM_p/2-J_I$，其中 $J_I$ 是该组的总自旋。记 $\Pi_I(m<c)$ 为所有较低通道的正交投影，含全部重数。等价的多项式条件是沿这 $k$ 个粒子重合的对角线至少消失 $c$ 阶。因为自旋为 $J_I$ 的最高权是总次数 $m$、满足 $\sum_{i\in I}\partial_i f=0$ 的相对多项式，任意非零同重数线性组合也恰好有这个消失阶。消失阶过滤在旋转下不变，故判据适用于整个多重态。\par
+对 $k$ 个粒子组成的子集 $I$，相对角动量定义为 $m=kM_p/2-J_I$，其中 $J_I$ 是该组的总自旋。记 $\Pi_I(m<c)$ 为所有较低通道的正交投影，含全部重数。等价的多项式条件是沿这 $k$ 个粒子重合的对角线至少消失 $c$ 阶。因为自旋为 $J_I$ 的最高权是总次数 $m$、满足 $\sum_{i\in I}\partial_i f=0$ 的相对多项式，任意非零同重数线性组合也恰好有这个消失阶。生成元 $\sum\partial_i$ 和 $\sum(M_pz_i-z_i^2\partial_i)$ 的求导部分分别将差 $z_i-z_j$ 送到 $0$ 和 $-(z_i+z_j)(z_i-z_j)$，故保持差理想的各次幂。每个非零旋转不变子空间都含最高权，逐个自旋应用此事实即得双向包含，重数也在内。\par
 由式 (9)，位移升序为 $-1,0,0,1,1,\ldots,n-2,n-2,n-1$。任取 $k$ 粒子，每份 Vandermonde 至少贡献 $\binom{k}{2}$，且它们必须占据不同的行。因此在原点附近\par
 \paperformula[11]{
   \operatorname{ord}_I\Psi_q\ \ge\ q\binom{k}{2}+\sum_{a=1}^{k}\delta_a^\uparrow .
@@ -291,6 +293,7 @@ $T$ 对两类变量分别对称，每个 $w_i,z_t$ 的次数分别至多 $2h,k-h
 
 \subsection*{\large\color{sea}6　六体条件恰好生成所有经过目标的超平面}
 在六体相对角动量 $s$ 的最高权空间上，用球面内积取 $\ell_p$ 的 Riesz 对偶向量，令 $Q_I$ 为这个向量生成的完整自旋 $3M_p-s$ 多重态的正交投影。相应自旋或方向不存在时该项取零。具体构造可先对每个带标号的单项式按逆范数平方加权，再投到相应统计性与最高权空间，最后对自旋后裔作正交投影。单粒子范数约定为 $\|z^a\|^2=\binom{M_p}{a}^{-1}$。多体赝势中保留重数的做法见 \href{https://arxiv.org/pdf/cond-mat/0701260\#page=3}{Simon、Rezayi 与 Cooper}。\par
+每项先嵌入带标号的张量积空间，对旁观粒子取恒等。所有同体数的子集取相同算符，求和后与置换对易，才限制到物理统计子空间。单个子集项无须维持全体系的交换对称性。\par
 \paperformula[24]{
   \boxed{H=H_0+g_6\sum_{|I|=6}Q_I,\qquad g_6>0.}
 }
@@ -347,7 +350,7 @@ $T$ 对两类变量分别对称，每个 $w_i,z_t$ 的次数分别至多 $2h,k-h
 
 \subsubsection*{\normalsize\color{navy}四粒子和更低磁通}
 当 $n=2$，式 (13) 的上界为一，已无内部对。两端取根指数后，重复位移的普通列平均幂相差 $2q+1$。用权重 $1,a$ 换基，两个端点各贡献 $-2q$，根系数在共同非零因子及行序符号外为 $4q^2(2q+1)$。故存在唯一态，无须六体项。\par
-若某个更低非负磁通有非零 $H_0$ 零模 $P_{\rm low}$，仿射多项式 $P_{\rm low}$ 和 $(\prod_i z_i)P_{\rm low}$ 在目标磁通都不越界，也保持各个对角线的消失下界。它们都应是总自旋单态，因而具有相同总次数 $NM_p/2$。两者次数相差 $N$，矛盾。由正半定性，更低磁通也没有 $H$ 的零模。\par
+若某个更低非负磁通有非零 $H_0$ 零模 $P_{\rm low}$，仿射多项式 $P_{\rm low}$ 和 $(\prod_i z_i)P_{\rm low}$ 在目标磁通都不越界，因为逐元次数上限至少增加一。各对角线的消失条件是与磁通无关的理想从属关系，乘以多项式仍成立。它们都应是总自旋单态，因而具有相同总次数 $NM_p/2$。两者次数相差 $N$，矛盾。由正半定性，更低磁通也没有 $H$ 的零模。\par
 
 \subsection*{\large\color{sea}7　首个允许通道中的六体条件}
 限定模型只罚各体完整的较低通道，以及各体首个实际出现的 $m$ 中的任意方向。取 $N\ge8$，从 $k$ 粒子首项中除去 $\Delta_k^{p-1}$。剩余部分对称且平移不变，次数与维数如下。表中维数在共同的仿射多项式空间内计算，有限磁通可进一步截掉某些向量。\par
@@ -423,6 +426,9 @@ $T$ 对两类变量分别对称，每个 $w_i,z_t$ 的次数分别至多 $2h,k-h
 \end{equation}
 \end{mintheorem}
 由 A02，目标态所在本征空间的维数至少为 $\lfloor(N+2)/4\rfloor$。因此对每个固定 $p$，若要求在任意大的闭壳上实现非简并目标态，且赝势截断有统一有限上界，所需最高体数恰为六。上界由 A01 在 $T=15p+3$ 实现。这里无需假设各项正定或 $E$ 最低。
+\textbf{统一截断的精确分界。} 令 $s_6=15p+3$。若所有体数均限于 $m\le T$，则在充分大闭壳上，$T\ge s_6$ 时最高体数的最小值是六，$T<s_6$ 时任何体数均无法选出非简并目标态。事实上，由 A02，$\ker H_0$ 沿每个六粒子组 $I$ 至少消失 $s_6$ 阶。对任意 $J\supseteq I$，以 $\mathfrak d_I$ 表示组内坐标差生成的理想，则
+\paperformula{\mathfrak d_I^{s_6}\subseteq\mathfrak d_J^{s_6}.}
+故 $T<s_6$ 时所有六体及更高体项均湮灭整个 $\ker H_0$。从本征方程删去这些项，对余下部分应用本定理即可。
 
 证明分两步。先证明满足式 (12) 的态与投影行列式具有相同的二至五体局部多项式空间。再证明，在一个充分大的闭壳上，本征方程迫使每个相互作用分别湮灭相应的局部空间。后一步推广第二篇 B01、C01 和 C02 在 $p=2$ 时的切片与检测论证，只用同一磁通。
 
@@ -622,7 +628,7 @@ $q=1$ 时式 \eqref{min:rq} 自动成立。若 $r<0$ 则 $G_h=0$，否则 $h\ge 
 \begin{equation}
  *^{-1}\rho^{(N-s)}(R)*=(\operatorname{tr} R)\id-\rho^{(s)}(R^{\mathsf T}).
 \end{equation}
-负移位严格降次，迹为零。在相关的低下标上，负移位的转置就是正移位。具体地，内部行下标之和加 $|\mu|$ 至多 $D$，而 $n\ge D+3$，故转置过程中碰不到最高边界行。视式 \eqref{min:ebase} 中的基为形式正交基，令 $v_I=\lambda(\PP_s I)$，则式 \eqref{min:tensor} 给
+令 $R_j$ 为先移位 $-j$ 再投回式 \eqref{min:ebase} 有限基的算符。下式中 $\rho_\mu=\prod_{j\in\mu}\rho^{(s)}(R_j^{\mathsf T})$，转置在该有限基中取。负移位严格降次，迹为零。在相关的低下标上，负移位的转置就是正移位。具体地，内部行下标之和加 $|\mu|$ 至多 $D$，而 $n\ge D+3$，故转置过程中碰不到最高边界行。视式 \eqref{min:ebase} 中的基为形式正交基，令 $v_I=\lambda(\PP_s I)$，则式 \eqref{min:tensor} 给
 \begin{equation}\label{min:pos}
  \left(\id+\sum_{0<|\mu|\le D}
  \frac{p^{\ell(\mu)}}{z_\mu}\rho_\mu\rho_\mu^{\mathsf T}\right)v=0 .
@@ -673,7 +679,7 @@ $q=1$ 时式 \eqref{min:rq} 自动成立。若 $r<0$ 则 $G_h=0$，否则 $h\ge 
 \begin{equation}
  2p(u_i-w_i)^\ell(v_i-w_i)^\ell(v_i-u_i)^{p-1}.
 \end{equation}
-它用尽式 \eqref{min:exps} 的总次数。所取的两个端项按统计符号相加不消，$p=1$ 时各项相同。活跃变量只能取零阶。专用行的导数若作用在交叉因子上，旁观者的次数就会过高。每一活跃变量得到交叉因子 $G$。预置的右复合利用 $(D_a\circ M_{1/G})\circ M_G=D_a$ 将其消去，包括求导产生的项。由于输出在 $Z=0$ 取值，只有零质心幂且相对次数 $\le T$ 的输入有贡献，原点截断已足够。于是对构造的 $P$，
+先保持活跃变量自由，提取指定的旁观者系数。此操作与仅作用在活跃位置的算符交换。它用尽式 \eqref{min:exps} 的总次数。所取的两个端项按统计符号相加不消，$p=1$ 时各项相同。活跃变量只能取零阶。专用行的导数若作用在交叉因子上，旁观者的次数就会过高。每一活跃变量得到交叉因子 $G$。预置的右复合利用 $(D_a\circ M_{1/G})\circ M_G=D_a$ 将其消去，包括求导产生的项。由于输出在 $Z=0$ 取值，只有零质心幂且相对次数 $\le T$ 的输入有贡献，原点截断已足够。于是对构造的 $P$，
 \begin{equation}
  \mathcal D h_k^{(z)}P=C(w)(A_m v)(w),\qquad C(w)\ne0 .
 \end{equation}
@@ -685,12 +691,194 @@ $q=1$ 时式 \eqref{min:rq} 自动成立。若 $r<0$ 则 $G_h=0$，否则 $h\ge 
  \left(Z-\frac1{kF}\sum_i z_i^2\dd_i\right)^{t-m}v
  \ \longrightarrow\ Z^{t-m}v .
 \end{equation}
-$\U_k=\K_k$ 对球面升降算符封闭。具体地，$\sum_i\dd_i$ 湮灭坐标差，而 $\sum_i z_i^2\dd_i$ 把差 $z_a-z_b$ 送到 $(z_a+z_b)(z_a-z_b)$。由乘积法则，差理想的各次幂都保持不变。乘法项也保持它们。结合引理 \ref{min:closure}，活跃变量的切片在 $\U_k$ 内，测量只调用式 \eqref{min:unknown} 的限制。换基与逆换基在 $1/F=0$ 附近连续，故一个非零满列秩子式在所有充分大的球面上仍非零。式 \eqref{min:probe} 迫使每个 $A_m=0$，无须假定 $h_{k,m}$ 有极限。
+$\U_k=\K_k$ 对球面升降算符封闭。具体地，$\sum_i\dd_i$ 湮灭坐标差，而 $\sum_i z_i^2\dd_i$ 把差 $z_a-z_b$ 送到 $(z_a+z_b)(z_a-z_b)$。由乘积法则，差理想的各次幂都保持不变。乘法项也保持它们。结合引理 \ref{min:closure}，活跃变量的切片在 $\U_k$ 内，完整升降算符还保持逐元次数上限 $F$。所得有限维子表示的最高权属于 $W_{k,m}$。旋转标量对这些输入的每个后裔使用同一 $A_m$，即使输出落在该子表示之外，测量仍只调用式 \eqref{min:unknown} 的限制。换基与逆换基在 $1/F=0$ 附近连续，故一个非零满列秩子式在所有充分大的球面上仍非零。式 \eqref{min:probe} 迫使每个 $A_m=0$，无须假定 $h_{k,m}$ 有极限。
 
 任一 $\ker H_0$ 态的 $k$ 粒子切片均在 $\K_k=\U_k$。分解为最高权和后代，旋转标量 $h_k$ 逐项湮灭这些切片。删去最高体项后逐级下降至二体，余下 $b\id$，得到式 \eqref{min:inclusion}。
 \end{proof}
 
 \textbf{范围。} 上述阈值可以依赖 $p,T$，证明没有确定最小的 $N_0$。若截断随粒子数增长，或相互作用含无限串赝势，上述有限测量论证就不再直接适用。定理没有给出热力学能隙。
+
+\clearpage
+\papersection{Reduction}{A06 · 四个禁戒多重态与等核精简}
+\subsection*{\large\color{sea}13\quad 从完整低通道到四个方向}
+将目标磁通 $M_p$ 与实际磁通 $F$ 区分开。令 $Q_k[q]$ 是由组内最高权 $q$ 及全部后裔生成的一个多重态的正交投影对所有 $k$ 人组的和。若 $k>N$ 或 $q$ 不满足逐元次数上限 $F$，该项为零。$H_2^{(p)}$ 保留式 (12) 中全部二体 $m<p-1$ 排斥。记 $z_{ij}=z_j-z_i$，$\overline{ij}$ 表示五个指标中去掉 $i,j$ 后的三个。令
+\begin{equation}\label{fourcols}
+\begin{aligned}
+ U_3&=1,\qquad U_4=\tfrac12(z_{12}^2z_{34}^2+z_{13}^2z_{24}^2+z_{14}^2z_{23}^2),\\
+ U_5&=\tfrac12\sum_{i<j}\Delta_{\overline{ij}}^2 z_{ij}^4,\qquad q_k=\Delta_k^{p-1} U_k\quad(3\le k\le5).
+\end{aligned}
+\end{equation}
+令 $q_6$ 为式 (22) 在实际磁通 $F$ 上的最高权 Riesz 对偶，沿用式 (24) 的缺项约定。
+\begin{mintheorem}\label{reduce}
+取任意正耦合。下列模型在每个磁通上与式 (24) 的模型 $H$ 等核。
+\begin{equation}\label{reduced}
+ H_{\rm red}=H_2^{(p)}+\sum_{k=3}^6 V_k Q_k[q_k],\qquad
+ (m_3,m_4,m_5,m_6)=(3p-3,6p-2,10p,15p+3).
+\end{equation}
+因此 A01 的唯一性和最密性仍成立。$p=1,2$ 时二体项为空。
+\end{mintheorem}
+\begin{proof}
+正性使每个子集的约束分别成立。固定一组粒子，取任意旁观者系数。组内已施加的较低体条件在共同旋转下封闭，逐个检查该子空间的最高权即可。除去 $\Delta_k^{p-1}$，余式 $S$ 对称、齐次且平移不变。式 (12) 对三、四、五体所要求的剩余消失阶依次为 $2,6,11$。
+\textbf{三体。} 若 $\deg S<2$，只有常数能出现。一次对称式正比于坐标和，平移不变迫使其系数为零。
+\textbf{四体。} 先施加三体条件，并取 $\deg S<6$。由 $(x-y)^2(x-z)^2\mid S(x,x,y,z)$ 得
+\begin{equation}
+ S(x,x,y,y)=(x-y)^4T(x,y).
+\end{equation}
+$T$ 对称、平移不变且次数小于二，故为常数。若限制为零，交换 $y,z$ 的对称性还给出 $(y-z)^2\mid S(x,x,y,z)$。三个平方因子已占六次，故一对限制恒零。于是 $\Delta_4^2\mid S$，只能有 $S=0$。两对限制因此单射，$U_4$ 满足三体条件，且限制为 $(x-y)^4$。
+\textbf{五体。} 加入四体条件，令 $\deg S<11$。此时
+\begin{equation}
+ S(x,x,y,y,z)=(x-y)^6(x-z)^2(y-z)^2 T,\qquad T\in\mathbb C .
+\end{equation}
+若此限制为零，则 $\prod_i(x-y_i)^2\Delta_3(y)^2$ 整除 $S(x,x,y_1,y_2,y_3)$。它已占十二次，故一对限制为零。再由 $\Delta_5^2\mid S$ 得 $S=0$。$U_5$ 将粒子分为三人和两人。每三人中至少两人同组，每四人分成 $3+1$ 或 $2+2$，所以各项至少消失二阶和六阶。两对限制给 $T=2$。
+乘回 $\Delta_k^{p-1}$ 即得式 \eqref{reduced} 的前三个次数。若某个方向超出实际磁通，它张成的直线与物理空间交为零。两模型在加入同一六体正项之前已等核，加入后仍等核。
+\end{proof}
+\subsection*{\large\color{sea}14\quad 固定正投影清单的最小项数}
+\begin{mintheorem}
+取 $p=1,2$，要求从 $N=4$ 起每个闭壳均以目标态为唯一零模。设相互作用为有限固定清单，每项在固定 $(k,m)$ 处选一个完整多重态，正投影对所有子集求和。允许方向依赖磁通，要求每一项在所有充分大的闭壳上均以正系数实际出现。则至少需要四项，式 \eqref{reduced} 达到下界。
+\end{mintheorem}
+\begin{proof}
+由 A05 的切片张成与 $\U_k=\K_k$，充分大闭壳上没有可排斥的二体通道，三体也只能排斥 $m_3$。这是因为二体条件自动满足，三体中满足剩余二阶条件的方向都已在目标态的局部支撑中。正性要求各项分别湮灭目标态。
+在 $N=4,F=3p$，以下三个非零最高权的自旋分别为 $6,4,2$。
+\begin{equation}
+ \Delta_4^{p-1},\qquad \Delta_4^{p-1}\sum_{i<j} z_{ij}^2,\qquad q_4 .
+\end{equation}
+一项四体投影只作用于一种自旋，三体投影又漏掉 $q_4$。故至少两项不超过四体，若只有两项则必须占用三体 $m_3$ 和四体 $m_4$。若总共仅三项，A05 迫使第三项高于五体。在 $N=6,F=5p+1$，前两项保留 A02 的两个单态，故第三项只能是六体自旋零投影。然而令 $\operatorname{Sym}$ 为全排列求和，取
+\begin{equation}
+ f_*=\Delta_6^{p-1}\operatorname{Sym}\!\left[\Delta_4(z_1,z_2,z_3,z_4)^2(z_5-z_6)^4\right].
+\end{equation}
+对互异实数，括号内各项为正。逐元次数至多 $5(p-1)+6=F$，总次数 $15p+1$，平移不变，故自旋为二。对称部分在三人重合时至少二阶，在四人重合时按 $4+0,3+1,2+2$ 至少分别十二、六、六阶。因此它也通过前两项，且不受自旋零投影影响，矛盾。
+\end{proof}
+若 $p\ge3$ 且保留原二体排斥，同一证明要求另加至少四项。这里没有对允许重组二体项或允许正负抵消的模型给出项数下界。
+
+\papersection{Contact}{A07 · 接触积分与正交投影的算符恒等式}
+\subsection*{\large\color{sea}15\quad 最低朗道能级内的接触导数}
+取球面单组分最低朗道能级。正文先写费米子 $2/5$，其余两层序列见第 19 节。记 $F=N_\phi$，目标磁通 $F=5N/2-4$。所有公式都在去掉 $\prod_i u_i^F$ 的仿射多项式上使用，$z_i=v_i/u_i$。单粒子空间 $V_F=\mathbb C[z]_{\le F}$，电子空间为带张量积内积的 $\bigwedge^N V_F$。约定\par
+\paperformula[79]{\langle z^a,z^b\rangle_F=\frac{\delta_{ab}}{\binom Fa},\qquad d\mu(w)=\frac{d\Omega}{4\pi}=\frac{d^2w}{\pi(1+|w|^2)^2}.}
+内积对第二个变量线性。以下 $m$ 为相对角动量，$J=kF/2-m$ 为组总自旋，$M$ 为它的磁量子数。\par
+对 A06 的组内最高权 $q$，置 $|q;J,J\rangle=q/\|q\|$，逐一归一化后裔为 $|q;J,M\rangle$。相应投影和为\par
+\paperformula[80]{Q_k[q]=\sum_{|I|=k}\left(\sum_{M=-J}^{J}|q;J,M\rangle\langle q;J,M|\right)_I .}
+每个带下标 $I$ 的投影先在 $V_F^{\otimes N}$ 中定义，对其余粒子取恒等。单独一项的输出未必全反对称，求和以后对所有置换不变，再限制到 $\bigwedge^N V_F$。若 $k>N$ 或指定的多重态不存在，相应的投影和湮灭算符都取零。\par
+\begin{mintheorem}\label{contactidentity} 取 $(m_3,m_4,m_5,m_6)=(3,10,20,33)$，$J_k=kF/2-m_k$。取式 (84) 的归一化常数 $Z_k$，以及式 (85)、(86)、(90)、(91) 的常系数微分算符 $\mathcal D_k$。令 $z'=(z_{k+1},\ldots,z_N)$，定义从 $N$ 粒子到 $N-k$ 粒子的局域湮灭算符\par
+\paperformula[81]{\boxed{(A_k(w)\Psi)(z')=\sqrt{\frac{\binom Nk(2J_k+1)}{Z_k}}\ \frac{\left.\mathcal D_k(\partial)\Psi(z_1,\ldots,z_k,z')\right|_{z_1=\cdots=z_k=w}}{(1+|w|^2)^{J_k}}.}}
+对每一项，及其任意线性组合，有严格的算符等式\par
+\paperformula[82]{\boxed{\begin{aligned}\int_{S^2} A_k(w)^\dagger A_k(w)\,d\mu(w)&=Q_k[q_k],\\ H_{\rm red}=\sum_{k=3}^{6}V_k Q_k[q_k]&=\int_{S^2}\sum_{k=3}^{6} V_k A_k(w)^\dagger A_k(w)\,d\mu(w).\end{aligned}}}
+\end{mintheorem} 等式在整个电子希尔伯特空间成立，包括非零能量态。由 A06，精简模型与式 (24) 的完整模型在正耦合下等核，非零能谱可以不同。\par
+\subsubsection*{\normalsize\color{navy}系数与归一化}
+令 $\boldsymbol a=(a_1,\ldots,a_k)$ 为非负整数列，$\partial_i=\partial/\partial z_i$。以下权重只取 $a_i\le F$。定义\par
+\paperformula[83]{D_{\boldsymbol a}=\prod_{i=1}^{k}\frac{\partial_i^{a_i}}{a_i!},\quad e_{\boldsymbol a}=\det[z_i^{a_j}]_{i,j=1}^k,\quad G_{\boldsymbol a}=\frac{k!}{\prod_i\binom F{a_i}},\quad R_{\boldsymbol a}=G_{\boldsymbol a}D_{\boldsymbol a}.}
+$D_{\boldsymbol a} f(0)$ 表示 $(D_{\boldsymbol a} f)(0)$。对严格递增的 $\boldsymbol a$ 且 $a_k\le F$，$e_{\boldsymbol a}$ 是未归一化 Slater 行列式，其范数平方是 $G_{\boldsymbol a}$。因行列式展开中的有序项系数为 1，反对称的 $f$ 满足 $(R_{\boldsymbol a}f)(0)=\langle e_{\boldsymbol a},f\rangle$。在一般 $w$ 处的 $D_{\boldsymbol a}$ 先求导再合并坐标。\par
+定义 $\mathcal S_{k,m}(F)=\{\boldsymbol a:0\le a_1<\cdots<a_k\le F,\ \sum_i a_i=m\}$。由下式可直接计算全部归一化常数，只有有限个整数指标。\par
+\paperformula[84]{d_{\boldsymbol a}^{(k)}=(\mathcal D_k e_{\boldsymbol a})(0),\qquad Z_k=\sum_{\boldsymbol a\in\mathcal S_{k,m_k}(F)}\frac{|d_{\boldsymbol a}^{(k)}|^2}{G_{\boldsymbol a}}.}
+这是线性泛函 $f\mapsto(\mathcal D_k f)(0)$ 的范数平方。写成内积 $\langle q_k,f\rangle$ 时，$q_k=\sum_{\boldsymbol a}\overline{d_{\boldsymbol a}^{(k)}}\,e_{\boldsymbol a}/G_{\boldsymbol a}$，故 $Z_k=\|q_k\|^2$。零向量的通道省去。\par
+\subsection*{\large\color{sea}16\quad 三至五体的算符}
+下标中的单个数字代表一个粒子的导数阶。例如 $D_{0145}=\partial_2\partial_3^4\partial_4^5/(4!5!)$。所有系数已考虑球面内积。三体、四体为\par
+\paperformula[85]{\boxed{\mathcal D_3=R_{012},\qquad \mathcal D_4=R_{0145}-2R_{0235}+10R_{1234}.}}
+五体为\par
+\paperformula[86]{\boxed{\begin{aligned}\mathcal D_5={}&2R_{01478}-4R_{01568}-4R_{02378}+3R_{02468}\\ &+16R_{02567}+2R_{03458}-24R_{03467}+16R_{12368}\\ &-24R_{12458}-32R_{12467}+128R_{13457}-448R_{23456}.\end{aligned}}}
+\begin{minlemma} 式 (85)、(86) 给出的最高权恰为式 \eqref{fourcols} 在 $p=2$ 时的三个方向。\end{minlemma}\par
+\begin{proof} 沿用 A06 的记号，三个多项式为\par
+\paperformula[87]{\begin{aligned}q_3&=\Delta_3,\\ q_4&=\tfrac12\Delta_4(z_{12}^2z_{34}^2+z_{13}^2z_{24}^2+z_{14}^2z_{23}^2),\\ q_5&=\tfrac12\Delta_5\sum_{i<j}\Delta_{\overline{ij}}^2 z_{ij}^4.\end{aligned}}
+这些多项式只含坐标差，故被 $\sum_i\partial_i$ 消去。总次数恰为 $3,10,20$。在每一行展开 $\Delta_k=\det[z_i^{j-1}]$，只保留指数严格递增的单项式。对每一项 $z^{\boldsymbol a}$ 将它换成 $e_{\boldsymbol a}$，即补回全部置换。由式 (83) 再将 $e_{\boldsymbol a}$ 换成 $R_{\boldsymbol a}$，即得式 (85)、(86)。\par
+\subsubsection*{\normalsize\color{navy}展开的系数计算}
+若 $q=\Delta_k U$，则 $e_{\boldsymbol a}$ 的系数为 $\sum_{\sigma\in S_k}\operatorname{sgn}(\sigma)[\prod_i z_i^{a_i-\sigma(i)+1}]U$，含负指数的项为零。对式 (87) 中的差按二项式展开，四体依次得到 $1,-2,10$，五体依次得到式 (86) 的十二个整数。附带脚本从各个差因子独立重建这些数。由 $e_{\boldsymbol a}$ 正交，$Z_3=G_{012}$，$Z_4=G_{0145}+4G_{0235}+100G_{1234}$，$Z_5$ 同样按式 (86) 中各个整数的平方乘相应 $G$ 后相加。\par
+因此 $(\mathcal D_k f)(0)=\langle q_k,f\rangle$。\end{proof}\par
+\subsection*{\large\color{sea}17\quad 六体的 33 阶局域微分算符}
+在六人组上记\par
+\paperformula[88]{\begin{aligned}\boldsymbol a&=(0,1,5,6,10,11),\qquad \boldsymbol b=(0,1,4,7,10,11),\\ \boldsymbol c&=(0,1,4,7,9,12),\qquad (\lambda_{\boldsymbol a},\lambda_{\boldsymbol b},\lambda_{\boldsymbol c})=(49,283,-20).\end{aligned}}
+在 $m=33,\ J=3F-33$ 的最高权空间使用泛函\par
+\paperformula[89]{\ell(f)=49[z^{\boldsymbol a}]f+283[z^{\boldsymbol b}]f-20[z^{\boldsymbol c}]f.}
+在这一空间取球面内积对偶，得到的向量记为 $q_6$。要求构造一个只用接触导数的泛函，在最高权上等于 $\ell$，在正交补上为零。\par
+\textbf{显式公式}\quad 记 $S=\sum_{i=1}^6\partial_i$，$(x)^{\overline r}=x(x+1)\cdots(x+r-1)$，空积取 1。对于式 (88) 中任一 $\boldsymbol u$，定义\par
+\paperformula[90]{\boxed{\begin{aligned}\mathcal B_{\boldsymbol u}&=\sum_{\substack{0\le h_i\le u_i\\ r=\sum_i h_i\le18}}\frac{(-1)^r}{(6F-64)^{\overline r}}\ \left[\prod_{i=1}^6\binom{F-u_i+h_i}{h_i}\right]D_{\boldsymbol u-\boldsymbol h}S^r,\\ \mathcal B_{\boldsymbol u}&=0\quad\text{若存在 } u_i>F.\end{aligned}}}
+\paperformula[91]{\boxed{\mathcal D_6=49\mathcal B_{\boldsymbol a}+283\mathcal B_{\boldsymbol b}-20\mathcal B_{\boldsymbol c}.}}
+式 (90) 全部是常系数偏导，每一项对波函数求导总阶恰为 $33-r+r=33$。式 (81) 用它在六个电子相同的位置读出。$F=11$ 时 $J=0$，第三个指数列越界，整列省略。$F<11$ 时六体投影为零。$F\ge12$ 时三列都保留。\par
+\subsubsection*{\normalsize\color{navy}只用一种有序导数的系数表}
+若希望把式 (90) 展成 $\mathcal D_6=\sum_{\boldsymbol\nu} d_{\boldsymbol\nu}^{(6)}D_{\boldsymbol\nu}$，只须在反对称波函数上使用下式。令 $\boldsymbol u$ 遍历式 (88) 中未越界的三列，$\boldsymbol\nu\in\mathcal S_{6,33}(F)$，按式 (90) 的范围求和。\par
+\paperformula[92]{d_{\boldsymbol\nu}^{(6)}=\sum_{\boldsymbol u}\lambda_{\boldsymbol u}\sum_{\boldsymbol h}\frac{(-1)^r r!}{(6F-64)^{\overline r}}\left[\prod_i\binom{F-u_i+h_i}{h_i}\right]\det\left[\binom{\nu_j}{u_i-h_i}\right]_{i,j=1}^6 .}
+因为 $S^r/r!$ 对应共同平移的 $r$ 次系数，展开 $e_{\boldsymbol\nu}(z_1+t,\ldots,z_6+t)$ 后取 $[z^{\boldsymbol u-\boldsymbol h}t^r]$，正好得到这个二项式行列式。式 (84)、(92) 给出完全显式的归一化。导数表只在反对称输入上合并了置换，未删去任何物理方向。\par
+\subsubsection*{\normalsize\color{navy}直接使用三个导数时的误差}
+定义球面升降算符与磁量子数算符\par
+\paperformula[93]{L_+=\sum_i\partial_i,\qquad L_-=\sum_i(Fz_i-z_i^2\partial_i),\qquad L_z=kF/2-\sum_i z_i\partial_i .}
+由式 (79) 和 $(F-a)/\binom F{a+1}=(a+1)/\binom Fa$ 得 $L_+^\dagger=L_-$。直接在单项式上计算有 $[L_+,L_-]=2L_z,\ [L_z,L_\pm]=\pm L_\pm$。\par
+取 $v=e_{(0,1,4,6,10,11)}$，总次数为 32。$L_-v$ 为 33 次，但对每个 33 次最高权 $q$，$\langle q,L_-v\rangle=\langle L_+q,v\rangle=0$。升高各 Slater 指数一格给出\par
+\paperformula[94]{\big[(49D_{\boldsymbol a}+283D_{\boldsymbol b}-20D_{\boldsymbol c})L_-v\big]_{z=0}=49(F-4)+283(F-6)\ne0 .}
+直接把三个系数换成导数，会额外读出其他多重态的分量。要求全空间的算符相等时必须补上投影。在 $\ker H_0$ 内较低相对次数已排除，首项本身就是最高权。\par
+\subsubsection*{\normalsize\color{navy}六体公式的证明}
+\begin{minlemma} 对任意六粒子反对称波函数有 $(\mathcal D_6 f)(0)=\langle q_6,f\rangle$。\end{minlemma}\par
+\begin{proof} 先看总次数 33，即 $L_z=J=3F-33$ 的空间。反对称多项式至少含有 15 次的 $\Delta_6$，故 $L_+^{19}f=0$。定义\par
+\paperformula[95]{E=\sum_{r=0}^{18} b_r L_-^r L_+^r,\qquad b_r=\frac{(-1)^r}{r!(2J+2)^{\overline r}}.}
+用式 (93) 逐次交换，作用在 $L_z=J$ 的向量上有\par
+\paperformula[96]{\begin{aligned} [L_+,L_-^r]&=rL_-^{r-1}(2L_z-r+1),\\ L_+L_-^rL_+^r f &=L_-^rL_+^{r+1}f+r(2J+r+1)L_-^{r-1}L_+^r f\qquad(r\ge1).\end{aligned}}
+第二行使用 $L_zL_+^r f=(J+r)L_+^r f$。于是\par
+\paperformula[97]{L_+ E f=\sum_{r=0}^{17}\underbrace{\big[b_r+(r+1)(2J+r+2)b_{r+1}\big]}_{0}L_-^r L_+^{r+1}f + b_{18}L_-^{18}L_+^{19}f=0 .}
+又 $E^\dagger=E$，且若 $L_+f=0$，则 $Ef=f$。这三条性质证明 $E$ 就是该磁量子数空间到最高权空间的正交投影，所有重数都保留。\par
+\textbf{将投影移到取系数的操作上。} 将式 (89) 延拓到全部 33 次多项式，记为 $\ell_{\rm raw}$。对任意多项式 $g$，若 $u_i\le F$，则\par
+\paperformula[98]{\begin{aligned}[z^{\boldsymbol u}]L_-g &=\sum_{i:u_i>0}(F-u_i+1)[z^{\boldsymbol u-\boldsymbol e_i}]g,\\ [z^{\boldsymbol u}]L_-^r g &=r!\sum_{\substack{0\le h_i\le u_i\\\sum_i h_i=r}}\left[\prod_i\binom{F-u_i+h_i}{h_i}\right][z^{\boldsymbol u-\boldsymbol h}]g .\end{aligned}}
+$\boldsymbol e_i$ 是第 $i$ 个单位数组。第二行中每种分配有 $r!/\prod_i h_i!$ 种排列，第 $i$ 个变量给连续权重 $(F-u_i+1)^{\overline{h_i}}$。将它们合并即得二项式。代入 $g=L_+^r f$，再乘式 (95) 的 $b_r$，$r!$ 抵消，$2J+2=6F-64$。因此\par
+\paperformula[99]{[z^{\boldsymbol u}]Ef=(\mathcal B_{\boldsymbol u} f)(0),\qquad (\mathcal D_6 f)(0)=\ell_{\rm raw}(Ef)=\ell(Ef)=\langle q_6,Ef\rangle=\langle q_6,f\rangle.}
+最后一步用到 $E q_6=q_6$。其他总次数在原点的 33 阶导数为零，与 $q_6$ 也正交。\end{proof}\par
+\subsubsection*{\normalsize\color{navy}六体方向在所有 $F\ge11$ 上都存在}
+将六人分成三对，每对按 $i<j$ 排列。对所有无序配对 $\mathcal P$ 求和，取 $v_*=\sum_{\mathcal P}\operatorname{sgn}(\mathcal P)\prod_{(i,j)\in\mathcal P}(z_j-z_i)^{11}$。符号是把指标按三个有序对依次写出的排列符号，交换两对不改变它。这是反对称、平移不变的 33 次多项式，每个变量次数不超过 11。式 (88) 的前两列均只有配对 $(1,6),(2,5),(3,4)$ 能贡献，因为每对指数和必须为 11。这个配对符号为正，展开得\par
+\paperformula[100]{[z^{\boldsymbol a}]v_*=5082,\quad [z^{\boldsymbol b}]v_*=-3630,\quad [z^{\boldsymbol c}]v_*=0,\qquad \ell(v_*)=-778272\ne0.}
+故 $Z_6$ 在所用磁通范围内严格为正。\par
+\subsection*{\large\color{sea}18\quad 从重合点到完整多重态}
+\begin{proof}[定理 \ref{contactidentity} 的证明] 固定一组 $k$ 个粒子，简记 $J=J_k,\ q=q_k,\ \mathcal D=\mathcal D_k,\ Z=\|q\|^2$。令 $|J,J\rangle=q/\sqrt Z$，其余磁量子数归一化为\par
+\paperformula[101]{|J,J-s\rangle=\frac{L_-^s|J,J\rangle}{s!\sqrt{\binom{2J}{s}}},\qquad 0\le s\le 2J .}
+因 $L_+ L_-^s|J,J\rangle=s(2J-s+1)L_-^{s-1}|J,J\rangle$，这些向量范数都是 1，且磁量子数不同，彼此正交。这一步只在 $q$ 生成的一个多重态内进行。\par
+\textbf{共同平移。} 由 $e^{wL_+}f(z)=f(z_1+w,\ldots,z_k+w)$ 及上两条引理，利用常系数导数与平移可交换，得\par
+\paperformula[102]{\begin{aligned} \frac{(\mathcal D f)(w,\ldots,w)}{\sqrt Z}&=\frac{(\mathcal D e^{wL_+}f)(0)}{\sqrt Z}=\langle J,J|e^{wL_+}|f\rangle\\ &=\sum_{s=0}^{2J} w^s\sqrt{\binom{2J}s}\,\langle J,J-s|f\rangle .\end{aligned}}
+这是代数上的平移恒等式，不要求 $e^{wL_+}$ 为酉算符。右端只出现选定的最高权及其后裔。\par
+\textbf{第二步\quad 球面积分的系数。} 由式 (79)，令 $u=|w|^2$，先做角积分再做径向积分，有\par
+\paperformula[103]{\begin{aligned} (2J+1)\int_{S^2}\frac{\bar w^s w^t}{(1+|w|^2)^{2J}}\,d\mu(w)&=\delta_{st}(2J+1)\int_0^\infty\frac{u^s\,du}{(1+u)^{2J+2}}\\ &=\delta_{st}\frac{s!(2J-s)!}{(2J)!}=\frac{\delta_{st}}{\binom{2J}s}.\end{aligned}}
+最后一个积分可令 $x=u/(1+u)$ 化为 $\int_0^1 x^s(1-x)^{2J-s}dx$，逐次分部积分即可。对任意两个输入 $f,g$，将式 (102) 代入式 (103)，得到\par
+\paperformula[104]{\boxed{\frac{2J+1}{Z}\int_{S^2}\frac{\overline{(\mathcal D f)(w,\ldots,w)}\,(\mathcal D g)(w,\ldots,w)}{(1+|w|^2)^{2J}}\,d\mu(w)=\sum_{s=0}^{2J}\langle f|J,J-s\rangle\langle J,J-s|g\rangle.}}
+这就证明了每个矩阵元相同。若把式 (81) 前的 $\sqrt{2J+1}$ 去掉，右端将额外除以 $2J+1$。\par
+\textbf{第三步\quad 恢复其余电子。} 记单组投影为 $P_I$，固定 $I_0=\{1,\ldots,k\}$。把其余 $N-k$ 个电子按一组正交归一基展开，对相同旁观基矢的系数应用式 (104) 再求和。由全反对称性，任意置换同时作用于 bra 和 ket 所得符号相消，故每个 $I$ 的矩阵元都相同。\par
+\paperformula[105]{\begin{aligned}\int_{S^2}\langle A_k(w)\Phi,A_k(w)\Psi\rangle\,d\mu(w)&=\binom Nk\langle\Phi|P_{I_0}|\Psi\rangle\\ &=\sum_{|I|=k}\langle\Phi|P_I|\Psi\rangle=\langle\Phi|Q_k[q_k]|\Psi\rangle.\end{aligned}}
+这给出式 (81) 的 $\sqrt{\binom Nk}$。若直接对所有子集求和，则每组的湮灭算符去掉这一因子。\end{proof}\par
+\subsubsection*{\normalsize\color{navy}二次量子化写法}
+令 $c_a$ 湮灭归一化轨道 $\sqrt{\binom Fa}z^a$。定义去掉单粒子自旋因子的全纯场 $\psi(z)$。同一算符写作\par
+\paperformula[106]{\begin{aligned}\psi(z)&=\sum_{a=0}^F\sqrt{\binom Fa}\,z^a c_a,\\ A_k(w)&=\sqrt{\frac{2J_k+1}{k!Z_k}}\ \frac{\left.\mathcal D_k[\psi(z_k)\cdots\psi(z_1)]\right|_{z_i=w}}{(1+|w|^2)^{J_k}}.\end{aligned}}
+连续作用 $k$ 个场，在归一化 $N$ 体波函数上给出 $\sqrt{N!/(N-k)!}$ 乘以前 $k$ 个坐标的取值，故式 (106) 与式 (81) 一致。全部导数都先作用在未合并的全纯场上，不能先把场合并，也不对球面权重求导。\par
+\subsection*{\large\color{sea}19\quad 算符等价范围与两层一般序列}
+\textbf{四项模型。} 式 (82) 与 $m=3,10,20,33$ 各选一个多重态的模型逐项完全相同。公式中没有用到波函数已经满足任何低体约束的假设。\par
+完整模型在 $2/5$ 排斥 $k=3,4,5$ 的所有 $m<5,12,21$ 通道，六体项相同。A06 已证明正耦合时两者等核。为比较算符，在 $N=4,F=6$ 取 $f=\Delta_4$。它是 $m=6$ 的最高权，故\par
+\paperformula[107]{\Pi^{(4)}_{m<12}f=f,\qquad Q_4[q_4]f=0.}
+三体项相同，五、六体项不存在。相同耦合下两个能量期望不同，且多出的四体投影为正，所以迹也不同。\par
+若要把完整低通道模型也精确写成接触积分，记 $\mathcal H^{\rm hw}_{k,m}$ 为 $k$ 人、$m$ 次、被 $L_+$ 湮灭的物理子空间。取其一组正交归一基 $q_{k,m,\alpha}$。写 $q=\sum_{\boldsymbol a}c_{\boldsymbol a}z^{\boldsymbol a}$，定义\par
+\paperformula[108]{\mathfrak D_F[q]=\sum_{\boldsymbol a}\overline{c_{\boldsymbol a}}\prod_{i=1}^k\frac{(F-a_i)!}{F!}\partial_i^{a_i}.}
+这里求和包括所有带标号的单项式。由式 (79)，$(\mathfrak D_F[q] f)(0)=\langle q,f\rangle$。对每个 $q_{k,m,\alpha}$ 用式 (81)，将 $\mathcal D_k$ 换成式 (108)，令 $J=kF/2-m,\ Z=1$，得到 $A_{k,m,\alpha}$。于是原低通道投影项满足\par
+\paperformula[109]{\sum_{|I|=k}\Pi_I(m<c_k)=\int_{S^2}\sum_{m<c_k}\sum_\alpha A_{k,m,\alpha}(w)^\dagger A_{k,m,\alpha}(w)\,d\mu(w).}
+再加上式 (91) 的六体项，就恢复了完整模型。局域性指存在有限阶接触二次型。最低朗道能级的积分核无须具有紧支撑。\par
+\subsubsection*{\normalsize\color{navy}两层一般序列的替换}
+对正整数 $p$，目标磁通 $F=p(N-1)+N/2-2$。原二体 $m<p-1$ 的部分用式 (109)。式 (87) 中各组的 $\Delta_k$ 改为 $\Delta_k^{p-1}$，用式 (108) 和 $Z=\|q\|^2$ 即得三至五体导数，相应 $m=3p-3,6p-2,10p$。\par
+六体取 $m=15p+3,\ J=3F-m$。式 (90) 中分母换成 $(2J+2)^{\overline r}$。偶 $p$ 时 $r\le m-15$，奇 $p$ 时 $r\le m$。以\par
+\paperformula[110]{\boldsymbol u_{ij}=(0,p-1,2p+i,3p+1-i,4p+1+j,5p+2-j)}
+代入式 (90) 的相同二项式公式。得到\par
+\paperformula[111]{\mathcal D_{6,p}=(3p+1)^2\mathcal B_{\boldsymbol u_{11}}+(9p^3+43p^2+19p+1)\mathcal B_{\boldsymbol u_{01}}-4(p-1)^2(2p+1)\mathcal B_{\boldsymbol u_{00}}.}
+奇 $p$ 为玻色子，式 (84) 应使用非降指数列，$e_{\boldsymbol a}$ 换为所有不同单项式置换的和，$G_{\boldsymbol a}$ 换为 $k!/\big(\prod_j n_j!\prod_i\binom F{a_i}\big)$，其中 $n_j$ 为指数 $j$ 的出现次数。其余的最高权投影、积分和归一化推导相同。\par
+\setcounter{equation}{111}
+\textbf{六体方向对一般 $p$ 非零。} 令 $h=5p+1$，沿用上文的配对符号，定义
+\begin{equation}
+ v_p=\sum_{\mathcal P}\operatorname{sgn}(\mathcal P)^h\prod_{(i,j)\in\mathcal P}(z_j-z_i)^h.
+\end{equation}
+它有正确的统计性，平移不变，总次数 $3h=15p+3$，逐元次数至多 $h$。若 $F<h$，该自旋为负。若 $F\ge h$，则 $a_{00}(v_p)=0$，因为末指数为 $h+1$。另两列要求每对指数和为 $h$。当 $p\ge2$ 时只有 $(1,6),(2,5),(3,4)$ 贡献。当 $p=1$ 时，两列都因两个零与两个六的配对多出因子二。故 $a_{01}(v_p)\ne0$，且
+\begin{equation}
+\begin{aligned}
+ \frac{a_{11}(v_p)}{a_{01}(v_p)}&=-\frac{\binom h{2p+1}}{\binom h{2p}}=-\frac{3p+1}{2p+1},\\
+ \frac{\ell_p(v_p)}{a_{01}(v_p)}&=\frac{2p(9p^3+34p^2+27p+6)}{2p+1}>0.
+\end{aligned}
+\end{equation}
+\subsection*{\large\color{sea}20\quad 有理数检验与导数表}
+\texttt{checks/jain\_contact.py} 只用 Python 标准库。在 $F=6,11,12,16,21,26$ 逐个检查可用算符。程序从差因子独立展开式 (87)，将式 (90) 的行泛函与式 (95) 直接作用在球面内积对偶向量上的结果比较，另查验式 (94) 的后裔、归一化及全部球面矩。\par
+\par{\centering\begin{tabular}{rrrr}\toprule $F$ & $J_6$ & 非零有序导数 & 33 次 Slater 总数\\\midrule
+11 & 0 & 58 & 58\\
+12 & 3 & 87 & 88\\
+16 & 15 & 170 & 170\\
+21 & 30 & 197 & 197\\
+26 & 45 & 199 & 199\\
+\bottomrule\end{tabular}\par}
+表中每行的系数乘式 (83) 的 $D_{\boldsymbol a}$，已经含有球面内积权重，无须再乘 $G_{\boldsymbol a}$。每组的 $Z$ 只在式 (81) 使用一次。表内各行合在一起只定义一个禁戒方向。\par
 
 \papersection{Credits}{贡献与致谢 · Contributions and acknowledgments}
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par

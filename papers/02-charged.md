@@ -84,27 +84,27 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 ![第 13 页](../pages/02-charged/13.png)
 
+![第 14 页](../pages/02-charged/14.png)
+
 ## SingleParticle
 
 **B04 · 单准粒子投影和零模排除**
 
-![第 14 页](../pages/02-charged/14.png)
+![第 15 页](../pages/02-charged/15.png)
 
 ## Excitons
 
 **B05 · 两套额外多重态的激子构造**
 
-![第 15 页](../pages/02-charged/15.png)
-
 ![第 16 页](../pages/02-charged/16.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
+![第 17 页](../pages/02-charged/17.png)
+
 ## Locality
 
 **C02 · 允许正负抵消的固定局域规则**
-
-![第 17 页](../pages/02-charged/17.png)
 
 ![第 18 页](../pages/02-charged/18.png)
 
@@ -115,5 +115,7 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
 ![第 21 页](../pages/02-charged/21.png)
+
+![第 22 页](../pages/02-charged/22.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
