@@ -10,6 +10,9 @@ Let d = floor((N+2)/4). For N ≥ 6 the dual consists of polynomials of degree a
 A04|Transfer|指定构型的振幅|Selected amplitudes
 p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个固定的 2 × 2 矩阵相乘给出。该表示只覆盖指定的成对指数构型。
 For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-normalized amplitude indexed by an R,S word in Eq. (7). This representation covers a specified family of paired exponents.
+A05|Minimality|固定截断下六体最小性|Six-body minimality at fixed cutoff
+固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，若旋转不变、最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。
+Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every sufficiently large closed shell, any rotationally invariant interaction of order at most five having the projected Jain state as an eigenstate gives the same energy to all ⌊(N+2)/4⌋ singlets of A02. The coefficients may have either sign and vary independently with size.
 B01|Injection|两层投影的单射性|Injectivity on two levels
 有效磁通 m ≥ 0，电子数 N ≥ m+4 时，任意两层 CF 态乘两重 Jastrow 因子再完全投影，所有线性独立关系都保留。奇偶粒子数均适用。
 For effective flux m ≥ 0 and N ≥ m+4, multiplication by the squared Jastrow factor followed by exact projection is injective on the full two-level CF space, for even or odd N.

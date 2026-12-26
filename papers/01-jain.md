@@ -22,13 +22,17 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个固定的 2 × 2 矩阵相乘给出。该表示只覆盖指定的成对指数构型。
 
+**[A05 · 固定截断下六体最小性](#minimality)**
+
+固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，若旋转不变、最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。
+
 **六体条件**　对每个子集，分别排斥低于 (p−1, 3p−1, 6p, 10p+1) 的二至五体通道。在六体 m = 15p+3 处只排斥一个多重态。以下等式使用式 (16) 定义的标号单项式系数。
 
 > (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0
 
 [2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
 
-[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer)
+[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer) · [Minimality](#minimality)
 
 ## Geometry
 
@@ -78,6 +82,24 @@ p = 2、n ≥ 3 时，式 (7) 的每个 R、S 串的归一化系数都由两个�
 
 [Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
 
+## Minimality
+
+**A05 · 固定赝势截断下的最小体数**
+
 ![第 13 页](../pages/01-jain/13.png)
+
+![第 14 页](../pages/01-jain/14.png)
+
+![第 15 页](../pages/01-jain/15.png)
+
+![第 16 页](../pages/01-jain/16.png)
+
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+
+![第 17 页](../pages/01-jain/17.png)
+
+![第 18 页](../pages/01-jain/18.png)
+
+![第 19 页](../pages/01-jain/19.png)
 
 [Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)

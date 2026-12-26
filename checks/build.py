@@ -168,7 +168,9 @@ def overview(titles):
 
 We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent) for every **fully projected Jain state** in the **two-level sequence ν = 2/(2p+1)** with positive effective field and integer p ≥ 1. The Hamiltonian acts entirely in the lowest Landau level (LLL). In the composite fermion (CF) description of the fractional quantum Hall effect, two Λ levels are filled and p is the exponent of the Jastrow factor. Even p gives fermions (2/5, 2/9, 2/13, …) and odd p gives bosons (2/3, 2/7, 2/11, …).
 
-**[Unique densest zero mode](papers/01-jain.en.md#parent)** · On the sphere, for every closed shell N = 2n ≥ 4, the projected state is the only zero mode at flux F = p(N−1)+n−2. There are no zero modes at lower flux. The [two- through five-body clustering conditions](papers/01-jain.en.md#clustering) alone leave ⌊(N+2)/4⌋ singlets at F. For N ≥ 6, excluding [one six-body multiplet](papers/01-jain.en.md#functional) at relative angular momentum **m = 15p+3** selects the Jain state. For the fermionic Jain 2/5 state this gives m = 33. The thermodynamic gap remains open.
+**[Unique densest zero mode](papers/01-jain.en.md#parent)** · On the sphere, for every closed shell N = 2n ≥ 4, the projected state is the only zero mode at flux F = p(N−1)+n−2. There are no zero modes at lower flux. The [two- through five-body clustering conditions](papers/01-jain.en.md#clustering) alone leave ⌊(N+2)/4⌋ singlets at F. For N ≥ 6, excluding [one six-body multiplet](papers/01-jain.en.md#functional) at relative angular momentum **m = 15p+3** selects the Jain state. For the fermionic Jain 2/5 state this gives m = 33. Whether this model has a positive thermodynamic gap is unknown.
+
+**[Six bodies are necessary at fixed cutoff](papers/01-jain.en.md#minimality)** · Fix p and any finite relative angular momentum cutoff T. On every sufficiently large closed shell, a rotationally invariant interaction involving at most five particles that retains the projected Jain state as an eigenstate must give **all ⌊(N+2)/4⌋ singlets** the same energy. This holds even with cancellations across body orders and coefficients chosen independently at each size. Together with the construction above, this makes six the minimum body order in this class. [Arithmetic checks](VERIFICATION.md#a05)
 
 **[Single quasihole at 2/5](papers/02-charged.en.md#singlehole)** · For N = 2n+1 electrons at flux 5n−1 with n ≥ 4, the local parent has **3n zero modes**. The two ordinary CF hole multiplets account for 2n+2 states. The remaining n−2 form a multiplet in which a collective exciton accompanies the hole.
 
@@ -179,6 +181,8 @@ We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent
 我们在最低朗道能级（LLL）内，为正有效磁场下的**整个两层 Jain 序列 ν = 2/(2p+1)** 构造了[**完全投影态的精确局域母哈密顿量**](papers/01-jain.md#parent)。在分数量子霍尔效应的复合费米子（CF）图像中，这一序列填满两条 Λ 能级，Jastrow 因子的幂次 p 取任意正整数。偶数 p 对应费米子（2/5、2/9、2/13 等），奇数 p 对应玻色子（2/3、2/7、2/11 等）。
 
 **[唯一最密零模](papers/01-jain.md#parent)**　球面上任意闭壳层 N = 2n ≥ 4，在磁通 F = p(N−1)+n−2 时只有一个零模，即完全投影的 Jain 态。更低磁通下没有零模。在目标磁通下，[二至五体重合阶约束](papers/01-jain.md#clustering)仍留下 ⌊(N+2)/4⌋ 个旋转单态。当 N ≥ 6 时，在相对角动量 **m = 15p+3** 处再排斥[一个六体多重态](papers/01-jain.md#functional)，就能唯一选出 Jain 态。费米子 2/5 态对应 m = 33。热力学极限下是否存在正的体能隙仍待证明。
+
+**[固定截断下六体是必要的](papers/01-jain.md#minimality)**　固定 p 和任意有限的相对角动量上限 T。在每个充分大的闭壳层上，若旋转不变的相互作用最高只到五体，且以投影 Jain 态为本征态，上述 **⌊(N+2)/4⌋ 个单态就必须全部同能**。即使不同体数的项可以相消、各尺寸的系数可以独立选取，结论仍成立。结合上面的构造，这类模型所需的最低体数恰为六。[复算说明](VERIFICATION.md#a05)
 
 **[2/5 态的单准空穴计数](papers/02-charged.md#singlehole)**　取 N = 2n+1 个电子、磁通 5n−1，n ≥ 4。局域母哈密顿量恰有 **3n 个零模**。在两条 Λ 能级中任选一层留下一个空穴，共有 2n+2 个态。多出的 n−2 个态组成一个多重态，对应一个空穴伴随一个集体激子。
 

@@ -2,14 +2,15 @@
 
 [Overview](README.md) · [贡献说明](AI_CONTRIBUTIONS.md)
 
-## 首版核验
+## 核验与复算脚本 · Reproducible checks
 
-正文是解析研究稿。以下六个脚本已经运行通过，使用 Python 3.12 和 SymPy 1.14.0。有限算例只用来检查推导。任何一个脚本的成功退出都不能代替一般性证明。
+正文是解析研究稿。以下七个脚本使用 Python 3.12，符号计算使用 SymPy 1.14.0。有限算例用于复核推导中的具体步骤。
 
 | 文件 | 核对内容 |
 |---|---|
 | [six_symbolic.py](checks/six_symbolic.py) | I 的六体测量列向量叉积与式 (22) 的法向量 |
 | [verify_jain_cusp.py](checks/verify_jain_cusp.py) | I 的几何恒等式与小尺寸算术交叉检验 |
+| [minimality.py](checks/minimality.py) | I 的 A05，显式生成元的 36 项有理数检验及 p = 2 的两套有限域秩计算 |
 | [contact.py](checks/contact.py) | II 单空穴证明中六元次数 18 的平移核及三个系数 |
 | [poles.py](checks/poles.py) | III 两极极限中的平面矩阵 |
 | [contact_check.py](checks/contact_check.py) | III 以接触积分独立求得同一有理数，检验线性方程 |
@@ -21,6 +22,7 @@
 python -m pip install sympy==1.14.0
 python -B checks/six_symbolic.py
 python -B checks/verify_jain_cusp.py
+python -B checks/minimality.py
 python -B checks/contact.py
 python -B checks/poles.py
 python -B checks/contact_check.py
@@ -28,6 +30,25 @@ python -B checks/tail.py
 ```
 
 III 中两种方法都得到 54130344250743 / 935358180945625。大角动量结论使用正文的单调包络估计，CSV 中逐行列出的值仅供复算。
+
+## A05
+
+[固定截断下的六体最小性](papers/01-jain.md#minimality) · [Minimum body order at fixed cutoff](papers/01-jain.en.md#minimality) · [Python](checks/minimality.py)
+
+第一篇式 (41)、(46) 分别给出两对和一对粒子合并后的商多项式。脚本先在五个坐标互异时直接计算行列式，再用有理数插值取重合值。p = 1、2、3、4、5、8 各核对六个值。p = 2 时，一对限制的系数为 455。
+
+Equations (41) and (46) give the quotient polynomials after merging two pairs and one pair, respectively. The script evaluates the determinant at distinct coordinates and uses rational interpolation to reach coincidence. It checks six values at each of p = 1, 2, 3, 4, 5, 8. The one-pair coefficient at p = 2 is 455.
+
+| 五粒子总次数 · Total degree | 21 | 22 | 23 | 24 | 25 | 26 |
+|---|---:|---:|---:|---:|---:|---:|
+| 两对层上界 · Two-pair bound | 1 | 3 | 5 | 8 | 11 | 15 |
+| 一对层上界 · One-pair bound | 0 | 1 | 2 | 4 | 7 | 11 |
+| 取值秩 · Evaluation rank mod 65521 | 1 | 4 | 7 | 12 | 18 | 26 |
+| 系数秩 · Coefficient rank mod 1000003 | 1 | 4 | 7 | 12 | 18 | 26 |
+
+表中只取 p = 2。两套计算分别使用互异点上的混合偏导和 Vandermonde 平方的单项式展开。两种秩都达到上界之和。一般 p、所有次数的局部空间等式由第 10 节的显式生成元给出。第 11 至 12 节另证明大闭壳的切片张成和有限测量的完备性。
+
+The table concerns p = 2 only. Point evaluation uses mixed derivatives at distinct coordinates. The coefficient calculation expands the squared Vandermonde in monomials. Both ranks attain the sum of the bounds. Section 10 proves the local space equality for every degree and every positive integer p by explicit generators. Sections 11 and 12 give separate arguments for spanning by large closed shells and completeness of the finite measurements.
 
 ## Reading and building · 阅读与编译
 
@@ -71,6 +92,6 @@ When revising a result, update both TeX files and the [online result index](chec
 
 ## Scope of checks
 
-Run the six Python commands above with assertions enabled. For I the scripts check the symbolic six-body normal and selected identities of the parameter curve. For II they check the six-variable translation kernel at degree 18 and three coefficient coordinates. For III they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and bound the tail. The CSV samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
+Run the seven Python checks above with assertions enabled. For I the scripts check the symbolic six-body normal, selected identities of the parameter curve and the local generators in A05. For II they check the six-variable translation kernel at degree 18 and three coefficient coordinates. For III they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and bound the tail. The CSV samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
 
 The scripts check selected algebraic identities and exact arithmetic. The general dimension bound, cross-flux argument, injectivity and asymptotic estimates require review of the proofs. The collection has no whole-paper formal verification.

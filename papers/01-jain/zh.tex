@@ -32,6 +32,21 @@
   {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
   \smallskip}
 
+% A05 uses the equation numbers following (31).
+\usepackage{amsthm}
+\newtheoremstyle{localproof}{.45em}{.3em}{\normalfont}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{localproof}
+\newtheorem{mintheorem}{定理}
+\newtheorem{minlemma}{引理}
+\renewcommand{\proofname}{证明}
+\newcommand{\K}{\mathcal K}
+\newcommand{\U}{\mathcal U}
+\newcommand{\E}{\mathsf E}
+\newcommand{\D}{\mathsf D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\partial}
+\newcommand{\id}{\mathbf1}
+
 \begin{document}
 
 {\color{sea}\large FQHE Research \quad / \quad 01}\par\bigskip
@@ -48,6 +63,8 @@
 \textbf{\color{navy}A03\quad 六体条件的秩}\quad 取 d = $\lfloor (N+2)/4\rfloor$。当 $N \ge  6$ 时，候选空间的对偶由次数至多 d、满足 $2f'(0)+nf(0) = 0$ 的多项式表示。六体测量恰好张满 $f(3+1/p) = 0$ 的子空间，秩为 $d-1$。\par
 
 \textbf{\color{navy}A04\quad 指定构型的振幅}\quad $p = 2$、$n \ge  3$ 时，式 (7) 的每个 R、S 串的归一化系数都由两个固定的 $2 \times  2$ 矩阵相乘给出。该表示只覆盖指定的成对指数构型。\par
+
+\textbf{\color{navy}A05\quad 固定截断下六体最小性}\quad 固定正整数 $p$ 和相对角动量上限 $T$。对每个充分大的闭壳层，若旋转不变、最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 $\lfloor(N+2)/4\rfloor$ 个单态。允许正负抵消和逐尺寸选取系数。\par
 \endgroup
 \medskip{\color{sea}\bfseries 相互作用}\par
 所有耦合均为正。对每个子集排斥低于以下阈值的完整通道，再在六体 $m=15p+3$ 处排斥由 $\ell_p$ 的对偶向量生成的一个多重态。
@@ -58,7 +75,7 @@
 
 \setlength{\parskip}{.4em}
 在球面上，正向有效场的两层完全投影 Jain 态是唯一最密零模。二至五体的重合约束留下一个维数随粒子数增长的空间。六体首个允许通道内部的一条线性关系恰好选出目标态。\par
-For every positive integer $p$ and every closed shell $N=2n\ge4$, the low-order constraints at filling $2/(2p+1)$ leave $\lfloor(N+2)/4\rfloor$ singlets. A single multiplet in the six-particle sector $m=15p+3$ isolates the projected state. Equations (12), (16), (22) and (24) specify the interaction.\par
+对于每个正整数 $p$ 和每个闭壳层 $N=2n\ge4$，填充 $\nu=2/(2p+1)$ 时，低体数约束留下 $\lfloor(N+2)/4\rfloor$ 个旋转单态。在六体 $m=15p+3$ 处排斥一个多重态就能唯一选出投影态。式 (12)、(16)、(22)、(24) 给出相互作用。固定有限赝势截断后，即使允许不同体数的项相消，最高五体的相互作用在充分大的闭壳层上也无法解除这组简并，见 A05。\par
 
 \papersection{Geometry}{A03 · 参数曲线与系数坐标}
 六、八粒子的振幅决定一条六体条件。尖点曲线上的截面说明，为什么这条条件能从任意闭壳层的候选空间中唯一选出目标态。\par
@@ -361,7 +378,7 @@ $T$ 对两类变量分别对称，每个 $w_i,z_t$ 的次数分别至多 $2h,k-h
 }
 其行列式除去非零因子后是 $2nt-4-2(n-2)t^2$。当 $n=4$ 时为 $-4(t-1)^2$，随 $n$ 增加严格减小，故两列独立。\par
 对六体，式 (18) 已给出上界二。$n\ge5$ 时，式 (26) 和式 (28) 两列的 $B/A$ 分别为 $-(t+2)$ 和 $-2(n-2)/(n-3)$。前者小于 $-5$，后者不小于 $-3$，故目标占据两维。六、八粒子分别只需式 (19) 中的一列，不要求单个小尺寸占据两维。\par
-\textbf{适用范围}　这证明了首个允许通道内的结论。更高相对角动量中的低体数投影仍可能提供别的约束。这里没有证明一般意义的最低体数、热力学能隙、准空穴计数或其他 Jain 序列的同类结论。\par
+\textbf{适用范围。} 本节只考察各体数的首个允许通道。A05 将二至五体的分析扩展到任意固定有限的相对角动量截断，并允许不同体数相消。带电扇区的计数见第二篇。热力学能隙仍待研究。\par
 
 \papersection{Transfer}{A04 · 两个传递矩阵与指定构型的振幅}
 取 $p=2$，沿用式 (7) 的 $R_j,S_j,D_j=S_j+3R_j$ 以及根系数为一的约定。\par
@@ -385,6 +402,295 @@ $T$ 对两类变量分别对称，每个 $w_i,z_t$ 的次数分别至多 $2h,k-h
 }
 由于 $M_R=ee^{\mathsf T}$，每个 $R$ 把乘积分开。三式分别给出内部段、端点段及全 $D$ 串，逐项等于式 (8)。证毕。\par
 该表示只给出指定前缀同时饱和的一族系数。它没有给出完整波函数的二维矩阵乘积表示。\par
+
+\par\medskip
+\papersection{Minimality}{A05 · 固定赝势截断下的最小体数}
+\setcounter{equation}{31}
+\subsection*{\large\color{sea}8　五体及以下相互作用的简并下界}
+
+式 (24) 给出一个六体母哈密顿量。现在允许低体数相互作用使用任意多个固定的相对角动量通道，在同一通道内混合重数方向，并在不同体数间相消。下面证明，这些自由度仍无法在充分大的闭壳上唯一选出 $\Psi_p$。
+
+\begin{mintheorem}\label{min:thm}
+固定整数 $p\ge1$ 和有限截断 $T$。在球面上取 $N=2n$、$F=M_p=p(N-1)+n-2$，令 $H_0$ 如式 (12)。在该单组分最低朗道能级中考虑旋转标量
+\begin{equation}\label{min:model}
+ H'=b\mathbf1+\sum_{k=2}^5\sum_{|I|=k} h_k^{(I)},\qquad
+ h_k=\bigoplus_{m\le T} h_{k,m}\otimes\mathbf1_{J},\qquad J=kF/2-m .
+\end{equation}
+同一 $k$ 的每个子集使用同一算符。$h_{k,m}$ 在重数空间中任意选取，可以随尺寸独立改变。旋转不变的一体项已计入 $b$。存在 $N_0(p,T)$，使每个偶数 $N\ge N_0(p,T)$ 都满足
+\begin{equation}\label{min:inclusion}
+ \boxed{ H'\Psi_p=E\Psi_p\quad\Longrightarrow\quad
+ E=b,\qquad \ker H_0\subseteq\ker(H'-E\mathbf1). }
+\end{equation}
+\end{mintheorem}
+由 A02，目标态所在本征空间的维数至少为 $\lfloor(N+2)/4\rfloor$。因此对每个固定 $p$，若要求在任意大的闭壳上实现非简并目标态，且赝势截断有统一有限上界，所需最高体数恰为六。上界由 A01 在 $T=15p+3$ 实现。这里无需假设各项正定或 $E$ 最低。
+
+证明分两步。先证明满足式 (12) 的态与投影行列式具有相同的二至五体局部多项式空间。再证明，在一个充分大的闭壳上，本征方程迫使每个相互作用分别湮灭相应的局部空间。后一步推广第二篇 B01、C01 和 C02 在 $p=2$ 时的切片与检测论证，只用同一磁通。
+
+\subsection*{\large\color{sea}9　局部投影行与成对重合}
+本节起 $s$ 表示局部粒子数，$t$ 表示多项式总次数。先不限制单变量次数。令 $\Delta_s=\prod_{i<j\le s}(z_j-z_i)$，$\chi(\sigma)=\operatorname{sgn}(\sigma)^{p+1}$，$S_s$ 为对称多项式环。记 $\operatorname{ord}_I Q\ge a$ 表示 $Q$ 属于差理想 $(z_i-z_j:i,j\in I)$ 的 $a$ 次幂。定义
+\begin{equation}\label{min:spaces}
+\begin{aligned}
+ \K_s&=\{Q:\ \sigma Q=\chi(\sigma)Q,\quad
+   \operatorname{ord}_I Q\ge c_{|I|}\ (I\subseteq\{1,\ldots,s\},\ 2\le|I|\le5)\},\\
+ \PP_s(D_1\wedge\cdots\wedge D_s)&=\det[D_a(z_i)]_{a,i=1}^s\,\Delta_s^p,\\
+ \U_s&=\operatorname{span}\{\PP_s(D_1\wedge\cdots\wedge D_s):
+      D_a=A_a+B_a\partial_z,\quad A_a,B_a\in\mathbb C[z]\}.
+\end{aligned}
+\end{equation}
+这里 $c_k$ 取式 (12) 的值，导数只作用于右边的因子。行列式对行交替，所得多项式在粒子交换下按 $\chi$ 变换。
+
+\begin{minlemma}\label{min:closure}
+$\U_s\subseteq\K_s$。乘对称多项式保持 $\U_s$。固定外部变量的任一单项式系数，所得切片属于余下变量的 $\U$ 空间。
+\end{minlemma}
+\begin{proof}
+令组内 $z_i=w+\xi_i$，把 $w$ 视为独立变量。关于 $\xi$ 的最低总次数给出重合阶。将 $k$ 列按行展开，$\xi^j,\xi^j\partial_\xi$ 的次数增量从小到大为 $-1,0,0,1,1,\ldots$。重复行给零，内部因子给 $p\binom{k}{2}$ 次，外部交叉因子只增加非负次数。这就给出 $c_k$。
+
+乘幂和 $\sum_i z_i^j$ 等于逐行左乘 $z^j$ 后求和。幂和生成 $S_s$。取切片时先展开外部列并施加其导数，余下交叉因子关于内部变量对称。由对称张量极化，它是 $\prod_i q(z_i)$ 的线性组合。这类乘积可吸收进各行的右复合 $D_a\circ M_q$，其中 $M_q$ 表示乘以 $q$。
+\end{proof}
+
+对 $Q\in\K_s$，由二体条件和唯一分解得 $Q=\Delta_s^{p-1}P$，其中 $P\in S_s$。重合阶在乘法下相加，因为两个最低次齐次项的乘积非零。因此 $P$ 的三、四、五点条件为 $2,6,11$，与 $p$ 无关。令
+\begin{equation}\label{min:rows}
+ c=\frac{p-1}{2},\quad \beta=2p-c=\frac{3p+1}{2},\quad
+ \E(f)=f,\quad \D(g)=g\partial_z-cg'.
+\end{equation}
+\begin{minlemma}\label{min:pair}
+将 $D_i=\E(f_i)+\D(g_i)$ 的两列 $u,v$ 合并。除去 $(v-u)^{p-1}$ 后令 $u=v=w$，对应两行的收缩为
+\begin{equation}\label{min:jet}
+ 2p\begin{vmatrix}f_1(w)&g_1(w)\\ f_2(w)&g_2(w)\end{vmatrix}.
+\end{equation}
+\end{minlemma}
+\begin{proof}
+令 $A_i=f_i-cg_i'$。乘法行和导数行给 $2p(A_1g_2-A_2g_1)$。两次求导都打在 $(v-u)^p$ 上时，所得为 $-p(p-1)(g_1g'_2-g'_1g_2)$。相加即得式 \eqref{min:jet}。两条导数行中只用一次内部求导时，因 $g_1(u)g_2(v)-g_2(u)g_1(v)$ 多消失一阶而无贡献。未合并的列仍对交叉因子求导。
+\end{proof}
+
+\subsection*{\large\color{sea}10　五粒子空间的显式生成元}
+\begin{minlemma}\label{min:eqspaces}
+对于 $2\le s\le5$，有 $\U_s=\K_s$，不需要总次数上限。
+\end{minlemma}
+\begin{proof}
+先取 $s=5$，写 $Q=\Delta_5^{p-1}P$。依次考虑两个限制
+\begin{equation}
+ \mathcal R_2P=P(w_1,w_1,w_2,w_2,y),\qquad
+ \mathcal R_1P=P(w,w,y_1,y_2,y_3).
+\end{equation}
+先构造具有给定 $\mathcal R_2P$ 的投影行列式之和。减去后，在 $\ker\mathcal R_2$ 内对 $\mathcal R_1$ 重复这一步。
+
+\textbf{两对。} 四点条件给中心差六次，两个三点条件给中心到单粒子之差各二次。这些线性因子两两互素，故
+\begin{equation}\label{min:Rtwo}
+ \mathcal R_2P=(w_2-w_1)^6 W(y)^2 T_2,\qquad W(y)=(y-w_1)(y-w_2).
+\end{equation}
+已提因子在五点重合时只有十阶，故 $T_2$ 在 $w_1=w_2=y$ 时为零。记 $e_1=w_1+w_2,\ e_2=w_1w_2$。代入 $e_1=2y,e_2=y^2$ 的核为
+\begin{equation}\label{min:ideal}
+ (e_1-2y,e_2-y^2)=(W,W')\subset\mathbb C[e_1,e_2,y],
+ \qquad W'=2y-e_1,\qquad W-yW'=e_2-y^2.
+\end{equation}
+令 $\E_a=\E(z^a),\ \D_a=\D(z^a)$，取 $0\le i<j$，写
+\begin{equation}
+ s_{ij}=\frac{w_1^i w_2^j-w_2^i w_1^j}{w_2-w_1}.
+\end{equation}
+按所列次序将以下五行送入 $\PP_5$，再除去 $\Delta_5^{p-1}$。两种选择分别给出
+\begin{equation}\label{min:doublelift}
+\begin{array}{c|l}
+ (D_1,D_2,D_3,D_4,D_5)&T_2\\ \hline
+ (\E_0,\E_1,\E_2,\D_i,\D_j)&-(2p)^2s_{ij}W(y)\\
+ (\E_i,\E_j,\D_0,\D_1,\D_2)&-(2p)^2\beta s_{ij}W'(y).
+\end{array}
+\end{equation}
+具体地，令 $f(z)=(f_a(z))_{a=1}^5$ 为列向量，$g(z)$ 同理。两次用式 \eqref{min:jet}。单粒子上求导时交叉因子是 $W(y)^{2p}$，故
+\begin{equation}
+ \begin{aligned}
+ C_y&=f(y)-cg'(y)+2p\frac{W'(y)}{W(y)}g(y),\\
+ T_2&=\frac{(2p)^2}{(w_2-w_1)^2}
+ \det\left[f(w_1),g(w_1),f(w_2),g(w_2),C_y\right].
+ \end{aligned}
+\end{equation}
+第一种行把列按 $1,3,5,2,4$ 重排后，矩阵为
+\begin{equation}
+ \begin{pmatrix}
+ 1&1&1&0&0\\w_1&w_2&y&0&0\\w_1^2&w_2^2&y^2&0&0\\
+ 0&0&(C_y)_4&w_1^i&w_2^i\\0&0&(C_y)_5&w_1^j&w_2^j
+ \end{pmatrix}.
+\end{equation}
+两个对角块的行列式为 $(w_2-w_1)W(y)$ 和 $(w_2-w_1)s_{ij}$。第二种行把列按 $1,3,2,4,5$ 重排。二阶块给 $(w_2-w_1)s_{ij}$，三阶块给
+\begin{equation}
+ (w_2-w_1)(-c\partial_y+2pW'/W)W=(w_2-w_1)\beta W'.
+\end{equation}
+两次置换都是奇置换，得到式 \eqref{min:doublelift}。$s_{ij}$ 张成全部中心对称多项式，因乘以 $w_2-w_1$ 后恰是交替单项式基。又 $y=\mathcal R_2(\sum z_i)-2e_1$。由引理 \ref{min:closure} 可乘 $\mathcal R_2S_5$，故能逐次生成所有 $y$ 幂。式 \eqref{min:ideal} 中的每一项都有原像。
+
+\textbf{一对。} 现在 $\mathcal R_2P=0$。任意两个单粒子合并时都得零，对称性再给一个差因子。结合三点条件，
+\begin{equation}\label{min:Rone}
+ \mathcal R_1P=\prod_{i=1}^3(y_i-w)^2\,\Delta_3(y)^2 T_1(w,y_1,y_2,y_3),
+\end{equation}
+其中 $T_1$ 关于三个单坐标对称。取五行 $\E(f),\D_0,\D_1,\D_2,\D_3$。只有一条 $\E$ 行，故 $\mathcal R_2P=0$，合并一对时该行必给 $f(w)$。我们得到
+\begin{equation}\label{min:singlelift}
+ \boxed{T_1=p\beta(5p+3)(2p+1)f(w).}
+\end{equation}
+先令 $f=1$。五行位移和为 $0-1+0+1+2=2$，故 $P$ 为 12 次，式 \eqref{min:Rone} 的因子已用尽次数。为计算常数取 $w=0$。配对使用 $\E_0,\D_0$，交叉因子 $y_j^{2p}$ 把余下的 $\D_{a+1}$ 变成 $y_j^a(L_j+\beta-ca)$，其中 $L_j=y_j\partial_{y_j}$。于是
+\begin{equation}
+ T_1=2p\frac{\det[y_j^a(L_j+\beta-ca)]_{a=0,1,2;\ j=1,2,3}\Delta_3^p}{\Delta_3^{p+1}} .
+\end{equation}
+在 $y=(0,1,-1)$，$\Delta_3=2$，第一列只有首项 $\beta$ 非零。直接求导有
+\begin{equation}
+ L_2\log\Delta_3^p=L_3\log\Delta_3^p=3p/2,\qquad L_2L_3\log\Delta_3^p=-p/4 .
+\end{equation}
+余下二阶行列式作用于 $\Delta_3^p$ 再除以 $\Delta_3^p$ 给出
+\begin{equation}
+ 2\left[\left(\frac{5p+2}{2}\right)\left(\frac{4p+3}{2}\right)-\frac p4\right]=(5p+3)(2p+1).
+\end{equation}
+乘回 $2p\beta/2$ 即证式 \eqref{min:singlelift}。该系数对所有正整数 $p$ 非零。取 $f(w)=w^j$，再用 $\sum_i y_i^l=\mathcal R_1(\sum_i z_i^l)-2w^l$ 即得任意 $T_1$。
+
+\textbf{零对并降体数。} 若 $\mathcal R_1P=0$，则 $\Delta_5^2\mid P$。五行 $\E_0,\ldots,\E_4$ 给出 $\Delta_5^{p+1}$。由对称乘法封闭性和逐层相减，$\K_5=\U_5$。
+
+给定 $Q\in\K_s$，$2\le s<5$，取 $L>\max_i\deg_i Q$，令 $u=z_{s+1}$ 并定义
+\begin{equation}
+ \widetilde Q=\sum_{\sigma\in\mathfrak S_{s+1}}\chi(\sigma)\,
+ \sigma\left[Q(z)u^L\prod_{i=1}^{s}(u-z_i)^{10p+1}\right].
+\end{equation}
+含新增粒子的组由交叉因子保证所需阶数，故 $\widetilde Q\in\K_{s+1}$。把 $u$ 换走的项中 $\deg_u\le\max_i\deg_i Q+10p+1$，故 $[u^{L+s(10p+1)}]\widetilde Q=s!Q$。用引理 \ref{min:closure} 向下归纳即得结论。
+\end{proof}
+
+\subsection*{\large\color{sea}11　两层投影的单射性与闭壳切片}
+现在要证明，一个充分大的闭壳在固定局部次数上已经包含全部投影行。先对余下粒子的投影作反演。这一步允许奇数个余下粒子。
+
+设 $s$ 为粒子数，$m_*$ 为非负有效磁通，$P_s=p(s-1)$，$a=m_*+2$。记
+\begin{equation}\label{min:spherebasis}
+ E_{m_*}(P_s)=\{A+B\dd:\ \deg A\le a-1,\ \deg B\le a,\
+ [z^{a-1}]A=-P_s[z^a]B\}.
+\end{equation}
+单粒子两壳态写成 $\bar u f_0+\bar v g_0$ 的齐次形式，仿射多项式 $f_0,g_0$ 次数不超过 $m_*+1$。把共轭自旋坐标换成相应的齐次偏导，忽略公共非零投影常数，有
+\begin{equation}
+ A=(P_s+m_*+1)f_0-zf'_0+g'_0,\qquad B=g_0-zf_0 .
+\end{equation}
+它满足式 \eqref{min:spherebasis}。若 $A=B=0$，则 $g_0=zf_0$ 且 $(P_s+m_*+2)f_0=0$，由维数同为 $2a$ 得满射。
+\begin{minlemma}\label{min:inj}
+若 $s\ge a+2$，则 $\PP_s:\bigwedge^s E_{m_*}(P_s)\to\U_s$ 是单射。
+\end{minlemma}
+\begin{proof}
+$s>2a$ 时定义域为零。其余情况令
+\begin{equation}
+ \kappa=P_s-ca>0,\qquad f=(A+cB')/\kappa,\qquad g=B+zf .
+\end{equation}
+$\kappa>0$ 源于 $s\ge a+2$。边界关系消掉 $g$ 的 $a$ 次项，故得到两份次数小于 $a$ 的自由多项式。由式 \eqref{min:jet}，合并一对的行收缩为 $2p\kappa f(w)\wedge g(w)$，此处 $f(w),g(w)$ 指两种求值泛函。
+
+设投影为零。合并 $h$ 对互异中心，令 $q=s-2h,\ W_h(z)=\prod_{i=1}^h(z-w_i)$。内乘后的外幂属于所有已用求值泛函的共同核的外幂。故余下每份 $f,g$ 都可除以 $W_h$，所得张量记为 $G_h$。各变量次数至多 $a-h-1$。消去公共因子后，每个余下行成为
+\begin{equation}\label{min:resrow}
+ \kappa f-cB'+U B+B\dd,\qquad B=g-zf,\qquad U=\beta W_h'/W_h .
+\end{equation}
+这里 $f,g$ 已除去 $W_h$。每一对的交叉因子贡献 $2p W_h'/W_h$，导数作用在 $W_h B$ 上另给 $-cW_h'/W_h$。
+
+自 $h=\lfloor s/2\rfloor$ 逆推。若 $q=0$，合并系数为零即 $G_h=0$。若 $q\ge2$ 且 $G_{h+1}=0$，则任意两个剩余自变量相同时，异分量由下一次收缩为零，同分量由行张量的交替性为零。因此
+\begin{equation}\label{min:rq}
+ G_h=\Delta_q R,\qquad \deg_{z_i}R\le r=a-s+h .
+\end{equation}
+$q=1$ 时式 \eqref{min:rq} 自动成立。若 $r<0$ 则 $G_h=0$，否则 $h\ge r+2$，可用以下留数论证。
+
+分开行坐标 $x$ 和 Jastrow 坐标 $y$。记 $f_i=(1,0)$、$B_i=(-x_i,1)$ 为第 $i$ 份二分量上的收缩。式 \eqref{min:resrow} 对应的零等式为
+\begin{equation}\label{min:res}
+ \left.\prod_{i=1}^q
+ \left[\kappa f_i+\big(-c\dd_{x_i}+\dd_{y_i}+U(x_i)\big)B_i\right]
+ \big(\Delta_q(x)R(x)\Delta_q(y)^p\big)\right|_{x=y=z}=0 .
+\end{equation}
+导数包括对 $B_i$ 的作用。证明只需 $U$ 有至少 $r+2$ 个正留数的简单极点，张量 $R$ 各变量次数至多 $r$。对 $q$ 归纳，$q=0$ 显然。在 $z_1=w_i$ 取留数，除掉非零公共因子后，得到少一个变量的式 \eqref{min:res}，输入为 $(B_1R)|_{x_1=w_i}$，余下各行的 $U(t)$ 增加
+\begin{equation}
+ \frac{p-c}{t-w_i}=\frac{p+1}{2(t-w_i)} .
+\end{equation}
+旧极点均保留。由归纳，$B_1R$ 在 $r+2$ 个点为零，其次数至多 $r+1$，故恒为零。再固定 $z_1$ 为一般值，余下方程同理给 $\kappa f_1R=0$。两个收缩独立，故 $R=0$。逐层逆推得到 $G_0=0$，即输入为零。
+\end{proof}
+
+\begin{minlemma}\label{min:slice}
+固定 $s,t$，令 $\U_{s,t}$ 为 $\U_s$ 的 $t$ 次齐次部分。对 $N=2n$ 闭壳 $\Psi_p$ 取所有外部粒子单项式系数，保留内部 $s$ 粒子总次数 $t$ 的切片。当 $n$ 充分大时，这些切片张成整个 $\U_{s,t}$。
+\end{minlemma}
+\begin{proof}
+令 $D=t-p\binom{s}{2}+s$。$D<0$ 时行位移和不够。否则取 $L=D+1$，$n\ge(p+1)s+L+2$。闭壳是行空间 $E_{n-2}(P_N)$ 顶外幂的像。选基
+\begin{equation}\label{min:ebase}
+ e_0,\ldots,e_{n-2},\quad d_0,\ldots,d_{n-1},\quad(P_N+n)e_{n-1}-d_n,
+ \qquad e_i=z^i,\quad d_i=\dd\circ M_{z^i}.
+\end{equation}
+记 $\rho_j$ 为在外幂中逐行右复合 $M_{z^j}$ 再求和，$\rho_\mu$ 为按分拆各部件取乘积。以 $p_j$ 记幂和，$z_\mu=\prod_j j^{m_j}m_j!$，其中 $m_j$ 为部件 $j$ 的重数。这里 $\rho_\mu=\prod_j\rho_j^{m_j}$，$p_{\pm\mu}=\prod_j p_{\pm j}^{m_j}$，$p_j(z)=\sum_i z_i^j$。由乘积法则，将幂和乘在 Jastrow 因子上再求导，等于先对各行作上述右复合之和，再作用于 Jastrow 因子。内部 $z$ 与外部 $w$ 的交叉因子展开为
+\begin{equation}
+ \prod_{i,l}(w_l-z_i)^p=\prod_l w_l^{ps}
+ \sum_\mu\frac{(-p)^{\ell(\mu)}}{z_\mu}p_\mu(z)p_{-\mu}(w).
+\end{equation}
+因每行最多降一次，只需 $|\mu|\le D$。设 $\lambda$ 消去全部 $t$ 次切片，在别的次数取零。对满壳顶外幂作内外展开，用 $*I$ 表示基楔积 $I$ 的有符号补集，所得外部行张量为
+\begin{equation}\label{min:tensor}
+ X=\sum_{\mu,I}\frac{(-p)^{\ell(\mu)}}{z_\mu}
+ \lambda\big(\PP_s(\rho_\mu I)\big)\rho_{-\mu}(*I).
+\end{equation}
+对每条外部行 $D_{\rm row}$ 再作 $M_{w^L}D_{\rm row}M_{w^{ps}}$。这一步单射，清除负幂，最高行变为 $w^{n-1+ps+L}(P_{N-s}-w\dd_w)$。所有行都在 $E_{n-2+ps+L}(P_{N-s})$。由 $N-s\ge n+ps+L+2$ 可用引理 \ref{min:inj}。故外部投影为零推出 $X=0$。
+
+将式 \eqref{min:tensor} 投到式 \eqref{min:ebase} 的基中。右复合负幂只让 $e_i,d_i$ 下移，负下标不会回来。最高边界行经一次负移位就进入普通行。因此可在每一步截掉负下标。令 $R$ 是截断单行移位，$\rho^{(j)}(R)$ 是它在 $j$ 次外幂的逐行和。对顶外幂的配对求导给出
+\begin{equation}
+ *^{-1}\rho^{(N-s)}(R)*=(\operatorname{tr} R)\id-\rho^{(s)}(R^{\mathsf T}).
+\end{equation}
+负移位严格降次，迹为零。在相关的低下标上，负移位的转置就是正移位。具体地，内部行下标之和加 $|\mu|$ 至多 $D$，而 $n\ge D+3$，故转置过程中碰不到最高边界行。视式 \eqref{min:ebase} 中的基为形式正交基，令 $v_I=\lambda(\PP_s I)$，则式 \eqref{min:tensor} 给
+\begin{equation}\label{min:pos}
+ \left(\id+\sum_{0<|\mu|\le D}
+ \frac{p^{\ell(\mu)}}{z_\mu}\rho_\mu\rho_\mu^{\mathsf T}\right)v=0 .
+\end{equation}
+内部的泛函坐标给 $\rho_\mu^{\mathsf T}v$，外部补集给 $(-1)^{\ell(\mu)}\rho_\mu$。矩阵是恒等加实半正定矩阵，故 $v=0$。所有能贡献到 $t$ 次的行都已包含在基的低下标部分。这就证明了反包含，正包含由引理 \ref{min:closure} 给出。
+\end{proof}
+
+\subsection*{\large\color{sea}12　利用不相交的三粒子组排除抵消}
+\begin{proof}[定理 \ref{min:thm} 的证明]
+从式 \eqref{min:model} 中尚未删去的最高体数 $k$ 开始。选 $k$ 个互不相交的三粒子组 $(z_i,u_i,v_i)$，中心分别为 $w_i$。在每组取关于三个偏移量的泰勒系数，指数为
+\begin{equation}\label{min:exps}
+ (0,\ell,\ell+p-1),\qquad
+ \ell=\begin{cases}0,&p=1,\\1,&p\ge2.\end{cases}
+\end{equation}
+在第 $i$ 组写 $x_1=z_i,\ x_2=u_i,\ x_3=v_i$，令 $a=(0,\ell,\ell+p-1)$，定义
+\begin{equation}
+ \mathcal D_i Q=\sum_{\sigma\in\mathfrak S_3}\chi(\sigma)
+ [\xi_1^{a_{\sigma(1)}}\xi_2^{a_{\sigma(2)}}\xi_3^{a_{\sigma(3)}}]\,
+ Q\big|_{x_j=w_i+\xi_j},\qquad \mathcal D=\prod_{i=1}^k\mathcal D_i .
+\end{equation}
+费米子用交替和，玻色子用对称和。特别地，$p=1$ 只需取三点相同的函数值。$p=2$ 时恢复 $(0,1,2)$ 的交替检测。每组三个变量的检测总次数满足
+\begin{equation}
+ 2\ell+p-1<3p-1=c_3 .
+\end{equation}
+在本征方程两侧施加 $\mathcal D$。未被触及的任何一组都令相应项为零。因此能量和常数项、所有低体数项、触及不足 $k$ 组的项都消失。每组恰选一粒子的 $3^k$ 项相等，因为换位时检测和原态各乘同一符号。于是
+\begin{equation}\label{min:probe}
+ \mathcal D h_k^{(z)}\Psi_p=0,\qquad
+ \mathcal D h_k^{(z)}P=0\quad(P\in\mathcal B).
+\end{equation}
+第二式中 $\mathcal B\subset\U_{3k}$ 为任一预先选定的有限集，闭壳需充分大。因为原态齐次，取组外系数后得到齐次切片。算符保持总次数，应用引理 \ref{min:slice} 并对有限个次数取共同阈值即可。单独的 $h_k^{(z)}$ 不必保持全部 $3k$ 个粒子的交换统计，故上式保留了带符号的置换和。
+
+对 $m\le T$，记 $V_{k,m}$ 为满足交换统计、总次数 $m$ 且被 $\sum_i\dd_i$ 湮灭的齐次多项式空间。令
+\begin{equation}\label{min:unknown}
+ W_{k,m}=V_{k,m}\cap\U_k,\qquad
+ A_m=h_{k,m}|_{W_{k,m}}\in\operatorname{Hom}(W_{k,m},V_{k,m}).
+\end{equation}
+\textbf{平面测量。} 未知的 $A_m$ 可以把允许的方向送到 $W_{k,m}$ 外。记 $Z=\sum_i z_i/k$。平面算符保持质心幂 $Z^a$，在相对 $m$ 次部分作用 $A_m$。给定 $v\in W_{k,m}$ 和互异非零的 $w_i$，要求 $\sum w_i=0$。置
+\begin{equation}
+ G(z)=\prod_{i=1}^k (z-w_i)^{2p}.
+\end{equation}
+把 $v$ 写成行列式之和。每项的 $k$ 条活跃行在原点取 $D_a\circ M_{1/G}$ 的泰勒系数至 $T$ 次，再给每个中心添两条专用行，在该点取
+\begin{equation}
+ (z-w_i)^\ell,\qquad (z-w_i)^\ell\dd_z .
+\end{equation}
+在每个中心，将两条专用行的系数匹配至 $\ell+p-1$ 次，其余各行系数到此阶均置零。专用行在原点至 $T$ 次置零。所有条件可用一元 Hermite 插值同时满足。
+
+其他行在该中心的系数消失阶过高，因此 $u_i,v_i$ 只能使用这两条专用行。其最低项为
+\begin{equation}
+ 2p(u_i-w_i)^\ell(v_i-w_i)^\ell(v_i-u_i)^{p-1}.
+\end{equation}
+它用尽式 \eqref{min:exps} 的总次数。所取的两个端项按统计符号相加不消，$p=1$ 时各项相同。活跃变量只能取零阶。专用行的导数若作用在交叉因子上，旁观者的次数就会过高。每一活跃变量得到交叉因子 $G$。预置的右复合利用 $(D_a\circ M_{1/G})\circ M_G=D_a$ 将其消去，包括求导产生的项。由于输出在 $Z=0$ 取值，只有零质心幂且相对次数 $\le T$ 的输入有贡献，原点截断已足够。于是对构造的 $P$，
+\begin{equation}
+ \mathcal D h_k^{(z)}P=C(w)(A_m v)(w),\qquad C(w)\ne0 .
+\end{equation}
+上述取值点在 $\sum w_i=0$ 中稠密。取有限个点分辨各输出空间，再遍历输入基，即得满列秩测量。
+
+\textbf{回到球面。}
+固定这些有限测试，取 $F$ 大于出现的次数。球面后代基与平面基的关系为
+\begin{equation}
+ \left(Z-\frac1{kF}\sum_i z_i^2\dd_i\right)^{t-m}v
+ \ \longrightarrow\ Z^{t-m}v .
+\end{equation}
+$\U_k=\K_k$ 对球面升降算符封闭。具体地，$\sum_i\dd_i$ 湮灭坐标差，而 $\sum_i z_i^2\dd_i$ 把差 $z_a-z_b$ 送到 $(z_a+z_b)(z_a-z_b)$。由乘积法则，差理想的各次幂都保持不变。乘法项也保持它们。结合引理 \ref{min:closure}，活跃变量的切片在 $\U_k$ 内，测量只调用式 \eqref{min:unknown} 的限制。换基与逆换基在 $1/F=0$ 附近连续，故一个非零满列秩子式在所有充分大的球面上仍非零。式 \eqref{min:probe} 迫使每个 $A_m=0$，无须假定 $h_{k,m}$ 有极限。
+
+任一 $\ker H_0$ 态的 $k$ 粒子切片均在 $\K_k=\U_k$。分解为最高权和后代，旋转标量 $h_k$ 逐项湮灭这些切片。删去最高体项后逐级下降至二体，余下 $b\id$，得到式 \eqref{min:inclusion}。
+\end{proof}
+
+\textbf{范围。} 上述阈值可以依赖 $p,T$，证明没有确定最小的 $N_0$。若截断随粒子数增长，或相互作用含无限串赝势，上述有限测量论证就不再直接适用。定理没有给出热力学能隙。
 
 \papersection{Credits}{贡献与致谢 · Contributions and acknowledgments}
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par

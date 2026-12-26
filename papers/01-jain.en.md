@@ -22,13 +22,17 @@ Let d = floor((N+2)/4). For N ≥ 6 the dual consists of polynomials of degree a
 
 For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-normalized amplitude indexed by an R,S word in Eq. (7). This representation covers a specified family of paired exponents.
 
+**[A05 · Six-body minimality at fixed cutoff](#minimality)**
+
+Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every sufficiently large closed shell, any rotationally invariant interaction of order at most five having the projected Jain state as an eigenstate gives the same energy to all ⌊(N+2)/4⌋ singlets of A02. The coefficients may have either sign and vary independently with size.
+
 **Six-body condition**  Exclude every channel below the two- through five-body thresholds (p−1, 3p−1, 6p, 10p+1), respectively. At six-body m = 15p+3 exclude a single multiplet. The labeled coefficients in the condition below are defined in Eq. (16).
 
 > (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0
 
 [2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
 
-[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer)
+[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer) · [Minimality](#minimality)
 
 ## Geometry
 
@@ -84,7 +88,31 @@ For p = 2 and n ≥ 3, products of two fixed 2 × 2 matrices give every root-nor
 
 ![Page 15](../pages/01-jain.en/15.png)
 
+## Minimality
+
+**A05 · Minimum body order at fixed pseudopotential cutoff**
+
 ![Page 16](../pages/01-jain.en/16.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+
+![Page 17](../pages/01-jain.en/17.png)
+
+![Page 18](../pages/01-jain.en/18.png)
+
+![Page 19](../pages/01-jain.en/19.png)
+
+![Page 20](../pages/01-jain.en/20.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+
+![Page 21](../pages/01-jain.en/21.png)
+
+![Page 22](../pages/01-jain.en/22.png)
+
+![Page 23](../pages/01-jain.en/23.png)
+
+![Page 24](../pages/01-jain.en/24.png)
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
 
