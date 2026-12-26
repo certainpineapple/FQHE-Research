@@ -165,11 +165,11 @@ Write the pair amplitudes originally denoted by $H_h$ as $\mathcal H_{n,h}$ to d
 The two column vectors used in Section 5 are directly $X^2(0,1,\mathcal H_{3,0})^{\mathsf T}$ and $X^2(1,\mathcal H_{4,1},\mathcal H_{4,0})^{\mathsf T}$. Reflection in the eight-particle system takes $DR$ to $RD$, so the two have equal values. No coefficients of the six-body functional are needed in advance.\par
 
 \subsubsection*{\normalsize\color{navy}Row weights from orthogonal projection on the sphere}
-The filled-shell determinant may use the orbitals $(\bar u,\bar v)u^{n-1-j}v^j$, $0\le j<n$. The tensor product of spins $1/2$ and $(n-1)/2$ gives precisely these two levels. For homogeneous $H$ of degree $M+1$,\par
-\paperformula{\mathcal P_{\mathrm{LLL},M}(\bar u H)=\frac{\partial_u H}{M+2},\qquad
- \mathcal P_{\mathrm{LLL},M}(\bar v H)=\frac{\partial_v H}{M+2}.}
-Indeed, take $H=u^{M+1-a}v^a$. Under normalized spherical area measure the squared norm of $u^{D-a}v^a$ is $1/[(D+1)\binom Da]$. For $\bar u H$ the projection coefficient is the ratio of squared norms at $D=M+1$ and $D=M$, namely $(M+1-a)/(M+2)$. For $\bar v H$ the target orbital has index $a-1$, giving $a/(M+2)$. An out-of-range orbital gives zero. We suppress the common $1/(M+2)$ below and rescale the inner product within each flux by $M+1$.\par
-If $\Delta^q$ assigns exponent $a$ to a particle, the two types of operator rows give output exponent $a+\delta$ with respective weights\par
+The filled-shell determinant may use the orbitals $(\bar u,\bar v)u^{n-1-j}v^j$, $0\le j<n$. The tensor product of spins $1/2$ and $(n-1)/2$ gives precisely these two levels. At flux $N_{\phi}$ take a homogeneous polynomial $g(u,v)$ of degree $N_{\phi}+1$. Then\par
+\paperformula{\mathcal P_{\mathrm{LLL},N_{\phi}}(\bar u g)=\frac{\partial_u g}{N_{\phi}+2},\qquad
+ \mathcal P_{\mathrm{LLL},N_{\phi}}(\bar v g)=\frac{\partial_v g}{N_{\phi}+2}.}
+Indeed, take $g=u^{N_{\phi}+1-a}v^a$. Under normalized spherical area measure the squared norm of $u^{D-a}v^a$ is $1/[(D+1)\binom Da]$. For $\bar u g$ the projection coefficient is the ratio of squared norms at $D=N_{\phi}+1$ and $D=N_{\phi}$, namely $(N_{\phi}+1-a)/(N_{\phi}+2)$. For $\bar v g$ the target orbital has index $a-1$, giving $a/(N_{\phi}+2)$. An out-of-range orbital gives zero. We suppress the common $1/(N_{\phi}+2)$ below and rescale the inner product within each flux by $N_{\phi}+1$.\par
+Set $N_{\phi}=N_{\phi,0}(q)$. If $\Delta^q$ assigns exponent $a$ to a particle, the two types of operator rows give output exponent $a+\delta$ with respective weights\par
 \paperformula[9]{
   (\delta,w)=(j,N_{\phi,0}(q)+1-a-j),\quad (j-1,a+j).
 }

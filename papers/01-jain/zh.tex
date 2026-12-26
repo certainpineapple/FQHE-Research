@@ -165,11 +165,11 @@ $\operatorname{monic}$ 表示第 3 节定义的根单项式系数置一。在 $q
 第 5 节用的两个列向量直接是 $X^2(0,1,\mathcal H_{3,0})^{\mathsf T}$ 和 $X^2(1,\mathcal H_{4,1},\mathcal H_{4,0})^{\mathsf T}$。八粒子左右反射把 $DR$ 变成 $RD$，故两者数值相同。这里不需要预先知道六体泛函的任何系数。\par
 
 \subsubsection*{\normalsize\color{navy}从球面正交投影得到每一行的权重}
-满壳层行列式可取 $(\bar u,\bar v)u^{n-1-j}v^j$，$0\le j<n$。自旋 $1/2$ 与 $(n-1)/2$ 的直积恰给出这两层。若 $H$ 齐次且次数为 $M+1$，则\par
-\paperformula{\mathcal P_{\mathrm{LLL},M}(\bar u H)=\frac{\partial_u H}{M+2},\qquad
- \mathcal P_{\mathrm{LLL},M}(\bar v H)=\frac{\partial_v H}{M+2}.}
-例如取 $H=u^{M+1-a}v^a$。归一化球面积分给出 $u^{D-a}v^a$ 的范数平方 $1/[(D+1)\binom Da]$。对 $\bar u H$，投影系数为 $D=M+1$ 与 $D=M$ 时的范数平方之比，即 $(M+1-a)/(M+2)$。对 $\bar v H$，投影的轨道指标为 $a-1$，同理得到 $a/(M+2)$。越界时系数为零。下文略去共同的 $1/(M+2)$，同一磁通的内积则统一乘上 $M+1$。\par
-若 $\Delta^q$ 分给某粒子幂 $a$，两种算符行输出 $a+\delta$，对应权重分别为\par
+满壳层行列式可取 $(\bar u,\bar v)u^{n-1-j}v^j$，$0\le j<n$。自旋 $1/2$ 与 $(n-1)/2$ 的直积恰给出这两层。在磁通 $N_{\phi}$ 下，取 $N_{\phi}+1$ 次齐次多项式 $g(u,v)$，则\par
+\paperformula{\mathcal P_{\mathrm{LLL},N_{\phi}}(\bar u g)=\frac{\partial_u g}{N_{\phi}+2},\qquad
+ \mathcal P_{\mathrm{LLL},N_{\phi}}(\bar v g)=\frac{\partial_v g}{N_{\phi}+2}.}
+例如取 $g=u^{N_{\phi}+1-a}v^a$。归一化球面积分给出 $u^{D-a}v^a$ 的范数平方 $1/[(D+1)\binom Da]$。对 $\bar u g$，投影系数为 $D=N_{\phi}+1$ 与 $D=N_{\phi}$ 时的范数平方之比，即 $(N_{\phi}+1-a)/(N_{\phi}+2)$。对 $\bar v g$，投影的轨道指标为 $a-1$，同理得到 $a/(N_{\phi}+2)$。越界时系数为零。下文略去共同的 $1/(N_{\phi}+2)$，同一磁通的内积则统一乘上 $N_{\phi}+1$。\par
+代入 $N_{\phi}=N_{\phi,0}(q)$。若 $\Delta^q$ 分给某粒子幂 $a$，两种算符行输出 $a+\delta$，对应权重分别为\par
 \paperformula[9]{
   (\delta,w)=(j,N_{\phi,0}(q)+1-a-j),\quad (j-1,a+j).
 }
