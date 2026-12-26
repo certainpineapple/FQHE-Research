@@ -6,7 +6,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 Select a result to jump to its proof. The pages below reproduce the typeset paper. Use the PDF or source to search and copy text.
 
-On a sphere at flux F = m(N−1), take the first ℓₐ orbitals in A and the remaining ℓᵦ in B. Let a, b be their particle numbers and d the orbital sum in A minus ma(a−1)/2. Put r = ⌈m/2⌉, u = ℓₐ−1−r(a−1), v = ℓᵦ−1−r(b−1). Write B(d,s,t) for the number of partitions of d in an s × t rectangle.
+On a sphere at flux N<sub>φ</sub> = m(N−1), take the first ℓ<sub>A</sub> orbitals in A and the remaining ℓ<sub>B</sub> in B. Let a, b be their particle numbers and d the orbital sum in A minus ma(a−1)/2. Put r = ⌈m/2⌉, u = ℓ<sub>A</sub>−1−r(a−1), v = ℓ<sub>B</sub>−1−r(b−1). Write B(d,s,t) for the number of partitions of d in an s × t rectangle.
 
 > rank OEM(a,d) ≤ min { B(d,a,u), B(d,b,v) }
 

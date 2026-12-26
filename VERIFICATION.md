@@ -12,7 +12,7 @@ A01, A02 and A03 cover every closed shell in their respective ranges and every p
 
 ## 核验与复算脚本 · Reproducible checks
 
-正文是解析研究稿。以下 14 个复算脚本使用 Python 3.12，符号计算使用 SymPy 1.14.0。有限算例用于复核推导中的具体步骤。
+以下 26 个复算脚本使用 Python 3.12，符号计算使用 SymPy 1.14.0。B06、B07 的部分有限维秩论证使用下列精确证书。其余有限算例用于核对推导中的具体步骤。
 
 | 文件 | 核对内容 |
 |---|---|
@@ -21,11 +21,23 @@ A01, A02 and A03 cover every closed shell in their respective ranges and every p
 | [minimality.py](checks/minimality.py) | I 的 A05，显式生成元的 36 项有理数检验及 p = 2 的两套有限域秩计算 |
 | [four_channels.py](checks/four_channels.py) | I A06，三至五体最低次数与四项下界所用的六体见证 |
 | [jain_contact.py](checks/jain_contact.py) | I A07，球面 Riesz 对偶、最高权投影、归一化、后裔及[六份有理数表](checks/contact_tables/) |
-| [contact_tables.py](checks/contact_tables.py) | I A07，逐个 Slater 基矢独立读取接触导数，另核对一般 p 的六体见证 |
+| [contact_tables.py](checks/contact_tables.py) | I A07，在 p = 2 时逐个 Slater 基矢独立读取接触导数，另核对一般 p 的六体见证 |
+| [squeezing.py](checks/squeezing.py) | I A08，合法挤压、支配序、最高权核与完整聚类核比较 |
+| [squeezing_spin.py](checks/squeezing_spin.py) | I A08，费米十粒子完整单态空间上的精确限制秩 |
+| [squeezing_graph.py](checks/squeezing_graph.py) | I A08，图的组内边权、最大配对限制和根系数符号 |
+| [rotation.py](checks/rotation.py) | I A09，直接计算六体允许空间、单变量截断、局域多重态数及增加磁通后的反例 |
 | [contact.py](checks/contact.py) | II 单空穴证明中六元次数 18 的平移核及三个系数 |
 | [poles.py](checks/poles.py) | III 两极极限中的平面矩阵 |
 | [contact_check.py](checks/contact_check.py) | III 以接触积分独立求得同一有理数，检验线性方程 |
 | [tail.py](checks/tail.py) | III 的五体尾部界，输出 checks/tail.csv |
+| [series_charge.py](checks/series_charge.py) | I A04 与 II B02–B07，传递矩阵、三人合并、六体列、四粒子投影及自旋重数 |
+| [series_contact.py](checks/series_contact.py) | I A06–A07，任意正整数 p 的局域接触项和归一化 |
+| [series_kernel.py](checks/series_kernel.py) | II B06，直接在对称单项式上计算小尺寸的全序列最高权重数 |
+| [series_holes.py](checks/series_holes.py) | II B07，四名未配对粒子的符号秩上界 |
+| [series_poles.py](checks/series_poles.py) | II B07，极点相消与双点构造的独立性检验 |
+| [series_jack.py](checks/series_jack.py) | II B07，六组 Jack 整数证书和六体测量的有理函数秩 |
+| [series_clusters.py](checks/series_clusters.py) | III D03、D04、D07，两簇接触能、正差及充分阈值 |
+| [series_support.py](checks/series_support.py) | III D04–D06，三体截断、四体相容性与奇偶极限 |
 | [orbital_check.py](checks/oes/orbital_check.py) | IV，直接从 Vandermonde 幂计算轨道纠缠矩阵的有理秩 |
 | [cauchy.py](checks/oes/cauchy.py) | IV 式 (26)，有限 Cauchy 行列式的有理数特化 |
 | [identity.py](checks/oes/identity.py) | IV 式 (31)，逐系数检查商环中的算符恒等式 |
@@ -41,17 +53,222 @@ python -B checks/minimality.py
 python -B checks/four_channels.py
 python -B checks/jain_contact.py
 python -B checks/contact_tables.py
+python -B checks/squeezing.py
+python -B checks/squeezing_spin.py
+python -B checks/squeezing_graph.py
+python -B checks/rotation.py
 python -B checks/contact.py
 python -B checks/poles.py
 python -B checks/contact_check.py
 python -B checks/tail.py
+python -B checks/series_charge.py
+python -B checks/series_contact.py
+python -B checks/series_kernel.py
+python -B checks/series_holes.py
+python -B checks/series_poles.py
+python -B checks/series_jack.py
+python -B checks/series_clusters.py 1 2 3 4 5 6 7 8
+python -B checks/series_support.py
 python -B checks/oes/orbital_check.py
 python -B checks/oes/cauchy.py
 python -B checks/oes/identity.py
 python -B checks/oes/quotient.py
 ```
 
-III 中两种方法都得到 54130344250743 / 935358180945625。大角动量结论使用正文的单调包络估计，CSV 中逐行列出的值仅供复算。
+III 的 p = 2 两种方法都得到 54130344250743 / 935358180945625。大角动量结论使用正文的单调包络估计，CSV 中逐行列出的值仅供复算。
+
+## Series
+
+### 符号 · Notation
+
+| 符号 · Symbol | 含义 | Meaning |
+|---|---|---|
+| N<sub>φ</sub> = 2Q | 球面磁通量子数。LLL 共有 2Q+1 个轨道 | Flux in flux quanta. The LLL has 2Q+1 orbitals. |
+| N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> | 有效磁通，等于 N<sub>φ</sub>−p(N−1) | Effective flux after attaching p vortices |
+| N<sub>φ,0</sub> = p(2n−1)+n−2 | 参考闭壳的磁通。n 是原来粒子数的一半 | Reference flux at closure with 2n particles |
+| Λ₀, Λ₁, … | CF 能级从 0 起编号，占据数按此顺序排列 | CF levels, in the order used in occupation tuples |
+| L, L<sub>z</sub> | 整个体系的总轨道角动量及其 z 分量 | Total orbital angular momentum of the system and its z component |
+| J, M, m | LLL 内 k 粒子组的总轨道角动量、磁量子数和相对角动量 m = kQ−J | Group angular momentum, magnetic quantum number and relative angular momentum m = kQ−J |
+| a, m<sub>z</sub> | 轨道单项式 z<sup>a</sup> 的单粒子磁量子数为 Q−a | Orbital exponent and its magnetic quantum number Q−a |
+| Δ, Δ<sub>N</sub> | Vandermonde 因子，p 是前三篇的 Jastrow 幂次 | Vandermonde factor. In I–III, p is the Jastrow exponent. |
+
+第一、二篇用 d<sub>J</sub>(s) = p(s−1) 记 s 粒子的 Jastrow 因子对单个坐标贡献的次数，s = N 时简记 d<sub>J</sub>。第三篇在物理朗道能级之间分块，P 是全体粒子投到 LLL 的正交投影，P<sub>⊥</sub> = 1−P。第四篇独立使用 Laughlin 惯例，m 是填充 1/m 中的幂次。接触表以 N_phi 为磁通列名，沿用原文件名以保持已有链接有效。
+
+In I and II, d<sub>J</sub>(s) = p(s−1) is the Jastrow degree per coordinate for s particles. We write d<sub>J</sub> when s = N. In III, P projects every particle to the physical LLL and P<sub>⊥</sub> = 1−P. Paper IV uses m for the Laughlin exponent at filling 1/m. The contact tables label the flux column N_phi and keep their filenames so existing links remain valid.
+
+[投影与带电扇区](papers/02-charged.md#inversion) · [Charged sectors](papers/02-charged.en.md#inversion) · [静态消元](papers/03-schur.md#elimination) · [Static elimination](papers/03-schur.en.md#elimination)
+
+前三篇使用非负有效磁通、两条填满的 CF Λ 能级以及正整数 p。填充为 ν = 2/(2p+1)。偶 p 给费米子，奇 p 给玻色子。电子最低层投影作用在整个乘积上。反向有效磁场和三条以上填满的 Λ 能级不在此范围。文中的完整核、下界、有限尺寸秩分别陈述。带电态计数本身不能给出正能激发的排序。
+
+Papers I–III use nonnegative effective flux and two filled CF Λ levels at closure. The exponent p in ν = 2/(2p+1) is any positive integer. Even p gives fermions and odd p gives bosons. Projection acts on the full product. Reverse effective field and higher numbers of filled levels are outside the scope. A zero-mode count by itself gives no ordering of positive energies.
+
+### 接触项 · Contact terms
+
+[A06](papers/01-jain.md#reduction) 证明两个不同的最小性结论。每项选一个正投影多重态。固定 N<sub>φ</sub> ≥ 5p+1，要求同一份清单同时还原 N = 2 至 6 的核，最少为 ⌊(p−1)/2⌋+4 项。若只要求所有闭壳唯一并保留原二体排斥，三至六体至少还需四项的证明在 p ≥ 3 时另要求二体允许空间上的三体零条件与磁通无关。p = 1、2 无该附加条件。体数下界 A05 有另一套假设。
+
+At fixed N<sub>φ</sub> ≥ 5p+1, one positive multiplet per term, matching all kernels at N = 2 through 6 with the same local list takes exactly ⌊(p−1)/2⌋+4 terms. For the closure-only lower bound with the pair exclusions retained, the proof at p ≥ 3 fixes the triple conditions on the pair-allowed subspace across fluxes. No such additional restriction is needed at p = 1, 2. A05 addresses a different minimum, the body order at fixed cutoff.
+
+[通用系数表生成器](checks/series_contact.py) 适用于任意 p 与非负磁通。默认重算六份已有的 2/5 表并逐行比对，另核对 p = 1、3、4 在 N<sub>φ</sub> = 5p+1、5p+2 处的表。每个 (N<sub>φ</sub>,k,m) 独立应用一次 Z，表中已包含球面内积和玻色子重复轨道的权重。生成指定的两组表可用以下命令。
+
+The [table generator](checks/series_contact.py) accepts any p and nonnegative flux. Its default run matches all six published 2/5 tables row for row, then checks p = 1, 3, 4 at N<sub>φ</sub> = 5p+1 and 5p+2. The coefficients include the metric and the orbit multiplicities for bosons. Use Z once per (N<sub>φ</sub>,k,m). For example, run the following to export tables.
+
+~~~sh
+python -B checks/series_contact.py --p 3 --out logs/tables 16 17
+python -B checks/series_contact.py --p 4 --out logs/tables 21 22
+~~~
+
+### 带电扇区 · Charged sectors
+
+[series_charge.py](checks/series_charge.py) 对一般 p 符号核对三人组的两个导数系数。A04 的传递矩阵与直接求和比较取 p = 1…5、q = 1…4、n = 3…7。六体对称商有 74 列，平移核维数为 3。对 p = 1…9 独立乘回 Δ 的 p−1 次幂，逐列核对式 (B.20) 和 (B.21)。一般 p 的解析交换系数为 2(2p+1)/(3p+1)。
+
+[series_kernel.py](checks/series_kernel.py) 直接解对称商的最高权方程 (B.29)，用逐元上限 f = N<sub>φ</sub>−(p−1)(N−1)。在有理数上求核后，将六体矩阵视为 p 的多项式矩阵。所用最高阶非零子式没有共同的正整数根。因此下表固定 N，但每一行都覆盖全部正整数 p。数字为最高权重数，末列含各自的 2L+1 简并度。
+
+| N | f | 2L | 加六体前 · Before | 加六体后 · After | 总数 · States |
+|---:|---:|---|---|---|---:|
+| 5 | 5 | 3, 1 | 1, 1 | 1, 1 | 6 |
+| 7 | 8 | 4, 2, 0 | 2, 1, 2 | 1, 1, 2 | 10 |
+| 9 | 11 | 5, 3, 1 | 2, 3, 2 | 1, 1, 1 | 12 |
+| 4 | 4 | 4, 2, 0 | 2, 0, 1 | 2, 0, 1 | 11 |
+| 6 | 7 | 6, 4, 2, 0 | 3, 1, 3, 0 | 2, 1, 3, 0 | 28 |
+| 8 | 10 | 8, 6, 4, 2, 0 | 4, 2, 6, 2, 4 | 2, 1, 5, 2, 4 | 60 |
+
+奇数行为单空穴，偶数行为双空穴。N = 7 比 3n 多一个 L = 0 单态。N = 8 两层像占 45 态，额外 15 态为 2V₂ ⊕ V₁ ⊕ 2V₀。B05 的相干激子构造给出其中的 V₂ ⊕ V₁。仅凭总自旋无法确定剩下七个态的 CF 激子数。脚本还核对 N = 6、8 闭壳的两单态降为一单态。
+
+The charge script tests the triple jets symbolically, transfer words at p = 1…5, q = 1…4, n = 3…7, and the degree-18 six-variable quotient at p = 1…9. The separate kernel script solves (B.29) over the rationals and checks that maximal minors have no common positive integer root in p. The table is uniform in p at the listed sizes. Odd N denotes one hole and even N two holes. Entries are spin multiplicities. The last column counts states. At seven particles an extra singlet precludes extending the 3n rule to n = 3. At eight particles the 60 states contain 45 two-level states and 2V₂ ⊕ V₁ ⊕ 2V₀ beyond them. The explicit coherent promotion in B05 gives V₂ ⊕ V₁. Spin counting alone leaves the CF exciton content of the other seven states undetermined.
+
+### 双空穴和多空穴 · Two and more holes
+
+[B07 中文](papers/02-charged.md#twoholes) · [B07 English](papers/02-charged.en.md#twoholes)
+
+对指定局域母模型，N = 2n、N<sub>φ</sub> = p(2n−1)+n−1。能通过 n−1 对系数读出的部分，在 n ≥ 4 时维数是 (9n²−11n+8)/2。下表的核是这次配对读出的核，已经包含在总数里。n = 2, 3 直接由 (B.30)、(B.65)–(B.66) 和 (B.4) 给出。
+
+For the specified local parent take N = 2n, N<sub>φ</sub> = p(2n−1)+n−1. From n = 4 onward the part visible to n−1 pair residues has dimension (9n²−11n+8)/2. The fourth column counts the kernel of that readout, included in the total. For n = 2, 3 use (B.30), (B.65)–(B.66) and (B.4) directly.
+
+| N | 两层像 · CF image | 配对像 · Pair image | 读出核 · Unseen | 总数 · Total | 超出两层 · Extra |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 11 | — | — | 11 | 0 |
+| 6 | 28 | — | — | 28 | 0 |
+| 8 | 45 | 54 | 6 | 60 | 15 |
+| 10 | 66 | 89 | 11 | 100 | 34 |
+| 12 | 91 | 133 | 11 | 144 | 53 |
+| 14 | 120 | 186 | 3 | 189 | 69 |
+| 16 | 153 | 248 | 0 | 248 | 95 |
+| 2n ≥ 16 | C(2n+2,2) | (9n²−11n+8)/2 | 0 | (9n²−11n+8)/2 | 2n(n−3)+C(n−2,2) |
+
+- [series_holes.py](checks/series_holes.py) 用 (B.39)–(B.41) 的符号子式给出四个未配对粒子的上界。对 k = 3、4、5 逐自旋检查。k ≥ 6 时分成八种情况，非零常数项及同号系数覆盖全部 γ ≥ 4/3。The symbolic minors bound the four-single layer spin by spin at k = 3, 4, 5 and exclude it in eight cases covering all k ≥ 6, γ ≥ 4/3.
+- [series_poles.py](checks/series_poles.py) 按 (B.42) 检查 p = 1…4、r = 1…5 的极点相消。用行列式独立核对 N = 8、p = 1…3 和 N = 10、12、p = 2 的双点数据。对所有 n 的单点、双点独立性见 (B.46)–(B.56)。The script checks pole cancellation and evaluates the two-point data exactly at the stated finite sizes. Independence in the pair image at all sizes uses the proof in the text.
+- [series_jack.py](checks/series_jack.py) 先在 N = 6、8 的全部九个自旋块和独立的单项式计算对比加六体前后的重数，再对[六组整数证书](checks/series_data/) 逐行复核 (B.59)，用非零对角子式验证独立性。将六体矩阵限制在证书给出的向量上，以有理函数域的秩给出任意正整数 p 的核维数下界。其余自旋由配对像和上界夹紧。The program first compares the generic multiplicities with the independent monomial calculation in all nine spin sectors at N = 6 and 8. It then reconstructs exact integer vectors, tests every translation equation and verifies a nonsingular diagonal minor. On these vectors the rank over the rational function field bounds all specialized ranks from above. The certificates supply lower bounds only. Equality uses the separate pair-image and upper-bound proofs.
+- [series_charge.py](checks/series_charge.py) 另对 (B.66) 逐项求导，核对 (B.33) 与 (B.64) 的自旋分解到 n = 80。The four-particle determinant is checked symbolically. The character decompositions are compared through n = 80.
+
+| N, L | 选取的 Jack 列数 · Roots | 整数向量 · Vectors | 六体秩 · Rank over ℚ(p) | 保留重数下界 · Lower bound |
+|---|---:|---:|---:|---:|
+| 10, 1 | 690 | 9 | 2 | 7 |
+| 10, 2 | 636 | 7 | 3 | 4 |
+| 12, 0 | 4886 | 9 | 3 | 6 |
+| 12, 1 | 4787 | 7 | 4 | 3 |
+| 12, 2 | 4597 | 18 | 11 | 7 |
+| 14, 1 | 35407 | 22 | 16 | 6 |
+
+文件按 N、L 命名，以 XZ 压缩 JSON。第一项给出检查独立性的行号，第二项为逐向量保存的整数数组。程序依照确定的列序和稀疏主元重建未存的坐标，再检验原方程。重建的消元只用于压缩，未把主元数作为核维数。证书依赖 Jack 的基和降阶公式，出处见[文献说明](CITATIONS.md)。
+
+Each XZ-compressed JSON file contains anchor row indices and one array of integer coordinates per vector. Deterministic ordering and sparse elimination reconstruct omitted entries. The pivot count is used only for compression. See [source notes](CITATIONS.md) for the Jack basis and translation identity.
+
+C01 固定与磁通无关的最高权线性条件，要求相应正项逐项湮灭所有充分大的闭壳。C02 允许不同项抵消，要求旋转不变、固定有限体数与相对角动量上限。除标量外，各矩阵元在固定最高权基下沿同一磁通代数函数分支，不另依赖 N。所有充分大的闭壳态都必须是本征态。两种假设各自给出多空穴下界 (B.44)。在这两类更一般的相互作用中，双空穴也只使用 (B.57) 的下界。固定空穴数 Nₕ，维数与普通两层像之比的下极限至少为 (3/2)<sup>Nₕ</sup>。C02 给出的是同能空间，能量可以高于基态。没有推断 Nₕ ≥ 3 时的精确计数。
+
+C01 requires flux-independent highest-weight tests whose positive terms each kill every sufficiently large closed shell. C02 allows cancellations. It assumes rotational invariance and fixed finite cutoffs in body order and relative angular momentum. Apart from a scalar, each entry in fixed highest-weight bases follows one algebraic branch in flux with no separate N dependence. Every sufficiently large closed shell must be an eigenstate. Under either set of hypotheses (B.44) and (B.57) are lower bounds. At fixed hole number Nₕ the dimension ratio to the ordinary image has limit inferior at least (3/2)<sup>Nₕ</sup>. In C02 this is a degenerate eigenspace at possibly positive excitation energy. Exact counting for Nₕ ≥ 3 remains open here.
+
+### 静态消元 · Static elimination
+
+[D01](papers/03-schur.md#elimination) 选取相对导数总次数至 p−1 的两体正项。p = 2 与 TK 的有限球面定标关系见 (D.1) 之后。平面单位为 V<sub>p−1</sub> = 1。改变这些导数的正权重不影响 (D.4) 的核，正谱、长程界和数值采用文中给定的权重。把核识别为两层 CF 投影像要求 N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0。n ≥ 2 时单准空穴有 2n+2 个零模，单准粒子无零模。双空穴维数等于上表第二列。零能处的静态消元没有保留正能本征值的保证。
+
+For the positive two-body contacts of (D.1) and (D.2), the kernel in (D.4) is unchanged if the derivative weights remain strictly positive. The positive-energy estimates and numerical constants refer to the given weights. The finite-sphere conversion to the p = 2 TK convention follows (D.1). Planar units set V<sub>p−1</sub> = 1. Identification with the projected two-level CF image requires N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0. For n ≥ 2 static elimination gives 2n+2 one-hole zero modes, no one-quasiparticle zero mode, and precisely the second column above for two holes. It need not preserve positive eigenvalues of the input Hamiltonian.
+
+- [series_clusters.py](checks/series_clusters.py) 由接触积分构造平面有限矩阵，有理数计算 (D.13) 的正差。列出的命令覆盖 p = 1…8，p = 2 另与原有两个独立脚本比对。The planar cluster calculation uses exact contact and metric matrices. The command above covers p = 1…8 and reproduces the two earlier p = 2 calculations.
+- [series_support.py](checks/series_support.py) 检查导引中心数据的维数、四体下界的矩阵恒等式和三体截断处 p = 1…4 的相容性。四体偶、奇极限按 (D.42)–(D.46) 核对 p = 3…12，其中 p ≤ 10 再用直接轨道展开复核。其余 p 由解析界缩成有限个矩阵。The script checks the jet dimensions, the four-body bound and the three-body cutoff at p = 1…4. It evaluates the even and odd limiting widths at p = 3…12 with a second orbital calculation through p = 10. The analytic bound reduces all larger p to this finite comparison.
+
+D04 给出谱宽的下极限。要保证从某个 m 起每个分块都超过一个给定值，还须使用 D07 的有限阈值或 p = 2 的专门估计。对上述平面模型，首个不衰减的不可约谱宽在 p = 1、2 时为五体，在 p ≥ 3 时为四体。2/9 时，m 沿偶、奇子序列的四体谱宽分别趋于 19684/39429、5453/217646。式 (D.24) 的 8/p⁴ 只描述一个特定下界常数。以上结果固定粒子数研究算符的长程性质，对热力学能隙不作判断。
+
+D04 bounds a limit inferior. The explicit pointwise estimates use the finite thresholds of D07 or the separate p = 2 bound. The first persistent connected width is of order five at p = 1, 2 and four at p ≥ 3. At 2/9 the even and odd four-body limits are 19684/39429 and 5453/217646. The asymptotic 8/p⁴ in (D.24) applies to one particular lower bound. These fixed-particle limits give no thermodynamic gap.
+
+五体取 p ≥ 1，四体取 p ≥ 3。[D07 的阈值](papers/03-schur.md#envelopes) 保证自给定 m 起，所有更大的相对次数上谱宽均严格大于对应分簇能量差的一半。两个误差上界的逐项比值由 (D.53) 控制，所有阈值均由上述 series_clusters.py 作有理数比较，未搜索最优值。对 p = 2，原来的 m ≥ 200 结果给出更强的五体下界 0.05787。
+
+Take p ≥ 1 for five bodies and p ≥ 3 for four. The [D07 thresholds](papers/03-schur.en.md#envelopes) guarantee widths strictly above half the respective positive cluster differences for all larger relative degrees. The summand ratios are bounded by (D.53). The cluster script tests the inequalities with rational arithmetic. At p = 2 the original m ≥ 200 bound gives the stronger five-body lower bound 0.05787.
+
+| p | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 四体 · m₄ | — | — | 108 | 130 | 154 | 178 | 202 | 226 |
+| 五体 · m₅ | 109 | 159 | 207 | 253 | 299 | 344 | 391 | 438 |
+
+## A08
+
+[中文证明，第一篇第 21–25 节](papers/01-jain.md#squeezing) · [Proof in Paper I, Sections 21–25](papers/01-jain.en.md#squeezing) · [原文第 3 页的根](https://arxiv.org/pdf/0901.2121#page=3) · [Conjecture on p. 4](https://arxiv.org/pdf/0901.2121#page=4)
+
+取 d = ⌊(N+2)/4⌋。第 21 节使用 A02 的全阶下界证明两个空间相等。第 22、23 节从完整聚类核的上界和受挤压空间中的 d 个基矢独立得到计数。第 24 节给出根归一化，固定根系数为一后剩 d−1 个自由参数。第 25 节直接从二至五体条件推出任意粒子组的最优消失阶下界。
+
+All three programs use the Python standard library and exact integer or rational operations. These finite checks do not enter the general proof. In the tables S denotes the squeezed singlet space and K denotes the full clustering kernel. The two orbital counts precede any singlet restriction.
+
+### 直接比较两个空间 · Direct space comparison
+
+[squeezing.py](checks/squeezing.py) 独立枚举任意合法步长、单位步长及前缀支配得到的构型，逐个比较三个集合。对挤压后的基求 L₊ 的有理零空间，将每个解补零到完整基，再逐个代入所有聚类方程。完整 L<sub>z</sub> = 0 扇区的聚类方程还给出匹配的维数上界。L<sub>z</sub> = 1 的核为空，排除了另有正自旋多重态的可能。
+
+The program compares three sets of configurations, solves the raising equations on legal descendants and tests every null vector on the unrestricted local equations. With exterior exponents fixed and internal degree s, the translated terms of degree min(s,c−1) suffice for threshold c. Lower terms follow by differentiation. Fraction-free elimination gives a matching upper bound at L<sub>z</sub> = 0. Every positive-spin multiplet would also contribute at L<sub>z</sub> = 1.
+
+| p | N | N<sub>φ</sub> | L<sub>z</sub> = 0 | Squeezed | dim S | dim K at L<sub>z</sub> = 0 | dim K at L<sub>z</sub> = 1 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 4 | 3 | 5 | 5 | 1 | 1 | 0 |
+| 1 | 6 | 6 | 58 | 56 | 2 | 2 | 0 |
+| 1 | 8 | 9 | 910 | 799 | 2 | 2 | 0 |
+| 2 | 4 | 6 | 5 | 5 | 1 | 1 | 0 |
+| 2 | 6 | 11 | 58 | 56 | 2 | 2 | 0 |
+| 2 | 8 | 16 | 910 | 799 | 2 | 2 | 0 |
+| 3 | 4 | 9 | 43 | 41 | 1 | 1 | 0 |
+| 4 | 4 | 12 | 43 | 41 | 1 | 1 | 0 |
+
+### 先取单态再限制支撑 · Singlets before squeezing
+
+[squeezing_spin.py](checks/squeezing_spin.py) 对费米 N = 10、N<sub>φ</sub> = 21 独立计算。完整 L<sub>z</sub> = 0, 1 的维数为 16660, 16608，故单态空间恰有 52 维。程序用下式生成候选列，随后直接检验 L₊ 湮灭和有理秩 52。该验证不要求所选的试探列具备任何一般性。
+
+$$
+\sum_{j=0}^{60}\frac{(-1)^j}{j!(j+1)!}\,L_-^j L_+^j.
+$$
+
+Of the 16,660 Slaters, 13,313 are legal descendants including the root. On a certified full basis of 52 singlets the 3,347 excluded coefficients have rank 49. A fixed sample picks a minor. The program certifies rank over the rationals and tests all three independent solutions on **all** excluded rows. Thus dim S = 3. This calculation uses no clustering condition.
+
+### 构型计数与图基底 · Orbital counts and graph basis
+
+| p | N | N<sub>φ</sub> | L<sub>z</sub> = 0 | Squeezed |
+|---:|---:|---:|---:|---:|
+| 2 | 10 | 21 | 16,660 | 13,313 |
+| 2 | 12 | 26 | 332,578 | 244,546 |
+| 2 | 14 | 31 | 7,040,196 | 4,811,608 |
+| 2 | 16 | 36 | 155,484,150 | 99,608,768 |
+
+上表由前缀和动态规划得到。N = 16 两项与[原论文第 4 页](https://arxiv.org/pdf/0901.2121#page=4)一致。N = 12、14、16 没有在此直接对挤压空间求 L₊ 的秩。
+
+[squeezing_graph.py](checks/squeezing_graph.py) tests all vertex subsets and all allowed h for even N from 4 through 14. For each graph it evaluates the signed coincidence formula at one distinct integer choice of centers and singles. At N ≤ 8 it sums all permutations. At N = 10, 12, 14 it enumerates all possible zero-edge matchings and all assignments of centers and singles, counting pair swaps with multiplicity. Separately it sums all root-compatible orders by subset recursion through N = 20, without assuming the sign-reversing involution. At h ≥ 2 the unsigned count is positive and the signed count is zero in every tested case.
+
+上述三个检验分别针对两个空间的关系、原问题的独立计数和显式基矢的构造。任意粒子数的结论以一般证明为依据。
+
+## Rotation
+
+[A09 中文，第 26–28 节](papers/01-jain.md#rotation) · [A09 in English, Sections 26–28](papers/01-jain.en.md#rotation) · [rotation.py](checks/rotation.py)
+
+A06 按不可约多重态计数。A09 在一个极点取固定总次数的**整组系数**，再旋转平均，所得单个正算符能同时排斥多个多重态。取 N = 2n，增加 h 个磁通量子。闭壳 h = 0 时，n ≥ 3 用六体，n = 2 用四体。对 h ≥ 0，n ≥ 4+5h 足以保证六体检验与原模型等核。一般结论由正文证明。
+
+A06 counts irreducible multiplets. A09 takes a whole vector of coefficients at one total degree at a pole and averages the positive test over rotations. One operator can therefore exclude many multiplets. For N = 2n at closure the construction uses six particles for n ≥ 3 and four for n = 2. With h ≥ 0 additional flux units, n ≥ 4+5h suffices for the six-body test to preserve the original kernel. The proof is in the manuscript.
+
+复算取 p = 2。程序按置换直接展开 Δ₆² 和两列行列式，核对升算符与六体泛函，再对超过逐元次数上限的系数消元。对 H，先按二至五体条件筛选 Slater 列，再解最高权方程并在 m = 33 处加入六体泛函。对旋转平均算符 B，程序用相邻权空间的维数差计算多重态重数。
+
+For p = 2 the script expands Δ₆² and both operator determinants by permutations. It checks the raising operator and six-body functional and eliminates coefficients above the individual cap. For H it filters Slater columns by the lower-body orders, solves the highest-weight equations and appends the six-body row at m = 33. For B it counts multiplets by differences of adjacent weight dimensions.
+
+| N | N<sub>φ</sub> | 截断后允许的 m = 33 方向 · Allowed directions | dim ker H | dim ker B |
+|---:|---:|---:|---:|---:|
+| 6 | 11 | 1 | 1 | 1 |
+| 6 | 12 | 2 | 28 | 36 |
+
+N = 6、N<sub>φ</sub> = 12 的两个核不同。第 28 节给出一个通过 B 而违反三体条件的显式多项式。N = 12、N<sub>φ</sub> = 26 时，六体权空间的维数为 163（次数 32）和 199（次数 33），所以 B 排斥 163 + (199−163−2) = 197 个多重态。A06 同一体系的清单共四个。这里统计局域多重态，每个方向只数一次。
+
+At N = 6 and N<sub>φ</sub> = 12 the kernels differ. Section 28 exhibits a polynomial that passes B and violates the triple condition. At N = 12 and N<sub>φ</sub> = 26 the six-particle weight dimensions are 163 and 199 at degrees 32 and 33. Thus B excludes 163 + (199−163−2) = 197 local multiplets, compared with four in A06. Each multiplicity direction counts once.
 
 ## A05
 
@@ -76,15 +293,15 @@ The table concerns p = 2 only. Point evaluation uses mixed derivatives at distin
 
 [四项精简](papers/01-jain.md#reduction) · [Four multiplets](papers/01-jain.en.md#reduction) · [局域接触积分](papers/01-jain.md#contact) · [Contact operators](papers/01-jain.en.md#contact)
 
-在仓库根目录运行以下命令，可将六张表另外生成到本地目录。每行的权重已经含有球面内积，乘的是式 (83) 的除阶乘偏导。Z 是整组的范数平方，只使用一次。表中零系数也保留。同一 (F,k) 分组的各行合起来表示同一个方向。p = 2 的三至六体算符与精简模型逐项相等，与式 (24) 的完整模型在正耦合下等核。
+在仓库根目录运行以下命令，可将六张表另外生成到本地目录。每行的权重已经含有球面内积，乘的是式 (83) 的除阶乘偏导。Z 是整组的范数平方，只使用一次。表中零系数也保留。同一 (N<sub>φ</sub>,k) 分组的各行合起来表示同一个方向。p = 2 的三至六体算符与精简模型逐项相等，与式 (24) 的完整模型在正耦合下等核。
 
-Regenerate all six tables in a separate directory with the command below. Entries multiply the divided derivatives in Eq. (83) and already include the spherical metric. Apply Z once per multiplet. Each (F,k) group gives one direction. The contact integrals reproduce the reduced interaction. For positive couplings its kernel equals that of the full model in Eq. (24).
+Regenerate all six tables in a separate directory with the command below. Entries multiply the divided derivatives in Eq. (83) and already include the spherical metric. Apply Z once per multiplet. Each (N<sub>φ</sub>,k) group gives one direction. The contact integrals reproduce the reduced interaction. For positive couplings its kernel equals that of the full model in Eq. (24).
 
 ~~~sh
 python -B checks/jain_contact.py --out logs/tables 6 11 12 16 21 26
 ~~~
 
-| F | [表 · Table](checks/contact_tables/) | 六体非零有序系数 / 总数 · Nonzero six-body entries / total |
+| N<sub>φ</sub> | [表 · Table](checks/contact_tables/) | 六体非零有序系数 / 总数 · Nonzero six-body entries / total |
 |---|---|---|
 | 6 | [TSV](checks/contact_tables/derivatives_F6.tsv) | 无六体项 · absent |
 | 11 | [TSV](checks/contact_tables/derivatives_F11.tsv) | 58 / 58 |
@@ -93,9 +310,9 @@ python -B checks/jain_contact.py --out logs/tables 6 11 12 16 21 26
 | 21 | [TSV](checks/contact_tables/derivatives_F21.tsv) | 197 / 197 |
 | 26 | [TSV](checks/contact_tables/derivatives_F26.tsv) | 199 / 199 |
 
-独立读表程序覆盖 F = 6、11、12 的 6505 个 Slater 基矢，其中 1155 个总次数不足，其余 5350 个直接计算二项式行列式。配对见证的核对范围为 1 ≤ p ≤ 50。四项最小性要求固定正投影清单及从 N = 4 开始的所有闭壳，和 A05 的充分大闭壳体数下界有不同的假设。
+独立读表程序覆盖 N<sub>φ</sub> = 6、11、12 的 6505 个 Slater 基矢，其中 1155 个总次数不足，其余 5350 个直接计算二项式行列式。配对见证的核对范围为 1 ≤ p ≤ 50。这里 p = 2 的四项最小性要求固定正投影清单及从 N = 4 开始的所有闭壳，和 A05 的充分大闭壳体数下界有不同的假设。
 
-The independent table check covers 6505 Slater inputs at F = 6, 11, 12. Of these, 1155 have insufficient degree and 5350 are tested by direct binomial determinants. Pairing witnesses are checked for 1 ≤ p ≤ 50. The four-term lower bound concerns a fixed list of positive projectors working from N = 4 onward. A05 instead bounds body order on sufficiently large shells, allowing signed terms.
+The independent table check covers 6505 Slater inputs at N<sub>φ</sub> = 6, 11, 12. Of these, 1155 have insufficient degree and 5350 are tested by direct binomial determinants. Pairing witnesses are checked for 1 ≤ p ≤ 50. The p = 2 four-term lower bound concerns a fixed list of positive projectors working from N = 4 onward. A05 instead bounds body order on sufficiently large shells, allowing signed terms.
 
 ## Orbital checks
 
@@ -129,9 +346,9 @@ Each file contains a complete paper, including the preamble and the opening resu
 
 每个文件都含完整的导言区、首页结论和正文。安装 XeLaTeX、ctex、amsmath、amsthm、mathrsfs 和中文字体后，在单篇目录中连续运行两次 `xelatex zh.tex` 或 `xelatex en.tex`，即可得到带书签的对应版本。前三篇的[原 Markdown 稿](source/)仅作存档，当前版本以 TeX 为准。
 
-The [build script](checks/build.py) adds clickable result links, renders the online pages and records build details in `logs/`. Run it at the repository root. A full build also regenerates both guides, both collected volumes and the README.
+The [build script](checks/build.py) adds clickable result links, remaps the equation links in the collected volumes, renders the online pages and records build details in `logs/`. Run it at the repository root. A full build also regenerates both guides, both collected volumes and the README.
 
-[编译脚本](checks/build.py) 给单篇 PDF 添加从结论到证明的跳转，生成在线正文和逐页预览，并将编译记录写入 `logs/`。在仓库根目录执行以下命令可全量重建，包括双语导读、合订本和仓库首页。
+[编译脚本](checks/build.py) 给单篇 PDF 添加从结论到证明的跳转，按合订本页码重建已有的公式链接，生成在线正文和逐页预览，并将编译记录写入 `logs/`。在仓库根目录执行以下命令可全量重建，包括双语导读、合订本和仓库首页。
 
 ```sh
 python -m pip install pymupdf pillow
@@ -153,6 +370,6 @@ When revising a result, update both TeX files and the [online result index](chec
 
 ## Scope of checks
 
-Run the 14 Python checks above with assertions enabled. For I the scripts check the symbolic six-body normal, selected identities of the parameter curve and the local generators in A05, the reduced directions and the contact operators. For II they check the six-variable translation kernel at degree 18 and three coefficient coordinates. For III they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and bound the tail. For IV the checks compare orbital ranks, determinants and quotient-ring relations. The CSV for III samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
+Run the 26 Python checks above with assertions enabled. Some finite rank arguments in B06 and B07 use the exact certificates listed under [Series](#series). For I the scripts check the symbolic six-body normal, selected identities of the parameter curve and the local generators in A05, the reduced directions and the contact operators. [A08](#a08) compares two constructions of the squeezed singlets, checks their relation to the full kernel and tests the explicit graph basis. For II they also check the degree-18 coefficients, the spin counts and rational row constructions. For III they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and check the long-range bounds and the two four-body limits. For IV the checks compare orbital ranks, determinants and quotient-ring relations. The CSV for III samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
 
-The scripts check selected algebraic identities and exact arithmetic. The general dimension bound, cross-flux argument, injectivity and asymptotic estimates require review of the proofs. The collection has no whole-paper formal verification.
+[A09](#rotation) checks the capped determinant columns and the six-particle counterexample. The scripts check selected algebraic identities and exact arithmetic. The general dimension bound, cross-flux argument, injectivity and asymptotic estimates require review of the proofs. The collection has no whole-paper formal verification.

@@ -36,41 +36,573 @@
 
 {\color{sea}\large FQHE Research \quad / \quad 02}\par\bigskip
 {\LARGE\bfseries\color{navy}\papertitle}\par
-{\large\color{sea}Charged sectors at filling 2/5}\par\medskip
+{\large\color{sea}Two filled CF levels, nonnegative effective flux}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\medskip
 {\color{sea}\bfseries Results}\par
-\begingroup\normalsize\setlength{\parskip}{.52em}
-Fermionic $2/5$ closed shell with $N=2n$, $F_0=5n-4$. Write $C(a,b)=\binom ab$.\par
+\begingroup\small\setlength{\parskip}{.4em}
+$p\in\mathbb Z_{\ge1}$, $\nu=2/(2p+1)$. Closed shells have $N=2n\ge4$, $N_{\phi,0}=p(2n-1)+n-2$.\par
 
-\textbf{\color{navy}B01\quad Injectivity on two levels}\quad For effective flux $m \ge  0$ and $N \ge  m+4$, multiplication by the squared Jastrow factor followed by exact projection is injective on the full two-level CF space, for even or odd N.\par
+\textbf{\color{navy}B01\quad Injectivity on two levels}\quad For effective flux $N_{\phi}^{*}\ge0$ and $N\ge N_{\phi}^{*}+4$, multiplying by $\Delta^p$ and projecting exactly is injective on the full two-level CF space.\par
 
-\textbf{\color{navy}B02\quad Inverting the lowest CF branches}\quad Starting with 2n electrons, the lowest branch has dimension $\binom{n+d+1}{2d}$ for d added flux quanta with $1 \le  d \le  n+1$, and $\binom{n+3-d}{2d}$ for d removed with $n \ge  3d$ and $d \ge  1$. The electronic state determines all CF amplitudes in either branch.\par
+\textbf{\color{navy}B02\quad Inverting the lowest CF branches}\quad Starting with $2n$ particles, the lowest branch has dimension $\binom{n+d+1}{2d}$ for $d$ added flux quanta with $1 \le  d \le  n+1$, and $\binom{n+3-d}{2d}$ for $d$ removed with $n \ge  3d$ and $d \ge  1$. The electronic state determines all CF amplitudes in either branch.\par
 
-\textbf{\color{navy}B03\quad Complete single-hole kernel}\quad For $N = 2n+1$, $F = 5n-1$ and $n \ge  4$ the six-body model has exactly $3n$ zero modes. A hole in the upper level, a hole in the lower level and a hole with a collective exciton give one multiplet each at $L = (n+1)/2$, $(n-1)/2$ and $(n-3)/2$, respectively.\par
+\textbf{\color{navy}B03\quad Complete single-hole kernel}\quad At $N=2n+1,\ N_{\phi}=N_{\phi,0}+p+1,\ n\ge4$, the $3n$ zero modes have spins $(n+1)/2,(n-1)/2,(n-3)/2$ from two ordinary holes and a hole with a collective exciton.\par
 
-\textbf{\color{navy}B04\quad No single-quasiparticle zero mode}\quad At $N = 2n+1$, $F = 5n-2$ and $n \ge  4$ the six-body kernel is trivial. Projection preserves all $n+3$ states of the lowest CF configuration $(n-1,n+1,1)$ at $L = (n+2)/2$. Their energy ordering remains undetermined.\par
+\textbf{\color{navy}B04\quad No single-quasiparticle zero mode}\quad At $N=2n+1,\ N_{\phi}=N_{\phi,0}+p,\ n\ge2$ the parent of Paper I has no zero modes. All $n+3$ states with occupations $(n-1,n+1,1)$ survive projection. This does not order the energy levels.\par
 
-\textbf{\color{navy}B05\quad Two extra exciton branches}\quad At $N = 2n \ge  8$ and $F = 5n-3$ a coherent promotion from the second to the third CF level produces zero modes at $L = n-2$ and $n-3$. They supply $4n-8$ independent directions modulo the full two-level image.\par
+\textbf{\color{navy}B05\quad Two extra exciton branches}\quad At $N=2n\ge8,\ N_{\phi}=N_{\phi,0}+1$ a coherent promotion gives $4n-8$ extra zero modes at $L=n-2,n-3$ modulo the two-level image.\par
 
-\textbf{\color{navy}C01\quad Two-hole lower bound}\quad If fixed positive local terms individually annihilate every sufficiently large closed shell, adding one flux at $N = 2n \ge  8$ gives at least $\binom{2n+2}{2}+4n-8$ zero modes. The lowest CF branch contains only $\binom{n+2}{2}$ states.\par
+\textbf{\color{navy}B06\quad Exact counts at small sizes}\quad The $N=7$ single hole has ten zero modes. With two holes at $N=8$, the 60 zero modes contain 45 ordinary states and $2V_2\oplus V_1\oplus2V_0$ beyond them.\par
 
-\textbf{\color{navy}C02\quad Degeneracy with signed terms}\quad With fixed body and angular momentum cutoffs and one algebraic branch across fluxes, the closed-shell eigenstate condition for all large n forces degeneracies of at least $3n$ for one hole and $\binom{2n+2}{2}+4n-8$ for two holes at large n. The common energy need not be minimal.\par
+\textbf{\color{navy}B07\quad Complete two-hole count}\quad At $N=2n$ with one added flux, the kernel dimensions are $11,28,60,100,144,189$ for $n=2,\ldots,7$ and $(9n^2-11n+8)/2$ for $n\ge8$. We give all spin multiplicities.\par
+
+\textbf{\color{navy}C01\quad Many-hole bound for positive terms}\quad Fix flux-independent linear tests on highest weights. If the resulting positive local terms each kill all sufficiently large closed shells, two holes have at least $(9n^2-11n+8)/2$ zero modes at $n\ge4$. See (B.44) for any fixed number of holes.\par
+
+\textbf{\color{navy}C02\quad Degeneracy with signed terms}\quad Assume rotation invariance and fixed cutoffs in body order and relative angular momentum. Apart from a scalar, each entry in fixed highest-weight bases follows one algebraic branch in flux with no separate $N$ dependence. The eigenstate condition on all large closed shells forces degeneracies of at least $3n$ and $(9n^2-11n+8)/2$ for one and two holes at large $n$. The energy need not be minimal.\par
 \endgroup
 \par\vfill{\footnotesize Working paper for review. ChatGPT contributed to the derivations and writing.}\clearpage
 
 \setlength{\parskip}{.4em}
-Within a single zero-mode space, the configurations of lowest composite-fermion (CF) cyclotron energy, the full set of two-level configurations, and the electronic states allowed by the local constraints have different counts. We distinguish these spaces by inverting projection and then ask which extra states the local conditions protect.\par
-At fixed electron number, one extra flux produces two CF holes. For fixed local positive penalties we give a lower bound on the excess over the full two-level image. The exact single-hole classification uses the specific six-body Hamiltonian. The final section treats signed interactions under stronger uniformity assumptions. Equation numbers restart in SingleHole, SingleParticle, Excitons and Locality.\par
+\papersection{Injection}{B01 · Projection and flux counting}
+Write $N_{\phi}=2Q$ for the flux through the sphere and $N_{\phi}^{*}=2Q^*\ge0$ for the effective flux. A composite fermion (CF) in level $\Lambda_\ell$ has angular momentum $Q^*+\ell$, so $\Lambda_0,\Lambda_1$ have $N_{\phi}^{*}+1,N_{\phi}^{*}+3$ orbitals. Write $\Delta_s(z)=\prod_{i<j\le s}(z_j-z_i)$. The integer $p\ge1$ is the Jastrow exponent and $d_{\rm J}(s)=p(s-1)$ is the degree of $\Delta_s^p$ in one particle. Write $d_{\rm J}=d_{\rm J}(N)$. The CF input is always an exterior power. Multiplication by $\Delta_N^p$ and orthogonal projection of the entire product to the LLL give fermions for even $p$ and bosons for odd $p$.\par
+\paperformula[B.1]{
+ d_{\rm J}=p(N-1),\qquad N_{\phi}=d_{\rm J}+N_{\phi}^{*},\qquad N_{\rm h}=2N_{\phi}^{*}+4-N,\qquad N_{\phi,0}=p(2n-1)+n-2 .
+}
+Here $N_{\rm h}$ counts the orbitals in the two levels minus the particle number. The flux $N_{\phi,0}$ always refers to the original $2n$-particle closed shell. The local parent below is $H$ in Eq.~(24) of Paper I or $H_{\rm red}$, whose kernel agrees with it at every flux. The rotational average of A09 has this guarantee only in the stated range.\par
+Closure requires $2n=(N_{\phi,0}^{*}+1)+(N_{\phi,0}^{*}+3)$, giving $N_{\phi,0}^{*}=n-2$ and $N_{\phi,0}$. Each row below requires $N_{\phi}^{*}\ge0$, so the last starts at $n=3$. Negative vacancy counts require occupation of higher levels.\par
+\paperformula[B.2]{
+ \begin{array}{c|c|c|c|r}
+ &N&N_{\phi}&N_{\phi}^{*}&N_{\rm h}\\\hline
+ {\rm QH}&2n+1&N_{\phi,0}+p+1=(2p+1)n-1&n-1&1\\
+ {\rm QP}&2n+1&N_{\phi,0}+p=(2p+1)n-2&n-2&-1\\
+ 2\,{\rm QH}&2n&N_{\phi,0}+1&n-1&2\\
+ 2\,{\rm QP}&2n&N_{\phi,0}-1&n-3&-2
+ \end{array}
+}
+The single-quasihole sector has one more flux quantum than the single-quasiparticle sector. Adding a particle first requires $p$ flux units for its attached vortices. Write $L$ for total orbital angular momentum and $V_L$ for the corresponding irreducible representation of dimension $2L+1$. In the affine coordinate $z$ the spherical LLL has individual degree cap $N_{\phi}$. A homogeneous polynomial of degree $D$ has $L_z=N\,N_{\phi}/2-D$, and the raising operator is $\sum_i\partial_{z_i}$. The lowest CF branch minimizes the cyclotron energy before projection.\par
 
-\papersection{Inversion}{B02 · The lowest CF branches upon adding or removing flux}
-We work on the sphere with fully polarized electrons and nonnegative effective flux, projecting the entire product orthogonally onto the lowest Landau level. Take $N=2n\ge4$ at closed-shell flux $F_0=5n-4$. Adding one flux quantum gives effective flux $n-1$ and $n,n+2$ orbitals in the first two levels, respectively. All two-level configurations give $\binom{2n+2}{2}$ candidates. Filling the lowest level and leaving both holes in the second gives $\binom{n+2}{2}$ candidates. For $n\ge3$, removing one flux quantum gives $n-2,n,n+2$ orbitals in the first three levels and lowest-cyclotron-energy occupation $(n-2,n,2)$.\par
+\textbf{Projected rows.} Suppress a nonzero common scalar, put $\partial=\partial_z$ and define\par
+\paperformula[B.3]{\begin{aligned}
+ E_{N_{\phi}^{*}}(d_{\rm J})&=\{A+B\partial:\ \deg A\le N_{\phi}^{*}+1,\ \deg B\le N_{\phi}^{*}+2,\ A_{N_{\phi}^{*}+1}=-d_{\rm J} B_{N_{\phi}^{*}+2}\},\\
+ \mathcal P_N(D_1\wedge\cdots\wedge D_N)&=\det[D_a(z_i)]\,\Delta_N^p,\qquad
+ \mathcal C_{N,N_{\phi}^{*}}=\mathcal P_N(\textstyle\bigwedge^N E_{N_{\phi}^{*}}(d_{\rm J})).
+\end{aligned}}
+Subscripts on polynomials denote coefficients. Each column differentiates its own variable. Paper I, A05, Section 11 derives this space from spherical projection and proves for every $p$ that\par
+\paperformula[B.4]{N\ge N_{\phi}^{*}+4\quad\Longrightarrow\quad
+ \mathcal P_N|_{\bigwedge^N E_{N_{\phi}^{*}}(d_{\rm J})}\ \text{is injective},\qquad
+ \dim\mathcal C_{N,N_{\phi}^{*}}=\binom{2N_{\phi}^{*}+4}{N}.}
+For $N>2N_{\phi}^{*}+4$ the domain is zero. In the remaining range $N_{\phi}^{*}+4\le N\le2N_{\phi}^{*}+4$, put $a=N_{\phi}^{*}+2,\ c=(p-1)/2$. Write the two components of a row as $f=(A+cB')/\kappa,\ g=B+zf$, with $\kappa=d_{\rm J}-ca>0$. Both have degree below $a$. After $h$ pair contractions the extra term in each row is $(2p-c)BW'/W$, where the monic polynomial $W$ has the pair centers as roots. Taking a residue at a marker adds $p-c=(p+1)/2>0$ to its residue in the remaining rows. The number of interpolation points needed for inversion is independent of $p$.\par
+We give the sequence-wide arguments first. The appendices retain the detailed derivations and numerical normalizations for $p=2$.\par
+
+\papersection{Inversion}{B02 · Recovering the lowest CF branches}
+\textbf{Coefficients at a cluster.} Fix the row and group orders. Take distinct generic centers and give each center $w_j$ an independent parameter $\epsilon_j$. Evaluate singles directly. Use the following maps for pairs and triples and denote their product by $\mathcal R_{\bf r}$, with $r_j$ the group sizes.\par
+\paperformula[B.5]{\begin{aligned}
+ r=2:\quad &[\epsilon^{p-1}]\,\Psi(w,w+\epsilon),\\
+ r=3:\quad &2^{-p}[\epsilon^{3p-3}]\,\Psi(w-\epsilon,w,w+\epsilon).
+\end{aligned}}
+Keep all spectators. The specific triple direction avoids any assumption of divisibility by $\Delta_3^{p-1}$. Write $A,B,C$ for the coefficients of $1,\partial,\partial^2$ in a row and evaluate them and their derivatives at $w$. Wedges of functionals denote determinants on the chosen rows.\par
+\paperformula[B.6]{\begin{aligned}
+ 2:\ &2p(A+cB')\wedge B,\qquad c=(p-1)/2,\\
+ 3:\ &d_p(A+b_p B')\wedge B\wedge C,\qquad
+ d_p=\tfrac34 p(3p-2)(3p+5),\quad b_p=\frac{18p(p-1)}{(3p-2)(3p+5)} .
+\end{aligned}}
+The first line uses two rows of order at most one. The second uses one second-order row and two rows of order at most one.\par
+
+\textbf{Proof.} The pair formula is the contraction in A05. The triple starts at degree $3p$. To lower it by three, the distinct operator monomials must have shifts $-2,-1,0$, giving $\partial^2,\partial$ and either $1$ or $z\partial$ in coordinates centered at $w$. The shift $-1$ cannot come from $z\partial^2$ since only one second-order row is available.\par
+Put $u=(-1,0,1)$, $e=(e_1,e_2,e_3)$. Both constants follow from the finite sums below. Only degrees up to four enter.\par
+\paperformula[B.7]{\begin{aligned}
+ G(e)&=\prod_{i<j}\sum_{l=0}^4\binom pl\left(\frac{e_j-e_i}{u_j-u_i}\right)^l
+ \equiv 2^{-p}\Delta_3(u+e)^p\pmod{(e_1,e_2,e_3)^5},\\
+ 2\sum_{(i,j,k)\in S_3}{\rm sgn}(i,j,k)u_i^a
+ [e_i^a e_j e_k^2]G
+ &=\begin{cases}
+ 3p(3p-2)(3p+5)/4,&a=0,\\
+ 27p^2(p-1)/2,&a=1 .
+ \end{cases}
+\end{aligned}}
+Here $u_i^0=1$ and the second derivative gives the factor two. Dividing the second value by the first gives $b_p$. A derivative on a cross factor either loses shift $-2$ in the second-order row or duplicates the evaluation $B(w)$ in the alternating contraction. Each triple needs at least one second-order row. With as many such rows as triples there is exactly one per triple. Without a second-order row the three lowest shifts $-1,0,0$ lower the degree by at most one. Thus with the second-order rows exhausted, every remaining pair uses the first line of (B.6). The common cross factor is therefore $\prod_{i<j}(w_j-w_i)^{p r_i r_j}$, with any singleton operators still to act.\par
+
+\textbf{Adding $d$ flux quanta.} For $1\le d\le n+1$, $N_{\phi}^{*}=n-2+d$. The lowest configuration $(n+d-1,n+1-d)$ fills the first level. Order $b=n+1-d$ pairs before $2d-2$ singletons, giving $n+d-1$ centers. The $b$ evaluations of $B$ exhaust all occupied second-level rows, leaving multiplication rows at singletons. The filled first level gives a Vandermonde on all centers. Hence\par
+\paperformula[B.8]{\mathcal R_{\bf r}\Psi_{\rm QH}
+ \ \propto\ \prod_{i<j}(w_j-w_i)^{p r_i r_j+1}
+ \det[B_a(w_j)]_{a,j=1}^b,\qquad
+ \dim=\binom{n+d+1}{2d}.}
+At $d=n+1$ we have $b=0$. The empty determinant is one and the filled first level gives a one-dimensional image. This inversion does not require the size condition in (B.4). At $d=1$ write $\mathcal C_{\rm low}$ for the projected lowest branch and $Z$ for the kernel of the parent of Paper I at one added flux. Then\par
+\paperformula[B.9]{R_+=\mathcal R_{(2,\ldots,2)}/\Delta_n(w)^{4p+2},
+ \qquad Z=\mathcal C_{\rm low}\oplus\ker(R_+|_Z).}
+The pair condition makes $\Psi$ divisible by each $(z_j-z_i)^{p-1}$. Removing this factor reduces both degree caps by $p-1$, so setting both variables equal gives degree at most $2(N_{\phi,0}+1)-2(p-1)$. The four-body order is at least $6p$. Removing $2(p-1)$ inside the two pairs leaves $4p+2$. Each center has residual degree at most $2(N_{\phi,0}+1)-2(p-1)-(4p+2)(n-1)=2$. On the lowest branch (B.8) gives $\det B/\Delta_n$, with $\deg B\le n+1$. Conversely, multiply any symmetric polynomial of individual degrees at most two by $\Delta_n$. It expands uniquely in alternating monomials within this cap. The lowest branch thus maps isomorphically onto this symmetric space. See C01 for inclusion in $Z$. The projection along the kernel is $(R_+|_{\mathcal C_{\rm low}})^{-1}R_+$.\par
+
+\textbf{Removing $d$ flux quanta.} Let $n\ge3d,\ d\ge1$. Then $N_{\phi}^{*}=n-2-d$ with occupations $(n-d-1,n-d+1,2d)$. Order $2d$ triples before $n-3d$ pairs at $l=n-d$ centers. On the $2l$ filled lower rows each center uses $B(w_i),A(w_i)+c_iB'(w_i)$ with $c_i=b_p$ for triples and $c_i=c$ for pairs. Interpolation in the first $l$ coefficients of $B$ leaves $B=\beta\prod_i(z-w_i)$. Eliminate the lower $l-1$ coefficients of $A$. Since $A_{l-1}=-d_{\rm J}\beta$, the final coefficient is\par
+\paperformula[B.10]{\sum_i\frac{A(w_i)+c_i B'(w_i)}{\prod_{j\ne i}(w_i-w_j)}
+ =\beta\left[-d_{\rm J}+\sum_i c_i\right],\qquad
+ 0\le \sum_i c_i=2db_p+(n-3d)c<pl<d_{\rm J} .}
+We used $c,b_p<p$, the latter reducing to $9p^2-9p+8>0$. The two interpolation determinants supply $\Delta_l^2$. At $n=3d$ there are only triples, with $N_{\phi}^{*}=2d-2\ge0$ and $l=2d$ interpolation centers. Thus\par
+\paperformula[B.11]{\mathcal R_{\bf r}\Psi_{\rm QP}
+ \ \propto\ \prod_{i<j}(w_j-w_i)^{p r_i r_j+2}
+ \det[C_a(w_j)]_{a,j=1}^{2d},\qquad
+ \dim=\binom{n+3-d}{2d}.}
+The pure second and third levels map isomorphically by $B,C$ to polynomials through degrees $N_{\phi}^{*}+2,N_{\phi}^{*}+4$. For $B$ use (B.3). For $C$ the principal coefficient of the twice conjugated spinor representation is $z^2 f_0-zf_1+f_2$ with $\deg f_i\le N_{\phi}^{*}+2$. This spans all degrees through $N_{\phi}^{*}+4$. The first two levels are in the kernel and exhaust it by dimension. After removing the known factors, expansion in alternating monomials in (B.8) and (B.11) recovers every CF amplitude. Use the row normalizations of (B.12) and extend each determinant linearly in the input amplitudes. At fixed $p,n,d$ and ordering, the proportionality factor is independent of the particular orbitals chosen. Evaluate it by (B.6) on one reference determinant occupying consecutive labels $s=0,1,\ldots$. For $d=1,\ n\ge3$, both branches carry $\bigwedge^2 V_{(n+1)/2}$.\par
+
+\papersection{Support}{C01 · Local zero modes beyond the two levels}
+\textbf{Hypothesis.} Fix $p$. At each body order and relative degree, fix linear conditions on highest weights independently of flux. Restrict them to each sphere's degree bound, and use positive terms on their metric duals and descendants. Sum each term over all subsets of its size and denote the resulting Hamiltonian by $H_{N,N_{\phi}}$. Each condition must be active and annihilate the state on every sufficiently large closed shell. The size threshold may depend on the condition, and positive couplings and the spherical metric may vary with flux. This includes the six-body parent of Paper I.\par
+
+Write $\mathcal U_s$ for the span of (B.3) with unrestricted polynomial coefficients $A,B$. By Paper I, A05, Sections 9 and 11, every spectator coefficient stays in the corresponding space, and sufficiently large closed shells span the entire local $\mathcal U_s$ at any fixed degree. Its truncation to the physical flux is rotation invariant. Indeed the differential parts of rotations commute past the rows with corrections of order at most one, and acting on $\Delta_s^p$ gives zero or a symmetric power-sum multiplier, absorbed row by row. Thus\par
+\paperformula[C.1]{\mathcal U_N\cap\{\deg_{z_i}\le N_{\phi}\ \forall i\}\subseteq\ker H_{N,N_{\phi}}.}
+To see this, take coefficients of $N-s$ spectators in a state of $\mathcal U_N$. The slices belong to $\mathcal U_s$. Decompose this space at the physical degree cap and take any highest weight in it. On a large closed shell it is a linear combination of spectator coefficients. The highest-weight condition $\sum\partial_i=0$ is flux independent. The same functional vanishes on that vector, so the positive term annihilates it and its entire multiplet. Considering all slices and subsets gives (C.1). The large shell may be chosen separately for each condition.\par
+
+\textbf{Construction and injectivity.} Put $T=z\partial$. Write $\rho(D)$ for the sum over rows of right composition with $D$ in a wedge. For $N_{\phi}^{*}\ge1$ let\par
+\paperformula[C.2]{\begin{aligned}
+ L&=E_{N_{\phi}^{*}}(d_{\rm J}),\qquad K=E_{N_{\phi}^{*}-1}(d_{\rm J}+1),\qquad
+ a=z^{N_{\phi}^{*}+1},\quad b=z^{N_{\phi}^{*}+2}(d_{\rm J}-T),\\
+ K&\subset L,\qquad K\circ z\subset L,\qquad E_{N_{\phi}^{*}+1}(d_{\rm J})=L\oplus\langle a,b\rangle,\\
+ \Theta_X&=b\wedge X+p\,a\wedge\rho(z)X,\qquad X\in\textstyle\bigwedge^{N-1}K .
+\end{aligned}}
+The inclusion uses $z^{N_{\phi}^{*}}(d_{\rm J}+1-T)\circ z=z^{N_{\phi}^{*}+1}(d_{\rm J}-T)$. For the last coordinate $w$ take the two leading powers,\par
+\paperformula[C.3]{\begin{aligned}
+ \prod_{i<N}(w-z_i)^p&=w^{d_{\rm J}}-pw^{d_{\rm J}-1}\sum_{i<N}z_i+O(w^{d_{\rm J}-2}),\\
+ [w^{N_{\phi}+1}]\mathcal P_N(\Theta_X)
+ &=\pm(-p+p)\mathcal P_{N-1}(\rho(z)X)=0 .
+\end{aligned}}
+Here $\mathcal P_{N-1}$ simply acts on $\Delta_{N-1}^p$. The row $b$ kills $w^{d_{\rm J}}$ and has weight one on the next power. The row $a$ uses the leading term. The other rows respect the bound, which extends to every variable by exchange symmetry. For $N\ge N_{\phi}^{*}+5$ this gives an injection\par
+\paperformula[C.4]{\textstyle\bigwedge^{N-1}K\hookrightarrow
+ \ker H_{N,N_{\phi}}/\mathcal C_{N,N_{\phi}^{*}},\quad X\longmapsto[\mathcal P_N(\Theta_X)].}
+If the class vanishes, (B.4) at one higher flux implies $\Theta_X\in\bigwedge^N L$. Its $b$ component then gives $X=0$.\par
+
+\textbf{Spin.} The raising action on a row is $[\partial,D]$, and $D_+$ denotes its sum over rows. We have\par
+\paperformula[C.5]{\begin{aligned}
+ [\partial,b]&=(N_{\phi}^{*}+3)z^{N_{\phi}^{*}+1}(d_{\rm J}-T)-d_{\rm J}a,\qquad [\partial,a]=(N_{\phi}^{*}+1)z^{N_{\phi}^{*}},\\
+ [D_+,\rho(z)]X&=(N-1)X,\qquad D_+\Theta_X-\Theta_{D_+X}\in\textstyle\bigwedge^N L .
+\end{aligned}}
+The cancellation is $-d_{\rm J}+p(N-1)=0$. A row of shift $j$ has weight $(N_{\phi}^{*}-1)/2-j$ in $K$, whose two chains give $V_{(N_{\phi}^{*}-1)/2}\oplus V_{(N_{\phi}^{*}+1)/2}$. If $X$ has total shift $s$, the weight gain is\par
+\paperformula[C.6]{\left(\frac{N\,N_{\phi}^{*}}2-N_{\phi}^{*}-2-s\right)-
+ \left(\frac{(N-1)(N_{\phi}^{*}-1)}2-s\right)=\frac{N-N_{\phi}^{*}-5}{2}.}
+Thus independent highest weights survive and complete under rotations at the current flux with a spin increase of $(N-N_{\phi}^{*}-5)/2$. For $N=2n,\ N_{\phi}^{*}=n-2+d,\ d\ge1,\ n\ge d+3$ there are already $\binom{2n+2d-2}{2d-1}$ additional directions. At $d=1$, $\dim K=2n$ and its next-to-top exterior power is dual to $K$. This gives at least the following contributions outside the two-level image,\par
+\paperformula[C.7]{ V_{n-2}\oplus V_{n-3},\qquad
+ \dim\ker H_{2n,N_{\phi,0}+1}\ge\binom{2n+2}{2}+4n-8\quad(n\ge4).}
+For $N=2n+1,\ N_{\phi}^{*}=n-1,\ n\ge3$ the top wedge gives one $V_{(n-3)/2}$.\par
+
+Using several positions at once strengthens (C.7). In B07, Eqs. (B.44) and (B.57) give lower bounds for general hole number and for two holes, respectively.\par
+
+\papersection{Excitons}{B05 · CF excitons representing the extra classes}
+Set $d_{\rm J}=p(N-1)$. In the first three CF levels the ranges are $0\le j\le N_{\phi}^{*}$, $0\le s\le N_{\phi}^{*}+2$ and $0\le s\le N_{\phi}^{*}+4$, respectively. Extend the determinant notation of (B.3) to second-order rows. The projected rows for pure-level orbitals are\par
+\paperformula[B.12]{\begin{aligned}
+ e_j&=z^j,\qquad U_s=z^s\partial-\frac{d_{\rm J}s}{N_{\phi}^{*}+2}z^{s-1},\\
+ V_s^{\rm CF}&=z^s\partial^2-\frac{2(d_{\rm J}-1)s}{N_{\phi}^{*}+4}z^{s-1}\partial
+ +\frac{d_{\rm J}(d_{\rm J}-1)s(s-1)}{(N_{\phi}^{*}+4)(N_{\phi}^{*}+3)}z^{s-2}.
+\end{aligned}}
+Omit terms with zero prefactor. Acting on $z^t$, the two terminal rows $U_{N_{\phi}^{*}+2},V_{N_{\phi}^{*}+4}^{\rm CF}$ have weights $t-d_{\rm J}$ and $(t-d_{\rm J})(t-d_{\rm J}+1)$. Their shifts $N_{\phi}^{*}+1,N_{\phi}^{*}+2$ require killing the top one or two input powers to respect the output cap $d_{\rm J}+N_{\phi}^{*}$. Normalize the leading derivative to one. Raising with $[\partial,U_s]=sU_{s-1}$ and $[\partial,V_s^{\rm CF}]=sV_{s-1}^{\rm CF}$ gives the full chains.\par
+Set $N_{\phi}^{*}=n-1$ with $n\ge3$ for $N=2n+1$ and $n\ge4$ for $N=2n$, as required by (C.4). Define $\mathcal E$ by replacing one occupied $U_s$ at a time by $V^{\rm CF}_{s+3}$ in its original slot and summing. The input leaves $U_{N_{\phi}^{*}+2}$ vacant. Each term lowers the magnetic weight by two.\par
+\paperformula[B.13]{S=z^2(d_{\rm J}-T),\qquad \sum_i S_i\Delta_N^p
+ =\left[d_{\rm J}\sum_i z_i^2-p\sum_{i<j}(z_i^2+z_iz_j+z_j^2)\right]\Delta_N^p
+ =-p\sum_{i<j}z_i z_j\Delta_N^p .}
+For $D=A+B\partial\in K$, the second-order coefficient $-z^3B$ of $D\circ S$ cancels the promoted term. The degree bound goes from $d_{\rm J}$ to $d_{\rm J}+1$ under $S$ and then to $d_{\rm J}+N_{\phi}^{*}$ under $D$. The promoted row obeys the same output bound. The remaining first-order row belongs to $L$ since an affine weight at shift above $N_{\phi}^{*}+1$ must vanish at two or more input powers, and the weight at shift $N_{\phi}^{*}+1$ vanishes at $d_{\rm J}$. Modulo $\mathcal C_{N,N_{\phi}^{*}}$ this yields\par
+\paperformula[B.14]{\mathcal P_N\mathcal E(e_{N_{\phi}^{*}}\wedge X)
+ \equiv-\mathcal P_N(e_{N_{\phi}^{*}}\wedge\rho(S)X)
+ \equiv\mathcal P_N(b\wedge X+p\,a\wedge\rho(z)X).}
+In the second step $e_{N_{\phi}^{*}}\circ S=b$, while terms with both multipliers on $X$ lie in the two-level image because $K\circ z\subset L$. Equation (B.13) also explains the coherent promotion. The two ends of each pair supply $z_i^3-z_j^3$, canceling the pole of the logarithmic derivative.\par
+
+\textbf{Occupations.} At $N=2n+1$ inserting $e_{N_{\phi}^{*}}$ fills the first level and leaves only $U_{n+1}$ vacant in the second. Promotion gives $(n,n,1)$ and we take $L=(n-3)/2$. For $N=2n$ order rows by level and then increasing orbital label. The table lists the inputs before promotion.\par
+\paperformula{\begin{array}{c|c|c|c}
+ &\Lambda_0\ {\rm holes}&\Lambda_1\ {\rm holes}&\text{after }\mathcal E\\\hline
+ A&\varnothing& n,n+1 &(n,n-1,1)\\
+ B& n-2 & n+1 &(n-1,n,1)\\
+ D&\varnothing& n-1,n+1 &(n,n-1,1)
+\end{array}}
+\paperformula[B.15]{\begin{array}{c|c}
+ \mathcal E A & L=n-2\\
+ \mathcal E\big(B+(-1)^{N_{\phi}^{*}}\eta D\big)& L=n-3
+ \end{array}\qquad
+ \eta=\dfrac{N_{\phi}^{*}(d_{\rm J}+N_{\phi}^{*}+2)}{(N_{\phi}^{*}+1)(N_{\phi}^{*}+2)} .}
+For the relative sign, choose the chains $e_0,\ldots,e_{N_{\phi}^{*}-1}$ and $U'_s=z^s\partial-(d_{\rm J}+1)s z^{s-1}/(N_{\phi}^{*}+1)$, $0\le s\le N_{\phi}^{*}+1$, in $K$. Delete one terminal row from the top wedge and insert $e_{N_{\phi}^{*}}$. Deleting $U'_{N_{\phi}^{*}+1}$ gives $A$. When $e_{N_{\phi}^{*}-1}$ is deleted, the only surviving correction is $U'_{N_{\phi}^{*}}-U_{N_{\phi}^{*}}=-\eta e_{N_{\phi}^{*}-1}$. Moving this row before $e_{N_{\phi}^{*}}$ crosses $N_{\phi}^{*}$ rows $U_s$ and $e_{N_{\phi}^{*}}$ itself, giving $(-1)^{N_{\phi}^{*}+1}(-\eta)=(-1)^{N_{\phi}^{*}}\eta$. Independence follows from (C.4) and (C.5). The claim concerns these particular combinations and their rotations.\par
+
+The spins in (B.15) label highest weights in the quotient. To obtain a definite-spin representative, project the electronic polynomial to the indicated total spin. This preserves the class since $\mathcal C_{N,N_{\phi}^{*}}$ is rotation invariant.\par
+
+\papersection{SingleHole}{B03 · Exactly three single-hole multiplets}
+\textbf{Theorem.} For either the full parent of Paper I or its reduced version with the same kernel, take $N=2n+1,\ N_{\phi}=(2p+1)n-1,\ n\ge4$. Then\par
+\paperformula[B.16]{\boxed{\ker H\simeq V_{(n+1)/2}\oplus V_{(n-1)/2}\oplus V_{(n-3)/2},\qquad \dim\ker H=3n.}}
+The first two branches have occupations $(n,n+1,0)$ and $(n-1,n+2,0)$, preserved by (B.4). The third is represented by $(n,n,1)$ in (B.14). This gives $n+2+n+n-2=3n$ states. We now bound the dimension from above.\par
+
+\textbf{Step 1. Removing the statistics factor.} The pair exclusions allow the factorization\par
+\paperformula[B.17]{\Psi=\Delta_N^{p-1}P_0,\qquad
+ \deg_iP_0\le3n-1,\qquad
+ \operatorname{ord}_{3,4,5}P_0\ge(2,6,11),\qquad
+ R=\frac{\Psi}{\Delta_N^p}=\frac{P_0}{\Delta_N}.}
+Here $P_0$ is symmetric. The pair problem is now in the same space for every $p$. Only the six-body functional depends on $p$. On merging six particles the grouping bound of Eqs. (14),(15) in A02 of Paper I gives minimum degree at least $18$ in $P_0$. At any center and fixed spectator coordinates write $S$ for the degree-18 part in the six offsets. It is symmetric. Its translation derivative equals the center derivative of the vanishing degree-17 part. Restoring the statistics factor contributes a common exterior multiplier at leading order. The six-body condition at relative degree $15p+3$ thus reads $\ell_p(\Delta_6^{p-1}S)=0$. Testing every center covers the entire multiplet because its descendants give distinct powers of the center at that order, as in A07 of Paper I.\par
+
+\textbf{Step 2. Six-body coefficients.} For two pair centers $w,v$ and two singletons $x,y$, put $c_0=(w+v)/2$. Define $C,A,B$ by\par
+\paperformula[B.18]{\begin{aligned}
+ \frac{S(w,w,v,v,x,y)}{(v-w)^6\prod_{t=x,y}(t-w)^2(t-v)^2}
+ ={}&C\prod_{t=x,y}(t-w)(t-v)\\
+ &+(y-x)^2\{A(w-v)^2+B(x-c_0)(y-c_0)\}.
+\end{aligned}}
+The triple and quartet bounds give the denominator. At $x=y$ each pair of centers supplies six powers, using all eighteen. This fixes the first term. Subtract it and use symmetry in $x,y$ to divide by $(y-x)^2$. The quadratic quotient vanishes at $w=v=x$ because the denominator accounts for only ten powers at this fivefold coincidence. Translation invariance and the two exchange symmetries leave the two terms in braces.\par
+Use the labeled coefficients of Eq. (16) of Paper I,
+\paperformula{a_{ij}^{(p)}=[z_1^0 z_2^{p-1} z_3^{2p+i} z_4^{3p+1-i} z_5^{4p+1+j} z_6^{5p+2-j}]\,\Delta_6^{p-1}S,\qquad i,j=0,1.}
+Write the four entries at $p=1$ as $\left(\begin{smallmatrix}d_0&d_1\\e_0&e_1\end{smallmatrix}\right)$. Factor $S(0,0,a,b,x,y)=(abxy)^2 L(a,b,x,y)$. The symmetric $L$ has degree at least two in any two variables together and at least five in any three. Its part of total degree two in $a,b$ is
+\paperformula{(a^2+b^2)\{d_0(x^3y^5+x^5y^3)+d_1x^4y^4\}
+  +ab\{e_0(x^3y^5+x^5y^3)+e_1x^4y^4\}.}
+Set $w=0$ in (B.18). Compare the terms in $v^6$ and then the coefficient of $v^{12}x^2y^4$, using symmetry of $L$. This gives
+\paperformula{2d_0+e_0=B,\qquad 2d_1+e_1=C-2B,\qquad 2d_0+d_1=A+B/4.}
+The five-point bound gives $\deg_y S\le7$, so $f=[y^7]S$ is translation invariant. By (B.18), $f(0,0,v,v,x)=Bv^6x^2(x-v)^2(x-v/2)$. Comparing the $\epsilon^2$ terms in $f(0,0,v,v,v+\epsilon)=f(0,0,\epsilon,-v,-v)$ gives $Bv^9/2=-2d_0v^9$. This determines all four entries. Multiplying by one $\Delta_6$ takes adjacent coefficient differences in each of the last two pairs, giving\par
+\paperformula[B.19]{(a_{00}^{(2)},a_{01}^{(2)},a_{10}^{(2)},a_{11}^{(2)})
+ =(-B/4,A+B,7B/4,C-3A-6B).}
+Here $a_{10}^{(2)}=e_0-d_0$ follows from $2d_0+e_0=B,\ d_0=-B/4$ above. To change from $2$ to $p$, the prefixes of lengths two and four are minimal in all four coefficients. Cross-pair factors can contribute only powers of the later variable. Within either remaining pair the first exponent is zero or one above its minimum. Multiplication by the internal powers therefore gives\par
+\paperformula[B.20]{\begin{aligned}
+ T_p&=\begin{pmatrix}1&0\\-(p-1)&1\end{pmatrix},\qquad
+ (a_{ij}^{(p)})=T_p(a_{ij}^{(1)})T_p^{\mathsf T},\\
+ (a_{ij}^{(p)})&=(T_pT_2^{-1})(a_{ij}^{(2)})(T_pT_2^{-1})^{\mathsf T}.
+\end{aligned}}
+These two rows use just the constant and first binomial coefficients. Substitution into Eq. (22) of Paper I, with $X=3+1/p$, gives\par
+\paperformula[B.21]{\boxed{p^{-2}\ell_p(\Delta_6^{p-1}S)=X^2C+(12X-8)A+(2-X)B.}}
+The coordinates $C,A,B$ of (B.18) differ from those of Paper I. At $p=2$ multiplying the right side by four gives $49C+136A-6B$.\par
+
+\textbf{Step 3. Maximal pairing.} A pair residue of $R$ means multiplication by $z_j-z_i$ followed by setting $z_i=z_j$. Let $k=n-h$ be the largest number of pairs with nonzero residue and $s=2h+1$ the number of singletons. Equation (B.17) and the three through five point orders give\par
+\paperformula[B.22]{\begin{aligned}
+ {\rm Res}^{k}R&=\Delta_k(w)^2\Delta_s(z)\,T(w;z),\qquad T(w_i=w_j=z_a)=0,\\
+ \deg_{w_i}T&\le 2h+2,\qquad \deg_{z_a}T\le k-h-1 .
+\end{aligned}}
+Here $T$ is separately symmetric. The triple condition removes center-singleton poles, and maximality removes singleton poles. Explicitly, restrict $P_0$ to the pairs and factor out $\Delta_k(w)^6\Delta_s(z)^2\prod_{i,a}(z_a-w_i)^2$ to obtain $T$. The degree caps at a center and a singleton are $2(3n-1)-6(k-1)-2s$ and $3n-1-2(s-1)-2k$, respectively. Thus $k\ge h+1$ is necessary. Ten powers are already accounted for at a fivefold coincidence, so the remaining power gives the stated zero. Place $a_i$ singletons at each center and define\par
+\paperformula[B.23]{D_{\bf a}=\frac{T(w;w_1^{[a_1]},\ldots,w_k^{[a_k]})}
+ {\prod_i\prod_{j\ne i}(w_i-w_j)^{a_i}},\qquad
+ 0\le a_i\le2,\quad\sum_i a_i=s .}
+At most $h$ centers are full while interpolating any remaining singleton. The $k-h$ available points suffice, so these data determine $T$. For $h=0$ the five-point zeros cancel all denominators. The marked variable has degree at most two, the others at most one and are symmetric. The image of the $n$-pair map thus has dimension at most $3n$.\par
+
+\textbf{Step 4. Excluding $h>0$.} Take $k-2$ exterior residues first. A third internal pair would give $k+1$ pairs, so $C=0$ in (B.18). Thus (B.21) gives\par
+\paperformula[B.24]{\begin{aligned}
+ A&=\frac{X-2}{12X-8}B,\qquad
+ 2(A+B/4)=\gamma_p(-2A+B/2),\\
+ \gamma_p&=\frac{2(X-1)}{X}=\frac{2(2p+1)}{3p+1}>0,\\
+ D_{\ldots,2,0,\ldots}|_{w_i=w_j}
+ &=\gamma_p D_{\ldots,1,1,\ldots}|_{w_i=w_j},
+ \qquad \deg_{w_i}D_{\bf a}\le1+(1-h)a_i .
+\end{aligned}}
+We prove the diagonal identity and the degree bound together. Put $w_i=c_0+u,\ w_j=c_0-u,\ x=c_0+\xi_1,\ y=c_0+\xi_2$. First keep all other centers and singles generic. The factors removed from $P_0$ in these six variables are precisely the denominator in (B.18) times $(y-x)^2$, of total degree sixteen. Since $C=0$, the constant and linear terms of $T$ vanish and its quadratic term is\par
+\paperformula{M(4Au^2+B\xi_1\xi_2),}
+where $M$ is the common multiplier left by removing the other nonzero factors. For two marks together or split, the quadratic numerators are $M(4A+B)u^2$ and $M(4A-B)u^2$. The corresponding denominators contain $4u^2$ and $-4u^2$, with equal remaining factors on the diagonal. The identity $4A+B=\gamma_p(B-4A)$ gives the stated diagonal relation, including simultaneous vanishing.\par
+
+For divisibility in (B.23), allow $r\le4$ marks on the two centers, with offsets $\xi_a$. Center symmetry gives $T=G_0(\xi)+u^2G_2(\xi)+O(u^4)$. Five-point vanishing implies $\prod_a\xi_a\mid G_0$. For $r\ge2$ the quadratic term above gives, for any two chosen marks,\par
+\paperformula{G_2(0,0,\xi_3,\ldots)=\frac{4(X-2)}{12X-8}\,[\xi_1\xi_2]G_0(\xi).}
+This polynomial identity in the remaining offsets extends through further coincidences. Its right side has order at least $r-2$. For $r=3,4$ varying the two chosen marks removes the constant or the constant and all linear terms of $G_2$, respectively. Substituting $\xi_a=\pm u$ now gives $u^r$ as a factor of the numerator. This holds for every pair of centers, so all denominators cancel together. The remaining degree bound is $2h+2+a_i(k-h-1)-a_i(k-1)-(s-a_i)$.\par
+If $h\ge2$, a double mark has negative degree bound and a single mark allows at most degree zero in its center. Merging two single marks in (B.24) kills all remaining data. For $h=1$ let $U_{ij}$ denote a double mark at $i$ and one at $j$, and $W_{ijr}$ three separate marks. Write $P_{ir}=(1+\tau_{ir})/2$ with $\tau$ a transposition of centers. Each variable has degree at most one, so the symmetric part is fixed by its diagonal. Fix two marks at $i,j$. The last singleton has degree at most $k-2$, so interpolation at all $k$ centers has zero coefficient of degree $k-1$. Together with $U_{ji}=\tau_{ij}U_{ij}$ this gives\par
+\paperformula[B.25]{\begin{aligned}
+ W_{ijr}&=\gamma_p^{-1}P_{ir}U_{ij},\qquad
+ 0=U_{ij}+U_{ji}+\sum_{r\ne i,j}W_{ijr},\\
+ 0&=2\|P_{ij}U_{ij}\|^2+\gamma_p^{-1}\sum_{r\ne i,j}\|P_{ir}U_{ij}\|^2 .
+\end{aligned}}
+The last line pairs the equation with $U_{ij}$ using a permutation-invariant inner product. Since $k=n-1\ge3$, alternating three two-component indices gives $\bigwedge^3\mathbb C^2=0$, hence $T=0$, a contradiction. The $n$-pair map is injective, proving the upper bound.\par
+
+\papersection{SingleParticle}{B04 · Projection of the single quasiparticle and exclusion of zero modes}
+Take $n\ge2,\ N=2n+1,\ N_{\phi}^{*}=n-2,\ N_{\phi}=(2p+1)n-2$. The lowest occupation is $(n-1,n+1,1)$. Applying (B.6) to one triple and $n-1$ pairs uses the unique third-level row. Interpolating the remaining $2n$ rows at $n$ centers as in (B.10) gives the factor $2pn-b_p-(n-1)c$, positive since $c,b_p<p$. At $n=2$ we have $N_{\phi}^{*}=0$ and still use one triple and one pair. By the isomorphism of the third level with the space of polynomials $C$ of degree at most $n+2$,\par
+\paperformula[B.26]{\mathcal R_{(3,2,\ldots,2)}\Psi_C\propto
+ C(w_0)\prod_{i<j}(w_j-w_i)^{p r_i r_j+2},
+ \qquad L=(n+2)/2,\qquad\dim=n+3.}
+The map (B.26) is injective, so every nonzero input gives a nonzero value at some centers. The triple coefficient at $3p-3<3p-1$ then triggers a three-body exclusion of the full model.\par
+Now consider the entire sector. If a zero mode exists, rotation invariance gives a nonzero highest weight. After division by $\Delta_N^{p-1}$ the quotient $P_0$ still satisfies the three- through five-point bounds of (B.17). The grouping argument in Section 4 of Appendix B03 uses only those bounds. At $r=2n+1$ it gives $\deg P_0\ge3n^2-1$ independently of $p$. In particular, at $n=2$ the five-point bound directly gives $\deg P_0\ge11$ without a six-body condition. Hence\par
+\paperformula[B.27]{\deg\Psi\ge(p-1)n(2n+1)+3n^2-1
+ =\frac{(2n+1)((2p+1)n-2)}2+\frac n2>\frac{N\,N_{\phi}}2.}
+This contradicts the highest-weight degree $N\,N_{\phi}/2-L$. The argument excludes zero modes for $n\ge2$ also at all smaller fluxes. It gives no ordering of positive energies.\par
+
+\papersection{SmallShells}{B06 · Exact counts at small sizes}
+\textbf{Proposition.} The lower size restriction in B03 matters. For every positive integer $p$ the local parent has $6,10,12$ single-hole zero modes at $N=5,7,9$, respectively. Adding one flux to the eight-particle closure gives $60$ two-hole zero modes, including a $45$-dimensional two-level image. The remaining rotation representation is exactly\par
+\paperformula[B.28]{\ker H_{8,7p+3}/\mathcal C_{8,3}
+ \simeq 2V_2\oplus V_1\oplus2V_0 .}
+Equation (C.7) accounts for $V_2\oplus V_1$. Spin alone cannot determine the CF exciton number of the remaining $V_2\oplus2V_0$.\par
+
+\textbf{Computer-assisted proof over the rationals and polynomial rings.} Solve the highest-weight equations directly. Set $f=N_{\phi}-(p-1)(N-1)$ and remove the singlet $\Delta_N^{p-1}$, leaving a symmetric polynomial $P_0$ with the same spin. Fix $D=Nf/2-L$. Write $a^\uparrow$ for the increasing rearrangement of a tuple and set $c_{a^\uparrow}=[z^a]P_0$. The grouping bound from Eqs. (14),(15) of Paper I eliminates columns known to vanish. The remaining columns and translation equations are\par
+\paperformula[B.29]{\begin{aligned}
+ 0\le a_1\le\cdots\le a_N\le f,\qquad
+ \sum_i a_i&=D,\qquad\sum_{i=1}^k a_i\ge d_k,\quad
+ (d_3,\dots,d_9)=(2,6,11,18,26,36,47),\quad 3\le k\le N,\\
+ 0=[z^b]\sum_i\partial_i P_0&=\sum_{i=1}^N (b_i+1)c_{(b+\mathbf e_i)^\uparrow},
+ \qquad \sum_i b_i=D-1.
+\end{aligned}}
+Here $\mathbf e_i$ is the $i$th unit vector. Set excluded coefficients to zero. The first three bounds impose the three- to five-particle conditions at the origin. Translation invariance transports them to every center. The other bounds follow from the first three. If $N\ge6$, for each spectator monomial of degree $D-18$, extract $c_{(0,0,2+i,4-i,5+j,7-j,\ldots)^\uparrow}$, apply (B.20) and then Eq. (22) of Paper I. The leading cross factors give a common nonzero polynomial and cancel. The translation equations let us shift all spectators by the same amount, reducing an arbitrary center to the origin with arbitrary spectator coordinates. This tests every descendant of the six-particle multiplet.\par
+
+The script \texttt{checks/series\_kernel.py} performs integer elimination on (B.29) and tests the rational basis in the original equations. It computes the rank of the remaining six-particle matrix over $\mathbb Q(p)$. For rank $s>0$ it checks that the gcd of a collection of $s$-minors has no positive integer root. All larger minors vanish identically, so this proves constant rank at all positive integers. The range $d_N\le D\le Nf/2$ covers all possible spins in the table. The columns $r_0,r$ give highest-weight multiplicities before and after imposing the six-particle condition in the spin order shown.\par
+\paperformula[B.30]{
+ \begin{array}{c|r|r|l|l}
+ N & f &2L &\multicolumn{1}{c|}{r_0}&\multicolumn{1}{c}{r}\\\hline
+ 5&5&3,1&1,1&1,1\\
+ 7&8&4,2,0&2,1,2&1,1,2\\
+ 9&11&5,3,1&2,3,2&1,1,1\\\hline
+ 4&4&4,2,0&2,0,1&2,0,1\\
+ 6&7&6,4,2,0&3,1,3,0&2,1,3,0\\
+ 8&10&8,6,4,2,0&4,2,6,2,4&2,1,5,2,4
+ \end{array}}
+For $N=8$ the five blocks have $1030,1151,1288,1346,1395$ columns. The first three admit maximal nonzero minors proportional to $(7p+3)(315p^3+249p^2+43p-9)$, $p(25p+11)$ and $581p^2+512p+159$, respectively. The spectator degree leaves no rows in the last two. By (B.4) and the two-hole exterior power,\par
+\paperformula[B.31]{\begin{aligned}
+ \ker H_{8,7p+3}&\simeq 2V_4\oplus V_3\oplus5V_2\oplus2V_1\oplus4V_0,\\
+ \mathcal C_{8,3}&\simeq\textstyle\bigwedge^2(V_{3/2}\oplus V_{5/2})
+ \simeq 2V_4\oplus V_3\oplus3V_2\oplus V_1\oplus2V_0 .
+\end{aligned}}
+Subtracting multiplicities gives (B.28). This count of $60$ states applies at fixed $N=8$.\par
+
+
+\newpage
+\papersection{TwoHoles}{B07 · Complete count at one extra flux}
+\textbf{Theorem.} Set $N=2n\ge4,\ N_{\phi}^{*}=n-1,\ N_{\phi}=p(2n-1)+n-1$. Let $Z$ be the kernel of the local parent of Paper I at this flux. For every positive integer $p$,\par
+\paperformula[B.32]{\boxed{\dim Z=
+ \begin{cases}
+ 11,28,60,100,144,189 & (n=2,3,4,5,6,7\ \text{respectively}),\\
+ (9n^2-11n+8)/2 &(n\ge8).
+ \end{cases}}}
+For $n\ge4$ we can specify every spin. Below $\operatorname{Sym}^a$ denotes the symmetric tensor power.\par
+\paperformula[B.33]{\begin{aligned}
+ Z&\simeq\mathcal A_n\oplus\mathcal E_n,\\
+ \mathcal A_n&=\operatorname{Sym}^n V_1
+ \oplus(V_2\otimes\operatorname{Sym}^{n-2} V_1)
+ \oplus(V_1\otimes\operatorname{Sym}^{n-3} V_1),\\
+ \mathcal E_n&=\begin{cases}
+ V_2\oplus V_0 & n=4,\\
+ V_2\oplus2V_1 & n=5,\\
+ V_2\oplus V_1\oplus3V_0 & n=6,\\
+ V_1 & n=7,\\
+ 0 & n\ge8 .
+ \end{cases}
+\end{aligned}}
+Here $\mathcal A_n$ is the image of the map taking $n-1$ pair residues, and $\mathcal E_n$ is its kernel. The direct sum uses complete reducibility for rotations and requires no canonical complement. The ordinary two-level image is isomorphic to $\bigwedge^2(V_{(n-1)/2}\oplus V_{(n+1)/2})$. It fills the visible part together with the one- and two-point constructions below. The number of extra states divided by the ordinary count tends to $5/4$.\par
+\textbf{Proof.} First bound each layer, then construct enough independent states. The bound for four single coordinates uses a symbolic matrix. The small-shell lower bounds use rational certificates.\par
+\subsection*{\large\color{sea}Upper bounds from pair residues}
+Use $P_0$ and $R$ of (B.17), now with $\deg_i P_0\le3n-2$. Start with $n$ pairs and take one fewer pair at each step on the preceding kernel. The kernel for $k$ pairs lies in that for $k+1$ pairs, since a further residue can be taken. Let $k=n-h$ be the maximum number of pairs giving a nonzero value, leaving $s=2h$ singles. As in (B.22),\par
+\paperformula[B.34]{\begin{aligned}
+ P_0(w_1,w_1,\ldots,w_k,w_k,z)&=
+ \Delta_k(w)^6\prod_{i,a}(z_a-w_i)^2\Delta_s(z)^2 T_h(w;z),\\
+ \operatorname{Res}^k R&=\Delta_k(w)^2\Delta_s(z)\,T_h(w;z),\\
+ \deg_{w_i}T_h&\le2h+2,\quad\deg_{z_a}T_h\le k-h,
+ \qquad T_h(w_i=w_j=z_a)=0.
+\end{aligned}}
+The triple and quartet bounds give the second and sixth powers between different types of points and between centers, respectively. Maximal pairing and symmetry give the squares between singles. The displayed factors account for ten powers at a fivefold collision, leaving one more. For $h=0$, (B.9) gives the full image $\operatorname{Sym}^nV_1$.\par
+For $h\ge1$ we must have $k\ge h$. Put $W(x)=\prod_i(x-w_i)$. Define $D_{\bf a}$ as in (B.23) with $T_h$ and $\sum_i a_i=2h$. The other $2h-1$ marks fill at most $h-1$ centers, leaving at least $k-h+1$ points for interpolation. These data determine $T_h$. For $k\ge2$ the local proof and denominator cancellation of (B.24) apply unchanged. Hence\par
+\paperformula[B.35]{\begin{aligned}
+ \deg_{w_i}D_{\bf a}&\le2h+2+a_i(k-h)-a_i(k-1)-(2h-a_i)=2+(2-h)a_i,\\
+ D_{\ldots,2,0,\ldots}|_{w_i=w_j}
+ &=\gamma_p D_{\ldots,1,1,\ldots}|_{w_i=w_j},
+ \quad\gamma_p=\frac{4p+2}{3p+1}>\frac43 .
+\end{aligned}}
+For $h=1$ let $D_{ij}$ specify the two marked positions. The diagonal $D_{ii}$ has cap four at one center and cap two with symmetry at the other $k-1$ centers. In the kernel of the diagonal map, (B.35) and symmetry give $(w_i-w_j)^2\mid D_{ij}$. After division the marked pair has individual cap one and the other centers have cap two. These give the last two summands bounding the visible part in (B.33), since $\operatorname{Sym}^2 V_{1/2}=V_1$. Homogenizing every difference as a spinor bracket makes the maps equivariant with the indicated remaining degrees. The first two layers thus have total dimension at most\par
+\paperformula[B.36]{\binom{n+2}2+5\binom n2+3\binom{n-1}2
+ =\binom{2n+2}2+2n(n-3)+\binom{n-2}2=\frac{9n^2-11n+8}2.}
+
+
+\subsection*{\large\color{sea}The kernel with four or more singles}
+Distribute $2h-1$ marks according to $\mathbf b$, leaving a set $J=\{j:b_j=2\}$ of full centers. The last variable has degree at most $k-h$. For $|J|\le h-2$ the leading coefficient of degree $k-|J|-1$ in interpolation at the available centers vanishes. Cancelling the common factors in (B.23) yields\par
+\paperformula[B.37]{\sum_{i\notin J}\left(\prod_{j\in J}(w_i-w_j)\right)
+ D_{\mathbf b+\mathbf e_i}=0 .}
+For $h\ge4$, (B.35) eliminates double marks. Single marks have at most constant dependence on their own variables, so a collision of two such centers forces zero.\par
+\textbf{Six singles.} For $h=3$ the data with three double marks depend only on the other $k-3$ centers. Write this polynomial as $A$, of degree at most two in each variable. Two single marks give a symmetric bilinear form in their spinors, determined by its diagonal. Successive mergers by (B.35) thus reduce all data to $A$. For $k=3$ at most a constant remains.\par
+For $k\ge4$, $A$ is determined by its full diagonal. Write each quadratic slot as two symmetric spinor indices. If there are at least two slots, merge the four single marks of $(2,1,1,1,1)$ in pairs, giving $A/\gamma_p^2$. The four linear indices are fully symmetric. Thus any two quadratic slots of $A$ are symmetric in all four indices, giving full symmetry. For $k=4$ there is only one slot. Set $\mathbf b=(2,1,1,1,0,\ldots)$ in (B.37), place the first center at $v$ and all others at $t$. This gives\par
+\paperformula[B.38]{0=(t-v)\left(\frac3{\gamma_p}+\frac{k-4}{\gamma_p^2}\right)
+ A(t,\ldots,t)\quad\Longrightarrow\quad A=0 .}
+\textbf{Four singles.} For $h=2$ every center has cap two. At $k=2$ the two double marks give at most $\operatorname{Sym}^2 V_1=V_2\oplus V_0$. For $k\ge3$ let $\pi$ list the nonempty marks, of type $(1,1,1,1),(2,1,1),(2,2)$, and $b=k-\operatorname{length}(\pi)$. Divide $D$ by $\gamma_p$ to the power given by the number of double marks. Regard the result as multilinear in $e(w_i)$, where $e(t)=(1,t,t^2)$. Replace the $b$ unmarked arguments by one arbitrary vector $U=(U_0,U_1,U_2)$ and divide by $b!$ to define $F_\pi(\mathbf w;U)$. Absent types give zero. Polarization recovers all the data by symmetry.\par
+After removing powers of $\gamma_p$, (B.35) identifies a double and an empty mark at coincidence with two single marks. For $b\ge1$, differentiating in the $b$ equal unmarked slots changes $1/b!$ to $1/(b-1)!$. In (B.37) take three separate marks and put the same $U$ in the $k-3$ unmarked slots of the multilinear form. These $k-3$ equal contributions cancel the corresponding factorial ratio. With no unmarked slot the derivative and corresponding absent terms vanish. This gives the following system, with $\partial_{e(t)}$ acting on $U$. The last term uses $U$ also as the fourth marked vector.\par
+\paperformula[B.39]{\begin{aligned}
+ \partial_{e(t)}F_{2,\pi}(t,\mathbf w;U)&=F_{1,1,\pi}(t,t,\mathbf w;U),
+ \qquad\pi=(1,1),(2),\\
+ \gamma_p\sum_{i=1}^3 F_{(1,1,1)+\mathbf e_i}(\mathbf w;U)
+ &+F_{1111}(\mathbf w,U;U)=0 .
+\end{aligned}}
+For a highest weight of spin $L$ let $y_{\pi,\alpha}=[\mathbf w^\alpha]F_\pi(\mathbf w;1,0,1)$. Homogeneous degree two at each center gives $0\le L\le k$. Assign weights $0,1,2$ to $U_0,U_1,U_2$. Total degree $k-L$ then forces the coefficient at $U_1=0$ to be $y_{\pi,\alpha}U_0^{b-q}U_2^q$, with $q=(k-L-\sum_i\alpha_i)/2$. Nonintegral or out-of-range $q$ and out-of-range $\alpha$ give zero. Translation acts by $U_1\mapsto U_1+tU_0,\ U_2\mapsto U_2+2tU_1+t^2U_0$. The data on this plane determine values for $U_0\ne0$ and hence everywhere by polynomiality. Using $(\sum_i\partial_{w_i}+U_0\partial_{U_1}+2U_1\partial_{U_2})F_\pi=0$ gives\par
+\paperformula[B.40]{\left.[\mathbf w^\alpha]\partial_{e(t)}F_\pi\right|_{U=(1,0,1)}
+ =(b-q+qt^2)y_{\pi,\alpha}-t\sum_i(\alpha_i+1)y_{\pi,\alpha+\mathbf e_i}.}
+Evaluate (B.39) at $U=(1,0,1)$ and use (B.40). Compare coefficients of $\mathbf w,t$ and identify variables under permutations of equal marks. This gives necessary linear conditions. Since the data determine the original polynomials, the nullity bounds the required multiplicity from above. For $k=3,4,5$ the bounds in order $L=0,\ldots,k$ are\par
+\paperformula[B.41]{\begin{array}{c|rrrrrr}
+ k\backslash L&0&1&2&3&4&5\\\hline
+ 3&0&2&1&0&&\\
+ 4&2&1&1&0&0&\\
+ 5&0&1&0&0&0&0
+ \end{array}\qquad k\ge6:\quad 0\quad(0\le L\le k).}
+\texttt{checks/series\_holes.py} verifies these bounds by minors. For the small matrices choose rows and columns at $\gamma_p=10/7$. Each selected determinant has one coefficient sign and a nonzero constant after $\gamma_p=4/3+z$. For $k\ge6$ keep only the parity restriction on $k-L$, allowing extra columns even if out of range. Rational constant pivots leave $11\times5$ or $11\times3$. Split into eight cases, $k-L=0,\ldots,5$, even at least six and odd at least seven. In each take a full-column minor. Shift the free variables among $L,k-L$ by their lower bounds and expand with $z$. All nonzero coefficients have the same sign and the constant is nonzero. This proves (B.41) for all $p$. Adding at most one $V_0$ for $h=3,k=3$ gives the bound on $\mathcal E_n$ in (B.33).\par
+
+\subsection*{\large\color{sea}Many holes from removable poles}
+To reach (B.36) we need states beyond the two-level image. For now take any $N_{\phi}^{*}\ge0$ with $N_{\rm h}=2N_{\phi}^{*}+4-N\ge0$ holes. Choose $r\le\min(N_{\phi}^{*},N_{\rm h},N)$ distinct nonzero points in an ordered list $T=(t_1,\ldots,t_r)$. Use commuting variables with $\eta_i^2=0$, so the binomial expansions terminate. Write $\left.\partial_{\eta_i}\right|_{\eta_i=0}$ for extraction of the coefficient of $\eta_i$. Write $\circ q$ for right composition with multiplication by $q$.\par
+\paperformula[B.42]{\begin{aligned}
+ \mathcal Q(z)&=\prod_i(z-t_i+p\eta_i),\quad
+ q_i(z)=\prod_{j\ne i}\frac{z-t_j+p\eta_j}{t_i-t_j},\quad
+ Z_T=\prod_{i<j}\left(1-p\frac{\eta_i-\eta_j}{t_i-t_j}\right)^{1/p},\\
+ D_i&=\frac1{z-t_i}(1+\eta_i\partial_z)\circ q_i,
+ \qquad Y\in\textstyle\bigwedge^{N-r}E_{N_{\phi}^{*}-r}(d_{\rm J}+r),\\
+ \Theta_T(Y)&=[\eta_1\cdots\eta_r]Z_T\,D_1\wedge\cdots\wedge D_r\wedge (Y\circ \mathcal Q),
+ \qquad \Psi_T=\mathcal P_N(\Theta_T(Y)).
+\end{aligned}}
+Compose every row of $Y$ on the right with $\mathcal Q$. The case $r=0$ recovers ordinary states. Only the special rows $D_i$ can have poles. Fix the variable $x$ acted on by row $i$, take the residue at $x=t_i$ and extract the linear term in $\eta_i$. The contributions from $q_i$ and $Z_T$ cancel by\par
+\paperformula[B.43]{\frac{q'_i(t_i)}{q_i(t_i)}
+ =\sum_{j\ne i}\frac1{t_i-t_j+p\eta_j}
+ =-\left.\partial_{\eta_i}\log Z_T\right|_{\eta_i=0}.}
+Differentiating $\Delta_N^p$ gives $p\sum_{z\ne x}(t_i-z)^{-1}$, while the right factors of the other rows give $p\sum_{z\ne x}(z-t_i)^{-1}$. They cancel before those rows differentiate. Every possible pole is simple, so $\Psi_T$ is polynomial. The boundary coefficient of each ordinary row becomes $-(d_{\rm J}+r)+r=-d_{\rm J}$, and the special rows raise degree at infinity by at most $r-2$. Thus $\deg_i\Psi_T\le N_{\phi}$. Expanding the rational rows at zero uses finitely many first-order monomial rows at each homogeneous degree. Hence $\Psi_T\in\mathcal U_N$ and (C.1) gives the zero-mode property.\par
+\textbf{General lower bound.} Let $D_0=N-N_{\phi}^{*}-4\ge0$. Fix $D_0$ distinct nonzero points and apply (B.42) to every subset of size at most $r_*$, where $r_*=\min(D_0,N_{\phi}^{*},N_{\rm h},N)$. For every model satisfying C01,\par
+\paperformula[B.44]{\begin{aligned}
+ \dim\ker H_{N,N_{\phi}}&\ge
+ \sum_{r=0}^{r_*}\binom{D_0}{r}\binom{N+N_{\rm h}-2r}{N_{\rm h}-r},\\
+ \liminf_{\substack{N\to\infty\\2N_{\phi}^{*}+4-N=N_{\rm h}}}
+ \frac{\dim\ker H_{N,N_{\phi}}}{\binom{N+N_{\rm h}}{N_{\rm h}}}
+ &\ge\sum_{r=0}^{N_{\rm h}}\binom{N_{\rm h}}{r}2^{-r}=(3/2)^{N_{\rm h}}\qquad(N_{\rm h}\ \text{fixed}).
+\end{aligned}}
+\textbf{Proof.} Suppose there is a linear relation among the electronic states. Multiply every row on the left by the common denominator $R_0(z)=\prod_t(z-t)$ over all $D_0$ points. This multiplies the electronic polynomial by $\prod_i R_0(z_i)$. The ordinary rows retain their boundary relation, and the special rows have shift at infinity at most $D_0+r-2\le D_0+N_{\phi}^{*}-2$. Thus all cleared rows belong to $E_{N_{\phi}^{*}+D_0}(d_{\rm J})$. Since $N=N_{\phi}^{*}+D_0+4$, (B.4) gives the relation in the exterior power of rows. Undo the common factor and take a largest subset $T$ in the relation. Let $\ell_t(A+B\partial)=\operatorname{Res}_{z=t}B(z)$, with $\iota$ denoting contraction by a row functional. Only subsets containing $T$ contribute and each special row must supply $\eta_i\partial$. Hence\par
+\paperformula[B.45]{\iota_{\ell_{t_r}}\cdots\iota_{\ell_{t_1}}\Theta_T(Y)
+  =Y\circ \mathcal Q_0,\qquad \mathcal Q_0(z)=\prod_{t\in T}(z-t).}
+Here $q_i(t_i)|_{\eta=0}=1$ for every $i$ and $Z_T|_{\eta=0}=1$. Right composition with $\mathcal Q_0$ is injective, so $Y=0$. Descend in cardinality to get independence. Each $T$ contributes $\binom{2N_{\phi}^{*}+4-2r}{N-r}$ dimensions. At fixed $N_{\rm h}$, use $D_0=(N-N_{\rm h}-4)/2$ and eventually $r_*=N_{\rm h}$. After division by $\binom{N+N_{\rm h}}{N_{\rm h}}$ the $r$th term tends to $\binom{N_{\rm h}}{r}2^{-r}$. By (B.4) this denominator is the dimension of the entire two-level image.\par
+With two holes $D_0=n-3$. The one-point term in (B.44) gives $2n(n-3)$ but the two-point term gives only $\binom{n-3}2$. To obtain $\binom{n-2}2$ as in (B.36) and prove independence after taking pair residues we now recover the data directly from the electronic states.\par
+
+\subsection*{\large\color{sea}Independence from the last two particles}
+Return to $N=2n,\ N_{\phi}^{*}=n-1,\ n\ge4$. We use the parent of Paper I to read out the states. They lie in $\mathcal U_N$ within the flux cap, so (C.1) makes them simultaneous zero modes of this parent and every model of C01. Consider a linear combination in the kernel of the $n-1$ pair map. Its full pairing also vanishes. To apply the formulas term by term, subtract from each construction the lowest-branch state of (B.9) with the same fully paired data. The subtracted terms sum to zero because the full pairing is injective on that branch. It remains to analyze (B.34) at $k=n-1$. Write $\Theta$ for the resulting row tensor. Use $B_x(D)=B(x),\ U_x(D)=A(x)+cB'(x)$ with $c=(p-1)/2$. Contract successively with $U_{w_i},B_{w_i}$ at each center to define the remaining two-row alternating tensor $H_2$. Its rows lie in the common kernel of the center evaluations. Vanishing of the full pairing also gives\par
+\paperformula[B.46]{\begin{aligned}
+ H_2(U_x,B_x)&=0,\quad
+ \widetilde U_x=U_x/W(x),\quad \widetilde B_x=B_x/W(x),\quad \rho=2p-c,\\
+ \mathcal B(x,y)&=\frac{H_2(\widetilde B_x,\widetilde B_y)}{y-x},\quad
+ K_{ij}=\begin{cases}
+ D_{ij},&i\ne j,\\ D_{ii}/\gamma_p,&i=j .
+ \end{cases}
+\end{aligned}}
+\textbf{Lemma.} The matrix $K$ obtained from the electronic polynomial obeys\par
+\paperformula[B.47]{K_{ij}=\frac{(2p)^k\rho^2}{\Delta_k(w)^2}\mathcal B(w_i,w_j).}
+\textbf{Proof.} Each pair gives $2p\,U\wedge B$ by (B.6). Cross derivatives on the paired columns vanish by repeated $B$ entries. In the remaining columns commute $W^{2p}$ through each derivative and extract a factor $W$ from each row evaluation. The transformed operator is\par
+\paperformula[B.48]{X_x+\widetilde B_x\partial_x,\qquad
+ X_x=\widetilde U_x-c\widetilde B'_x+\rho\frac{W'(x)}{W(x)}\widetilde B_x .}
+Let $T_1$ be the two-single polynomial in (B.34) and set $d=y-x$. Applying both operators to $d^p$ and comparing with (B.34) gives\par
+\paperformula{\begin{aligned}
+ \frac{\Delta_k(w)^2}{(2p)^k}\frac{T_1(w;x,y)}{W(x)W(y)}
+ =\frac1d\Big[&H_2(X_x,X_y)
+ +\frac p d\{H_2(X_x,\widetilde B_y)-H_2(\widetilde B_x,X_y)\}\\
+ &-\frac{p(p-1)}{d^2} H_2(\widetilde B_x,\widetilde B_y)\Big].
+\end{aligned}}
+Only the last term of $X_x$ contributes to the residue at $x=w_i$.\par
+\paperformula[B.49]{\frac{\Delta_k(w)^2}{(2p)^k}\operatorname{Res}_{x=w_i}
+ \frac{T_1(w;x,y)}{W(x)W(y)}
+ =\frac{\rho}{y-w_i}H_2\!\left(\widetilde B_{w_i},
+ X_y+\frac p{y-w_i}\widetilde B_y\right).}
+Taking the residue at $y=w_j$ gives $\Delta_k(w)^2D_{ij}/(2p)^k$ on the left by (B.23). For $j\ne i$ it gives $\rho^2\mathcal B(w_i,w_j)$. For $j=i$, (B.46) cancels the $\widetilde U$ term, leaving $\rho(\rho+p-c)H_2(\widetilde B_{w_i},\widetilde B'_{w_i})$. Since $(\rho+p-c)/\rho=\gamma_p$, the diagonal correction gives (B.47).\par
+\textbf{Two-point data.} For polynomials $f,g$ of degree at most $k-3$ set $c_i(f)=f(w_i)/W'(w_i)$ and $\mathcal Y(f,g)=c(f)^{\mathsf T}Kc(g)$. Since $N_{\phi}^{*}=k$, ordinary $B$ coefficients grow at most as degree $k+2$ at infinity and special ones grow more slowly. After division by $W(x)$ and $y-x$, $\mathcal B$ grows at most linearly in each variable and has at most simple poles at the construction points. Alternation cancels the denominator $y-x$. In either variable write this rational function as $b(x)$. Since $fb/W=O(x^{-2})$,\par
+\paperformula[B.50]{\sum_i c_i(f)b(w_i)=-\sum_{t\in T}\frac{f(t)}{W(t)}
+ \operatorname{Res}_{x=t}b(x).}
+Ordinary states have no poles. Taking a derivative-coefficient residue at $t$ forces the term $\eta_t\partial$. All remaining derivative coefficients then contain $z-t$. Thus the factor $y-t$ in the denominator after the first residue cancels and a second residue at the same point vanishes. Consequently $\mathcal Y$ kills ordinary and one-point states.\par
+For $T=(t,u)$ fix a nonzero top wedge $Y$ of $E_{N_{\phi}^{*}-2}(d_{\rm J}+2)$. Residues at different points leave $Y\circ \mathcal Q_0$ by (B.45), with $\mathcal Q_0=(z-t)(z-u)$. To compute its center determinant write $b=N_{\phi}^{*}-r$ and transform $E_b(d_{\rm J}+r)$ by\par
+\paperformula[B.51]{\begin{aligned}
+ \kappa_r&=d_{\rm J}+r-c(b+2)>0,\qquad (f_0,g_0)=(U/\kappa_r,B+zU/\kappa_r)
+       \in\mathbb C[z]_{<b+2}^{\,2},\\
+ (U_x,B_x)(D\circ \mathcal Q_0)&=(\mathcal Q_0(x) U_x(D)+(1+c)\mathcal Q'_0(x)B_x(D),\ \mathcal Q_0(x)B_x(D)).
+\end{aligned}}
+The boundary condition of (B.3) makes the first line an isomorphism. At $r=2$ we have $b+2=k$, so the top wedge contributes two Vandermondes at $k$ centers. Here $C,C'$ are nonzero constants independent of $t,u,w$. The second line uses (B.50) twice and $\prod_i \mathcal Q_0(w_i)^2=W(t)^2W(u)^2$.\par
+\paperformula[B.52]{\begin{aligned}
+ \operatorname{Res}_{y=u}\operatorname{Res}_{x=t}\mathcal B(x,y)
+  &=\frac{C\,\Delta_k(w)^2\prod_iQ_0(w_i)^2}{(u-t)W(t)W(u)},\\
+ \mathcal Y_{\Psi_{(t,u)}}(f,g)&=C'\,\frac{f(t)g(u)+f(u)g(t)}{u-t}.
+\end{aligned}}
+Use all unordered pairs from $n-2$ distinct points with one ordering fixed. The first $n-3$ evaluations form a dual basis and the last has no zero component in it. Products of the first evaluations give all off-diagonal symmetric terms. Pairing with the last then recovers every diagonal term. The two-point images remain independent, contributing $\binom{n-2}2$ dimensions.\par
+
+\textbf{One-point data.} Suppose a combination of ordinary states and the first $n-3$ one-point constructions vanishes under the $n-1$ pair map. Its full pairing vanishes and $K=0$. At fixed $w_j$ apply (B.50) only in $x$. Since the values of $f$ at the $n-3$ points are arbitrary,\par
+\paperformula[B.53]{\operatorname{Res}_{x=t}\mathcal B(x,w_j)=0\quad(\forall j,t)
+ \quad\Longrightarrow\quad\operatorname{Res}_{x=t}\mathcal B(x,y)\equiv0.}
+Indeed the residue is a polynomial of degree at most one in $y$ with $k\ge3$ zeros. After taking the residue at $t$, each center of $Y\circ(z-t)$ supplies $(w_i-t)^2$ and the last column supplies $(y-t)B_y$. Cancelling these factors shows that $Y\in\bigwedge^{2n-1}E_{N_{\phi}^{*}-1}(d_{\rm J}+1)$ vanishes on the $k$ pairs $U_{w_i},B_{w_i}$ and one $B_y$.\par
+At $r=1$ in (B.51) both polynomials have degree below $n$. Fix a top wedge $\Omega$ and write $Y=\iota_\ell\Omega$ uniquely. The common kernel of the $2n-1$ functionals requires $W\mid f_0,g_0$ and $g_0(y)=yf_0(y)$ for $y$ away from the centers. This kernel is a line, so the functionals are independent. Appending $\ell$ makes their determinant vanish exactly when $\ell$ vanishes on this line. Hence\par
+\paperformula[B.54]{\ker(U_{w_1},B_{w_1},\ldots,U_{w_k},B_{w_k},B_y)
+ =\mathbb C(W,yW),\qquad
+ 0=\ell(W,yW)=\ell(W,0)+y\ell(0,W).}
+Varying $y$ kills each term. The monic polynomials $W$ with $n-1$ generic roots span all polynomials of degree below $n$. Hence $\ell=0$ and $Y=0$ at each point. This supplies $2n(n-3)$ directions independent of the ordinary states even after taking pair residues.\par
+\textbf{Ordinary states.} Finally only ordinary states remain. Now $\mathcal B$ has degree at most one in each variable, so $K=0$ implies $\mathcal B=0$. Take $r=0$ in (B.51). After contraction at $k$ centers the row space reduces to\par
+\paperformula[B.55]{(f_0,g_0)\in W\,\mathbb C[z]_{<2}^{\,2},\qquad
+ \ker[(f_0,g_0)\mapsto g_0-zf_0]=\mathbb C u,\quad u=(W,zW).}
+The identity $H_2(B_x,B_y)=0$ puts $H_2$ in the kernel of the exterior square of this map. Thus $H_2=u\wedge v$. Then $H_2(U_x,B_x)=\kappa_0 W(x)B_x(v)=0$ gives $v\in\mathbb C u$ and $H_2=0$.\par
+Descend from $j=n-2$ to zero. After $j$ contractions each component in every row is divisible by $\prod_{i\le j}(z-w_i)$, leaving degree at most $n-j$. If the next contraction vanishes identically, every component of this tensor vanishes on every pair diagonal. Equal component types use alternation, and mixed types use the next $U\wedge B=\kappa_0 f_0\wedge g_0$ evaluation. Hence\par
+\paperformula[B.56]{\Delta_{2n-2j}\mid\text{each component},\qquad
+ n-j<2n-2j-1\quad(j\le n-2).}
+Each step forces zero, ending with $\Theta=0$. The three constructions reach (B.36), so all three bounds giving $\mathcal A_n$ in (B.33) are saturated. Complete reducibility for rotations lets us write the subquotients as a direct sum. For any model of C01 this proves\par
+\paperformula[B.57]{\dim\ker H_{2n,N_{\phi,0}+1}\ge
+ \binom{2n+2}2+2n(n-3)+\binom{n-2}2=\frac{9n^2-11n+8}{2}\quad(n\ge4).}
+This bound uses only states in $\mathcal U_N$. For the designated parent, (B.41) already gives equality when $n\ge8$.\par
+
+\subsection*{\large\color{sea}The remaining highest weights at small sizes}
+Equation (B.30) settles $N=4,6,8$. For $N=10,12,14$ we need lower bounds only in the spin sectors where (B.41) or the six-single bound allows additional states. We bound the entire spin sector directly to avoid counting the states of (B.36) twice.\par
+\textbf{Basis and translation.} Use monic Jack polynomials of parameter $\alpha=-3$ for the symmetric quotient $P_0$. In the conventions of \href{https://arxiv.org/pdf/math/0112127}{Feigin, Jimbo, Miwa and Mukhin (FJMM)}, $\beta=1/\alpha=-1/3$ corresponds to $(k,r)=(2,2)$. Reverse their decreasing partitions to get ascending roots $\lambda$ indexed from zero. Admissibility means $\lambda_{i+2}\ge\lambda_i+2$. FJMM Lemma 2.3 gives regularity, and distinct leading terms and triangularity give independence. Put $a_i=\lambda_i+i$ to get strictly increasing arrays. The cap $a_{\max}$ below only labels arrays. The physical flux is still $N_{\phi}$.\par
+\paperformula[B.58]{\begin{aligned}
+ a_{\max}&=3n-2+N-1=5n-3,\quad D'=N\,a_{\max}/2-L,\quad
+ 0\le a_0<\cdots<a_{N-1}\le a_{\max},\quad \sum_i a_i=D',\\
+ d_{2j}&=3j(j-1),\quad d_{2j+1}=\max(0,3j^2-1),\qquad
+ D_s=\binom s2+d_s,\\
+ \sum_{i<s}a_i&\ge\max\{D_s,\ D'-(N-s)a_{\max}+D_{N-s}\},\qquad a_{i+2}-a_i\ge4 .
+\end{aligned}}
+We use only columns satisfying these inequalities. Squeezing in the Jack expansion can only increase ascending prefix sums, and cannot raise the largest exponent. After subtracting the staircase $0,1,\ldots,s-1$ the bounds $d_3,d_4,d_5$ hold at the origin. Translation invariance then gives them at every center. This lower bound does not require completeness of the selected list.\par
+The translation derivative $\sum_i\partial_i$ is $l_{-1}$ of FJMM Eq. (3.7). Removing one box decreases one $a_i$ by one while preserving nonnegativity and strict increase. If this spoils the two-step spacing of at least four, the output coefficient vanishes and the corresponding Jack has no pole at this parameter, by FJMM Proposition 2.6 and the proof of Proposition 3.4. Thus we keep only admissible outputs, without imposing the prefix test of (B.58) on them. Their coefficients are\par
+\paperformula[B.59]{q_{ij}=3(a_i-a_j)-4(i-j),\qquad
+ w_i=\frac{3a_i-4i}{3}\prod_{j<i}
+ \frac{(q_{ij}+1)(q_{ij}-4)}{q_{ij}(q_{ij}-3)}.}
+Set $A_j=\lambda_i-\lambda_j+(i-j)\beta$. The row index in FJMM Eq. (3.8) is $N-i$. Telescope its final product on intervals of constant conjugate partition. Including the prefactor and both products gives\par
+\paperformula{\frac{(\lambda_i+i\beta)(\lambda_i+(i+1)\beta-1)}{\beta}
+ \left(\prod_{j<i}\frac{A_j-\beta}{A_j}\right)
+ \frac{\beta}{\lambda_i+(i+1)\beta-1}
+ \left(\prod_{j<i}\frac{A_j+\beta-1}{A_j-1}\right).}
+Cancel common factors at generic $\beta$ before substituting $A_j=q_{ij}/3$ to obtain (B.59). In a retained term, for $i-j=1$ either $q_{ij}=2$ or $q_{ij}\ge5$. For $i-j\ge2$ admissibility after removal gives $\lambda_i-\lambda_j\ge 2\lfloor(i-j)/2\rfloor+1$, so $q_{ij}>3$. No denominator vanishes.\par
+\textbf{Six-body matrix.} The symmetric monomials used in (B.20) have prefix sums $0,6,18$ after $2,4,6$ entries. Restoring the staircase gives exactly $D_2,D_4,D_6$. By (B.58) and triangularity the contributing roots must also saturate them, leaving just\par
+\paperformula[B.60]{(a_0,\ldots,a_5)=(0,1,4+i,7-i,9+j,12-j),\qquad i,j=0,1.}
+At any saturated cut the component of minimum degree in the left group factors into the two monic Jacks. To see this at generic $\beta$, scale the first $s$ variables by $t$. With $E_i=z_i\partial_i$ the cross term of the Jack operator acts at $t=0$ as\par
+\paperformula[B.61]{\beta\sum_{i<s\le j}\frac{tz_i+z_j}{tz_i-z_j}(E_i-E_j)
+ \ \longrightarrow\ \beta\left(s\sum_{j\ge s} E_j-(N-s)\sum_{i<s} E_i\right).}
+The right side is scalar at fixed block degrees. The rest is the sum of the two Jack operators. The saturated cut allows only within-block squeezing. Every strict squeeze lowers the sum of squares, so at generic parameter the leading term determines the eigenvector. Monicity gives the stated product. Each consecutive block is admissible, allowing the regular limit $\beta=-1/3$.\par
+Removing common monomial powers, the two-variable Jacks at roots $(0,2)$ and $(1,1)$ are $x^2+y^2-xy$ and $xy$. Multiplication by $(y-x)^{p-1}$ gives the first two coefficients by\par
+\paperformula[B.62]{\begin{pmatrix}1&0\\-(p-1)&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-1&1\end{pmatrix}
+ =\begin{pmatrix}1&0\\-p&1\end{pmatrix}=M,\qquad (a_{ij}^{(p)})=M\,C\,M^{\mathsf T}.}
+Here $C_{ij}$ are coefficients of (B.60) with the same tail root, setting absent columns to zero. Tail Jacks are linearly independent. The exterior statistics factors at leading six-particle order form one common nonzero polynomial and cancel. Apply Eq. (22) of Paper I for each tail to obtain the polynomial matrix.\par
+\textbf{Rational certificates.} The table gives the number of roots, the number $u$ of supplied independent translation-null vectors, the rank $v$ over $\mathbb Q(p)$ of the six-body matrix on these vectors, and the resulting lower bound.\par
+\paperformula[B.63]{\begin{array}{c|c|r|r|r|r}
+ N& L&\#\lambda&u&v&u-v\\\hline
+ 10&1&690&9&2&7\\
+ 10&2&636&7&3&4\\
+ 12&0&4886&9&3&6\\
+ 12&1&4787&7&4&3\\
+ 12&2&4597&18&11&7\\
+ 14&1&35407&22&16&6
+ \end{array}}
+The program \texttt{checks/series\_jack.py} reads the integer data in \texttt{checks/series\_data}. It reconstructs the vectors, checks every equation of (B.59) and verifies a nonsingular diagonal minor on selected rows. It computes $v$ using (B.62). For each tail it concatenates the values of $C_{00},C_{01},C_{10},C_{11}$ on the $u$ vectors into one row. It retains a row basis over $\mathbb Q$ before taking the same $p$-dependent linear combination of the four blocks in every row. Their images still span all six-body equations. Entries are polynomial in $p$, so all minors of size $v+1$ vanish identically. At least $u-v$ highest weights remain at every positive integer $p$.\par
+Using $\operatorname{Sym}^a V_1=V_a\oplus V_{a-2}\oplus\cdots$, the multiplicities in $\mathcal A_n$ for these rows are $5,3,3,2,6,5$. Subtracting them from the last column leaves $2,1,3,1,1,1$, saturating every outstanding bound. Together with (B.30), (B.36) and (B.41) this proves (B.32) and (B.33). For general hole number we retain only the lower bound (B.44).\par
+
+\subsection*{\large\color{sea}Comparison with the ordinary two-level image}
+\textbf{Corollary.} Write $\mathcal C=\mathcal C_{2n,n-1}$. For $n\ge4$ put $W_*=V_{(n-4)/2}$. Then\par
+\paperformula[B.64]{\begin{aligned}
+ Z/\mathcal C&\simeq
+ \left[W_*\otimes(V_{n/2}\oplus V_{(n-2)/2})\right]\oplus
+ \operatorname{Sym}^2 W_*\oplus\mathcal E_n,\\
+ \dim Z-\dim\mathcal C&=2n(n-3)+\binom{n-2}2+\dim\mathcal E_n .
+\end{aligned}}
+\textbf{Proof.} By (B.4), $\mathcal C$ is the exterior power for two vacancies. Since $\bigwedge^2 V_{(j+1)/2}\simeq\operatorname{Sym}^j V_1$, the same-level branches are $\operatorname{Sym}^n V_1,\operatorname{Sym}^{n-2} V_1$. The mixed branch is $\bigoplus_{L=1}^n V_L$. Subtract these from (B.33) and use $V_a\otimes V_b=\bigoplus_{L=|a-b|}^{a+b}V_L$. This leaves one copy of each of the lists $L=2,\ldots,n-2$, $L=1,\ldots,n-3$ and $L=n-4,n-6,\ldots\ge0$ in the visible quotient, giving (B.64). This spin decomposition alone does not assign exciton numbers.\par
+At $n=3$, (B.4) gives all $28$ dimensions of $Z$. At $n=2$ the hypothesis of (B.4) fails and (B.30) gives $Z=2V_2\oplus V_0$. Equation (B.8) already supplies $V_2\oplus V_0$. To check the second $V_2$, take two four-row inputs in $E_1(3p)$,\par
+\paperformula[B.65]{X_1=1\wedge\partial\wedge z\wedge z\partial,\qquad
+ X_2=1\wedge\partial\wedge z\partial\wedge z^2\partial .}
+Both inputs have total shift zero and vanish under the summed commutator with $\partial$. Thus the outputs are spin-two highest weights or zero. Take the pair coefficient (B.5) on the first pair with center zero, leaving $x,y$. Set $d=y-x,\ G=x^{2p}y^{2p}d^p$. Replace $z\partial$ by $z\partial-c$ with $c=(p-1)/2$ before contracting the first two rows by (B.6). After division by $2pG$ the results are\par
+\paperformula[B.66]{\begin{aligned}
+ \frac1G\begin{pmatrix}
+ x(y\partial_y-c)-y(x\partial_x-c)\\
+ (x\partial_x-c)y^2\partial_y-x^2\partial_x(y\partial_y-c)
+ \end{pmatrix}G
+ &=\begin{pmatrix}
+ -(2p-c)&2p\\3p(2p-c)&-2p(p-1)
+ \end{pmatrix}\binom{d}{xy/d},\\
+ \det&=-2p(2p-c)(2p+1)\ne0 .
+\end{aligned}}
+Thus both copies of $V_2$ occur. The $15$ inputs at $N=4$ give only $11$ independent states, again with $\mathcal C=Z$.\par
+
+\papersection{Locality}{C02 · Degeneracy across fluxes}
+Fix $p$ and consider rotationally invariant interactions\par
+\paperformula{H_{N,N_{\phi}}=b_{N,N_{\phi}}\mathbf1+\sum_{k=2}^K\sum_{|I|=k}h_{k,N_{\phi}}^{(I)},
+ \qquad h_{k,N_{\phi}}=\bigoplus_{m\le T_k}h_{k,m}(N_{\phi})\otimes\mathbf1_{V_{kN_{\phi}/2-m}}.}
+The finite cutoffs $K,T_k$ are independent of $N,N_{\phi}$, and $m$ is the relative angular momentum. Unlisted channels act by zero. Multiplicity matrices allow signed terms and arbitrary mixing within a given $m$. Apart from the constant and one-body scalar $b_{N,N_{\phi}}$, the local rule depends on $N_{\phi}$ with no separate dependence on particle number. Fix highest-weight bases of homogeneous translation-invariant polynomials. Each matrix entry must follow a single algebraic branch for all large $N_{\phi}$. If every sufficiently large closed-shell projected Jain state is an eigenstate, then at all sufficiently large physical fluxes\par
+\paperformula[C.8]{\mathcal U_N\cap\{\deg_{z_i}\le N_{\phi}\ \forall i\}
+ \subseteq\ker(H_{N,N_{\phi}}-b_{N,N_{\phi}}\mathbf1).}
+Let $V_{k,m}^{\rm hw}$ denote the degree-$m$ highest weights with the required statistics, and $W_{k,m}=V_{k,m}^{\rm hw}\cap\mathcal U_k$. Both are flux independent for $N_{\phi}\ge T_k$. The detector of A05 in Paper I applies at any fixed body order. Start at the largest remaining $k$. Use $k$ disjoint triples with the statistics-weighted permutations of $(0,l,l+p-1)$, $l=0$ at $p=1$ and $l=1$ otherwise. Since $2l+p-1<3p-1$, missing a triple gives zero. Only the $3^k$ choices of one active particle per triple survive. They contribute equally because exchanging labels gives the same sign in the state and the detector. Section 11 of Paper I applies at arbitrary fixed $3k$. Thus any prescribed finite list of inputs in $\mathcal U_{3k}$ can replace the closed-shell input by taking a common size threshold for the degrees involved. Choose distinct nonzero markers $w_i$ with zero sum. The interpolation in Section 12 of Paper I uses $G(z)=\prod_i(z-w_i)^{2p}$ and two reserved rows $(z-w_i)^l,(z-w_i)^l\partial$ at each marker. Their leading term is\par
+\paperformula{2p(u_i-w_i)^l(v_i-w_i)^l(v_i-u_i)^{p-1}.}
+This exhausts the detector degree. The endpoint terms add with the statistics signs, leaving only values of the active particles at the markers. Use Hermite interpolation to match both reserved rows through degree $l+p-1$ at each marker and make all other rows zero to that order. At the origin make the reserved rows zero through degree $T_k$ and write $v\in W_{k,m}$ as a sum of determinants. For each summand with rows $D_a$, match the remaining $k$ rows to $D_a\circ G^{-1}$ through degree $T_k$. The planar operator preserves powers of the center of mass, which vanishes at the markers, so these finite orders suffice. Right composition cancels the cross factor $G$. The detector reads a nonzero multiple of $(h_{k,m}(N_{\phi})v)(w)$.\par
+A finite set of generic evaluations on a basis of inputs distinguishes all entries of each map $W_{k,m}\to V_{k,m}^{\rm hw}$. Outputs may lie outside $W_{k,m}$. With $Z=\sum_i z_i/k$ denoting the center of mass, the spherical descendant operators $(Z-\sum_i z_i^2\partial_i/(kN_{\phi}))^a$ tend to multiplication by $Z^a$ at fixed degree. Hence a full-column minor of the measurement matrix remains nonzero on sufficiently large spheres, with no limit assumption on the couplings. The active slices and their spin components belong to $\mathcal U_k$ by C01, so only the stated restrictions enter on the input side. This also works for $k>5$ without determining the full low-order clustering kernel.\par
+Thus $h_{k,m}(N_{\phi})|_{W_{k,m}}=0$, and rotation invariance extends this to every descendant. The terms of this body order separately kill the closed shell. Remove them and descend to two bodies. So far we have used only sufficiently large closed-shell fluxes. A nonzero algebraic function has a minimal polynomial with nonzero constant coefficient after clearing denominators. It cannot vanish at infinitely many fluxes $p(2n-1)+n-2$. Apply this entry by entry and use the slice argument of (C.1) to obtain (C.8). The construction of (B.44) lies on the left and gives the same lower bound for this eigenspace. The constructions in (B.16) and (B.57) give at least $3n$ and $(9n^2-11n+8)/2$ degenerate states for one and two holes. Their common energy need not be minimal.\par
+\par\medskip
+These appendices specialize to fermions at $p=2$. The six-body calculation provides a check of (B.19). The following sections retain the case-specific notation and numbering.\par
+\papersection{CaseTwoInversion}{Appendix B02  · 2/5 · The lowest CF branches upon adding or removing flux}
+We work on the sphere with fully polarized electrons and nonnegative effective flux, projecting the entire product orthogonally onto the lowest Landau level. Take $N=2n\ge4$ at closed-shell flux $N_{\phi,0}=5n-4$. Adding one flux quantum gives effective flux $n-1$ and $n,n+2$ orbitals in the first two levels, respectively. All two-level configurations give $\binom{2n+2}{2}$ candidates. Filling the lowest level and leaving both holes in the second gives $\binom{n+2}{2}$ candidates. For $n\ge3$, removing one flux quantum gives $n-2,n,n+2$ orbitals in the first three levels and lowest-cyclotron-energy occupation $(n-2,n,2)$.\par
 \textbf{Result 1. Constraints on local zero modes.} Suppose the fixed positive local terms defined below have the Jain state as a zero mode for every sufficiently large closed shell. Adding one flux quantum must then retain all two-level CF states. For every $n\ge4$, at least two additional angular momentum multiplets survive. Writing $V_L$ for the spin-$L$ representation, their direct sum is\par
 \paperformula[1]{
   V_{n-2}\oplus V_{n-3},\qquad \dim=4n-8=2N-8.
 }
 This is a lower bound in the quotient space. There may be more extra states. The original six-body model also satisfies the termwise conditions below. Combining this with injectivity of two-level projection gives\par
 \paperformula[2]{
-  \boxed{\dim\ker H_{N,F_0+1}\ \ge\ \binom{N+2}{2}+2N-8,\qquad N\ge8.}
+  \boxed{\dim\ker H_{N,N_{\phi,0}+1}\ \ge\ \binom{N+2}{2}+2N-8,\qquad N\ge8.}
 }
 \textbf{Result 2. Direct recovery of the lowest CF configurations.} For $n\ge3$, full projection is injective on the lowest CF configurations on both sides of the closed shell at a flux change of one quantum. On the quasihole side, group the electrons into pairs. On the quasiparticle side, form two triples and pair the remaining electrons. The lowest antisymmetric coefficients at coincidence recover the CF data. Both sides carry the representation\par
 \paperformula[3]{
@@ -79,33 +611,33 @@ This is a lower bound in the quotient space. There may be more extra states. The
 In the original six-body model this lowest branch is an exact quotient of the zero modes at one added flux quantum. On the quasiparticle side, these trial states all have positive three-body penalty energy. We draw no conclusions about spectral ordering, a thermodynamic gap, or whether a perturbation produces exact CF eigenstates.\par
 
 \subsubsection*{\normalsize\color{navy}Fixed positive local terms}
-For each body order $k$ and relative degree $t$, fix linear vanishing conditions on homogeneous translation-invariant relative polynomials. As the spherical flux changes, restrict the same conditions to polynomials of degree at most $F$ in each variable. Take the Riesz representative of each condition in the spherical inner product, form a positive term from its full rotation multiplet, and sum over all $k$-element subsets. The spherical metric, positive couplings, and normalization of rotated states may vary with flux. Each fixed condition must be active and annihilate the target state on all sufficiently large closed shells. We allow any number of fixed body orders and channels.\par
+For each body order $k$ and relative degree $t$, fix linear vanishing conditions on homogeneous translation-invariant relative polynomials. As the spherical flux changes, restrict the same conditions to polynomials of degree at most $N_{\phi}$ in each variable. Take the Riesz representative of each condition in the spherical inner product, form a positive term from its full rotation multiplet, and sum over all $k$-element subsets. The spherical metric, positive couplings, and normalization of rotated states may vary with flux. Each fixed condition must be active and annihilate the target state on all sufficiently large closed shells. We allow any number of fixed body orders and channels.\par
 The original model excludes $t<5,12,21$ for three, four, and five particles, respectively, and imposes one fixed six-body amplitude condition at $t=33$. Choosing the forbidden subspace anew at each flux, allowing positive and negative terms to cancel, or requiring only a low-energy band calls for a separate analysis. Here a zero mode is a state annihilated by every positive term.\par
 
 \subsection*{\large\color{sea}2 First-order differential rows for electronic wave functions}
-Let $P_s=2(s-1)$, $\Delta_s=\prod_{i<j}(z_j-z_i)$, and $T=z\partial_z$. Map a wedge of single-particle rows to an electronic polynomial by\par
+Let $d_{\rm J}(s)=2(s-1)$, $\Delta_s=\prod_{i<j}(z_j-z_i)$, and $T=z\partial_z$. Map a wedge of single-particle rows to an electronic polynomial by\par
 \paperformula[4]{
   \mathcal P_s(D_1\wedge\cdots\wedge D_s)=\det[D_i(z_j)]\,\Delta_s^2.
 }
-Each derivative acts only on the Jastrow factor to its right. Write $m$ for the effective flux and $P_s+m$ for the electronic flux. Let $E_m(P)$ denote the space of rows satisfying\par
+Each derivative acts only on the Jastrow factor to its right. Write $N_{\phi}^{*}$ for the effective flux and $d_{\rm J}(s)+N_{\phi}^{*}$ for the electronic flux. Let $E_{N_{\phi}^{*}}(d_{\rm J})$ denote the space of rows satisfying\par
 \paperformula[5]{
-  \begin{aligned}D&=A+B\partial_z,\quad \deg A\le m+1,\quad\deg B\le m+2,\\
-  [z^{m+1}]A&=-P[z^{m+2}]B.\end{aligned}
+  \begin{aligned}D&=A+B\partial_z,\quad \deg A\le N_{\phi}^{*}+1,\quad\deg B\le N_{\phi}^{*}+2,\\
+  [z^{N_{\phi}^{*}+1}]A&=-d_{\rm J}[z^{N_{\phi}^{*}+2}]B.\end{aligned}
 }
-For $P=P_s$, Eq. (5) gives precisely the two-level projected row space of dimension $2m+4$. An alternative basis is given below, with the rightmost row implementing the boundary condition.\par
+For $d_{\rm J}=d_{\rm J}(s)$, Eq. (5) gives precisely the two-level projected row space of dimension $2N_{\phi}^{*}+4$. An alternative basis is given below, with the rightmost row implementing the boundary condition.\par
 \paperformula[6]{
-  z^j\ (0\le j\le m),\quad z^j\partial_z\ (0\le j\le m+1),\quad z^{m+1}(P-T).
+  z^j\ (0\le j\le N_{\phi}^{*}),\quad z^j\partial_z\ (0\le j\le N_{\phi}^{*}+1),\quad z^{N_{\phi}^{*}+1}(d_{\rm J}-T).
 }
 
 \subsubsection*{\normalsize\color{navy}Spherical projection and the boundary condition}
-A single-particle row in the two shells takes the form $\bar u f_0+\bar v g_0$, where $f_0,g_0$ have degree at most $m+1$ in the affine chart. Full spherical projection replaces conjugate coordinates by homogeneous derivatives. Up to a common nonzero constant this gives\par
+A single-particle row in the two shells takes the form $\bar u f_0+\bar v g_0$, where $f_0,g_0$ have degree at most $N_{\phi}^{*}+1$ in the affine chart. Full spherical projection replaces conjugate coordinates by homogeneous derivatives. Up to a common nonzero constant this gives\par
 \paperformula{
-  A=(P_s+m+1)f_0-z f_0'+g_0',\qquad B=g_0-zf_0 .
+  A=(d_{\rm J}(s)+N_{\phi}^{*}+1)f_0-z f_0'+g_0',\qquad B=g_0-zf_0 .
 }
-The leading coefficients satisfy Eq. (5). If both output polynomials vanish, then $g_0=zf_0$ and hence $(P_s+m+2)f_0=0$. Equality of dimensions gives the entire row space. The lowest $\Lambda$ level corresponds to $B=0$, and $B$ identifies the second-level component. A row of shift $r$ sends input exponent $q$ to $q+r$. For example, $z^r c(T)$ has weight $c(q)$.\par
+The leading coefficients satisfy Eq. (5). If both output polynomials vanish, then $g_0=zf_0$ and hence $(d_{\rm J}(s)+N_{\phi}^{*}+2)f_0=0$. Equality of dimensions gives the entire row space. The lowest $\Lambda$ level corresponds to $B=0$, and $B$ identifies the second-level component. A row of shift $r$ sends input exponent $q$ to $q+r$. For example, $z^r c(T)$ has weight $c(q)$.\par
 Write $\mathcal U_s$ for the electronic space generated by all rows without degree bounds on $A,B$, and $\mathcal U_{s,t}$ for its homogeneous component of degree $t$. Each element uses only finitely many polynomial rows. Two operations will be central.\par
 \textbf{Fixing spectators.} Each $k$-body slice of an element of $\mathcal U_N$ belongs to $\mathcal U_k$. Expand the determinant and apply the external derivatives first. The cross factors are still symmetric polynomials in the internal variables. By polarization of symmetric tensors they are linear combinations of $\prod_i q(z_i)$. To absorb such a product, replace each row by $D\circ q$, where $q$ denotes multiplication. The composition includes all terms in which an internal derivative hits $q$.\par
-\textbf{Rotations on the sphere.} The space $\mathcal U_s$ is closed under $\sum_i\partial_i$ and $\sum_i(Fz_i-z_i^2\partial_i)$. Commuting the generators through the determinant leaves first-order rows. Acting on $\Delta_s^2$ gives either zero or the original expression multiplied by $(F-P_s)\sum z_i$, which can also be absorbed into the rows. Thus the part of degree at most $F$ in each variable is a rotation subrepresentation. We use the value of $F$ for the sphere under consideration.\par
+\textbf{Rotations on the sphere.} The space $\mathcal U_s$ is closed under $\sum_i\partial_i$ and $\sum_i(N_{\phi}\,z_i-z_i^2\partial_i)$. Commuting the generators through the determinant leaves first-order rows. Acting on $\Delta_s^2$ gives either zero or the original expression multiplied by $(N_{\phi}-d_{\rm J}(s))\sum z_i$, which can also be absorbed into the rows. Thus the part of degree at most $N_{\phi}$ in each variable is a rotation subrepresentation. We use the value of $N_{\phi}$ for the sphere under consideration.\par
 
 \subsection*{\large\color{sea}3 Recovering CF configurations from electronic coincidence coefficients}
 Partition the electrons into groups of sizes $r_1,\ldots,r_c$. Divide by each group's own Vandermonde factor, then set its electronic coordinates equal to $w_i$. Denote this operation by $R_{\bf r}$, taking distinct generic centers initially. Write $C$ for the leading derivative coefficient of the second-order row $A+B\partial+C\partial^2$.\par
@@ -125,20 +657,20 @@ Take a pair centered at zero. Applying the rows $(1,\partial)$ and $(z\partial,\
 A list of rows denotes the corresponding operators applied column by column to the three coordinates. One may also evaluate these two constants at $(0,1,2)$. If a first derivative hits a factor outside the group, the lowest term contains two identical evaluations of $B$ and its alternating product vanishes. A second derivative acting outside cannot supply the required shift $-2$. In a collection of triples, each triple needs at least one second-order row to attain degree three. With exactly enough such rows, each triple uses one. The external factors together give $\prod_{i<j}(w_j-w_i)^{2r_i r_j}$.\par
 
 \subsubsection*{\normalsize\color{navy}Adding $d$ flux quanta}
-Let $1\le d\le n+1$, with effective flux $m=n-2+d$. Fill the $n+d-1$ orbitals in the first level and occupy $b=n+1-d$ of the $n+d+1$ orbitals in the second. Take $b$ pairs and $2d-2$ singletons, ordering pair centers first. Each pair requires one $B$, exhausting all second-level rows. The remaining evaluations on the filled first level give the ordinary Vandermonde of the centers. Hence\par
+Let $1\le d\le n+1$, with effective flux $N_{\phi}^{*}=n-2+d$. Fill the $n+d-1$ orbitals in the first level and occupy $b=n+1-d$ of the $n+d+1$ orbitals in the second. Take $b$ pairs and $2d-2$ singletons, ordering pair centers first. For $d=n+1$ there are no pairs and the empty determinant in (8) is one. Each pair requires one $B$, exhausting all second-level rows. The remaining evaluations on the filled first level give the ordinary Vandermonde of the centers. Hence\par
 \paperformula[8]{
   R_{\bf r}\Psi_{\rm QH}\ \propto\ \prod_{i<j}(w_j-w_i)^{2r_i r_j+1}\det[B_a(w_j)]_{a,j=1}^{b}.
 }
 For a general linear combination extend the determinant on the right by the same linear combination. On the second level, $B$ is an isomorphism onto polynomials of degree at most $n+d$. The alternating evaluation polynomial recovers the input exterior-power coefficients term by term, so full projection is injective and its image has dimension $\binom{n+d+1}{2d}$.\par
 
 \subsubsection*{\normalsize\color{navy}Removing $d$ flux quanta}
-For $n\ge3d$ and $d\ge1$ the effective flux is $m=n-2-d\ge0$, including $m=0$ at $(n,d)=(3,1)$. Fill the first two levels with $n-d-1,n-d+1$ orbitals, respectively, and put $2d$ CFs in the $n+3-d$ orbitals of the third. Take $2d$ triples followed by $n-3d$ pairs, with centers in this order. Each third-level row supplies one $C$. The map from the third level to $C$ is an isomorphism onto polynomials of degree at most $m+4=n+2-d$.\par
+For $n\ge3d$ and $d\ge1$ the effective flux is $N_{\phi}^{*}=n-2-d\ge0$, including $N_{\phi}^{*}=0$ at $(n,d)=(3,1)$. Fill the first two levels with $n-d-1,n-d+1$ orbitals, respectively, and put $2d$ CFs in the $n+3-d$ orbitals of the third. Take $2d$ triples followed by $n-3d$ pairs, with centers in this order. Each third-level row supplies one $C$. The map from the third level to $C$ is an isomorphism onto polynomials of degree at most $N_{\phi}^{*}+4=n+2-d$.\par
 
 \subsubsection*{\normalsize\color{navy}The leading derivative in the third level and the remaining determinant}
-Represent the first three levels by the three quadratic conjugate spinor monomials times three homogeneous polynomials of degree $m+2$. In the affine chart the principal second-order coefficient is $z^2 f_0-z f_1+f_2$ up to an overall constant. Its range spans the polynomials of degree at most $m+4$, and its kernel consists precisely of the lower two levels with a factor of $u\bar u+v\bar v$. Restriction to the third level itself is therefore invertible.\par
-The lower two levels supply $2c$ remaining rows, with $c=n-d$. Equation (5) gives $\deg B\le c,\deg A\le c-1,\ A_{c-1}=-P_N B_c$. At center $w_i$ the two functionals are $B(w_i)$ and $A(w_i)+b_i B'(w_i)$, with $b_i=9/11$ for triples and $b_i=1/2$ for pairs. First eliminate the evaluations of $B$ using the first $c$ coefficients of $B$. This gives a factor of $\Delta_c(w)$ and leaves $B=\beta\prod_i(z-w_i)$. Interpolating again with the lowest $c-1$ coefficients of $A$ and comparing leading terms gives $-P_N+\sum b_i$ for the last coefficient. The full determinant is therefore proportional to\par
+Represent the first three levels by the three quadratic conjugate spinor monomials times three homogeneous polynomials of degree $N_{\phi}^{*}+2$. In the affine chart the principal second-order coefficient is $z^2 f_0-z f_1+f_2$ up to an overall constant. Its range spans the polynomials of degree at most $N_{\phi}^{*}+4$, and its kernel consists precisely of the lower two levels with a factor of $u\bar u+v\bar v$. Restriction to the third level itself is therefore invertible.\par
+The lower two levels supply $2c$ remaining rows, with $c=n-d$. Equation (5) gives $\deg B\le c,\deg A\le c-1,\ A_{c-1}=-d_{\rm J}(N) B_c$. At center $w_i$ the two functionals are $B(w_i)$ and $A(w_i)+b_i B'(w_i)$, with $b_i=9/11$ for triples and $b_i=1/2$ for pairs. First eliminate the evaluations of $B$ using the first $c$ coefficients of $B$. This gives a factor of $\Delta_c(w)$ and leaves $B=\beta\prod_i(z-w_i)$. Interpolating again with the lowest $c-1$ coefficients of $A$ and comparing leading terms gives $-d_{\rm J}(N)+\sum b_i$ for the last coefficient. The full determinant is therefore proportional to\par
 \paperformula{
-  \left(P_N-\sum_i b_i\right)\Delta_c(w)^2,\qquad \sum_i b_i=\tfrac{n}{2}+\tfrac{3d}{22}<4n-2.
+  \left(d_{\rm J}(N)-\sum_i b_i\right)\Delta_c(w)^2,\qquad \sum_i b_i=\tfrac{n}{2}+\tfrac{3d}{22}<4n-2.
 }
 The factor is nonzero and independent of third-level occupation. Here we use Lagrange interpolation to extract the leading coefficient, namely $\sum_i A(w_i)/\prod_{j\ne i}(w_i-w_j)=[z^{c-1}]A$.\par
 \paperformula[9]{
@@ -154,7 +686,7 @@ Write $Z$ for the zero-mode space of the original six-body model at one added fl
 \paperformula[10]{
   R_+(\Psi)=R_{(2,\ldots,2)}(\Psi)/\Delta_n(w)^{10}.
 }
-The original four-body condition requires a zero of order at least twelve when two pairs merge. Removing the two intrapair differences leaves order at least ten. Each center has degree at most $2F-2$, so removing $10(n-1)$ leaves at most two. Thus $R_+$ maps $Z$ into the space $S_n$ of symmetric polynomials of degree at most two in each variable. It has $\binom{n+2}{2}$ basis vectors, indexed by the counts of variables with exponents zero, one, and two.\par
+The original four-body condition requires a zero of order at least twelve when two pairs merge. Removing the two intrapair differences leaves order at least ten. Each center has degree at most $2N_{\phi}-2$, so removing $10(n-1)$ leaves at most two. Thus $R_+$ maps $Z$ into the space $S_n$ of symmetric polynomials of degree at most two in each variable. It has $\binom{n+2}{2}$ basis vectors, indexed by the counts of variables with exponents zero, one, and two.\par
 By Eq. (8) the lowest configurations give precisely $\det B_a(w_j)/\Delta_n(w)$ and span $S_n$. Provided $C_{\rm low}\subseteq Z$, we obtain\par
 \paperformula[11]{
   \boxed{Z=C_{\rm low}\oplus\ker(R_+|_Z),\qquad \Pi_+=(R_+|_{C_{\rm low}})^{-1}R_+.}
@@ -162,16 +694,16 @@ By Eq. (8) the lowest configurations give precisely $\det B_a(w_j)/\Delta_n(w)$ 
 The first and second summands need not be orthogonal. The kernel includes directions obtained by subtracting the lowest branch from other two-level configurations, as well as extra directions outside the two levels. Pairing the electrons directly gives the quotient coordinates. To invert, multiply the result by $\Delta_n$, expand in alternating monomials to recover the wedge coefficients of second-level orbitals, and project again with the normalization chosen in Eq. (8). No prior diagonalization of the zero-mode space is needed.\par
 Applying the same idea to Eq. (9) also gives a linear inverse for the alternating evaluation coefficients of the third level. For arbitrary electronic input one can first project the merged polynomial onto the image on the right of that formula, then invert. The resulting idempotent generally depends on all electrons. It need not have fixed body order or be orthogonal in the physical inner product.\par
 
-\papersection{Injection}{B01 · Injectivity on all two-level states}
+\papersection{CaseTwoInjection}{Appendix B01  · 2/5 · Injectivity on all two-level states}
 
 \subsection*{\large\color{sea}5 Two-level projection for arbitrary particle number}
-We will need an odd number of spectators. Here we give the two-level injectivity argument without a parity assumption. Let $s$ be the electron number, with $m\ge0$, $a=m+2$, and $P_s=2(s-1)$.\par
+We will need an odd number of spectators. Here we give the two-level injectivity argument without a parity assumption. Let $s$ be the electron number, with $N_{\phi}^{*}\ge0$, $a=N_{\phi}^{*}+2$, and $d_{\rm J}(s)=2(s-1)$.\par
 \paperformula[12]{
-  s\ge a+2\quad\Longrightarrow\quad \mathcal P_s:\bigwedge^s E_m(P_s)\longrightarrow\mathbb C[z_1,\ldots,z_s]\quad\text{is injective}.
+  s\ge a+2\quad\Longrightarrow\quad \mathcal P_s:\bigwedge^s E_{N_{\phi}^{*}}(d_{\rm J}(s))\longrightarrow\mathbb C[z_1,\ldots,z_s]\quad\text{is injective}.
 }
 For $s>2a$ the domain is zero. Otherwise introduce two polynomials $f,g$ of degree less than $a$ such that\par
 \paperformula[13]{
-  \kappa=P_s-a/2,\qquad \kappa f=A+B'/2,\quad g=B+zf.
+  \kappa=d_{\rm J}(s)-a/2,\qquad \kappa f=A+B'/2,\quad g=B+zf.
 }
 The boundary relation cancels the leading term of $g$ and gives $\kappa>0$, so this change of basis is invertible. By Eq. (7), merging a pair amounts to contracting the input wedge with $4\kappa f(w)\wedge g(w)$. If the projected polynomial vanishes, every such coincidence coefficient for any number of pairs vanishes.\par
 
@@ -194,21 +726,21 @@ Use separate coordinates $x,y$ for the input tensor and the Jastrow factor. On t
 }
 Then set $x=y=z$ and divide by $\Delta_q(z)^3$. The derivatives also act on $B_i$ itself. For injectivity on arbitrary tensors of degree at most $r$ in each variable, it suffices that $U$ have at least $r+2$ simple poles with positive residues. We induct on the number of variables, starting with the trivial case of zero variables.\par
 Take the residue in the first variable at a fixed pole $w_i$. Only $B_1 R|_{x_1=w_i}$ remains. The action on the remaining variables has the same form because the Vandermonde and Jastrow cross factors add $3/[2(t-w_i)]$ to $U(t)$, preserving all existing poles. By injectivity in one fewer variable this contraction vanishes at every marked point. Its degree in the first variable is at most $r+1$, hence $B_1R\equiv0$. Now fix the first variable at a generic value. The remaining $\kappa f_1R$ also vanishes by induction. The two contractions are pointwise linearly independent, so $R=0$. This argument also works with a single unpaired electron.\par
-Working back to $G_0=0$ proves Eq. (12). For $s=N=2n$ and $m=n-2+d$ the condition becomes precisely $n\ge d+2$. Thus the full two-level space $C_d=\mathcal P_N(\bigwedge^N E_m(P_N))$ has dimension $\binom{N+2d}{2d}$.\par
+Working back to $G_0=0$ proves Eq. (12). For $s=N=2n$ and $N_{\phi}^{*}=n-2+d$ the condition becomes precisely $n\ge d+2$. Thus the full two-level space $C_d=\mathcal P_N(\bigwedge^N E_{N_{\phi}^{*}}(d_{\rm J}(N)))$ has dimension $\binom{N+2d}{2d}$.\par
 
-\papersection{Support}{C01 · Local support of closed shells and a lower bound on extra zero modes}
+\papersection{CaseTwoSupport}{Appendix C01  · 2/5 · Local support of closed shells and a lower bound on extra zero modes}
 
 \subsection*{\large\color{sea}6 One sufficiently large closed shell contains all local rows of fixed degree}
-This is the key step from the closed-shell conditions to arbitrary flux. Fix $k,t$. In a closed shell of $M=2r$ particles, fix the orbitals of the $M-k$ external electrons and retain the part of homogeneous degree $t$ in the $k$ internal variables. Write $S_{k,t}(M)$ for the span as the external orbitals vary.\par
+This is the key step from the closed-shell conditions to arbitrary flux. Fix $k,t$. In a closed shell of $N_{\rm cl}=2r$ particles, fix the orbitals of the $N_{\rm cl}-k$ external electrons and retain the part of homogeneous degree $t$ in the $k$ internal variables. Write $S_{k,t}(N_{\rm cl})$ for the span as the external orbitals vary.\par
 \paperformula[16]{
-  \boxed{S_{k,t}(M)=\mathcal U_{k,t}\quad\text{for sufficiently large }r.}
+  \boxed{S_{k,t}(N_{\rm cl})=\mathcal U_{k,t}\quad\text{for sufficiently large }r.}
 }
 Section 2 proves inclusion from left to right. For the converse, suppose a linear functional $\lambda$ vanishes on every such slice. We must show that $\lambda$ vanishes on all determinants of degree $t$. We consider only the case where $\mathcal U_{k,t}$ is nontrivial.\par
 
 \subsubsection*{\normalsize\color{navy}A basis adapted to composition on the right}
-The closed-shell row space $V=E_{r-2}(P_M)$ has dimension $M$. The closed shell is the image of its top exterior power. Write $e_j=z^j,\ f_j=\partial_z\circ z^j$, with shifts $j,j-1$ respectively. Away from the upper boundary choose the basis\par
+The closed-shell row space $V=E_{r-2}(d_{\rm J}(N_{\rm cl}))$ has dimension $N_{\rm cl}$. The closed shell is the image of its top exterior power. Write $e_j=z^j,\ f_j=\partial_z\circ z^j$, with shifts $j,j-1$ respectively. Away from the upper boundary choose the basis\par
 \paperformula[17]{
-  e_0,\ldots,e_{r-2},\quad f_0,\ldots,f_{r-1},\quad (P_M+r)e_{r-1}-f_r.
+  e_0,\ldots,e_{r-2},\quad f_0,\ldots,f_{r-1},\quad (d_{\rm J}(N_{\rm cl})+r)e_{r-1}-f_r.
 }
 Right composition with multiplication by $z^b$ simply increases the index by $b$. Write $R_b$ for this operation on one row and $D_b$ for the sum over applying it once to each row in a wedge. A single part $b$ denotes right composition with a power, and the parts of a partition $\mu$ act successively. For negative indices we temporarily allow Laurent rows. A wedge of $k$ rows acting on $\Delta_k^2$ has total degree $k(k-1)$ plus the sum of the shifts. Take\par
 \paperformula[18]{
@@ -230,16 +762,16 @@ Let $*I$ be the signed complement of a set $I$ of $k$ basis rows, with sign fixe
 }
 Each external row still requires right composition with $w^{2k}$. Multiplying the external electronic result by $\prod_j w_j^{T_0}$ then replaces each row by $w^{T_0} D_{\rm row}\circ w^{2k}$. This injective operation on Laurent rows removes all negative powers. The upper boundary becomes\par
 \paperformula{
-  w^{r-1+2k+T_0}(P_M-2k-w\partial_w),
+  w^{r-1+2k+T_0}(d_{\rm J}(N_{\rm cl})-2k-w\partial_w),
 }
-Here $P_M-2k=P_{M-k}$. Thus every external row lies in $E_{r-2+2k+T_0}(P_{M-k})$. Equation (18) ensures that Eq. (12) applies. Since every external electronic coefficient vanishes, the wedge tensor in Eq. (20) itself must vanish.\par
+Here $d_{\rm J}(N_{\rm cl})-2k=d_{\rm J}(N_{\rm cl}-k)$. Thus every external row lies in $E_{r-2+2k+T_0}(d_{\rm J}(N_{\rm cl}-k))$. Equation (18) ensures that Eq. (12) applies. Since every external electronic coefficient vanishes, the wedge tensor in Eq. (20) itself must vanish.\par
 
 \subsubsection*{\normalsize\color{navy}Signed complements give a positive contribution for each partition}
 Project Eq. (20) back onto the external rows with nonnegative indices. Once a negative shift takes a row below zero, subsequent negative shifts cannot bring it back. Any negative shift takes the upper boundary into the basis. Hence the projection amounts to truncation after each negative shift. The truncated single-row matrix strictly lowers degree and has trace zero. Treat the basis (17) as formally orthonormal. For a single-row matrix $R$ and its sum $\rho(R)$ over rows, the complement identity gives\par
 \paperformula[21]{
-  *^{-1}\rho_{M-k}(R)*=(\operatorname{tr}R)I-\rho_k(R^{\mathsf T}).
+  *^{-1}\rho_{N_{\rm cl}-k}(R)*=(\operatorname{tr}R)I-\rho_k(R^{\mathsf T}).
 }
-This follows by differentiating the pairing of $\bigwedge^k V$ and $\bigwedge^{M-k} V$ into the top exterior power. On low-index rows the transpose of a truncated negative shift is the positive shift. Equation (18) keeps every required transpose in that region.\par
+This follows by differentiating the pairing of $\bigwedge^k V$ and $\bigwedge^{N_{\rm cl}-k} V$ into the top exterior power. On low-index rows the transpose of a truncated negative shift is the positive shift. Equation (18) keeps every required transpose in that region.\par
 Set $v_I=\lambda(\mathcal P_k I)$, retaining only coordinates of the target degree. For fixed $\mu$ the internal values $\lambda(\mathcal P_k(D_\mu I))$ form $D_\mu^{\mathsf T}v$ and the external complements give $(-1)^{\ell(\mu)} D_\mu$. The empty partition contributes the identity. Thus\par
 \paperformula[22]{
   \left(I+\sum_{0<|\mu|\le D}\frac{2^{\ell(\mu)}}{z_\mu}D_\mu D_\mu^{\mathsf T}\right)v=0.
@@ -250,18 +782,18 @@ The matrix in parentheses is the identity plus a real positive semidefinite matr
 Take a fixed highest-weight vanishing condition at $k,t$ and choose a sufficiently large closed shell. Termwise positivity requires the condition to annihilate the corresponding highest-weight component of every local slice. By Eq. (16), every highest-weight vector in $\mathcal U_{k,t}$ is itself a linear combination of slices. Its translation invariance is determined by $\sum\partial_i$ and persists as the spherical flux changes. The same condition therefore vanishes on the highest-weight part of $\mathcal U_{k,t}$ at smaller flux.\par
 For any state in $\mathcal U_N$ satisfying the electronic degree bound, all slices and rotated components remain in the corresponding $\mathcal U_k$. Applying the preceding paragraph term by term gives\par
 \paperformula[23]{
-  \boxed{\mathcal U_N\cap\{\deg_{z_i}\le F\ \forall i\}\ \subseteq\ \ker H_{N,F}.}
+  \boxed{\mathcal U_N\cap\{\deg_{z_i}\le N_{\phi}\ \forall i\}\ \subseteq\ \ker H_{N,N_{\phi}}.}
 }
 We can take a large closed shell separately for each channel. The channels need not all satisfy Eq. (18) at once. If one assumes directly that all two-level CF states survive in every sector of added flux, the closed-shell support proof can be skipped. Every finite combination of rows embeds in a two-level row space at sufficiently large effective flux, so the fixed local conditions again give Eq. (23).\par
 
 \subsection*{\large\color{sea}7 Bringing higher-flux states back to the present sphere}
-Fix $N=2n$, $d\ge1$, and $n\ge d+3$. Set $P=2(N-1)$, $m=n-2+d$, $F=P+m$, and $L=E_m(P)$. Increasing the effective flux by one adds two rows to the single-particle row space,\par
+Fix $N=2n$, $d\ge1$, and $n\ge d+3$. Set $d_{\rm J}=2(N-1)$, $N_{\phi}^{*}=n-2+d$, $N_{\phi}=d_{\rm J}+N_{\phi}^{*}$, and $L=E_{N_{\phi}^{*}}(d_{\rm J})$. Increasing the effective flux by one adds two rows to the single-particle row space,\par
 \paperformula[24]{
-  E_{m+1}(P)=L\oplus\langle a,b\rangle,\qquad a=z^{m+1},\quad b=z^{m+2}(P-T).
+  E_{N_{\phi}^{*}+1}(d_{\rm J})=L\oplus\langle a,b\rangle,\qquad a=z^{N_{\phi}^{*}+1},\quad b=z^{N_{\phi}^{*}+2}(d_{\rm J}-T).
 }
-Introduce an auxiliary row space $K=E_{m-1}(P+1)$. Here $P+1$ is simply the boundary parameter for these auxiliary rows. It ensures $K\subset L$ and puts the right composition of every row in $K$ with multiplication by $z$ in $L$. In particular, the last row becomes\par
+Introduce an auxiliary row space $K=E_{N_{\phi}^{*}-1}(d_{\rm J}+1)$. Here $d_{\rm J}+1$ is simply the boundary parameter for these auxiliary rows. It ensures $K\subset L$ and puts the right composition of every row in $K$ with multiplication by $z$ in $L$. In particular, the last row becomes\par
 \paperformula{
-  z^m(P+1-T)\circ z=z^{m+1}(P-T).
+  z^{N_{\phi}^{*}}(d_{\rm J}+1-T)\circ z=z^{N_{\phi}^{*}+1}(d_{\rm J}-T).
 }
 Write $\rho$ for the sum over right composition of each row of a wedge with $z$. For $X\in\bigwedge^{N-1}K$ construct\par
 \paperformula[25]{
@@ -271,41 +803,41 @@ Write $\rho$ for the sum over right composition of each row of a wedge with $z$.
 \subsubsection*{\normalsize\color{navy}Cancellation of the highest electronic orbital}
 Expand in the last coordinate $w$,\par
 \paperformula[26]{
-  \prod_{i<N}(w-z_i)^2=w^P-2w^{P-1}\sum_{i<N}z_i+\cdots .
+  \prod_{i<N}(w-z_i)^2=w^{d_{\rm J}}-2w^{d_{\rm J}-1}\sum_{i<N}z_i+\cdots .
 }
-Every row in $L$ contributes at most $w^F$. The row $b$ annihilates $w^P$, then acts on $w^{P-1}$ to produce $w^{F+1}$ with coefficient $-2\mathcal P_{N-1}(\rho X)$. Here $\sum z_i$ is to the right of the derivatives, precisely implementing rowwise right composition. In the second term $a$ directly gives $+2\mathcal P_{N-1}(\rho X)$. Both terms have the same expansion sign and cancel exactly. By antisymmetry every electron satisfies the current degree bound $F$.\par
+Every row in $L$ contributes at most $w^{N_{\phi}}$. The row $b$ annihilates $w^{d_{\rm J}}$, then acts on $w^{d_{\rm J}-1}$ to produce $w^{N_{\phi}+1}$ with coefficient $-2\mathcal P_{N-1}(\rho X)$. Here $\sum z_i$ is to the right of the derivatives, precisely implementing rowwise right composition. In the second term $a$ directly gives $+2\mathcal P_{N-1}(\rho X)$. Both terms have the same expansion sign and cancel exactly. By antisymmetry every electron satisfies the current degree bound $N_{\phi}$.\par
 Equation (23) therefore makes all $\Psi_X$ zero modes at the current flux. In the input space at one higher flux, the $b$ component of $\Theta_X$ is exactly $X$, whereas all current two-level inputs lie in $\bigwedge^N L$. Since $n\ge d+3$, Eq. (12) also applies at the higher flux. Thus the map\par
 \paperformula[27]{
-  \bigwedge^{N-1}K\longrightarrow \ker H_{N,F}/C_d,\qquad X\longmapsto [\Psi_X]
+  \bigwedge^{N-1}K\longrightarrow \ker H_{N,N_{\phi}}/C_d,\qquad X\longmapsto [\Psi_X]
 }
 is injective. Even before completing the rotation multiplets we have $\binom{2n+2d-2}{2d-1}$ independent extra directions.\par
 
 \subsubsection*{\normalsize\color{navy}Completing spin multiplets from highest weights}
-The raising operator is the translation derivative, acting on rows by $[\partial,D_{\rm row}]$. Denote its action on the exterior power by $D_+$. The space $K$ is closed under this action. Assign a row of shift $r_0$ in $K$ the weight $(m-1)/2-r_0$. The chain of multiplication operators and the chain obtained by repeated commutators from the last row have lengths $m$ and $m+2$, respectively. Their raising operators and weights are precisely those of $V_{(m-1)/2}$ and $V_{(m+1)/2}$.\par
-Using $[\partial,b]=(m+3)z^{m+1}(P-T)-Pa$, $[\partial,a]=(m+1)z^m$, and $[D_+,\rho]=(N-1)I$ and taking the quotient by the current input wedge space gives\par
+The raising operator is the translation derivative, acting on rows by $[\partial,D_{\rm row}]$. Denote its action on the exterior power by $D_+$. The space $K$ is closed under this action. Assign a row of shift $r_0$ in $K$ the weight $(N_{\phi}^{*}-1)/2-r_0$. The chain of multiplication operators and the chain obtained by repeated commutators from the last row have lengths $N_{\phi}^{*}$ and $N_{\phi}^{*}+2$, respectively. Their raising operators and weights are precisely those of $V_{(N_{\phi}^{*}-1)/2}$ and $V_{(N_{\phi}^{*}+1)/2}$.\par
+Using $[\partial,b]=(N_{\phi}^{*}+3)z^{N_{\phi}^{*}+1}(d_{\rm J}-T)-d_{\rm J}a$, $[\partial,a]=(N_{\phi}^{*}+1)z^{N_{\phi}^{*}}$, and $[D_+,\rho]=(N-1)I$ and taking the quotient by the current input wedge space gives\par
 \paperformula[28]{
   [D_+\Theta_X]=[\Theta_{D_+X}].
 }
-The extra $a$ terms cancel because $2(N-1)=P$. All other remainders lie in $\bigwedge^N L$. If the rows of $X$ have total shift $S$, the difference in weights is\par
+The extra $a$ terms cancel because $2(N-1)=d_{\rm J}$. All other remainders lie in $\bigwedge^N L$. If the rows of $X$ have total shift $S$, the difference in weights is\par
 \paperformula[29]{
-  \underbrace{\tfrac{Nm}2-(m+2)-S}_{\text{electronic weight}}-\underbrace{\left(\tfrac{(N-1)(m-1)}2-S\right)}_{\text{auxiliary weight}}=\tfrac{n-d-3}2.
+  \underbrace{\tfrac{N\,N_{\phi}^{*}}2-(N_{\phi}^{*}+2)-S}_{\text{electronic weight}}-\underbrace{\left(\tfrac{(N-1)(N_{\phi}^{*}-1)}2-S\right)}_{\text{auxiliary weight}}=\tfrac{n-d-3}2.
 }
 If $\bigwedge^{N-1}K$ decomposes under this abstract spin action as $\bigoplus_j a_jV_j$, the quotient contains at least\par
 \paperformula[30]{
   \bigoplus_j a_j V_{j+(n-d-3)/2}.
 }
 We map only the independent highest-weight vectors into the quotient, then complete each multiplet using rotations at the \textbf{current flux}. We never identify the lowering operators at different fluxes.\par
-For $d=1$ we have $m=n-1$ and $\dim K=N$. The space $\bigwedge^{N-1}K$ is dual to $K$ and likewise contains one copy each of $V_{(n-2)/2}$ and $V_{n/2}$. Adding the weight difference $(n-4)/2$ gives exactly Eq. (1).\par
+For $d=1$ we have $N_{\phi}^{*}=n-1$ and $\dim K=N$. The space $\bigwedge^{N-1}K$ is dual to $K$ and likewise contains one copy each of $V_{(n-2)/2}$ and $V_{n/2}$. Adding the weight difference $(n-4)/2$ gives exactly Eq. (1).\par
 \href{https://arxiv.org/abs/1910.07725}{Bandyopadhyay et al.} study unprojected multilevel Jain parent models. Our results concern the fully projected single-component problem. \href{https://arxiv.org/abs/0908.0747}{Tőke and Jain} discuss the effects of perturbations on the quasihole band in another model. We use none of their spectral conclusions.\par
 
-\papersection{SingleHole}{B03 · Exact classification of a single quasihole}
-Consider fully polarized fermions on the sphere in a positive effective field. We use the six-body parent model for the two-level Jain state. Write $F=N_\phi$ for the electronic flux and $m=F-2(N-1)$ for the effective CF flux. Number the levels from $\Lambda_0$. The first two levels have $m+1,m+3$ orbitals, respectively. For nonnegative effective flux their net number of vacancies is\par
+\papersection{CaseTwoSingleHole}{Appendix B03  · 2/5 · Exact classification of a single quasihole}
+Consider fully polarized fermions on the sphere at nonnegative effective flux. We use the six-body parent model for the two-level Jain state. Write $N_{\phi}$ for the electronic flux and $N_{\phi}^{*}=N_{\phi}-2(N-1)$ for the effective CF flux. Number the levels from $\Lambda_0$. The first two levels have $N_{\phi}^{*}+1,N_{\phi}^{*}+3$ orbitals, respectively. For nonnegative effective flux their net number of vacancies is\par
 \paperformula[1]{
-  \boxed{N_{\rm hole}=2m+4-N=2F+8-5N.}
+  \boxed{N_{\rm h}=2N_{\phi}^{*}+4-N=2N_{\phi}+8-5N.}
 }
-Start from the filled shells at $N=2n,\ F_0=5n-4,\ m_0=n-2$. Adding an electron attaches two vortices, so the effective flux increases by two units less than the electronic flux. To increase the two-level capacity by two while adding one electron, add one unit of \textbf{effective flux}, or three units of electronic flux.\par
+Start from the filled shells at $N=2n,\ N_{\phi,0}=5n-4,\ N_{\phi,0}^{*}=n-2$. Adding an electron attaches two vortices, so the effective flux increases by two units less than the electronic flux. To increase the two-level capacity by two while adding one electron, add one unit of \textbf{effective flux}, or three units of electronic flux. The first row below requires $n\ge3$ and the other two require $n\ge2$.\par
 \par{\centering\fit{\begin{tabular}{lllll}\toprule
-One electron added to filled shells & Final $F$ & Final $m$ & Net vacancies in two levels & Lowest CF cyclotron-energy occupation\\
+One electron added to filled shells & Final $N_{\phi}$ & Final $N_{\phi}^{*}$ & Net vacancies in two levels & Lowest CF cyclotron-energy occupation\\
 \midrule
 Add one electronic flux quantum & $5n-3$ & $n-3$ & -3 & $(n-2,n,3)$\\
 Add two electronic flux quanta & $5n-2$ & $n-2$ & -1 & $(n-1,n+1,1)$\\
@@ -313,7 +845,7 @@ Add three electronic flux quanta & $5n-1$ & $n-1$ & 1 & $(n,n+1,0)$\\
 \bottomrule\end{tabular}}\par}
 
 \subsection*{\large\color{sea}2 Origin of the third multiplet}
-Let $N=2n+1,\ F=5n-1$. For every $n\ge4$, the full zero-mode space of this model is as follows. Here $V_L$ denotes one multiplet of total angular momentum $L$, with $2L+1$ magnetic components.\par
+Let $N=2n+1,\ N_{\phi}=5n-1$. For every $n\ge4$, the full zero-mode space of this model is as follows. Here $V_L$ denotes one multiplet of total angular momentum $L$, with $2L+1$ magnetic components.\par
 \paperformula[2]{
   \boxed{Z_{2n+1,5n-1}\simeq V_{(n+1)/2}\oplus V_{(n-1)/2}\oplus V_{(n-3)/2},\qquad\dim Z=3n.}
 }
@@ -331,27 +863,27 @@ Start with the highest-weight single hole in the second level. Fill the first le
 \paperformula[3]{
   \mathcal E:\quad U_s\longmapsto V_{s+3}^{\rm CF},\quad 0\le s\le n.
 }
-The single-particle spin increases by one and the orbital index by three, lowering total $M$ by two. Take the $L=(n-3)/2$ component. For nine electrons there are five terms, promoting $U_0,\ldots,U_4$ to $V_3^{\rm CF},\ldots,V_7^{\rm CF}$ respectively. With orthonormal spherical orbitals the weights must be converted accordingly.\par
+The single-particle spin increases by one and the orbital index by three, lowering total $L_z$ by two. Take the $L=(n-3)/2$ component. For nine electrons there are five terms, promoting $U_0,\ldots,U_4$ to $V_3^{\rm CF},\ldots,V_7^{\rm CF}$ respectively. With orthonormal spherical orbitals the weights must be converted accordingly.\par
 
 \subsubsection*{\normalsize\color{navy}Restoration of the zeros}
-Let $P=2(N-1),\ J^2=\prod_{i<j}(z_j-z_i)^2$. After full projection the first level gives multiplication rows $z^r$ and the second gives $U_s=z^s\partial-Ps z^{s-1}/(m+2)$. The third gives $z^s\partial^2$ plus corrections of order at most one. Keeping only the added second-order term, Eq. (3) amounts to right composition of each row in turn with $z^3\partial$ followed by summation. The derivatives at the two ends of each electron pair have opposite signs, giving\par
+Let $d_{\rm J}=2(N-1),\ \Delta_N^2=\prod_{i<j}(z_j-z_i)^2$. After full projection the first level gives multiplication rows $z^r$ and the second gives $U_s=z^s\partial-d_{\rm J}s z^{s-1}/(N_{\phi}^{*}+2)$. The third gives $z^s\partial^2$ plus corrections of order at most one. Keeping only the added second-order term, Eq. (3) amounts to right composition of each row in turn with $z^3\partial$ followed by summation. The derivatives at the two ends of each electron pair have opposite signs, giving\par
 \paperformula{
-  \sum_i z_i^3\partial_i J^2=2J^2\sum_{i<j}\frac{z_i^3-z_j^3}{z_i-z_j}=2J^2\sum_{i<j}(z_i^2+z_i z_j+z_j^2).
+  \sum_i z_i^3\partial_i \Delta_N^2=2\Delta_N^2\sum_{i<j}\frac{z_i^3-z_j^3}{z_i-z_j}=2\Delta_N^2\sum_{i<j}(z_i^2+z_i z_j+z_j^2).
 }
 Thus the extra derivative leaves no pole. The symmetric polynomial on the right can be absorbed into first-order rows, so the local zeros still meet all exclusions of the parent model. An individual promotion has no such guarantee. The state can go beyond two-level single holes because, after absorbing the polynomial, individual rows can temporarily exceed the orbital cutoff of the sphere. The excess electronic powers cancel in the sum.\par
 
 \subsubsection*{\normalsize\color{navy}Proof of independence from the two ordinary holes after projection}
-Write $T=z\partial$ and let $E_b(p)$ consist of all $A+B\partial$ with $\deg A\le b+1,\deg B\le b+2,A_{b+1}=-pB_{b+2}$. The current two-level row space is $E_m(P)$. Denote its projected image by $C$. Take $K=E_{m-1}(P+1)$ of dimension $2n=N-1$ and choose a nonzero generator $X$ of its top exterior power. Then $z^m\wedge X$ is the single-hole input above up to a constant. Write $\rho(D)$ for the sum over right composition of the rows of a wedge with $D$, and $\mathcal P$ for the action of the determinant on $J^2$.\par
-Set $S=z^2(P-T)$. For $D=A+B\partial\in K$ the second-order parts of $D\circ S$ and the promoted row cancel. The remaining first-order rows belong to $E_m(P)$. We also have $\sum_i S_iJ^2=-2\sum_{i<j}z_i z_j J^2$ and $K\circ z\subset E_m(P)$. Thus modulo $C$ we obtain\par
+Write $T=z\partial$ and let $E_b(R)$ consist of all $A+B\partial$ with $\deg A\le b+1,\deg B\le b+2,A_{b+1}=-R B_{b+2}$. The current two-level row space is $E_{N_{\phi}^{*}}(d_{\rm J})$. Denote its projected image by $C$. Take $K=E_{N_{\phi}^{*}-1}(d_{\rm J}+1)$ of dimension $2n=N-1$ and choose a nonzero generator $X$ of its top exterior power. Then $z^{N_{\phi}^{*}}\wedge X$ is the single-hole input above up to a constant. Write $\rho(D)$ for the sum over right composition of the rows of a wedge with $D$, and $\mathcal P$ for the action of the determinant on $\Delta_N^2$.\par
+Set $S=z^2(d_{\rm J}-T)$. For $D=A+B\partial\in K$ the second-order parts of $D\circ S$ and the promoted row cancel. The remaining first-order rows belong to $E_{N_{\phi}^{*}}(d_{\rm J})$. We also have $\sum_i S_i\Delta_N^2=-2\sum_{i<j}z_i z_j \Delta_N^2$ and $K\circ z\subset E_{N_{\phi}^{*}}(d_{\rm J})$. Thus modulo $C$ we obtain\par
 \paperformula[4]{
-  \mathcal P\mathcal E(z^m\wedge X)\equiv\mathcal P\big[b\wedge X+2a\wedge\rho(z)X\big],\qquad a=z^{m+1},\quad b=z^{m+2}(P-T).
+  \mathcal P\mathcal E(z^{N_{\phi}^{*}}\wedge X)\equiv\mathcal P\big[b\wedge X+2a\wedge\rho(z)X\big],\qquad a=z^{N_{\phi}^{*}+1},\quad b=z^{N_{\phi}^{*}+2}(d_{\rm J}-T).
 }
-In the row space $E_{m+1}(P)=E_m(P)\oplus\langle a,b\rangle$ at one higher flux, the $b$ component of the input on the right is $X$, outside the ordinary two-level input space. Injectivity of two-level projection requires $N\ge b_{\rm flux}+4$, here $2n+1\ge n+4$, so the quotient class is nonzero for $n\ge3$. The raising operator $[\partial,\cdot]$ annihilates the top wedge $X$. On the right of Eq. (4), $[\partial,b]=(m+3)z^{m+1}(P-T)-Pa$ cancels the $a$ term produced by $[\partial,\rho(z)]=(N-1)I$. All remaining terms lie in $C$. This gives a highest weight with $M=(n-3)/2$ in the quotient.\par
+In the row space $E_{N_{\phi}^{*}+1}(d_{\rm J})=E_{N_{\phi}^{*}}(d_{\rm J})\oplus\langle a,b\rangle$ at one higher flux, the $b$ component of the input on the right is $X$, outside the ordinary two-level input space. Injectivity of two-level projection requires $N\ge b_{\rm flux}+4$, here $2n+1\ge n+4$, so the quotient class is nonzero for $n\ge3$. The raising operator $[\partial,\cdot]$ annihilates the top wedge $X$. On the right of Eq. (4), $[\partial,b]=(N_{\phi}^{*}+3)z^{N_{\phi}^{*}+1}(d_{\rm J}-T)-d_{\rm J}a$ cancels the $a$ term produced by $[\partial,\rho(z)]=(N-1)I$. All remaining terms lie in $C$. This gives a highest weight with $L_z=(n-3)/2$ in the quotient.\par
 
 \subsubsection*{\normalsize\color{navy}Justification of two-level injectivity and local exclusions}
-For $E_b(P)$ set $a=b+2,\ \kappa=P-a/2,\ f=(A+B'/2)/\kappa,\ g=B+zf$, obtaining two polynomials of degree less than $a$. Taking the residue at a simple pair pole of $\Psi/J^2$ contracts the rows with $4\kappa f(w)\wedge g(w)$. After $j$ pairs, $q=N-2j$ row variables remain. Each component is divisible by $W(x)=\prod(x-w_i)$. Induct backwards from more pairs to fewer. If taking one more pair gives zero, the remaining alternating tensor vanishes whenever two points coincide. Removing a further Vandermonde leaves degree at most $r=a-N+j$ in each variable. If this is nonnegative, $N\ge a+2$ gives $j\ge r+2$.\par
+For $E_b(d_{\rm J})$ set $a=b+2,\ \kappa=d_{\rm J}-a/2,\ f=(A+B'/2)/\kappa,\ g=B+zf$, obtaining two polynomials of degree less than $a$. Taking the residue at a simple pair pole of $\Psi/\Delta_N^2$ contracts the rows with $4\kappa f(w)\wedge g(w)$. After $j$ pairs, $q=N-2j$ row variables remain. Each component is divisible by $W(x)=\prod(x-w_i)$. Induct backwards from more pairs to fewer. If taking one more pair gives zero, the remaining alternating tensor vanishes whenever two points coincide. Removing a further Vandermonde leaves degree at most $r=a-N+j$ in each variable. If this is nonnegative, $N\ge a+2$ gives $j\ge r+2$.\par
 After these factors are removed, the row in each variable acquires $(7/2)(W'/W)B$. Residues at the $j$ poles recover the contraction with $B=g-xf$ because its degree is at most $r+1$. In the induction over the remaining variables an existing residue can only increase by $3/2$, so no pole disappears. Fixing the variable at a generic point then recovers the contraction with $f$. Both components are recovered, so a zero electronic image forces zero input. This argument applies to odd particle numbers.\par
-Local first-order rows have the minimal shifts $-1,0,0,1,1,2,2,\ldots$. Together with the internal $J^2$ these give the three-, four-, and five-body bounds $5,12,21$. The two determinants at the lowest six-body degree 33 use $\partial,1,z\partial,z,z^2\partial$ together with $z^2$ or $z^3\partial$. Direct substitution into the six-body functional of Section 4 gives zero for both. External cross factors can be expanded locally in symmetric polynomials and polarized into right composition of every row with the same multiplication operator. This preserves the derivative order.\par
+Local first-order rows have the minimal shifts $-1,0,0,1,1,2,2,\ldots$. Together with the internal $\Delta_N^2$ these give the three-, four-, and five-body bounds $5,12,21$. The two determinants at the lowest six-body degree 33 use $\partial,1,z\partial,z,z^2\partial$ together with $z^2$ or $z^3\partial$. Direct substitution into the six-body functional of Section 4 gives zero for both. External cross factors can be expanded locally in symmetric polynomials and polarized into right composition of every row with the same multiplication operator. This preserves the derivative order.\par
 
 \subsection*{\large\color{sea}4 Upper bound on the zero-mode dimension}
 The following derivation uses the specific parent model of this project. The three-, four-, and five-body terms exclude all channels of relative degree below $5,12,21$, respectively. At six-body relative degree 33 we penalize one linear functional. Brackets denote unnormalized coefficients of ordered exponents,\par
@@ -369,15 +901,15 @@ For a nonzero homogeneous slice in $r$ particles write $\Psi=\Delta_r P$ with th
  \end{cases}\qquad k=l-h .
 \end{aligned}}
 For $r=6$, restoring $\deg\Delta_6=15$ gives a minimum degree of at least $18+15=33$. The lower constraints survive common translation and homogeneous decomposition, so this holds at every center and for every spectator coefficient. Write $f_j(w)$ for the degree-$j$ Taylor term about $w$. Then $\sum_i\partial_i f_{33}(w)=\partial_w f_{32}(w)=0$, so the degree-33 term is already a highest weight. The descendants at this relative degree contribute distinct powers $w^j$ with nonzero factors by the translation formula of Paper I, A07. Requiring the functional above to vanish for all $w$ excludes precisely the selected multiplet.\par
-Write $\Psi=J^2R$. Evaluating $(y-x)R$ at $x=y=w$ will be called taking a pair residue. This measures the amplitude of pair relative angular momentum one and removes known common factors.\par
+Write $\Psi=\Delta_N^2R$. Evaluating $(y-x)R$ at $x=y=w$ will be called taking a pair residue. This measures the amplitude of pair relative angular momentum one and removes known common factors.\par
 
 \subsubsection*{\normalsize\color{navy}At most $3n$ dimensions of data for a maximum of $n$ pairs}
-For a nonzero state suppose $k=n-h$ is the maximum number of pairs giving a nonzero result. This leaves $s=2h+1$ unpaired CFs at coordinates $z$. Write $w$ for the centers. The multiple pair residue takes the form\par
+For a nonzero state suppose $k=n-h$ is the maximum number of pairs giving a nonzero result. This leaves $s=2h+1$ unpaired electrons at coordinates $z$. Write $w$ for the centers. The multiple pair residue takes the form\par
 \paperformula[5]{
   \begin{aligned}\operatorname{Res}^{k} R&=\Delta(w)^2\Delta(z)T(w;z),\\
   \deg_{w_i}T&\le 2h+2,\qquad \deg_{z_j}T\le d=n-1-2h=k-h-1.\end{aligned}
 }
-The three-body condition removes poles between centers and other particles. The four-body condition supplies the square of each center difference. There are no further poles between singletons, and alternation supplies their Vandermonde. The individual degree bounds are $2m+2$ for centers and $m$ for singletons. Subtracting the degrees of the extracted factors gives (5). The polynomial $T$ is symmetric separately in each kind of variable. The five-body condition gives $T(w_i=w_j=z_a)=0$. Nonnegative degrees require $k\ge h+1$.\par
+The three-body condition removes poles between centers and other particles. The four-body condition supplies the square of each center difference. There are no further poles between singletons, and alternation supplies their Vandermonde. The individual degree bounds are $2N_{\phi}^{*}+2$ for centers and $N_{\phi}^{*}$ for singletons. Subtracting the degrees of the extracted factors gives (5). The polynomial $T$ is symmetric separately in each kind of variable. The five-body condition gives $T(w_i=w_j=z_a)=0$. Nonnegative degrees require $k\ge h+1$.\par
 Let $W_i(x)=\prod_{j\ne i}(x-w_j)$. Place the $s$ singletons at the centers, with at most two per center. If center $i$ receives $a_i$ singletons, define\par
 \paperformula[6]{
   D_{\mathbf a}=\frac{T(w;\ w_1^{[a_1]},\ldots,w_k^{[a_k]})}{\prod_i W_i(w_i)^{a_i}},\qquad 0\le a_i\le2,\quad \sum_i a_i=2h+1.
@@ -410,35 +942,35 @@ The first five variables use at least eleven degrees, so $f=[y^7]S$ is translati
  a_{11}&=e_1-d_1-e_0+d_0=C-3A-6B,\\
  49a_{11}+283a_{01}-20a_{00}&=49C+136A-6B .
 \end{aligned}}
-The program \texttt{contact.py} checks this identity independently. One more residue would give $k+1$ pairs. Hence $C=0$ and $A=3B/68$. Remove $(y-x)^2$ and the common factors before setting $x=y=t$. The coefficients $[T]_{20}$ and $[T]_{11}$ in $w-t,v-t$ are proportional to $A+B/4,-2A+B/2$ with the same scale. Thus $7[T]_{20}=5[T]_{11}$.\par
+The program \texttt{checks/contact.py} checks this identity independently. One more residue would give $k+1$ pairs. Hence $C=0$ and $A=3B/68$. Remove $(y-x)^2$ and the common factors before setting $x=y=t$. The coefficients $[T]_{20}$ and $[T]_{11}$ in $w-t,v-t$ are proportional to $A+B/4,-2A+B/2$ with the same scale. Thus $7[T]_{20}=5[T]_{11}$.\par
 Evaluating the singletons at centers and normalizing gives (7) from the ratio of these coefficients. Specifically, first put both singletons at $w_i$ and displace the other center by $\epsilon$. The numerator has leading term $[T]_{20}\epsilon^2$. With one singleton at each center, the five-body zero and translation expansion give leading term $-[T]_{11}\epsilon^2/2$ in the numerator, while the denominator reverses sign. Hence $10/7$.\par
 To check the denominator, take centers $c+u,c-u$, with a total of $r\le4$ singletons assigned to them and offsets $\xi$. Expand by center exchange symmetry as $F_0(\xi)+u^2F_2(\xi)+O(u^4)$. The five-body zero makes $F_0$ divisible by $\prod_a\xi_a$. If $r\ge2$, set two of the singletons to $c$. The six-body relation makes $F_2(0,0,\ldots)$ proportional to the coefficient in $F_0$ linear in each of these two singleton offsets, so it vanishes to order at least $r-2$ in the remaining offsets. For $r=3,4$, singleton symmetry excludes the constant term or both constant and linear terms, respectively. Thus after substitution the numerator contains at least $u^r$. Cancel the center differences one at a time. The degree bound in $w_i$ is $2h+2+a_i d-a_i(k-1)-(s-a_i)$, which simplifies to (7).\par
 For $h\ge2$ the degree bound with two marks is negative, so these data vanish. With one mark the degree is at most zero. Bringing any two singly marked centers together gives zero by (7). Independence of both variables makes the result identically zero.\par
 
-\subsubsection*{\normalsize\color{navy}Excluding another multiplet from three unpaired CFs}
-Only $h=1,\ k=n-1$ remains. Each $D$ is at most linear in each $w$. Write $U_{ij}$ for two marks at $i$ and one at $j$, and $Q_{ijr}$ for one at each of three distinct centers. The last singleton has degree at most $k-2$. The coefficient of power $k-1$ in Lagrange interpolation must vanish. Thus\par
+\subsubsection*{\normalsize\color{navy}Excluding another multiplet from three unpaired electrons}
+Only $h=1,\ k=n-1$ remains. Each $D$ is at most linear in each $w$. Write $U_{ij}$ for two marks at $i$ and one at $j$, and $W_{ijr}$ for one at each of three distinct centers. The last singleton has degree at most $k-2$. The coefficient of power $k-1$ in Lagrange interpolation must vanish. Thus\par
 \paperformula[8]{
-  U_{ij}+U_{ji}+\sum_{r\ne i,j}Q_{ijr}=0.
+  U_{ij}+U_{ji}+\sum_{r\ne i,j}W_{ijr}=0.
 }
-Regard the linear polynomial space at each center as spin $1/2$. Let $\tau_{ir}$ exchange $i,r$ and put $P_{ir}=(1+\tau_{ir})/2$, the projector onto the triplet of these two spins. The diagonal values determine the exchange-symmetric part of a polynomial at most linear in each of two variables. Equation (7) is therefore equivalent to $Q_{ijr}=(7/10)P_{ir}U_{ij}$. We also have $U_{ji}=\tau_{ij}U_{ij}$. Take the inner product of (8) with $U_{ij}$ using a tensor product inner product for which variable exchanges are unitary. This gives\par
+Regard the linear polynomial space at each center as spin $1/2$. Let $\tau_{ir}$ exchange $i,r$ and put $P_{ir}=(1+\tau_{ir})/2$, the projector onto the triplet of these two spins. The diagonal values determine the exchange-symmetric part of a polynomial at most linear in each of two variables. Equation (7) is therefore equivalent to $W_{ijr}=(7/10)P_{ir}U_{ij}$. We also have $U_{ji}=\tau_{ij}U_{ij}$. Take the inner product of (8) with $U_{ij}$ using a tensor product inner product for which variable exchanges are unitary. This gives\par
 \paperformula[9]{
   \boxed{2\Vert P_{ij}U_{ij}\Vert^2+\frac7{10}\sum_{r\ne i,j}\Vert P_{ir}U_{ij}\Vert^2=0.}
 }
-Each term is nonnegative, so $U_{ij}$ is antisymmetric under exchange of $i,j$ and under exchange of $i,r$. For $n\ge4$ a third center $r$ can always be chosen. This would require three two-component indices to be totally antisymmetric, but $\bigwedge^3\mathbb C^2=0$. Hence all $U,Q$ vanish. Taking $n$ pairs is now injective. The constructions in Sections 1–3 attain the upper bound $3n$, completing the proof.\par
+Each term is nonnegative, so $U_{ij}$ is antisymmetric under exchange of $i,j$ and under exchange of $i,r$. For $n\ge4$ a third center $r$ can always be chosen. This would require three two-component indices to be totally antisymmetric, but $\bigwedge^3\mathbb C^2=0$. Hence all $U,W$ vanish. Taking $n$ pairs is now injective. The constructions in Sections 1–3 attain the upper bound $3n$, completing the proof.\par
 
 \subsubsection*{\normalsize\color{navy}Excluding lower flux}
 Take $r=2n+1$ in the degree bound above and restore $\Delta_r$. Every nonzero homogeneous zero mode must satisfy
 \paperformula{\deg\Psi\ge n(2n+1)+3n^2-1=5n^2+n-1.}
-A nonzero rotation-invariant kernel contains a highest weight of degree $NF/2-L\le NF/2$. This gives $L\le(n+1)/2$ at $F=5n-1$. At $F\le5n-2$ one has $NF/2\le5n^2+n/2-1$, a contradiction. This exclusion uses only the complete lower channels at orders three through five.\par
+A nonzero rotation-invariant kernel contains a highest weight of degree $N\,N_{\phi}/2-L\le N\,N_{\phi}/2$. This gives $L\le(n+1)/2$ at $N_{\phi}=5n-1$. At $N_{\phi}\le5n-2$ one has $N\,N_{\phi}/2\le5n^2+n/2-1$, a contradiction. This exclusion uses only the complete lower channels at orders three through five.\par
 
-\papersection{SingleParticle}{B04 · Projection of a single quasiparticle and exclusion of zero modes}
-A closed shell has $2n$ electrons and flux $5n-4$. The single-quasiparticle and single-hole sectors both have odd electron number, with parameters respectively\par
+\papersection{CaseTwoSingleParticle}{Appendix B04  · 2/5 · Projection of a single quasiparticle and exclusion of zero modes}
+A closed shell has $2n\ge4$ electrons and flux $5n-4$. The single-quasiparticle and single-hole sectors both have odd electron number, with parameters respectively\par
 \paperformula[1]{
-  \begin{array}{c|c|c|c} &N&F=N_\phi&m=F-2(N-1)\\
+  \begin{array}{c|c|c|c} &N&N_{\phi}&N_{\phi}^{*}=N_{\phi}-2(N-1)\\
   \hline\mathrm{QP}&2n+1&5n-2&n-2\\
   \mathrm{QH}&2n+1&5n-1&n-1\end{array}
 }
-The first two $\Lambda$ levels together accommodate $2m+4$ particles. In the single-quasiparticle sector the first three levels have $n-1,n+1,n+3$ orbitals, respectively. The lowest CF cyclotron-energy occupation and total angular momentum are\par
+The first two $\Lambda$ levels together accommodate $2N_{\phi}^{*}+4$ particles. In the single-quasiparticle sector the first three levels have $n-1,n+1,n+3$ orbitals, respectively. The lowest CF cyclotron-energy occupation and total angular momentum are\par
 \paperformula[2]{
   \boxed{(n-1,n+1,1),\qquad L_{\rm CF}=\frac{n+2}{2},\qquad 2L_{\rm CF}+1=n+3.}
 }
@@ -452,7 +984,7 @@ Place a triple of electrons at center $w_0$ and the remaining $n-1$ pairs at $w_
 Two conclusions follow. Every nonzero third-level orbital is recoverable from the electronic state, so projection loses no information. Conversely, the triple retains only the minimal cubic antisymmetric zero and must incur the parent model's three-body relative-angular-momentum-3 penalty. This holds throughout the $n+3$-dimensional bare quasiparticle space.\par
 
 \subsubsection*{\normalsize\color{navy}Evaluation of Eq. (3)}
-Set $P=2(N-1)=4n$. The first-order rows $A+B\partial$ of the lower two levels satisfy $\deg A\le n-1,\deg B\le n,\ A_{n-1}=-P B_n$. The triple must use the only second-order row to attain minimal degree. Direct action on $\Delta_3^2$ gives two coefficients, 132 for rows $(1,\partial,\partial^2)$ and 108 for rows $(z\partial,\partial,\partial^2)$. The local functional is therefore $132(A+9B'/11)\wedge B\wedge C$. For a pair it is $4(A+B'/2)\wedge B$. Cross factors between groups give $\prod_{i<j}(w_j-w_i)^{2r_i r_j}$. If a derivative acts externally, the lowest term either lacks the second derivative or repeats an evaluation of $B$, so the alternating product vanishes.\par
+Set $d_{\rm J}=2(N-1)=4n$. The first-order rows $A+B\partial$ of the lower two levels satisfy $\deg A\le n-1,\deg B\le n,\ A_{n-1}=-d_{\rm J} B_n$. The triple must use the only second-order row to attain minimal degree. Direct action on $\Delta_3^2$ gives two coefficients, 132 for rows $(1,\partial,\partial^2)$ and 108 for rows $(z\partial,\partial,\partial^2)$. The local functional is therefore $132(A+9B'/11)\wedge B\wedge C$. For a pair it is $4(A+B'/2)\wedge B$. Cross factors between groups give $\prod_{i<j}(w_j-w_i)^{2r_i r_j}$. If a derivative acts externally, the lowest term either lacks the second derivative or repeats an evaluation of $B$, so the alternating product vanishes.\par
 On the $2n$ lower-level rows there remain $n$ sets of $B(w_i),A(w_i)+b_iB'(w_i)$, where $b_0=9/11,\ b_i=1/2$. First eliminate the first $n$ coefficients of $B$ by interpolation, leaving $B=\beta\prod(x-w_i)$. Next eliminate the first $n-1$ coefficients of $A$ by interpolation. The leading-coefficient boundary condition gives the determinant\par
 \paperformula{
   \mathrm{const}'\cdot\left(4n-\frac9{11}-\frac{n-1}{2}\right)\Delta(w)^2.
@@ -460,13 +992,13 @@ On the $2n$ lower-level rows there remain $n$ sets of $B(w_i),A(w_i)+b_iB'(w_i)$
 The expression in parentheses is nonzero for $n\ge2$. The third-level highest-weight row is $\partial^2$. After rotation the leading derivative coefficients span all $n+3$ orbitals.\par
 
 \subsubsection*{\normalsize\color{navy}Absence of zero modes in the entire single-quasiparticle sector}
-By the total degree bound at the end of B03, at $F=5n-2$ the required degree exceeds the highest-weight ceiling by $n/2$. Thus for $n\ge4$ and arbitrary positive couplings,\par
+The total degree estimate in Appendix B03 holds for every $n\ge2$, independently of the $n\ge4$ hypothesis of the single-hole classification. At $N_{\phi}=5n-2$ the required degree is at least $5n^2+n-1$, exceeding the highest-weight ceiling $N\,N_{\phi}/2$ by $n/2$. At $n=2$ the five-body condition alone requires degree at least $21$, while $N\,N_{\phi}/2=20$. Thus for $n\ge2$ and arbitrary positive couplings,\par
 \paperformula[4]{
   \ker H_{2n+1,5n-2}=0.
 }
 
-\papersection{Excitons}{B05 · Exciton construction of the two extra multiplets}
-On the sphere take $N=2n\ge8$ and electronic flux $F=5n-3$, one quantum above the fermionic $2/5$ closed shell. The effective flux is $m=F-2(N-1)=n-1$. Number the three $\Lambda$ levels from zero, with respective degeneracies $n,n+2,n+4$.\par
+\papersection{CaseTwoExcitons}{Appendix B05  · 2/5 · Exciton construction of the two extra multiplets}
+On the sphere take $N=2n\ge8$ and electronic flux $N_{\phi}=5n-3$, one quantum above the fermionic $2/5$ closed shell. The effective flux is $N_{\phi}^{*}=N_{\phi}-2(N-1)=n-1$. Number the three $\Lambda$ levels from zero, with respective degeneracies $n,n+2,n+4$.\par
 Starting with two holes in the lowest two $\Lambda$ levels, promote one CF from the second level to the third. This gives three holes and one higher-level CF. Summing the promotion over eligible orbitals with the relative coefficients below gives a state satisfying all the original local constraints. Both extra multiplets established in Support arise this way. We identify extra directions by taking the quotient by the full two-level projected image.\par
 \par{\centering\fit{\begin{tabular}{lll}\toprule
 Occupation before promotion & Occupation after promotion & Dimension of the entire promoted configuration before projection\\
@@ -477,69 +1009,69 @@ $(n-1,n+1,0)$ & $(n-1,n,1)$ & $n\binom{n+2}{2}(n+4)$\\
 The dimensions count all Slater determinants. A particular superposition can be a zero mode without the entire configuration being one. Zero energy refers to exact zero energy of the electronic parent model. CF cyclotron energy serves only to order trial configurations.\par
 
 \subsection*{\large\color{sea}2 Each promoted CF lowers the magnetic quantum number by two}
-The single-particle angular momenta of the levels are $j_\ell=m/2+\ell$. Orbital index $s=0,\ldots,2j_\ell$ corresponds to $m_z=j_\ell-s$. Denote pure orbitals of the three levels respectively by $e_r,U_s,V_s$, with the polynomial normalization of Section 3. Define the single-particle replacement\par
+The single-particle angular momenta of the levels are $j_\ell=Q^*+\ell$. Orbital index $s=0,\ldots,2j_\ell$ corresponds to $m_z=j_\ell-s$. Denote pure orbitals of the three levels respectively by $e_r,U_s,V_s$, with the polynomial normalization of Section 3. Define the single-particle replacement\par
 \paperformula[1]{
   U_s\mapsto V_{s+3}\quad(0\le s\le n),\qquad e_r\mapsto0.
 }
 In a Slater determinant replace one occupied $U_s$ at a time, keeping its row position, then sum the results. Denote this operation by $\mathcal E$. The input must leave $U_{n+1}$ empty to keep the target index in range. Each term changes the magnetic quantum number by $j_2-(s+3)-(j_1-s)=-2$. In an orthonormal CF basis the replacement coefficients must be adjusted for the orbital normalizations.\par
 
 \subsubsection*{\normalsize\color{navy}First multiplet}
-Fill the first level and occupy $U_0,\ldots,U_{n-1}$ in the second. Denote the input by $A$. The last two second-level orbitals are empty, giving $M=L_z=n$ before promotion and $M=n-2$ afterwards. Multiply by the full $\Delta^2$ and project. Modulo the two-level space the result is precisely a highest weight of $L=n-2$. For a representative of definite spin, select the $L=n-2$ component of the projected state.\par
+Fill the first level and occupy $U_0,\ldots,U_{n-1}$ in the second. Denote the input by $A$. The last two second-level orbitals are empty, giving $L_z=n$ before promotion and $L_z=n-2$ afterwards. Multiply by the full $\Delta^2$ and project. Modulo the two-level space the result is precisely a highest weight of $L=n-2$. For a representative of definite spin, select the $L=n-2$ component of the projected state.\par
 
 \subsubsection*{\normalsize\color{navy}Second multiplet}
-Leave only $e_{n-2}$ empty in the first level and only $U_{n+1}$ empty in the second. Denote this input by $B$. Also take a filled first level and holes $U_{n-1},U_{n+1}$ in the second, denoting this input by $D$. In both cases place first-level rows first, in increasing orbital order within each level. Before promotion $M=n-1$. Let $P=2(N-1)$ and take\par
+Leave only $e_{n-2}$ empty in the first level and only $U_{n+1}$ empty in the second. Denote this input by $B$. Also take a filled first level and holes $U_{n-1},U_{n+1}$ in the second, denoting this input by $D$. In both cases place first-level rows first, in increasing orbital order within each level. Before promotion $L_z=n-1$. Let $d_{\rm J}=2(N-1)$ and take\par
 \paperformula[2]{
-  W=B+(-1)^m\eta D,\qquad \eta=\frac{m(P+m+2)}{(m+1)(m+2)}.
+  W=B+(-1)^{N_{\phi}^{*}}\eta D,\qquad \eta=\frac{N_{\phi}^{*}(d_{\rm J}+N_{\phi}^{*}+2)}{(N_{\phi}^{*}+1)(N_{\phi}^{*}+2)}.
 }
 Again apply $\mathcal E$, multiply by $\Delta^2$, and project fully. In the quotient this gives a highest weight of $L=n-3$. This is one sufficient construction. Projected images of different CF occupations can overlap, precluding any inference of a unique source.\par
 
 \subsection*{\large\color{sea}3 The collective promotion as a zero mode}
-Write $z=v/u$, $T=z\partial_z$, and $J^2=\prod_{i<j}(z_i-z_j)^2$. The fully projected single-particle rows act on $J^2$. The lowest level gives multiplication by $e_r=z^r$. The second and third levels give first- and second-order rows, respectively. Fix the relative constants of pure-level orbitals by\par
+Write $z=v/u$, $T=z\partial_z$, and $\Delta_N^2=\prod_{i<j}(z_i-z_j)^2$. The fully projected single-particle rows act on $\Delta_N^2$. The lowest level gives multiplication by $e_r=z^r$. The second and third levels give first- and second-order rows, respectively. Fix the relative constants of pure-level orbitals by\par
 \paperformula[3]{
-  U_s=z^s\partial_z-\frac{Ps}{m+2}z^{s-1},\qquad V_s=z^s\partial_z^2+\text{terms of order at most one}.
+  U_s=z^s\partial_z-\frac{d_{\rm J}s}{N_{\phi}^{*}+2}z^{s-1},\qquad V_s=z^s\partial_z^2+\text{terms of order at most one}.
 }
-For $s=0$ set the constant correction to zero. The second-level formula follows by repeatedly commuting the last row $z^{m+1}(T-P)$ with the translation derivative. The pure third-level spherical orbitals determine the lower-order terms of the third level, which do not affect the cancellation below.\par
+For $s=0$ set the constant correction to zero. The second-level formula follows by repeatedly commuting the last row $z^{N_{\phi}^{*}+1}(T-d_{\rm J})$ with the translation derivative. The pure third-level spherical orbitals determine the lower-order terms of the third level, which do not affect the cancellation below.\par
 
 \subsubsection*{\normalsize\color{navy}Checking the one additional derivative}
 Write $D=A(z)+B(z)\partial_z$ for each unpromoted projected row. Replacing $U_s$ by $V_{s+3}$ and composing $D$ on the right with $z^3\partial_z$ both give second derivative coefficient $z^{s+3}$. First-level rows remain of order at most one after this composition. Thus modulo terms built from first-order rows, the entire promotion amounts to applying the original determinant to\par
 \paperformula[4]{
-  \begin{aligned}\sum_i z_i^3\partial_i J^2&=2J^2\sum_{i<j}\frac{z_i^3-z_j^3}{z_i-z_j}\\&=2J^2\sum_{i<j}(z_i^2+z_i z_j+z_j^2).\end{aligned}
+  \begin{aligned}\sum_i z_i^3\partial_i \Delta_N^2&=2\Delta_N^2\sum_{i<j}\frac{z_i^3-z_j^3}{z_i-z_j}\\&=2\Delta_N^2\sum_{i<j}(z_i^2+z_i z_j+z_j^2).\end{aligned}
 }
 When one excited CF differentiates the vortices attached to other electrons, it loses one order of vanishing. In the coherent sum, the two ends of the same electron pair contribute $z_i^3-z_j^3$, restoring exactly that order. Equivalently, under the common infinitesimal coordinate change $z\to z+\xi z^3$, Eq. (4) gives the first variation of the double-vortex factor.\par
 The remaining symmetric polynomial can be absorbed into the rows. For example, composing a row on the right with single-variable multiplication by $q$ gives only $Aq+Bq'+Bq\partial_z$. Thus the entire projected excitation admits a representation by local rows of order at most one per electron. Both the low-degree exclusions and the six-body amplitude relation of the original model hold on this row space. The conditions for extending this argument to fixed positive local terms are derived in Sections 5 and 6 of this paper.\par
 This also explains how a local two-level structure can coexist with extra states at the current flux. Absorbing the polynomial increases the degrees of some single-particle rows and may take them beyond the orbital cutoff of the two current CF shells. The entire electronic wave function still fits the original flux because we started with admissible three-level CF orbitals at that flux.\par
 
 \subsection*{\large\color{sea}4 Identification of the two extra multiplets}
-This section identifies the multiplets. Equation (4) already explains their survival. Write $E_m(P)$ for the current two-level projected row space and $C$ for its $N$-particle projected image. Take $K=E_{m-1}(P+1)$. Here $E_a(b)$ consists of rows $A+B\partial$ with $\deg A\le a+1$, $\deg B\le a+2$, and $A_{a+1}=-b B_{a+2}$. For a single-row operator $R$, let $\rho(R)$ denote the sum over composing each row of the wedge on the right with that operator. Write $\mathcal P$ for the map applying the determinant to $J^2$.\par
+This section identifies the multiplets. Equation (4) already explains their survival. Write $E_{N_{\phi}^{*}}(d_{\rm J})$ for the current two-level projected row space and $C$ for its $N$-particle projected image. Take $K=E_{N_{\phi}^{*}-1}(d_{\rm J}+1)$. Here $E_a(b)$ consists of rows $A+B\partial$ with $\deg A\le a+1$, $\deg B\le a+2$, and $A_{a+1}=-b B_{a+2}$. For a single-row operator $R$, let $\rho(R)$ denote the sum over composing each row of the wedge on the right with that operator. Write $\mathcal P$ for the map applying the determinant to $\Delta_N^2$.\par
 
 \subsubsection*{\normalsize\color{navy}Single-particle boundary conditions and Eq. (25) of Support}
-For each $X\in\bigwedge^{N-1}K$ use input $e_m\wedge X$ with a marked lowest-level row $e_m$. Let $S=z^2(P-T)$. It maps inputs of degree at most $P$ to polynomials of degree at most $P+1$. Thus $D\circ S$ for $D\in K$ gives degree at most $P+m$ and has second-order coefficient $-z^3 B$. Adding the promoted row leaves a first-order row in $E_m(P)$. Indeed, a first-order row mapping every polynomial of degree at most $P$ to degree at most $P+m$ can have shift at most $m+1$, and the highest shift must vanish on input power $P$. This is exactly the boundary condition. Hence\par
+For each $X\in\bigwedge^{N-1}K$ use input $e_{N_{\phi}^{*}}\wedge X$ with a marked lowest-level row $e_{N_{\phi}^{*}}$. Let $S=z^2(d_{\rm J}-T)$. It maps inputs of degree at most $d_{\rm J}$ to polynomials of degree at most $d_{\rm J}+1$. Thus $D\circ S$ for $D\in K$ gives degree at most $d_{\rm J}+N_{\phi}^{*}$ and has second-order coefficient $-z^3 B$. Adding the promoted row leaves a first-order row in $E_{N_{\phi}^{*}}(d_{\rm J})$. Indeed, a first-order row mapping every polynomial of degree at most $d_{\rm J}$ to degree at most $d_{\rm J}+N_{\phi}^{*}$ can have shift at most $N_{\phi}^{*}+1$, and the highest shift must vanish on input power $d_{\rm J}$. This is exactly the boundary condition. Hence\par
 \paperformula[5]{
-  \mathcal P\mathcal E(e_m\wedge X)\equiv -\mathcal P(e_m\wedge\rho(S)X)\pmod C.
+  \mathcal P\mathcal E(e_{N_{\phi}^{*}}\wedge X)\equiv -\mathcal P(e_{N_{\phi}^{*}}\wedge\rho(S)X)\pmod C.
 }
-By Eq. (4), $\sum_i S_iJ^2=-2\sum_{i<j}z_i z_j J^2$. Insert this identity to the right of the full determinant. Terms with both multiplications by $z$ on $X$ lie in $C$ because $K\circ z\subset E_m(P)$. The remaining terms give\par
+By Eq. (4), $\sum_i S_i\Delta_N^2=-2\sum_{i<j}z_i z_j \Delta_N^2$. Insert this identity to the right of the full determinant. Terms with both multiplications by $z$ on $X$ lie in $C$ because $K\circ z\subset E_{N_{\phi}^{*}}(d_{\rm J})$. The remaining terms give\par
 \paperformula[6]{
-  -\mathcal P(e_m\wedge\rho(S)X)\equiv\mathcal P\left[z^{m+2}(P-T)\wedge X+2z^{m+1}\wedge\rho(z)X\right]\pmod C.
+  -\mathcal P(e_{N_{\phi}^{*}}\wedge\rho(S)X)\equiv\mathcal P\left[z^{N_{\phi}^{*}+2}(d_{\rm J}-T)\wedge X+2z^{N_{\phi}^{*}+1}\wedge\rho(z)X\right]\pmod C.
 }
 The right-hand side is precisely Eq. (25) of Support. There, injectivity of two-level projection at one higher flux proved nonvanishing. Equations (5) and (6) express the same quotient direction as an ordinary CF excitation at the current flux.\par
-Finally choose two chains in $K$ adapted to the raising operator. The first is $e_0,\ldots,e_{m-1}$ and the other is\par
+Finally choose two chains in $K$ adapted to the raising operator. The first is $e_0,\ldots,e_{N_{\phi}^{*}-1}$ and the other is\par
 \paperformula[7]{
-  U'_s=z^s\partial_z-\frac{P+1}{m+1}s z^{s-1},\qquad 0\le s\le m+1 .
+  U'_s=z^s\partial_z-\frac{d_{\rm J}+1}{N_{\phi}^{*}+1}s z^{s-1},\qquad 0\le s\le N_{\phi}^{*}+1 .
 }
-In $K$ remove the last row of each chain in turn to obtain two auxiliary single-hole highest weights. Removing $U'_{m+1}$ and inserting $e_m$ gives determinant $A$ up to an overall sign. After removing $e_{m-1}$ and inserting $e_m$, only the correction in row $U'_m=U_m-\eta e_{m-1}$ survives elimination by occupied rows. Expansion in the prescribed row order yields Eq. (2). The weight shift from Support gives $n-2$ and $n-3$.\par
+In $K$ remove the last row of each chain in turn to obtain two auxiliary single-hole highest weights. Removing $U'_{N_{\phi}^{*}+1}$ and inserting $e_{N_{\phi}^{*}}$ gives determinant $A$ up to an overall sign. After removing $e_{N_{\phi}^{*}-1}$ and inserting $e_{N_{\phi}^{*}}$, only the correction in row $U'_{N_{\phi}^{*}}=U_{N_{\phi}^{*}}-\eta e_{N_{\phi}^{*}-1}$ survives elimination by occupied rows. Expansion in the prescribed row order yields Eq. (2). The weight shift from Support gives $n-2$ and $n-3$.\par
 
-\papersection{Locality}{C02 · Fixed local rules allowing cancellations between signs}
+\papersection{CaseTwoLocality}{Appendix C02  · 2/5 · Fixed local rules allowing cancellations between signs}
 \textbf{Result.} Consider rotation-invariant local interactions with fixed bounds on body order and relative angular momentum, using the same algebraic elimination rule for small clusters on different spheres. If every sufficiently large closed-shell projected Jain state is an exact eigenstate, then all two-level CF hole states and a family of extra states must be degenerate. Negative local terms, cancellations between different body orders, and an overall shift of the energy origin all leave this obstruction intact. We use the local slice theorem of this paper. Below we state the necessary results and give a new reduction proof.\par
 
 \subsection*{\large\color{sea}1 Class of Hamiltonians}
-Let $F=N_\phi$. Closed shells have $N=2n,F=5n-4$. For $k$ electrons write $J$ for the local total spin and $m=kF/2-J$ for relative angular momentum. Consider\par
+Closed shells have $N=2n,N_{\phi}=5n-4$. For $k$ electrons write $J$ for the orbital angular momentum of the group and $m=kN_{\phi}/2-J$ for relative angular momentum. Consider\par
 \paperformula{
-  H_{N,F}=b_{N,F}\mathbf1+ \sum_{k=2}^{K}\sum_{\# I=k}h_{k,F}^{(I)},\qquad h_{k,F}=\bigoplus_{m\le T_k} h_{k,m}(F)\otimes\mathbf1_{J}.
+  H_{N,N_{\phi}}=b_{N,N_{\phi}}\mathbf1+ \sum_{k=2}^{K}\sum_{\# I=k}h_{k,N_{\phi}}^{(I)},\qquad h_{k,N_{\phi}}=\bigoplus_{m\le T_k} h_{k,m}(N_{\phi})\otimes\mathbf1_{J}.
 }
-Each multiplicity matrix may mix internal directions of the same $m$ arbitrarily. The bounds on $K,T_k$ are independent of particle number and flux. We absorb rotationally scalar one-body terms into $b_{N,F}$. Here strict locality means contact pseudopotentials of finite order. LLL projection itself produces wave-function tails on the scale of the magnetic length.\par
-We distinguish two results. \textbf{For one large closed shell}, the matrices may vary arbitrarily with $F$. At that flux every term must separately annihilate the local projected rows allowed in its channel. \textbf{Across fluxes}, we additionally require the same local rule. A sufficient assumption is that, in a fixed highest-weight polynomial basis, each matrix entry follows a single branch of an algebraic function for large $F$.\par
-This assumption covers fixed-size cluster Schur complements of the \href{https://arxiv.org/pdf/1702.00706\#page=13}{spherical TK model of Chen, Bandyopadhyay, and Seidel}, followed by finitely many algebraic operations, fixed truncation, or subtraction of repeated lower-body contributions. Fix $k,m$ and evaluate the local block at $M=kF/2-m$. If $p$ electrons occupy the second electronic level, the orbital indices sum to only $m+p$. Thus matrix sizes stabilize at large flux, and ladder coefficients, norm ratios, and contact matrix elements are algebraic functions. The rank of a positive semidefinite block eventually stabilizes, allowing a generalized inverse constructed from a fixed nonzero minor. The resulting matrix entries lie on a single algebraic branch. This argument does not apply to a full-system Schur complement whose body order grows with $N$.\par
-The derivation uses no frequency filtering and puts no CF angular momentum into the interaction. It leaves open infinite pseudopotential sequences, unbounded body order, retained auxiliary degrees of freedom, and approximate ground states. Multiplying $V_1$ directly by the total hole count $2F+8-5N$ or switching models according to the flux modulo 5 also falls outside the common local rule.\par
+Each multiplicity matrix may mix internal directions of the same $m$ arbitrarily. The bounds on $K,T_k$ are independent of particle number and flux. We absorb rotationally scalar one-body terms into $b_{N,N_{\phi}}$. Here strict locality means contact pseudopotentials of finite order. LLL projection itself produces wave-function tails on the scale of the magnetic length.\par
+We distinguish two results. \textbf{For one large closed shell}, the matrices may vary arbitrarily with $N_{\phi}$. At that flux every term must separately annihilate the local projected rows allowed in its channel. \textbf{Across fluxes}, we additionally require the same local rule. A sufficient assumption is that, in a fixed highest-weight polynomial basis, each matrix entry follows a single branch of an algebraic function for large $N_{\phi}$.\par
+This assumption covers fixed-size cluster Schur complements of the \href{https://arxiv.org/pdf/1702.00706\#page=13}{spherical TK model of Chen, Bandyopadhyay, and Seidel}, followed by finitely many algebraic operations, fixed truncation, or subtraction of repeated lower-body contributions. Fix $k,m$ and evaluate the local block at $M=kN_{\phi}/2-m$. If $q$ electrons occupy the second electronic level, the orbital indices sum to only $m+q$. Thus matrix sizes stabilize at large flux, and ladder coefficients, norm ratios, and contact matrix elements are algebraic functions. The rank of a positive semidefinite block eventually stabilizes, allowing a generalized inverse constructed from a fixed nonzero minor. The resulting matrix entries lie on a single algebraic branch. This argument does not apply to a full-system Schur complement whose body order grows with $N$.\par
+The derivation uses no frequency filtering and puts no CF angular momentum into the interaction. It leaves open infinite pseudopotential sequences, unbounded body order, retained auxiliary degrees of freedom, and approximate ground states. Multiplying $V_1$ directly by the total hole count $2N_{\phi}+8-5N$ or switching models according to the flux modulo 5 also falls outside the common local rule.\par
 
 \subsection*{\large\color{sea}2 Two inputs from projected rows}
 Write $\Delta_s=\prod_{i<j\le s}(z_j-z_i)$. Define\par
@@ -548,7 +1080,7 @@ Write $\Delta_s=\prod_{i<j\le s}(z_j-z_i)$. Define\par
 }
 Here $A_i,B_i$ are arbitrary polynomials. Write $\mathcal U_{s,t}$ for the component of total degree $t$, $W_{s,t}=\mathcal U_{s,t}\cap\ker\sum_i\partial_i$ for its highest-weight part, and $V_{s,t}$ for the space of all alternating highest-weight polynomials. Ordinary two-level projected CF states belong to $\mathcal U_s$. The converse requires a spherical boundary condition on each individual row, so other states may occur even when the electronic polynomial satisfies the spherical degree bound.\par
 \textbf{Slices and rotations.} Fixing some electronic orbital coefficients leaves the remaining electrons in the corresponding $\mathcal U$. Indeed, apply external derivatives first. Polarize the symmetric cross factors in the internal variables into linear combinations of $\prod_j q(z_j)$, then compose each row on the right with multiplication by $q$. Commutators of total ladder operators with first-order rows remain first order. Extra symmetric power sums from acting on $\Delta^2$ can likewise be absorbed row by row. Hence $\mathcal U_s$ is closed under translations and spherical rotations. The minimum local degree of any three electrons is at least $6+(-1)+0+0=5$, excluding $m=3$.\par
-\textbf{Local span of a closed shell.} We use Sections 5 and 6 above. Fix $s,t$. For a sufficiently large closed shell $M=2r$, vary the orbital coefficients of the other $M-s$ electrons in the projected Jain state. The resulting slices of the $s$ internal electrons at total degree $t$ span precisely $\mathcal U_{s,t}$. The sufficient bound in the original proof is $D=t-s(s-1)+s\ge0,\ r\ge3s+D+3$. For $D<0$ this space is empty.\par
+\textbf{Local span of a closed shell.} We use Sections 5 and 6 above. Fix $s,t$. For a sufficiently large closed shell $N_{\rm cl}=2r$, vary the orbital coefficients of the other $N_{\rm cl}-s$ electrons in the projected Jain state. The resulting slices of the $s$ internal electrons at total degree $t$ span precisely $\mathcal U_{s,t}$. The sufficient bound in the original proof is $D=t-s(s-1)+s\ge0,\ r\ge3s+D+3$. For $D<0$ this space is empty.\par
 We recall the proof. The closed shell is the top wedge of all first-order rows from the two levels. At the internal origin expand the cross factors between internal and external electrons in power sums indexed by partitions $\mu$. Only finitely many terms occur at fixed degree. Internally use the rowwise sum $D_\mu$ of right compositions with positive powers, and externally the corresponding sum for negative powers. For a functional annihilating all slices, two-level injectivity recovers its external row tensor after clearing negative powers. Passing back to internal rows by signed complements turns a single negative shift into the negative transpose here. Combining this sign with those in the cross factor gives the following equation for the functional coordinates $v$,\par
 \paperformula{
   \left(\mathbf1+\sum_{0<|\mu|\le D}\frac{2^{\ell(\mu)}}{z_\mu} D_\mu D_\mu^{\mathsf T}\right)v=0,\qquad z_\mu=\prod_b b^{m_b}m_b! .
@@ -556,28 +1088,28 @@ We recall the proof. The closed shell is the top wedge of all first-order rows f
 The matrix is positive definite, hence $v=0$. This spanning property depends only on the wave function and requires no termwise positivity of the Hamiltonian under test.\par
 
 \subsection*{\large\color{sea}3 Disjoint three-electron tests exclude cancellation between body orders}
-Suppose the closed shell $J_N$ is an exact eigenstate of $H_{N,F}$ with arbitrary energy. Start at the highest body order $k=K$. Select $3k$ electrons and partition them into $k$ triples. Write triple $i$ as $(z_i,u_i,v_i)$. At center $w_i$ take the alternating coefficient of Taylor degrees $0,1,2$ in the three variables. More explicitly, set $d_w^a f=f^{(a)}(w)/a!$ and take\par
+Suppose the closed shell $\Psi_2$ is an exact eigenstate of $H_{N,N_{\phi}}$ with arbitrary energy. Start at the highest body order $k=K$. Select $3k$ electrons and partition them into $k$ triples. Write triple $i$ as $(z_i,u_i,v_i)$. At center $w_i$ take the alternating coefficient of Taylor degrees $0,1,2$ in the three variables. More explicitly, set $d_w^a f=f^{(a)}(w)/a!$ and take\par
 \paperformula{
   \mathcal D_i=\sum_{\sigma\in S_3}\operatorname{sgn}(\sigma) \,d_{w_i,z_i}^{\sigma(0)}d_{w_i,u_i}^{\sigma(1)}d_{w_i,v_i}^{\sigma(2)}, \qquad\mathcal D=\prod_{i=1}^k\mathcal D_i .
 }
 This tests three-body relative degree 3 and vanishes on any untouched triple. Apply $\mathcal D$ to both sides of the eigenvalue equation. The energy term vanishes. Every term of body order below $k$ misses at least one triple and likewise vanishes. Only the $k$-body terms selecting exactly one electron per triple remain. Exchanging labels within a triple changes the signs of both the original state and the test, so all $3^k$ choices contribute equally. Thus\par
 \paperformula{
-  \mathcal D\,h_{k,F}^{(z_1,\ldots,z_k)}J_N=0.
+  \mathcal D\,h_{k,N_{\phi}}^{(z_1,\ldots,z_k)}\Psi_2=0.
 }
 Here we embed the same symmetric $k$-body operator on each selected set of particle labels. The output for one labeled subset can lose full antisymmetry, so the alternating test in the displayed formula is essential.\par
 Extract coefficients of the external electrons. The cluster operator conserves $L_z$ and hence the total degree of the $3k$ selected electrons. Combining this with Section 2, for any \textbf{finite collection fixed in advance} of $P\in\mathcal U_{3k}$ we obtain on every sufficiently large closed shell\par
 \paperformula[1]{
-  \mathcal D\,h_{k,F}^{(z)}P=0.
+  \mathcal D\,h_{k,N_{\phi}}^{(z)}P=0.
 }
-We must now show that these measurements determine every matrix element of $h_{k,m}(F)$ on $W_{k,m}$. Counting the measurement equations alone is insufficient.\par
+We must now show that these measurements determine every matrix element of $h_{k,m}(N_{\phi})$ on $W_{k,m}$. Counting the measurement equations alone is insufficient.\par
 
 \subsection*{\large\color{sea}4 Completeness of the local measurements}
 \textbf{Planar limit.} Set $Z=\sum_i z_i/k,\ x_i=z_i-Z$. In the planar polynomial representation a translation-invariant rotational scalar acts separately on each homogeneous relative degree $m$ at fixed $Z$, leaving center-of-mass polynomials unchanged. Denote an arbitrary restriction under test by\par
 \paperformula{
   A=(A_0,\ldots,A_T)\in\bigoplus_{m\le T}\operatorname{Hom}(W_{k,m},V_{k,m}), \qquad T=T_k .
 }
-Consider any $p\in W_{k,m}$. Choose distinct nonzero $w_1,\ldots,w_k$ with zero sum and set $G(z)=\prod_i(z-w_i)^4$. We construct a $3k$-particle input for which the planar version of Eq. (1) measures exactly $(A_m p)(w_1,\ldots,w_k)$.\par
-Write $p$ as a sum of determinants of $k$ rows and work with each separately. Take $R=T+2k$. Near the origin prescribe the first $k$ rows as polynomial Taylor truncations of $D_a\circ G^{-1}$, retaining coefficients through degree $R$. All coefficients of the other $2k$ rows vanish through degree $R$ at the origin. At each marked point $w_i$ prescribe two dedicated rows with local forms\par
+Consider any $\varphi\in W_{k,m}$. Choose distinct nonzero $w_1,\ldots,w_k$ with zero sum and set $G(z)=\prod_i(z-w_i)^4$. We construct a $3k$-particle input for which the planar version of Eq. (1) measures exactly $(A_m\varphi)(w_1,\ldots,w_k)$.\par
+Write $\varphi$ as a sum of determinants of $k$ rows and work with each separately. Take $R=T+2k$. Near the origin prescribe the first $k$ rows as polynomial Taylor truncations of $D_a\circ G^{-1}$, retaining coefficients through degree $R$. All coefficients of the other $2k$ rows vanish through degree $R$ at the origin. At each marked point $w_i$ prescribe two dedicated rows with local forms\par
 \paperformula{
   (z-w_i),\qquad (z-w_i)\partial_z .
 }
@@ -589,40 +1121,40 @@ For each spectator pair $u_i,v_i$ the dedicated rows contribute a leading term\p
 Every other assignment gives some spectator Taylor degree above 2 or leaves degree at least four in the pair. In the alternating test the two spectators must therefore take degrees 1 and 2, leaving degree 0 for the active electron. Cross terms between spectators give $\prod_{i<j}(w_j-w_i)^8$. The active electrons acquire $\prod_a G(z_a)$, canceled exactly by the inverse factors composed on the right in advance. Right composition already includes derivatives of the active rows acting on cross factors.\par
 The truncation is sufficiently accurate. The active center of mass at the test point satisfies $Z=0$. The relative degree is at most $T$, and all tests together apply at most $2k$ further derivatives to active electrons. We need only input of total degree at most $R$ at the origin. Even for all incorrect assignments, derivatives in other columns cannot remove a row coefficient's vanishing to order greater than $R$ at the origin. Thus on the plane we obtain\par
 \paperformula{
-  \mathcal D\,h_k^{(z)}P=C(w)\,(A_m p)(w_1,\ldots,w_k),\qquad C(w)\ne0 .
+  \mathcal D\,h_k^{(z)}P=C(w)\,(A_m\varphi)(w_1,\ldots,w_k),\qquad C(w)\ne0 .
 }
 Distinct nonzero points form a dense open set in the hyperplane of zero sum. Values there determine the entire relative polynomial. Take a finite basis for each $W_{k,m}$ and finitely many independent evaluation points for each output space. This gives a finite measurement matrix injective on all $A$.\par
-\textbf{Return to the sphere.} For the finitely many total degrees $t$ in the tests, take $F$ larger than all of them so that the orbital boundary removes no relevant monomials. The kernel of $\sum_i\partial_i$ still defines the highest-weight space. To extend a relative highest weight $p_m$ to total degree $t$ one may use\par
+\textbf{Return to the sphere.} For the finitely many total degrees $t$ in the tests, take $N_{\phi}$ larger than all of them so that the orbital boundary removes no relevant monomials. The kernel of $\sum_i\partial_i$ still defines the highest-weight space. To extend a relative highest weight $\varphi_m$ to total degree $t$ one may use\par
 \paperformula{
-  \left(\frac{J_-}{kF}\right)^{t-m}p_m,\qquad \frac{J_-}{kF}=Z-\frac{1}{kF}\sum_i z_i^2\partial_i .
+  \left(\frac{L_-}{kN_{\phi}}\right)^{t-m}\varphi_m,\qquad \frac{L_-}{kN_{\phi}}=Z-\frac{1}{kN_{\phi}}\sum_i z_i^2\partial_i .
 }
-As $F\to\infty$ this basis tends to $Z^{t-m}p_m$, the basis of the center-of-mass and relative-coordinate decomposition. Both the change of basis and its inverse are continuous near $1/F=0$. Closure in Section 2 ensures that inputs in $\mathcal U_k$ use only $A_m$, independently of any extension to other directions. The limit is taken in the \textbf{change of basis for the measurement matrix}. We assume no limiting values for the unknown interaction strengths.\par
+As $N_{\phi}\to\infty$ this basis tends to $Z^{t-m}\varphi_m$, the basis of the center-of-mass and relative-coordinate decomposition. Both the change of basis and its inverse are continuous near $1/N_{\phi}=0$. Closure in Section 2 ensures that inputs in $\mathcal U_k$ use only $A_m$, independently of any extension to other directions. The limit is taken in the \textbf{change of basis for the measurement matrix}. We assume no limiting values for the unknown interaction strengths.\par
 Some full-column-rank minor of the planar measurement matrix is nonzero. The same minor remains nonzero on all sufficiently large finite spheres. Equation (1) forces $A=0$. Thus each highest-body-order term annihilates the closed shell separately. Remove these terms from the eigenvalue equation and repeat with $k=K-1,\ldots,2$. In the end we obtain\par
 \paperformula{
-  \boxed{h_{k,m}(F)|_{W_{k,m}}=0\quad \text{for all retained }k,m}
+  \boxed{h_{k,m}(N_{\phi})|_{W_{k,m}}=0\quad \text{for all retained }k,m}
 }
 at each sufficiently large closed-shell flux. We used neither Hermiticity nor positivity. This asymptotic proof gives no minimum particle number for arbitrary truncations.\par
 
 \subsection*{\large\color{sea}5 From closed shells to quasiholes and stability across sizes}
-The translation-invariance condition for highest weights is independent of $F$. Suppose the entries of $h_{k,m}(F)|_{W_{k,m}}$ in a fixed polynomial basis are algebraic functions on a single branch at large $F$. Vanishing at infinitely many closed-shell fluxes $5n-4$ forces them to vanish identically at large flux. Indeed, clearing denominators in the minimal polynomial of a nonzero algebraic function gives a nonzero polynomial constant term, allowing only finitely many such zeros.\par
+The translation-invariance condition for highest weights is independent of $N_{\phi}$. Suppose the entries of $h_{k,m}(N_{\phi})|_{W_{k,m}}$ in a fixed polynomial basis are algebraic functions on a single branch at large $N_{\phi}$. Vanishing at infinitely many closed-shell fluxes $5n-4$ forces them to vanish identically at large flux. Indeed, clearing denominators in the minimal polynomial of a nonzero algebraic function gives a nonzero polynomial constant term, allowing only finitely many such zeros.\par
 Applying closure under slices and rotations again, at every sufficiently large flux we obtain\par
 \paperformula{
-  \boxed{\mathcal U_N\cap\{\deg_{z_i}\le F\ \text{for all }i\} \ \subseteq\ker(H_{N,F}-b_{N,F}\mathbf1).}
+  \boxed{\mathcal U_N\cap\{\deg_{z_i}\le N_{\phi}\ \text{for all }i\} \ \subseteq\ker(H_{N,N_{\phi}}-b_{N,N_{\phi}}\mathbf1).}
 }
-\textbf{Single QH.} Take $N=2n+1,F=5n-1$. The first two levels have capacity $(n,n+2)$. The upper-level hole $(n,n+1)$ and lower-level hole $(n-1,n+2)$ are degenerate, together with at least one collective exciton branch. The three angular momenta are\par
+\textbf{Single QH.} Take $N=2n+1,N_{\phi}=5n-1$. The first two levels have capacity $(n,n+2)$. The upper-level hole $(n,n+1)$ and lower-level hole $(n-1,n+2)$ are degenerate, together with at least one collective exciton branch. The three angular momenta are\par
 \paperformula{
   L=\frac{n+1}{2},\qquad\frac{n-1}{2},\qquad\frac{n-3}{2}.
 }
 Independence of these branches follows from Section 3 of SingleHole. For sufficiently large sizes at least $3n$ states are degenerate. The target with only the highest-level hole is $n+2$ states. Even allowing both levels' single holes for a total of $2n+2$ states leaves extra directions.\par
-\textbf{Two QHs.} Take $N=2n,F=5n-3$. There are three possible two-level occupations $(n,n),(n-1,n+1),(n-2,n+2)$. Using the explicit extra states from Section 7 of Support gives the conservative lower bound\par
+\textbf{Two QHs.} Take $N=2n,N_{\phi}=5n-3$. There are three possible two-level occupations $(n,n),(n-1,n+1),(n-2,n+2)$. Using the explicit extra states from Section 7 of Support gives the conservative lower bound\par
 \paperformula{
   \dim\ker(H-b\mathbf1)\ge\binom{2n+2}{2}+4n-8 .
 }
-We use the construction that brings a two-level polynomial combination at one higher flux back within the present electronic degree bound. Write $m=F-2(N-1),P=2(N-1),T=z\partial_z$ and let $E_b(P)$ consist of rows satisfying $\deg A\le b+1,\deg B\le b+2,A_{b+1}=-PB_{b+2}$. Set $a=z^{m+1}, b'=z^{m+2}(P-T)$, take $X$ from $\bigwedge^{N-1}E_{m-1}(P+1)$, and let $\rho(z)$ sum right composition with $z$ over rows. Apply\par
+We use the construction that brings a two-level polynomial combination at one higher flux back within the present electronic degree bound. Write $N_{\phi}^{*}=N_{\phi}-2(N-1),d_{\rm J}=2(N-1),T=z\partial_z$ and let $E_b(d_{\rm J})$ consist of rows satisfying $\deg A\le b+1,\deg B\le b+2,A_{b+1}=-d_{\rm J} B_{b+2}$. Set $a=z^{N_{\phi}^{*}+1}, b'=z^{N_{\phi}^{*}+2}(d_{\rm J}-T)$, take $X$ from $\bigwedge^{N-1}E_{N_{\phi}^{*}-1}(d_{\rm J}+1)$, and let $\rho(z)$ sum right composition with $z$ over rows. Apply\par
 \paperformula{
   b'\wedge X+2a\wedge\rho(z)X
 }
-to $\Delta_N^2$. The coefficients of degree $F+1$ in the two terms cancel, leaving a result in $\mathcal U_N$. By injectivity of two-level projection at one higher flux, it lies outside the ordinary two-level image because the input has an independent $b'$ component. Completing the rotations gives the extra $V_{n-2}\oplus V_{n-3}$. In the single-QH case the same construction uses a top wedge and yields the third branch above.\par
+to $\Delta_N^2$. The coefficients of degree $N_{\phi}+1$ in the two terms cancel, leaving a result in $\mathcal U_N$. By injectivity of two-level projection at one higher flux, it lies outside the ordinary two-level image because the input has an independent $b'$ component. Completing the rotations gives the extra $V_{n-2}\oplus V_{n-3}$. In the single-QH case the same construction uses a top wedge and yields the third branch above. Using all constructions from (B.57) in (C.8) strengthens the two-hole bound to $(9n^2-11n+8)/2$ for all sufficiently large $n$.\par
 C02 allows cancellations and requires fixed cutoffs and algebraic dependence across fluxes. It applies at sufficiently large sizes. The degeneracy proof does not require Hermiticity. For a Hermitian Hamiltonian, any lower-energy eigenstate in a charged sector is orthogonal to the common eigenspace above and has zero overlap with the projected CF states in it.\par
 
 \papersection{Credits}{Contributions and acknowledgments}

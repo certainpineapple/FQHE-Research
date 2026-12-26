@@ -1,4 +1,4 @@
-"""Independently test local derivatives against every Slater at F=6,11,12.
+"""Independently test local derivatives against every Slater at N_phi=6,11,12.
 Includes pairing witnesses for arbitrary statistics. Run with assertions enabled.
 """
 if not __debug__: raise RuntimeError("Enable assertions.")
@@ -40,17 +40,17 @@ def det(A):
                 a[i][k]=(a[i][k]*a[j][j]-a[i][j]*a[j][k])//prev
         prev=a[j][j]
     return sign*a[-1][-1]
-def test(F):
+def test(N_phi):
     table=defaultdict(dict)
     norms={}
-    with Path(__file__).resolve().parent.joinpath('contact_tables',f'derivatives_F{F}.tsv').open(encoding='utf8') as f:
+    with Path(__file__).resolve().parent.joinpath('contact_tables',f'derivatives_F{N_phi}.tsv').open(encoding='utf8') as f:
         for r in list(csv.reader(f,delimiter='\t'))[1:]:
             k,m,J2=map(int,r[1:4])
             table[k,m,J2][tuple(map(int,r[4].split()))]=Q(r[5])
             norms[k]=Q(r[6])
     @cache
     def G(a):
-        return Q(factorial(len(a)),prod(comb(F,i) for i in a))
+        return Q(factorial(len(a)),prod(comb(N_phi,i) for i in a))
     for (k,m,j2),dd in table.items():
         d={a:v for a,v in dd.items() if v}
         ket={a:w/G(a) for a,w in d.items()}
@@ -63,24 +63,24 @@ def test(F):
             for a,v in ket.items():
                 expected[a]=G(a)*v
                 for i,t in enumerate(a):
-                    if t<F and t+1 not in a:
-                        down[a[:i]+(t+1,)+a[i+1:]]+=v*(F-t)/(j+1)
+                    if t<N_phi and t+1 not in a:
+                        down[a[:i]+(t+1,)+a[i+1:]]+=v*(N_phi-t)/(j+1)
             ket={a:v for a,v in down.items() if v}
         assert not ket
         # Independently evaluate every Slater contraction at w=1 by
         # differentiating its columns. Homogeneity supplies the w power.
         count=0
-        for a in combinations(range(F+1),k):
+        for a in combinations(range(N_phi+1),k):
             if sum(a)<m:
                 assert expected.get(a,0)==0
                 continue
-            mat=[[comb(x,t) for x in a] for t in range(F+1)]
+            mat=[[comb(x,t) for x in a] for t in range(N_phi+1)]
             got=sum(w*det([mat[t] for t in b]) for b,w in d.items() if all(t<=x for t,x in zip(b,a)))
-            assert got==expected.get(a,0),(F,k,a,got)
+            assert got==expected.get(a,0),(N_phi,k,a,got)
             count+=1
-        print("F,k,Slaters,explicit contact determinants checked for inputs",F,k,comb(F+1,k),count,flush=True)
+        print("N_phi,k,Slaters,explicit contact determinants checked for inputs",N_phi,k,comb(N_phi+1,k),count,flush=True)
 
 
 if __name__ == "__main__":
     for p in range(1,51): witness(p)
-    for F in (6,11,12): test(F)
+    for N_phi in (6,11,12): test(N_phi)

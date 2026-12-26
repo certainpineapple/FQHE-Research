@@ -45,7 +45,7 @@
 {\large\color{sea}One orbital cut, all particle numbers and angular momenta}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
 {\color{sea}\bfseries Counting formula}\par
-Take the spherical Laughlin state at filling $1/m$ with flux $F=m(N-1)$. Separate the first $\ell_A$ orbitals from the remaining $\ell_B$ orbitals and fix particle numbers $a,b$. Let $d$ be the orbital sum in A minus $m\binom a2$. Write $B_d(s,t)$ for the number of partitions of $d$ in an $s\times t$ rectangle.\par
+Take the spherical Laughlin state at filling $1/m$ with flux $N_{\phi}=m(N-1)$. Separate the first $\ell_A$ orbitals from the remaining $\ell_B$ orbitals and fix particle numbers $a,b$. Let $d$ be the orbital sum in A minus $m\binom a2$. Write $B_d(s,t)$ for the number of partitions of $d$ in an $s\times t$ rectangle.\par
 \paperformula{r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\qquad v=\ell_B-1-r(b-1).}
 \paperformula{\boxed{\operatorname{rank}\mathrm{OEM}_{a,d}\le\min\{B_d(a,u),B_d(b,v)\}}}
 {\color{sea}\bfseries Results}\par
@@ -58,7 +58,7 @@ Take the spherical Laughlin state at filling $1/m$ with flux $F=m(N-1)$. Separat
 \papersection{Bound}{E01 · A bound for every Laughlin exponent}
 \subsection*{\large\color{sea}1\quad Orbital cuts on a finite sphere}
 We study the \href{https://arxiv.org/pdf/1009.4199\#page=2}{finite-size counting conjecture of Hermanns, Chandran, Regnault and Bernevig, Eqs. (1) and (2)}. We count nonzero singular values of each orbital entanglement matrix (OEM) block with multiplicity. Their magnitudes are outside the scope of the calculation.\par
-Take $N$ particles at filling $1/m$, with integer $m\ge1$ and flux $F=m(N-1)$. Removing the common spinor factors gives $\Psi=\Delta_N^m$, $\Delta_N=\prod_{i<j}(z_j-z_i)$. Number orbitals from zero. Assign the first $\ell_A$ to A and the remaining $\ell_B=F+1-\ell_A$ to B. Fix $a=N_A,\ b=N_B=N-a$. Assume $a,b\ge1$ until we discuss empty groups. Measure the orbital sum in A from its root value by\par
+Take $N$ particles at filling $1/m$, with integer $m\ge1$ and flux $N_{\phi}=2Q=m(N-1)$. Here $m$ is the Laughlin exponent and orbital $j$ has magnetic quantum number $Q-j$. Removing the common spinor factors gives $\Psi=\Delta_N^m$, $\Delta_N=\prod_{i<j}(z_j-z_i)$. Number orbitals from zero. Assign the first $\ell_A$ to A and the remaining $\ell_B=N_{\phi}+1-\ell_A$ to B. Fix $a=N_A,\ b=N_B=N-a$. Assume $a,b\ge1$ until we discuss empty groups. Measure the orbital sum in A from its root value by\par
 \paperformula[1]{d=\sum_{i\in A}j_i-m\binom a2,\qquad r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\quad v=\ell_B-1-r(b-1).}
 Thus $d$ measures the distance below the largest root value of $L_z^A$. Write $R_d(s,t)$ for the partitions of $d$ with at most $s$ rows of length at most $t$ and $B_d(s,t)$ for their number. A negative side length or $d<0$ gives the empty set.\par
 \paperformula[2]{\sum_{d\ge0} B_d(s,t)x^d=\prod_{i=1}^s\frac{1-x^{t+i}}{1-x^i}\qquad(s,t\ge0).}
@@ -77,7 +77,7 @@ The fermionic Laughlin state at $1/3$ attains equality on every finite sphere, f
 \subsubsection*{\normalsize\color{navy}Prior results and the two restrictions}
 \href{https://arxiv.org/pdf/1009.4199\#page=2}{Hermanns et al.} conjectured this finite-size counting rule. \href{https://arxiv.org/pdf/1102.2218\#page=9}{Chandran et al.} proved equality of particle and orbital ranks under conditions on intact unit cells and distances beyond the cut on both sides. \href{https://arxiv.org/pdf/2507.06220v3\#page=14}{Gangl, Gutiérrez and Szwej, Corollary 5.1} established saturation for the Laughlin particle cut. The orbital cut restricts both rows and columns. Full rank of a matrix alone does not determine the rank of that submatrix.\par
 \subsection*{\large\color{sea}2\quad Orbital restrictions as partition rectangles}
-Reverse the B orbitals by taking $y_j=1/w_j$ in the original B variables and multiplying by $\prod_j y_j^F$. Up to a common sign,\par
+Reverse the B orbitals by taking $y_j=1/w_j$ in the original B variables and multiplying by $\prod_j y_j^{N_{\phi}}$. Up to a common sign,\par
 \paperformula[5]{\Psi=\Delta_a(x)^m\Delta_b(y)^m K(x,y),\qquad K(x,y)=\prod_{i=1}^a\prod_{j=1}^b(1-x_i y_j)^m.}
 Each side now admits exponents from zero through $\ell-1$ for its own window length $\ell$. Write $K_d$ for the part of bidegree $(d,d)$. Reading labeled monomial coefficients modulo exchange symmetry differs from normalized spherical Fock coefficients by invertible row and column scalings and permutations. These preserve rank.\par
 \begin{lemma}

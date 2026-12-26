@@ -8,11 +8,23 @@ ChatGPT 实质参与了数学构造与推导、备选路线和反例的探索、
 
 第一篇 A05 从 2/5 的五体局部空间问题出发。ChatGPT 参与了显式生成元的推导、向整个非负有效磁通的两层序列的推广及复算程序的编写。
 
+按 Xiang-Jian Hou 提出的全序列推广要求，ChatGPT 参与了 A04、A06、A07 和带电扇区对一般 p 的推导与复算。B07 纳入本地双空穴工作稿中的可消极点构造和配对上界，以及早期 2/5 的 Jack 计算方法。本次整理补充了配对像内的独立性证明、有限尺寸的统一秩证书和小尺寸比较。第三篇明确指定了 p = 2 以外的接触模型，ChatGPT 参与推导分簇下界、四体兼容条件和奇偶谱宽极限，并编写相应检查程序。新增推导与证书仍属研究稿，未经独立审稿或全文形式化验证。
+
+ChatGPT 参与 A09 的两层旋转平均构造、逐级重合阶估计和加磁通后的反例计算。三篇两层 Jain 研究稿分别进行了内部 AI 审查，修订涉及六体空间的磁通截断、带电扇区的起始尺寸、跨磁通假设和静态消元的谱宽界。复算范围见[核验说明](VERIFICATION.md)。
+
+Xiang-Jian Hou 指出 A02 与 Regnault、Bernevig、Haldane 原猜想之间需要证明空间相等。此前针对版本 2dfbd9c 的本地内部审查稿已写出双向包含的思路和费米阶梯论证。A08 第 21 节整理并核对该论证。ChatGPT 参与了单组合并的维数上界、按最大配对数构造图多项式基、配对限制、根系数的符号抵消、任意组下界的推导和精确复算。独立计数指逻辑上不依赖 A02 的维数结论。上述审查和复算均属内部工作。
+
 以上说明记录准备工作与贡献。各篇作者栏和 PDF 作者字段留空。分工进行的 AI 复查属于内部检查。具体证据见 [核验说明](VERIFICATION.md)。
 
 Xiang-Jian Hou formulated research questions, directed the physical investigation, examined CF occupations and locality, reviewed parts of the derivations and selected the material. Ying-Hai Wu provided advice. ChatGPT contributed to the mathematical constructions and proofs, literature searches, computational checks, internal review and drafting. The preparation credit does not imply joint authorship or personal verification of every step. No independent human peer review is claimed.
 
 For A05 in Paper I, ChatGPT contributed to the construction of explicit local generators, the extension from 2/5 to the two-level sequence including zero effective flux, and the arithmetic checks. For A06 and A07 this included reducing the interaction to selected multiplets and deriving the contact formulas. For Paper IV it included the Jack coefficient restriction, the two saturation proofs, the quotient-ring recursion, and the exact checks. The AI reviews of these drafts are internal checks.
+
+At Xiang-Jian Hou’s request, ChatGPT worked on the full-sequence versions of A04, A06, A07 and the charged sectors. B07 incorporates removable poles and pairing bounds from local two-hole notes and Jack methods from the earlier 2/5 calculations. This revision adds the proof of independence after taking pair residues, uniform finite-size rank certificates and small-shell comparisons. Paper III specifies the contact model away from p = 2. ChatGPT also contributed to the cluster bounds, four-body compatibility argument, even and odd width limits and the verification programs. The new material remains a research draft without independent review or whole-paper formal verification.
+
+ChatGPT contributed to the two-level rotation average in A09, the successive bounds on coincidence orders and the counterexample at higher flux. Separate internal AI reviews of the three Jain papers led to revisions on degree caps, minimum shell sizes, assumptions across fluxes and spectral-width bounds after elimination. See [Verification](VERIFICATION.md) for the scope of the checks.
+
+Xiang-Jian Hou raised the missing space identification between A02 and the conjecture of Regnault, Bernevig and Haldane. An earlier local review of revision 2dfbd9c already sketched both inclusions and the fermionic staircase proof. Section 21 of A08 develops and checks that argument. ChatGPT contributed to the single-group upper bound, the graph basis indexed by maximum pair count, the restriction and root coefficient calculations, the sharp subset bounds and the exact checks. The independent count is logically independent of the dimension formula in A02. The review and computations are internal.
 
 ## Lean 4
 

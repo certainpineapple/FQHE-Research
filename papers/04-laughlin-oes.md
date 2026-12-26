@@ -6,7 +6,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 点击编号跳至推导。正文按 PDF 原页显示，检索和复制可用 PDF 或排版源文件。
 
-在磁通 F = m(N−1) 的球面上，A 占前 ℓₐ 个轨道，B 占剩余 ℓᵦ 个轨道。记两侧人数为 a、b，d 为 A 的轨道指标和减去 ma(a−1)/2。令 r = ⌈m/2⌉，u = ℓₐ−1−r(a−1)，v = ℓᵦ−1−r(b−1)。B(d,s,t) 表示 s × t 矩形内大小为 d 的分拆数。
+在磁通 N<sub>φ</sub> = m(N−1) 的球面上，A 占前 ℓ<sub>A</sub> 个轨道，B 占剩余 ℓ<sub>B</sub> 个轨道。记两侧人数为 a、b，d 为 A 的轨道指标和减去 ma(a−1)/2。令 r = ⌈m/2⌉，u = ℓ<sub>A</sub>−1−r(a−1)，v = ℓ<sub>B</sub>−1−r(b−1)。B(d,s,t) 表示 s × t 矩形内大小为 d 的分拆数。
 
 > rank OEM(a,d) ≤ min { B(d,a,u), B(d,b,v) }
 

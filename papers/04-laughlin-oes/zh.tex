@@ -45,7 +45,7 @@
 {\large\color{sea}Orbital entanglement counting for Laughlin states on finite spheres}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
 {\color{sea}\bfseries 计数公式}\par
-取填充 $1/m$ 的球面 Laughlin 态，磁通 $F=m(N-1)$。将最前 $\ell_A$ 个轨道与余下 $\ell_B$ 个轨道分开，固定两侧粒子数 $a,b$。令 $d$ 为 A 侧轨道指标和减去 $m\binom a2$。记 $B_d(s,t)$ 为 $s\times t$ 矩形内大小为 $d$ 的分拆数。\par
+取填充 $1/m$ 的球面 Laughlin 态，磁通 $N_{\phi}=m(N-1)$。将最前 $\ell_A$ 个轨道与余下 $\ell_B$ 个轨道分开，固定两侧粒子数 $a,b$。令 $d$ 为 A 侧轨道指标和减去 $m\binom a2$。记 $B_d(s,t)$ 为 $s\times t$ 矩形内大小为 $d$ 的分拆数。\par
 \paperformula{r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\qquad v=\ell_B-1-r(b-1).}
 \paperformula{\boxed{\operatorname{rank}\mathrm{OEM}_{a,d}\le\min\{B_d(a,u),B_d(b,v)\}}}
 {\color{sea}\bfseries 结果}\par
@@ -58,7 +58,7 @@
 \papersection{Bound}{E01 · 任意 Laughlin 指数的上界}
 \subsection*{\large\color{sea}1\quad 有限球面上的轨道切割}
 本文研究 \href{https://arxiv.org/pdf/1009.4199\#page=2}{Hermanns、Chandran、Regnault 与 Bernevig 的有限尺寸猜想，第 1、2 式}。所计的是每个轨道纠缠矩阵块的非零奇异值个数，重数计入。本文没有计算这些奇异值的大小。\par
-取 $N$ 个粒子、整数 $m\ge1$，填充 $1/m$，球面电子磁通 $F=m(N-1)$。去掉单粒子的齐次公因子，$\Psi=\Delta_N^m,\ \Delta_N=\prod_{i<j}(z_j-z_i)$。从编号 0 起，将前 $\ell_A$ 个轨道分给 A，余下 $\ell_B=F+1-\ell_A$ 个分给 B。固定 $a=N_A,\ b=N_B=N-a$。设 $a,b\ge1$，空组情形在第 9 节单列。用 A 的轨道指标之和减去其最小可能根值定义\par
+取 $N$ 个粒子、整数 $m\ge1$，填充 $1/m$，球面磁通量子数 $N_{\phi}=2Q=m(N-1)$。这里 $m$ 是 Laughlin 幂次，轨道 $j$ 的磁量子数为 $Q-j$。去掉单粒子的齐次公因子，$\Psi=\Delta_N^m,\ \Delta_N=\prod_{i<j}(z_j-z_i)$。从编号 0 起，将前 $\ell_A$ 个轨道分给 A，余下 $\ell_B=N_{\phi}+1-\ell_A$ 个分给 B。固定 $a=N_A,\ b=N_B=N-a$。设 $a,b\ge1$，空组情形在第 9 节单列。用 A 的轨道指标之和减去其最小可能根值定义\par
 \paperformula[1]{d=\sum_{i\in A}j_i-m\binom a2,\qquad r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\quad v=\ell_B-1-r(b-1).}
 $d$ 就是从最大 $L_z^A$ 往下量的距离。定义 $R_d(s,t)$ 是恰有 $d$ 个格子、行数至多 $s$、每行至多 $t$ 个格子的分拆集合，$B_d(s,t)$ 是它的大小。负边长或 $d<0$ 时取空集。\par
 \paperformula[2]{\sum_{d\ge0} B_d(s,t)x^d=\prod_{i=1}^s\frac{1-x^{t+i}}{1-x^i}\qquad(s,t\ge0).}
@@ -77,7 +77,7 @@ $d$ 就是从最大 $L_z^A$ 往下量的距离。定义 $R_d(s,t)$ 是恰有 $d$
 \subsubsection*{\normalsize\color{navy}与已有结果的关系}
 \href{https://arxiv.org/pdf/1009.4199\#page=2}{原论文式 (1)、(2)}给出有限尺寸猜想。\href{https://arxiv.org/pdf/1102.2218\#page=9}{Chandran 等}在两侧都满足完整单元数和越界距离条件时证明了轨道切割与粒子切割等秩。\href{https://arxiv.org/pdf/2507.06220v3\#page=14}{Gangl、Gutiérrez 与 Szwej 的推论 5.1}给出了 Laughlin 粒子切割的饱和结论。轨道切割还需同时删行和删列，原矩阵满秩不能保证保留部分的秩。\par
 \subsection*{\large\color{sea}2\quad 把轨道限制变成分拆矩形}
-反转 B 侧的轨道，把 $w_j$ 变成 $y_j=1/w_j$，并乘 $\prod_j y_j^F$。记 A 的变量为 $x_i$。在一个共同符号内有\par
+反转 B 侧的轨道，把 $w_j$ 变成 $y_j=1/w_j$，并乘 $\prod_j y_j^{N_{\phi}}$。记 A 的变量为 $x_i$。在一个共同符号内有\par
 \paperformula[5]{\Psi=\Delta_a(x)^m\Delta_b(y)^m K(x,y),\qquad K(x,y)=\prod_{i=1}^a\prod_{j=1}^b(1-x_i y_j)^m.}
 现在两侧都只允许 $0,\ldots,\ell-1$ 的指数。$K$ 的双次数为 $(d,d)$ 的部分记为 $K_d$。取带标号的单项式系数并按统计性去重，与球面归一化 Fock 系数只差可逆的行列缩放和基序，故秩不变。\par
 \begin{lemma}

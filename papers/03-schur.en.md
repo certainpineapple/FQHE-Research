@@ -1,4 +1,4 @@
-# Landau-level elimination and the long-range tail of the five-body pseudopotential
+# Landau-level elimination and long-range many-body pseudopotentials
 
 [Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
 
@@ -6,53 +6,67 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 Select a result to jump to its proof. The pages below reproduce the typeset paper. Use the PDF or source to search and copy text.
 
+The spherical flux is N<sub>φ</sub> = 2Q and the effective flux is N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1). N<sub>φ,0</sub> denotes the original closed-shell flux for 2n particles. The relative angular momentum is m.
+
 **[D01 · Static effective operator](#elimination)**
 
-For the two-level Trugman–Kivelson interaction, minimizing over higher-level components at fixed lowest-level amplitude gives S = A − B D⁺ B†, with D⁺ the Moore–Penrose inverse. The full norm is unconstrained.
+Use pair contacts through relative degree p−1 in two degenerate physical Landau levels. Minimization at fixed LLL amplitude gives S = A − B D⁺ B†. At p = 2 we use TK normalization.
 
 **[D02 · Exact kernel after elimination](#kernel)**
 
-For finite positive semidefinite H, ker S = P(ker H). For n ≥ 2 the two-level TK model retains a unique projected Jain state at closure and both ordinary hole multiplets (2n+2 states) at N = 2n+1, F = 5n−1.
+For N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0, ker S equals the projected two-level CF image. Its dimension is C(2N<sub>φ</sub><sup>∗</sup>+4,N) for N ≥ N<sub>φ</sub><sup>∗</sup>+4. For n ≥ 2 the closed shell is unique, the single quasihole has 2n+2 states and the single quasiparticle has no zero mode.
 
 **[D03 · Nonadditivity at infinite separation](#sphere)**
 
-In planar units V₁ = 1, for five electrons in two clusters at opposite poles, the mixed energy difference tends to 54130344250743 / 935358180945625, about 0.05787125, at infinite separation. This fixed-particle limit does not measure a thermodynamic gap.
+At fixed particle number five, normalizing the planar pair pseudopotential V<sub>p−1</sub> to one, the mixed energy difference at opposite poles tends to δₚ > 0. At p = 2 it is 54130344250743 / 935358180945625. This is not a bulk gap.
 
-**[D04 · Persistent five-body spectral width](#plane)**
+**[D04 · Long-range four- and five-body widths](#plane)**
 
-With planar V₁ = 1, subtracting all lower-body contributions leaves spectral width greater than 0.05787 in every connected five-body block at relative angular momentum m ≥ 200. Even separate scalar shifts in each block cannot restore exponential decay.
+The connected planar five-body spectral width has limit inferior at least δₚ > 0. For p ≥ 3 the four-body widths also have strictly positive limit inferior. At p = 2 the five-body width exceeds 0.05787 for every m ≥ 200.
 
-[Elimination](#elimination) · [Kernel](#kernel) · [Sphere](#sphere) · [Plane](#plane)
+**[D05 · First persistent spectral width](#threshold)**
+
+The connected three-body term vanishes at m ≥ 3p+8. Four-body terms decay exponentially at p = 1, 2. The first persistent width after static elimination occurs at order five for p = 1, 2 and at order four for p ≥ 3.
+
+**[D06 · Even and odd four-body limits](#widths)**
+
+For the contacts (D.2) at every p ≥ 3, finite pair matrices determine both limits. At fermionic 2/9 the four-body spectral width tends to 19684/39429 for even m and 5453/217646 for odd m.
+
+**[D07 · Finite thresholds for width bounds](#envelopes)**
+
+The bounds in (D.47) give computable sufficient thresholds for the widths to exceed half the respective cluster differences. They apply to five bodies for p ≥ 1 and four for p ≥ 3. At 2/9 these are m = 130 for four bodies and m = 253 for five. The thresholds need not be optimal.
+
+[Elimination](#elimination) · [Kernel](#kernel) · [Sphere](#sphere) · [Plane](#plane) · [Threshold](#threshold) · [Widths](#widths) · [Envelopes](#envelopes) · [TKElimination](#tkelimination) · [TKKernel](#tkkernel) · [TKSphere](#tksphere) · [TKPlane](#tkplane)
 
 ## Elimination
 
-**D01 · Static elimination and the variational formula**
+**D01 · Contact model on two degenerate Landau levels**
 
 ![Page 2](../pages/03-schur.en/02.png)
 
 ## Kernel
 
-**D02 · The zero-mode space and its projected image**
+**D02 · Full kernel after elimination**
 
 ![Page 3](../pages/03-schur.en/03.png)
-
-## Sphere
-
-**D03 · Nonadditivity of the energy at opposite poles of the sphere**
 
 ![Page 4](../pages/03-schur.en/04.png)
 
 [Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
 
+## Sphere
+
+**D03 · Mixed energy of two separated clusters**
+
 ![Page 5](../pages/03-schur.en/05.png)
 
 ![Page 6](../pages/03-schur.en/06.png)
 
-![Page 7](../pages/03-schur.en/07.png)
-
 ## Plane
 
-**D04 · A rigorous lower bound on the irreducible five-body term in the plane**
+**D04 · Long-range connected interactions**
+
+![Page 7](../pages/03-schur.en/07.png)
 
 ![Page 8](../pages/03-schur.en/08.png)
 
@@ -62,6 +76,10 @@ With planar V₁ = 1, subtracting all lower-body contributions leaves spectral w
 
 ![Page 10](../pages/03-schur.en/10.png)
 
+## Threshold
+
+**D05 · First body order with persistent spectral width**
+
 ![Page 11](../pages/03-schur.en/11.png)
 
 ![Page 12](../pages/03-schur.en/12.png)
@@ -69,5 +87,69 @@ With planar V₁ = 1, subtracting all lower-body contributions leaves spectral w
 [Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
 
 ![Page 13](../pages/03-schur.en/13.png)
+
+## Widths
+
+**D06 · The two limiting four-body widths**
+
+![Page 14](../pages/03-schur.en/14.png)
+
+## Envelopes
+
+**D07 · Finite thresholds for the width bounds**
+
+![Page 15](../pages/03-schur.en/15.png)
+
+![Page 16](../pages/03-schur.en/16.png)
+
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+
+![Page 17](../pages/03-schur.en/17.png)
+
+## TKElimination
+
+**Appendix D01 · 2/5 · Static elimination and the variational formula**
+
+![Page 18](../pages/03-schur.en/18.png)
+
+## TKKernel
+
+**Appendix D02 · 2/5 · The zero-mode space and its projected image**
+
+![Page 19](../pages/03-schur.en/19.png)
+
+## TKSphere
+
+**Appendix D03 · 2/5 · Nonadditivity of the energy at opposite poles of the sphere**
+
+![Page 20](../pages/03-schur.en/20.png)
+
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+
+![Page 21](../pages/03-schur.en/21.png)
+
+![Page 22](../pages/03-schur.en/22.png)
+
+![Page 23](../pages/03-schur.en/23.png)
+
+## TKPlane
+
+**Appendix D04 · 2/5 · A rigorous lower bound on the irreducible five-body term in the plane**
+
+![Page 24](../pages/03-schur.en/24.png)
+
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+
+![Page 25](../pages/03-schur.en/25.png)
+
+![Page 26](../pages/03-schur.en/26.png)
+
+![Page 27](../pages/03-schur.en/27.png)
+
+![Page 28](../pages/03-schur.en/28.png)
+
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+
+![Page 29](../pages/03-schur.en/29.png)
 
 [Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)

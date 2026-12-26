@@ -8,7 +8,7 @@ These three results are general theorems on the sphere. The audit checks the Lea
 
 ## Conventions · 约定
 
-- **N = 2n, p ≥ 1, F = p(N−1)+n−2, d = ⌊(N+2)/4⌋.** The integer p fixes the exchange character sign^(p−1). Even p gives fermions and odd p gives bosons. 整数 p 为偶数时取费米子，为奇数时取玻色子。
+- **N = 2n, p ≥ 1, N<sub>φ</sub> = 2Q = p(N−1)+n−2, d = ⌊(N+2)/4⌋.** The integer p fixes the exchange character sign^(p−1). Even p gives fermions and odd p gives bosons. 整数 p 为偶数时取费米子，为奇数时取玻色子。
 - **N ≥ 6.** Lean uses n = k+3, so the [particle index](FQHEResearch/JainA02OriginalEq13.lean#L18) `Fin (N k + 1)` has 2(k+3) elements and `(k+4)/2` is d. 四粒子边界单列在 A01、A02。The N = 4 cases are listed separately there.
 - [`physicalEquiv`](FQHEResearch/JainA02PhysicalHilbert.lean#L16) identifies the flux-bounded polynomials with the physical Hilbert space. [`H0`](FQHEResearch/JainA02PhysicalH0.lean#L56) sums the two- through five-body penalties with positive couplings. [`originalH`](FQHEResearch/JainA01OriginalHamiltonian.lean#L75) adds the specified six-body projector on each six-particle subset with positive coupling. 前者把满足磁通次数上界的多项式映到物理希尔伯特空间。H₀ 是二至五体正惩罚项之和，完整哈密顿量再对每个六粒子子集加入指定的六体正投影项。N = 4 时六体和为空。
 
@@ -18,9 +18,9 @@ These three results are general theorems on the sphere. The audit checks the Lea
 
 [Lean · A01](FQHEResearch/Results/A01.lean) · [Paper I](../papers/01-jain.en.md#parent) · [第一篇](../papers/01-jain.md#parent)
 
-On the sphere with N = 2n ≥ 4 and integer p ≥ 1, the fully projected two-level Jain state is the unique zero mode at flux F = p(N−1)+n−2. No zero mode exists below F. Even p gives fermions and odd p gives bosons.
+On the sphere with N = 2n ≥ 4 and integer p ≥ 1, the fully projected two-level Jain state is the unique zero mode at flux N<sub>φ</sub> = p(N−1)+n−2. No zero mode exists below N<sub>φ</sub>. Even p gives fermions and odd p gives bosons.
 
-球面上 N = 2n ≥ 4，p 为正整数。磁通 F = p(N−1)+n−2 时，完全投影的两层 Jain 态是唯一零模。更低磁通无零模。偶 p 为费米子，奇 p 为玻色子。
+球面上 N = 2n ≥ 4，p 为正整数。磁通 N<sub>φ</sub> = p(N−1)+n−2 时，完全投影的两层 Jain 态是唯一零模。更低磁通无零模。偶 p 为费米子，奇 p 为玻色子。
 
 The kernel is the line through the nonzero projected state in the prescribed statistics sector. The [general state](FQHEResearch/JainA01OriginalHamiltonian.lean#L210) and [four-particle state](FQHEResearch/JainA02FourBoundary.lean#L40) use the determinant polynomial. The first two declarations identify it with the physical projection up to a nonzero factor.
 
@@ -38,9 +38,9 @@ Exported under `FQHEResearch.Results.A01` · 已纳入默认构建与公理检�
 | Exchange statistics · 交换统计 | `hatState_parity` | [JainA02TargetStatistics.lean#L113](FQHEResearch/JainA02TargetStatistics.lean#L113) |
 | Nonzero state at N = 4 · 四粒子态非零 | `nativeFour_ne` | [JainA02FourBoundary.lean#L44](FQHEResearch/JainA02FourBoundary.lean#L44) |
 | Membership at N = 4 · 四粒子态属于候选空间 | `nativeFour_mem` | [JainA02FourBoundary.lean#L70](FQHEResearch/JainA02FourBoundary.lean#L70) |
-| Kernel at F · 目标磁通下的核 | `original_Eq31` | [JainA01OriginalHamiltonian.lean#L239](FQHEResearch/JainA01OriginalHamiltonian.lean#L239) |
+| Kernel at N<sub>φ</sub> · 目标磁通下的核 | `original_Eq31` | [JainA01OriginalHamiltonian.lean#L239](FQHEResearch/JainA01OriginalHamiltonian.lean#L239) |
 | Lower flux · 更低磁通无零模 | `originalH_lower_flux` | [JainA01OriginalHamiltonian.lean#L256](FQHEResearch/JainA01OriginalHamiltonian.lean#L256) |
-| Kernel at F for N = 4 · 四粒子的核 | `original_Eq31_four` | [JainA01OriginalBoundary.lean#L38](FQHEResearch/JainA01OriginalBoundary.lean#L38) |
+| Kernel at N<sub>φ</sub> for N = 4 · 四粒子的核 | `original_Eq31_four` | [JainA01OriginalBoundary.lean#L38](FQHEResearch/JainA01OriginalBoundary.lean#L38) |
 | Lower flux for N = 4 · 四粒子的低磁通结论 | `originalH_four_lower_flux` | [JainA01OriginalBoundary.lean#L51](FQHEResearch/JainA01OriginalBoundary.lean#L51) |
 
 ## A02
@@ -74,7 +74,7 @@ Exported under `FQHEResearch.Results.A02` · 已纳入默认构建与公理检�
 
 **Rank of the six-body constraint · 六体条件的秩**
 
-[Lean · A03](FQHEResearch/Results/A03.lean) · [Paper I](../papers/01-jain.en.md#geometry) · [第一篇](../papers/01-jain.md#geometry)
+[Lean · A03](FQHEResearch/Results/A03.lean) · [Paper I](../papers/01-jain.en.md#geometry) · [第一篇](../papers/01-jain.md#geometry) · [Six-body functional](../papers/01-jain.en.md#functional) · [六体泛函](../papers/01-jain.md#functional)
 
 Let d = floor((N+2)/4). For N ≥ 6 the dual consists of polynomials of degree at most d satisfying 2f′(0)+nf(0) = 0. Six-body measurements span precisely the subspace with f(3+1/p) = 0 and hence have rank d−1.
 

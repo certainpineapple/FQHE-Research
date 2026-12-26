@@ -109,6 +109,34 @@ def publish(i, en, source, raw):
     return path, title, chapter
 
 
+def copy_body(volume, d, offset, cover):
+    """Preserve links when a paper loses its cover and named destinations."""
+    # Named destinations are document-local. Translate them before closing d.
+    volume.insert_pdf(d, from_page=1, links=False)
+    destinations = d.resolve_names()
+    for j in range(1, len(d)):
+        dest = volume[offset+j]
+        for link in d[j].get_links():
+            kind = link['kind']
+            if kind == pdf.LINK_URI:
+                dest.insert_link({'kind': kind, 'from': link['from'], 'uri': link['uri']})
+                continue
+            if kind == pdf.LINK_NAMED:
+                entry = destinations[link['nameddest']]
+                n = entry['page']
+                # PDF named destinations use a bottom-left origin.
+                point = pdf.Point(*entry['to']) * d[n].transformation_matrix
+            elif kind == pdf.LINK_GOTO:
+                n, point = link['page'], link['to']
+            else:
+                raise ValueError(f'Unexpected link type {kind} on page {j+1}')
+            if not 0 <= n < len(d):
+                raise ValueError(f'Unresolved link on page {j+1}')
+            dest.insert_link({'kind': pdf.LINK_GOTO, 'from': link['from'],
+                              'page': offset+n if n else cover,
+                              'to': pdf.Point(0, max(0, point.y-40))})
+
+
 def bind(en, books):
     """Create the guide and collection only from a full set of freshly built papers."""
     lang = ['zh', 'en'][en]
@@ -125,7 +153,7 @@ def bind(en, books):
         for i, (path, title, chapter) in enumerate(books):
             offset = len(volume) - 1
             with pdf.open(path) as d:
-                volume.insert_pdf(d, from_page=1)
+                copy_body(volume, d, offset, i)
                 contents.append([1, title, offset+2])
                 contents.extend([[2, t, offset+n] for _, t, n in d.get_toc()])
             for k in ids(i):
@@ -139,8 +167,8 @@ def bind(en, books):
 
 
 oes_intro=[
- '在磁通 F = m(N−1) 的球面上，A 占前 ℓₐ 个轨道，B 占剩余 ℓᵦ 个轨道。记两侧人数为 a、b，d 为 A 的轨道指标和减去 ma(a−1)/2。令 r = ⌈m/2⌉，u = ℓₐ−1−r(a−1)，v = ℓᵦ−1−r(b−1)。B(d,s,t) 表示 s × t 矩形内大小为 d 的分拆数。',
- 'On a sphere at flux F = m(N−1), take the first ℓₐ orbitals in A and the remaining ℓᵦ in B. Let a, b be their particle numbers and d the orbital sum in A minus ma(a−1)/2. Put r = ⌈m/2⌉, u = ℓₐ−1−r(a−1), v = ℓᵦ−1−r(b−1). Write B(d,s,t) for the number of partitions of d in an s × t rectangle.'
+ '在磁通 N<sub>φ</sub> = m(N−1) 的球面上，A 占前 ℓ<sub>A</sub> 个轨道，B 占剩余 ℓ<sub>B</sub> 个轨道。记两侧人数为 a、b，d 为 A 的轨道指标和减去 ma(a−1)/2。令 r = ⌈m/2⌉，u = ℓ<sub>A</sub>−1−r(a−1)，v = ℓ<sub>B</sub>−1−r(b−1)。B(d,s,t) 表示 s × t 矩形内大小为 d 的分拆数。',
+ 'On a sphere at flux N<sub>φ</sub> = m(N−1), take the first ℓ<sub>A</sub> orbitals in A and the remaining ℓ<sub>B</sub> in B. Let a, b be their particle numbers and d the orbital sum in A minus ma(a−1)/2. Put r = ⌈m/2⌉, u = ℓ<sub>A</sub>−1−r(a−1), v = ℓ<sub>B</sub>−1−r(b−1). Write B(d,s,t) for the number of partitions of d in an s × t rectangle.'
 ]
 oes_formula='> rank OEM(a,d) ≤ min { B(d,a,u), B(d,b,v) }'
 
@@ -148,7 +176,9 @@ def web(i,en,stem,title,d,chapter,chapters):
  alt=names[i]+('' if en else '.en')
  nav=f"[Overview](../README.md) · [{'中文' if en else 'English'}]({alt}.md) · [PDF](../pdf/{stem}.pdf) · [LaTeX]({names[i]}/{'en' if en else 'zh'}.tex)"
  parts=['# '+title,nav,credit,['点击编号跳至推导。正文按 PDF 原页显示，检索和复制可用 PDF 或排版源文件。','Select a result to jump to its proof. The pages below reproduce the typeset paper. Use the PDF or source to search and copy text.'][en]]
- if i==1:parts.append(['从费米 2/5 闭壳出发，N = 2n，F₀ = 5n−4。C(a,b) 表示二项式系数。','Start at the fermionic 2/5 closed shell with N = 2n and F₀ = 5n−4. C(a,b) denotes a binomial coefficient.'][en])
+ if i<3:
+  parts.append(['球面磁通为 N<sub>φ</sub> = 2Q，有效磁通为 N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1)。N<sub>φ,0</sub> 表示原来 2n 粒子的闭壳磁通。m 表示相对角动量。','The spherical flux is N<sub>φ</sub> = 2Q and the effective flux is N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1). N<sub>φ,0</sub> denotes the original closed-shell flux for 2n particles. The relative angular momentum is m.'][en])
+ if i==1:parts.append(['固定 p ≥ 1，从 N = 2n、N<sub>φ,0</sub> = p(2n−1)+n−2 的闭壳出发。C(a,b) 表示二项式系数。','Fix p ≥ 1 and start at N = 2n, N<sub>φ,0</sub> = p(2n−1)+n−2. C(a,b) denotes a binomial coefficient.'][en])
  if i==3:parts.extend([oes_intro[en],oes_formula])
  for k in ids(i):
   a,t,b=results[k]
@@ -156,7 +186,8 @@ def web(i,en,stem,title,d,chapter,chapters):
  if i==0:
   parts.extend([['**六体条件**　对每个子集，分别排斥低于 (p−1, 3p−1, 6p, 10p+1) 的二至五体通道。在六体 m = 15p+3 处只排斥一个多重态。以下等式使用式 (16) 定义的标号单项式系数。','**Six-body condition**  Exclude every channel below the two- through five-body thresholds (p−1, 3p−1, 6p, 10p+1), respectively. At six-body m = 15p+3 exclude a single multiplet. The labeled coefficients in the condition below are defined in Eq. (16).'][en],
   '> (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0',
-  '[2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0'])
+  '[2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0',
+  ['[A09](#rotation) 的单个旋转平均算符可以排斥多个多重态。[系数方程与维数复算](../VERIFICATION.md#rotation)','The single averaged operator in [A09](#rotation) can exclude many multiplets. [Coefficient equations and dimension checks](../VERIFICATION.md#rotation)'][en]])
  parts.append(' · '.join(f'[{a}](#{a.lower()})' for a in chapter))
  dest=base/'pages'/stem
  dest.mkdir(exist_ok=True,parents=True)
@@ -198,33 +229,45 @@ def overview(titles):
 
 We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent) for every **fully projected Jain state** in the **two-level sequence ν = 2/(2p+1)** at nonnegative effective flux and integer p ≥ 1. The Hamiltonian acts entirely in the lowest Landau level (LLL). In the composite fermion (CF) description of the fractional quantum Hall effect, two Λ levels are filled and p is the exponent of the Jastrow factor. Even p gives fermions (2/5, 2/9, 2/13, …) and odd p gives bosons (2/3, 2/7, 2/11, …).''',
  lean_coverage(),
- '''**[Unique densest zero mode](papers/01-jain.en.md#parent)** · On the sphere, for every closed shell N = 2n ≥ 4, the projected state is the only zero mode at flux F = p(N−1)+n−2. There are no zero modes at lower flux. The [two- through five-body clustering conditions](papers/01-jain.en.md#clustering) alone leave ⌊(N+2)/4⌋ singlets at F. For N ≥ 6, excluding [one six-body multiplet](papers/01-jain.en.md#functional) at relative angular momentum **m = 15p+3** selects the Jain state. For the fermionic Jain 2/5 state this gives m = 33. Whether this model has a positive thermodynamic gap is unknown.
+ '''**[Unique densest zero mode](papers/01-jain.en.md#parent)** · On the sphere, for every closed shell N = 2n ≥ 4, the projected state is the only zero mode at flux N<sub>φ</sub> = p(N−1)+n−2. There are no zero modes at lower flux. The [two- through five-body clustering conditions](papers/01-jain.en.md#clustering) alone leave ⌊(N+2)/4⌋ singlets at N<sub>φ</sub>. For N ≥ 6, excluding [one six-body multiplet](papers/01-jain.en.md#functional) at relative angular momentum **m = 15p+3** selects the Jain state. For the fermionic Jain 2/5 state this gives m = 33. Whether this model has a positive thermodynamic gap is unknown.
 
-**[Four multiplets and local contact operators](papers/01-jain.en.md#reduction)** · For 2/5 the four multiplets at (k,m) = (3,3), (4,10), (5,20), (6,33) suffice. The [explicit contact derivatives](papers/01-jain.en.md#contact) reproduce this reduced Hamiltonian on the whole LLL. The full model has the same zero modes at positive couplings. [Exact tables](checks/contact_tables/)
+**[Singlets squeezed from the Jain root](papers/01-jain.en.md#squeezing)** · At closure the squeezed singlets coincide with the full clustering kernel. This proves the fermionic 2/5 [count conjectured by Regnault, Bernevig and Haldane](https://arxiv.org/pdf/0901.2121#page=4). Sections 22–24 give an independent count and a basis of symmetrized graph polynomials. [Exact checks](VERIFICATION.md#a08)
 
-**[Finite-size Laughlin orbital entanglement spectrum](papers/04-laughlin-oes.en.md#bound)** · For a single orbital cut on the sphere we prove the partition-count upper bound for every ν = 1/m. **Every block saturates it at [bosonic 1/2](papers/04-laughlin-oes.en.md#bosons) and [fermionic 1/3](papers/04-laughlin-oes.en.md#fermions)**, at any finite particle number and cut. The count concerns nonzero eigenvalues with multiplicities.
+**[Reduced projectors and contact operators](papers/01-jain.en.md#reduction)** · Keep the pair exclusions below p−1 and one multiplet each at 3p−3, 6p−2, 10p and 15p+3 for three through six particles. The [contact integrals](papers/01-jain.en.md#contact) equal these projectors throughout the LLL. For N<sub>φ</sub> ≥ 5p+1, matching all kernels from two through six particles at the same flux requires exactly ⌊(p−1)/2⌋+4 positive multiplets. [All-p tables](checks/series_contact.py) · [2/5 tables](checks/contact_tables/)
+
+**[One rotationally averaged test](papers/01-jain.en.md#rotation)** · At closure a single six-body test suffices for n ≥ 3. It can exclude many multiplets. At 2/5 with N = 12 it excludes **197** of them, while the reduced list uses **four** across orders three to six. After adding h ≥ 0 flux units the kernels still agree if n ≥ 4+5h. For six fermions at N<sub>φ</sub> = 12 the test leaves 36 states and the local parent leaves 28. [Exact comparison](VERIFICATION.md#rotation)
 
 **[Six bodies are necessary at fixed cutoff](papers/01-jain.en.md#minimality)** · Fix p and any finite relative angular momentum cutoff T. On every sufficiently large closed shell, a rotationally invariant interaction involving at most five particles that retains the projected Jain state as an eigenstate must give **all ⌊(N+2)/4⌋ singlets** the same energy. This holds even with cancellations across body orders and coefficients chosen independently at each size. With a common cutoff T ≥ 15p+3, the minimum body order is six. For T < 15p+3, even higher-body terms cannot isolate the target. [Arithmetic checks](VERIFICATION.md#a05)
 
-**[Single quasihole at 2/5](papers/02-charged.en.md#singlehole)** · For N = 2n+1 electrons at flux 5n−1 with n ≥ 4, the local parent has **3n zero modes**. The two ordinary CF hole multiplets account for 2n+2 states. The remaining n−2 form a multiplet in which a collective exciton accompanies the hole.
+**[Single quasihole throughout the sequence](papers/02-charged.en.md#singlehole)** · For N = 2n+1 at flux (2p+1)n−1, n ≥ 4, the local parent has **3n zero modes**. The ordinary CF hole multiplets account for 2n+2 states. A hole with a collective exciton contributes n−2 more. At [one unit less flux](papers/02-charged.en.md#singleparticle) the kernel is trivial for every n ≥ 2, even though all n+3 states of the lowest CF configuration survive projection.
 
-**[Landau-level elimination at 2/5](papers/03-schur.en.md#kernel)** · The static Schur complement of the two-level Trugman–Kivelson interaction gives the same closed-shell state and exactly **2n+2 zero modes** in that single-hole sector. This effective interaction is long-ranged. The spectral width of its [irreducible five-body pseudopotentials](papers/03-schur.en.md#plane) stays bounded away from zero as relative angular momentum grows.
+**[Complete two-hole count](papers/02-charged.en.md#twoholes)** · At N = 2n with one extra flux, the same local parent has **(9n²−11n+8)/2 zero modes for n ≥ 8**. For n = 2 through 7 the exact counts are 11, 28, 60, 100, 144 and 189. The ordinary two-level image has 11 states at n = 2 and C(2n+2,2) for n ≥ 3. [Exact checks](VERIFICATION.md#series)
+
+**[Static elimination](papers/03-schur.en.md#kernel)** · With the two-level contact in (D.1) the Schur complement retains exactly **2n+2 single-hole zero modes** for every p and n ≥ 2. The [first nondecaying spectral width](papers/03-schur.en.md#threshold) occurs at five bodies for p = 1, 2 and four for p ≥ 3. At 2/9 its [even and odd limits](papers/03-schur.en.md#widths) differ. [Checks and scope](VERIFICATION.md#series)
+
+**[Finite-size Laughlin orbital entanglement spectrum](papers/04-laughlin-oes.en.md#bound)** · For a single orbital cut on the sphere we prove the partition-count upper bound for every ν = 1/m. **Every block saturates it at [bosonic 1/2](papers/04-laughlin-oes.en.md#bosons) and [fermionic 1/3](papers/04-laughlin-oes.en.md#fermions)**, at any finite particle number and cut. The count concerns nonzero eigenvalues with multiplicities.
 
 ## 研究概述
 
 我们在最低朗道能级（LLL）内，为非负有效磁通下的**整个两层 Jain 序列 ν = 2/(2p+1)** 构造了[**完全投影态的精确局域母哈密顿量**](papers/01-jain.md#parent)。在分数量子霍尔效应的复合费米子（CF）图像中，这一序列填满两条 Λ 能级，Jastrow 因子的幂次 p 取任意正整数。偶数 p 对应费米子（2/5、2/9、2/13 等），奇数 p 对应玻色子（2/3、2/7、2/11 等）。
 
-**[唯一最密零模](papers/01-jain.md#parent)**　球面上任意闭壳层 N = 2n ≥ 4，在磁通 F = p(N−1)+n−2 时只有一个零模，即完全投影的 Jain 态。更低磁通下没有零模。在目标磁通下，[二至五体重合阶约束](papers/01-jain.md#clustering)仍留下 ⌊(N+2)/4⌋ 个旋转单态。当 N ≥ 6 时，在相对角动量 **m = 15p+3** 处再排斥[一个六体多重态](papers/01-jain.md#functional)，就能唯一选出 Jain 态。费米子 2/5 态对应 m = 33。热力学极限下是否存在正的体能隙仍待证明。
+**[唯一最密零模](papers/01-jain.md#parent)**　球面上任意闭壳层 N = 2n ≥ 4，在磁通 N<sub>φ</sub> = p(N−1)+n−2 时只有一个零模，即完全投影的 Jain 态。更低磁通下没有零模。在目标磁通下，[二至五体重合阶约束](papers/01-jain.md#clustering)仍留下 ⌊(N+2)/4⌋ 个旋转单态。当 N ≥ 6 时，在相对角动量 **m = 15p+3** 处再排斥[一个六体多重态](papers/01-jain.md#functional)，就能唯一选出 Jain 态。费米子 2/5 态对应 m = 33。热力学极限下是否存在正的体能隙仍待证明。
 
-**[四个多重态与局域接触算符](papers/01-jain.md#reduction)**　2/5 只需在 (k,m) = (3,3)、(4,10)、(5,20)、(6,33) 各排斥一个多重态。[显式接触导数](papers/01-jain.md#contact)在整个 LLL 上逐项还原精简算符，正耦合下与完整模型等核。[有理数系数表](checks/contact_tables/)
+**[受挤压单态计数](papers/01-jain.md#squeezing)**　闭壳层上，Jain 根构型支配的单态空间与二至五体聚类核相等。取费米 2/5 即得 [Regnault、Bernevig 与 Haldane 的原猜想](https://arxiv.org/pdf/0901.2121#page=4)。第 22 至 24 节独立计数并给出一组显式图多项式基。[复算说明](VERIFICATION.md#a08)
 
-**[有限球面 Laughlin 态的轨道纠缠谱计数](papers/04-laughlin-oes.md#bound)**　对任意 ν = 1/m 证明单次轨道切割的分拆数上界。**[玻色 1/2](papers/04-laughlin-oes.md#bosons) 和[费米 1/3](papers/04-laughlin-oes.md#fermions)** 在任意有限粒子数、任意切口和全部分块上达到上界。计数对象是含重数的非零本征值。
+**[精简投影与局域接触算符](papers/01-jain.md#reduction)**　保留低于 p−1 的二体排斥，在三至六体的 3p−3、6p−2、10p、15p+3 处各排斥一个多重态。[接触积分](papers/01-jain.md#contact)在整个最低朗道能级上逐项还原这些投影。固定 N<sub>φ</sub> ≥ 5p+1，同时匹配二至六粒子的核，最少需要 ⌊(p−1)/2⌋+4 个正投影多重态。[任意 p 的系数表生成程序](checks/series_contact.py) · [2/5 系数表](checks/contact_tables/)
+
+**[单个旋转平均算符](papers/01-jain.md#rotation)**　n ≥ 3 时，一种六体检验足以在闭壳磁通下选出唯一零模。单个算符可以排斥很多多重态。在 2/5、N = 12 时，它排斥 **197 个**多重态，而精简模型在三至六体共用 **4 个**。增加 h ≥ 0 个磁通后，n ≥ 4+5h 仍保证等核。六个费米子在 N<sub>φ</sub> = 12 时，两者分别留下 36 和 28 个态。[精确比较](VERIFICATION.md#rotation)
 
 **[固定截断下六体是必要的](papers/01-jain.md#minimality)**　固定 p 和任意有限的相对角动量上限 T。在每个充分大的闭壳层上，若旋转不变的相互作用最高只到五体，且以投影 Jain 态为本征态，上述 **⌊(N+2)/4⌋ 个单态就必须全部同能**。即使不同体数的项可以相消、各尺寸的系数可以独立选取，结论仍成立。若各体数共用截断 T，则 T ≥ 15p+3 时最低体数恰为六。T < 15p+3 时，任意体数均无法唯一选出目标态。[复算说明](VERIFICATION.md#a05)
 
-**[2/5 态的单准空穴计数](papers/02-charged.md#singlehole)**　取 N = 2n+1 个电子、磁通 5n−1，n ≥ 4。局域母哈密顿量恰有 **3n 个零模**。在两条 Λ 能级中任选一层留下一个空穴，共有 2n+2 个态。多出的 n−2 个态组成一个多重态，对应一个空穴伴随一个集体激子。
+**[整个序列的单准空穴](papers/02-charged.md#singlehole)**　取 N = 2n+1、N<sub>φ</sub> = (2p+1)n−1、n ≥ 4。局域母模型恰有 **3n 个零模**。两条普通洞支贡献 2n+2 个态，伴随集体激子的空穴再给 n−2 个。[少一个磁通的单准粒子扇区](papers/02-charged.md#singleparticle)从 n ≥ 2 起均无零模，最低 CF 构型的 n+3 个态则全部通过投影。
 
-**[2/5 态的高朗道能级消元](papers/03-schur.md#kernel)**　对两条电子朗道能级上的 Trugman–Kivelson 相互作用取静态 Schur 补，闭壳层仍得到同一个 Jain 态，上述单准空穴扇区恰有 **2n+2 个零模**。消元产生了长程相互作用。即使相对角动量任意大，[不可约五体赝势](papers/03-schur.md#plane)的谱宽仍有正的下界。''',
+**[双空穴的完整计数](papers/02-charged.md#twoholes)**　取 N = 2n，闭壳加一磁通。上述局域母模型在 **n ≥ 8 时恰有 (9n²−11n+8)/2 个零模**。n = 2 至 7 时依次为 11、28、60、100、144、189。普通两层像在 n = 2 时有 11 个态，n ≥ 3 时有 C(2n+2,2) 个态。[精确复算](VERIFICATION.md#series)
+
+**[整个序列的静态消元](papers/03-schur.md#kernel)**　对式 (D.1) 的两层接触模型取 Schur 补，n ≥ 2 时单空穴恰保留 **2n+2 个零模**。在大相对角动量下，[谱宽首次不衰减的体数](papers/03-schur.md#threshold)在 p = 1、2 时为五，p ≥ 3 时为四。2/9 的[四体谱宽有不同的奇偶极限](papers/03-schur.md#widths)。[核对与适用范围](VERIFICATION.md#series)
+
+**[有限球面 Laughlin 态的轨道纠缠谱计数](papers/04-laughlin-oes.md#bound)**　对任意 ν = 1/m 证明单次轨道切割的分拆数上界。**[玻色 1/2](papers/04-laughlin-oes.md#bosons) 和[费米 1/3](papers/04-laughlin-oes.md#fermions)** 在任意有限粒子数、任意切口和全部分块上达到上界。计数对象是含重数的非零本征值。''',
  '## Papers · 研究稿',
  '**Four papers in English and Chinese** · [Reading guide](pdf/overview-en.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [References](CITATIONS.md) · [Checks](VERIFICATION.md)',
  '**四篇中英文研究稿** · [四页导读](pdf/overview-zh.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · [文献与范围](CITATIONS.md) · [复算与编译](VERIFICATION.md)']
@@ -233,17 +276,20 @@ We construct an [**exact local parent Hamiltonian**](papers/01-jain.en.md#parent
   zh,en=titles[0][i],titles[1][i]
   links.append(f"| {numerals[i]} | [{en}](pdf/{name}.en.pdf) | [{zh}](pdf/{name}.pdf) | [English](papers/{name}.en.md) · [中文](papers/{name}.md) | [EN](papers/{name}/en.tex) · [中文](papers/{name}/zh.tex) |")
  parts+=['\n'.join(links),'[Human and AI contributions · 贡献说明](AI_CONTRIBUTIONS.md) — ChatGPT contributed to the derivations and writing. These working papers are open for review. 本辑为供复核的研究稿，ChatGPT 参与了推导与写作。','## Results',
- 'Each result links to the proof in both languages. C(a,b) denotes a binomial coefficient. The first four pages of each collected PDF form a clickable index. 下面每项均可跳至中英文推导。C(a,b) 表示二项式系数。合订本前四页可点击跳转。']
+ 'Each result links to the proof in both languages. C(a,b) denotes a binomial coefficient. The first four pages of each collected PDF form a clickable index. 下面每项均可跳至中英文推导。C(a,b) 表示二项式系数。合订本前四页可点击跳转。',
+  '**I–III** · N<sub>φ</sub> = 2Q is the spherical flux, N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1) the effective flux and N<sub>φ,0</sub> = p(2n−1)+n−2 the reference flux for a closed shell of 2n particles. For a group of k particles in the LLL, J is the group angular momentum, M its magnetic quantum number and m = kQ−J the relative angular momentum.',
+  '前三篇用 N<sub>φ</sub> = 2Q 表示球面磁通，N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1) 表示有效磁通，N<sub>φ,0</sub> = p(2n−1)+n−2 表示 2n 粒子的闭壳参考磁通。最低朗道能级内，k 粒子组的总轨道角动量为 J，磁量子数为 M，相对角动量为 m = kQ−J。']
  for i,name in enumerate(names):
-  parts.append(['### I · Two-level Jain sequence · 两层 Jain 序列','### II · Charged sectors at 2/5 · 2/5 态的带电扇区','### III · Static Schur complement · 静态 Schur 补','### IV · Laughlin orbital entanglement spectrum · Laughlin 轨道纠缠谱'][i])
+  parts.append(['### I · Two-level Jain sequence · 两层 Jain 序列','### II · Charged sectors of the Jain sequence · 两层 Jain 序列的带电扇区','### III · Static Schur complement · 静态 Schur 补','### IV · Laughlin orbital entanglement spectrum · Laughlin 轨道纠缠谱'][i])
   if i==0:parts.append('**[Interaction · 相互作用](papers/01-jain.md#functional)**　[English](papers/01-jain.en.md#functional)\n\nFor k = 2, 3, 4, 5 exclude m below (p−1, 3p−1, 6p, 10p+1), respectively. At k = 6 impose the following condition at m = 15p+3 with Eq. (16) defining the coefficients. 二至五体排斥上述阈值以下的所有通道。六体只在 m = 15p+3 施加下式，系数定义见式 (16)。\n\n> (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0')
   if i==1:parts.extend([
-   'Start with N = 2n electrons at flux F₀ = 5n−4. We can [recover the CF amplitudes](papers/02-charged.en.md#inversion) in the lowest quasihole and quasiparticle branches even when several flux quanta are added or removed, within the ranges in B02. Adding one quantum creates two quasiholes. For n ≥ 4, any [fixed positive local terms](papers/02-charged.en.md#support) that individually annihilate every sufficiently large closed shell must retain extra zero modes beyond the entire two-level CF image.',
-   '从 N = 2n 个电子、磁通 F₀ = 5n−4 的闭壳层出发。在 B02 给出的范围内，即使增减多个磁通量子，仍能从最低准空穴和准粒子分支的电子态[反推出 CF 振幅](papers/02-charged.md#inversion)。增加一个磁通量子产生两个准空穴。当 n ≥ 4 时，只要[固定的局域正项](papers/02-charged.md#support)逐项湮灭所有充分大的闭壳层 Jain 态，在全部两层 CF 投影像之外就必然还有额外零模。',
-   '**B03** counts the single-hole zero modes of the six-body model exactly. **C01** gives a two-hole lower bound for the broader class of local interactions. B03 精确计数六体模型的单准空穴零模，C01 给出更一般的局域相互作用下双准空穴零模数的下界。'])
+   'For every p ≥ 1 start with N = 2n particles at flux N<sub>φ,0</sub> = p(2n−1)+n−2. We can [recover the CF amplitudes](papers/02-charged.en.md#inversion) in the lowest quasihole and quasiparticle branches even when several flux quanta are added or removed, within the ranges in B02. Adding one quantum creates two quasiholes. For n ≥ 4, any [fixed positive local terms with flux-independent highest-weight tests](papers/02-charged.en.md#support) that individually annihilate every sufficiently large closed shell must retain extra zero modes beyond the entire two-level CF image.',
+   '对每个 p ≥ 1，从 N = 2n、N<sub>φ,0</sub> = p(2n−1)+n−2 的闭壳层出发。在 B02 给出的范围内，即使增减多个磁通量子，仍能从最低准空穴和准粒子分支的电子态[反推出 CF 振幅](papers/02-charged.md#inversion)。增加一个磁通量子产生两个准空穴。当 n ≥ 4 时，只要[最高权条件与磁通无关的局域正项](papers/02-charged.md#support)逐项湮灭所有充分大的闭壳层 Jain 态，在全部两层 CF 投影像之外就必然还有额外零模。',
+   'The counts use H of Paper I or its equal-kernel reduction. The test in A09 can leave extra states at higher flux. 这里采用第一篇的 H 或等核精简模型。加磁通后，A09 的检验可能留下额外零模。',
+   '**B03** and **B07** count the one- and two-hole kernels for the specified parent. **C01** gives a lower bound for the broader class of fixed positive local terms, for any fixed hole number. B03、B07 给出指定母模型的单、双空穴完整计数。C01 给出更一般的固定局域正项在任意固定空穴数的下界。[证书与复算 · Certificates](VERIFICATION.md#series)'])
   if i==2:parts.extend([
-   'The kernel identity in D02 holds for every finite-dimensional positive semidefinite Hamiltonian. The physical two-level CF identification assumes F−2(N−1) ≥ 0. The counts at 2/5 and the long-range effects in D03–D04 concern the specific two-level Trugman–Kivelson interaction.',
-   'D02 的零模恒等式适用于任意有限维正半定哈密顿量。解释为两个物理 CF 能级时取 F−2(N−1) ≥ 0。2/5 态的零模计数和 D03、D04 的长程效应则来自对两条简并朗道能级上指定的 Trugman–Kivelson 相互作用做静态消元。'])
+   'The variational kernel identity holds for any finite positive operator. For the stated pair contacts the CF identification requires N<sub>φ</sub>−p(N−1) ≥ 0. The long-range bounds hold at fixed p. Only p = 2 uses the original TK interaction and its quoted numerical constants.',
+   '消元的核恒等式适用于任意有限维正半定算符。对本文接触模型，两层 CF 解释要求 N<sub>φ</sub>−p(N−1) ≥ 0。长程下界对每个固定 p 成立，原 TK 模型的具体数值仅用于 p = 2。'])
   if i==3:parts.extend([oes_intro[1],oes_intro[0],oes_formula,'Equality holds at m = 2 and 3. The result counts orbital entanglement levels and gives no estimate of their spacings. 这里 m = 2、3 时逐块取等号，未估计能级间距。'])
   table=['| ID | English | 中文 |','|---|---|---|']
   for k in ids(i):

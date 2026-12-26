@@ -6,61 +6,79 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 点击编号跳至推导。正文按 PDF 原页显示，检索和复制可用 PDF 或排版源文件。
 
-从费米 2/5 闭壳出发，N = 2n，F₀ = 5n−4。C(a,b) 表示二项式系数。
+球面磁通为 N<sub>φ</sub> = 2Q，有效磁通为 N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1)。N<sub>φ,0</sub> 表示原来 2n 粒子的闭壳磁通。m 表示相对角动量。
+
+固定 p ≥ 1，从 N = 2n、N<sub>φ,0</sub> = p(2n−1)+n−2 的闭壳出发。C(a,b) 表示二项式系数。
 
 **[B01 · 两层投影的单射性](#injection)**
 
-有效磁通 m ≥ 0，电子数 N ≥ m+4 时，任意两层 CF 态乘两重 Jastrow 因子再完全投影，所有线性独立关系都保留。奇偶粒子数均适用。
+固定 p ≥ 1。有效磁通 N<sub>φ</sub><sup>∗</sup> ≥ 0、N ≥ N<sub>φ</sub><sup>∗</sup>+4 时，两层 CF 态乘 Δᵖ 再完全投影的映射单射。奇偶粒子数均适用。
 
 **[B02 · 最低 CF 分支的反演](#inversion)**
 
-从 2n 个电子的闭壳加 d 个磁通，最低分支维数为 C(n+d+1,2d)，1 ≤ d ≤ n+1。减 d 个磁通时为 C(n+3−d,2d)，n ≥ 3d、d ≥ 1。两侧均能从电子态恢复 CF 系数。
+从 N = 2n 的闭壳加 d 个磁通，最低分支维数为 C(n+d+1,2d)，1 ≤ d ≤ n+1。减 d 个磁通时为 C(n+3−d,2d)，n ≥ 3d、d ≥ 1。对每个 p 均可恢复 CF 系数。
 
-**[B03 · 单空穴的全部零模](#singlehole)**
+**[B03 · 单准空穴的全部零模](#singlehole)**
 
-六体模型在 N = 2n+1、F = 5n−1、n ≥ 4 时恰有 3n 个零模。L = (n+1)/2、(n−1)/2、(n−3)/2 各一套，分别来自上层洞、下层洞和带集体激子的空穴。
+N = 2n+1、N<sub>φ</sub> = (2p+1)n−1、n ≥ 4 时，局域母模型恰有 3n 个零模。两条普通洞支与带集体激子的空穴分别给 L = (n+1)/2、(n−1)/2、(n−3)/2。
 
-**[B04 · 单粒子扇区无零模](#singleparticle)**
+**[B04 · 单准粒子扇区无零模](#singleparticle)**
 
-N = 2n+1、F = 5n−2、n ≥ 4 时，六体模型的核为零。最低 CF 构型 (n−1,n+1,1) 投影后保留 L = (n+2)/2 的 n+3 个态。此结论不确定它们的能谱排序。
+N = 2n+1、N<sub>φ</sub> = (2p+1)n−2、n ≥ 2 时局域母模型无零模。最低 CF 构型 (n−1,n+1,1) 投影后保留 L = (n+2)/2 的 n+3 个态。能谱排序待定。
 
 **[B05 · 两条额外激子支](#excitons)**
 
-N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第三层，可在全部两层投影像之外构造 L = n−2 和 n−3 两套零模，共 4n−8 个独立方向。
+N = 2n ≥ 8、N<sub>φ</sub> = p(2n−1)+n−1 时，从第二层向第三层做相干提升，在完整两层 CF 像之外得到 L = n−2 和 n−3 两支零模，共 4n−8 个独立方向。
 
-**[C01 · 双空穴零模下界](#support)**
+**[B06 · 小尺寸的逐自旋计数](#smallshells)**
 
-若固定局域正项逐项湮灭所有充分大的闭壳态，则 N = 2n ≥ 8 加一磁通后，零模数至少为 C(2n+2,2)+4n−8。最低 CF 分支只有 C(n+2,2) 个态。
+对每个 p，N = 7 的单空穴有 10 个零模。N = 8 的双空穴有 60 个零模，两层像占 45 个，其余 15 个为 2V₂ ⊕ V₁ ⊕ 2V₀。
+
+**[B07 · 双空穴的完整计数](#twoholes)**
+
+N = 2n 闭壳加一磁通，n = 2,…,7 时零模数依次为 11、28、60、100、144、189。n ≥ 8 时恰为 (9n²−11n+8)/2。式 (B.30)、(B.33) 给出各自旋重数。
+
+**[C01 · 局域正项的多空穴下界](#support)**
+
+取与磁通无关的最高权线性条件。若相应正项逐项湮灭所有充分大的闭壳，则 n ≥ 4 时双空穴至少有 (9n²−11n+8)/2 个零模。固定空穴数 Nₕ，零模与两层投影像的维数比下极限至少为 (3/2)<sup>Nₕ</sup>。见 (B.44)、(B.57)。
 
 **[C02 · 允许正负抵消时的简并](#locality)**
 
-固定体数和相对角动量上限，跨磁通使用同一代数分支。若所有充分大的闭壳态都是本征态，则充分大时单空穴至少有 3n 个态同能，双空穴至少有 C(2n+2,2)+4n−8 个态同能。该能量未必最低。
+旋转不变，体数与相对角动量截断固定。除标量外，每个局域矩阵元在固定最高权基下沿同一磁通代数函数分支，不另依赖 N。若所有充分大的闭壳态都是本征态，则充分大时单、双空穴各至少有 3n、(9n²−11n+8)/2 个态同能。此能量未必最低。
 
-[Inversion](#inversion) · [Injection](#injection) · [Support](#support) · [SingleHole](#singlehole) · [SingleParticle](#singleparticle) · [Excitons](#excitons) · [Locality](#locality)
+[Injection](#injection) · [Inversion](#inversion) · [Support](#support) · [Excitons](#excitons) · [SingleHole](#singlehole) · [SingleParticle](#singleparticle) · [SmallShells](#smallshells) · [TwoHoles](#twoholes) · [Locality](#locality) · [CaseTwoInversion](#casetwoinversion) · [CaseTwoInjection](#casetwoinjection) · [CaseTwoSupport](#casetwosupport) · [CaseTwoSingleHole](#casetwosinglehole) · [CaseTwoSingleParticle](#casetwosingleparticle) · [CaseTwoExcitons](#casetwoexcitons) · [CaseTwoLocality](#casetwolocality)
 
-## Inversion
+## Injection
 
-**B02 · 加减磁通后的最低 CF 分支**
+**B01 · 两层投影与磁通计数**
 
 ![第 2 页](../pages/02-charged/02.png)
 
+## Inversion
+
+**B02 · 最低 CF 分支的反演**
+
 ![第 3 页](../pages/02-charged/03.png)
+
+## Support
+
+**C01 · 两层以外的局域零模**
 
 ![第 4 页](../pages/02-charged/04.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
+## Excitons
+
+**B05 · 额外态的 CF 激子表示**
+
 ![第 5 页](../pages/02-charged/05.png)
 
-## Injection
+## SingleHole
 
-**B01 · 全部两层态的单射性**
+**B03 · 单空穴恰有三个多重态**
 
 ![第 6 页](../pages/02-charged/06.png)
-
-## Support
-
-**C01 · 闭壳局部支撑与额外零模下界**
 
 ![第 7 页](../pages/02-charged/07.png)
 
@@ -68,11 +86,19 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
+## SingleParticle
+
+**B04 · 单准粒子的投影和零模排除**
+
+## SmallShells
+
+**B06 · 小尺寸的逐自旋计数**
+
 ![第 9 页](../pages/02-charged/09.png)
 
-## SingleHole
+## TwoHoles
 
-**B03 · 单准空穴的精确分类**
+**B07 · 加一磁通的完整零模计数**
 
 ![第 10 页](../pages/02-charged/10.png)
 
@@ -86,15 +112,7 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 ![第 14 页](../pages/02-charged/14.png)
 
-## SingleParticle
-
-**B04 · 单准粒子投影和零模排除**
-
 ![第 15 页](../pages/02-charged/15.png)
-
-## Excitons
-
-**B05 · 两套额外多重态的激子构造**
 
 ![第 16 页](../pages/02-charged/16.png)
 
@@ -104,9 +122,13 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 
 ## Locality
 
-**C02 · 允许正负抵消的固定局域规则**
+**C02 · 跨磁通的同能空间**
 
 ![第 18 页](../pages/02-charged/18.png)
+
+## CaseTwoInversion
+
+**附录 B02 · 2/5 · 加减磁通后的最低 CF 分支**
 
 ![第 19 页](../pages/02-charged/19.png)
 
@@ -117,5 +139,75 @@ N = 2n ≥ 8、F = 5n−3 时，将第二层的一个 CF 相干地提升到第�
 ![第 21 页](../pages/02-charged/21.png)
 
 ![第 22 页](../pages/02-charged/22.png)
+
+## CaseTwoInjection
+
+**附录 B01 · 2/5 · 全部两层态的单射性**
+
+![第 23 页](../pages/02-charged/23.png)
+
+## CaseTwoSupport
+
+**附录 C01 · 2/5 · 闭壳局部支撑与额外零模下界**
+
+![第 24 页](../pages/02-charged/24.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
+
+![第 25 页](../pages/02-charged/25.png)
+
+![第 26 页](../pages/02-charged/26.png)
+
+## CaseTwoSingleHole
+
+**附录 B03 · 2/5 · 单准空穴的精确分类**
+
+![第 27 页](../pages/02-charged/27.png)
+
+![第 28 页](../pages/02-charged/28.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
+
+![第 29 页](../pages/02-charged/29.png)
+
+![第 30 页](../pages/02-charged/30.png)
+
+![第 31 页](../pages/02-charged/31.png)
+
+## CaseTwoSingleParticle
+
+**附录 B04 · 2/5 · 单准粒子投影和零模排除**
+
+![第 32 页](../pages/02-charged/32.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
+
+![第 33 页](../pages/02-charged/33.png)
+
+## CaseTwoExcitons
+
+**附录 B05 · 2/5 · 两套额外多重态的激子构造**
+
+![第 34 页](../pages/02-charged/34.png)
+
+![第 35 页](../pages/02-charged/35.png)
+
+## CaseTwoLocality
+
+**附录 C02 · 2/5 · 允许正负抵消的固定局域规则**
+
+![第 36 页](../pages/02-charged/36.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
+
+![第 37 页](../pages/02-charged/37.png)
+
+![第 38 页](../pages/02-charged/38.png)
+
+![第 39 页](../pages/02-charged/39.png)
+
+![第 40 页](../pages/02-charged/40.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
