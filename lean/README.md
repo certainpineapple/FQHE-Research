@@ -7,6 +7,8 @@
 | [A01](COVERAGE.md#a01) | Unique densest zero mode · 唯一最密零模 | [FQHEResearch.Results.A01](FQHEResearch/Results/A01.lean) |
 | [A02](COVERAGE.md#a02) | Full clustering kernel · 聚类约束的完整核 | [FQHEResearch.Results.A02](FQHEResearch/Results/A02.lean) |
 | [A03](COVERAGE.md#a03) | Rank of the six-body constraint · 六体条件的秩 | [FQHEResearch.Results.A03](FQHEResearch/Results/A03.lean) |
+| [A04](COVERAGE.md#a04) | Selected amplitudes · 指定构型的振幅 | [FQHEResearch.Results.A04](FQHEResearch/Results/A04.lean) |
+| [B01](COVERAGE.md#b01) | Injectivity on two levels · 两层投影的单射性 | [FQHEResearch.Results.B01](FQHEResearch/Results/B01.lean) |
 
 ## Build and check · 编译与核验
 
@@ -21,9 +23,9 @@ lake build
 lake env lean Audit.lean
 ```
 
-The [default module](FQHEResearch.lean) imports all three entries. The separate audit resolves the 26 exported declarations and checks their transitive axiom dependencies along with those of every imported project theorem, including private lemmas. It rejects `sorryAx` and any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+The [default module](FQHEResearch.lean) imports all five results. The separate audit resolves the 38 exported declarations and checks their transitive axiom dependencies along with those of every imported project theorem, including private lemmas. It rejects `sorryAx` and any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
-[默认模块](FQHEResearch.lean)导入全部三项。最后一条命令单独核验 26 个公开声明及工程内所有已导入的定理，包括私有引理。检查沿证明依赖追溯，只允许上述三条公理，遇到 `sorryAx` 会报错。
+[默认模块](FQHEResearch.lean)导入全部五项。最后一条命令单独核验 38 个公开声明及工程内所有已导入的定理，包括私有引理。检查沿证明依赖追溯，只允许上述三条公理，遇到 `sorryAx` 会报错。
 
 ## Inspect a result · 查看单项定理
 

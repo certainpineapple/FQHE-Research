@@ -37,7 +37,19 @@ run_cmd do
     ``FQHEResearch.Results.A03.original_Eq4_eval,
     ``FQHEResearch.Results.A03.original_target_measure_zero,
     ``FQHEResearch.Results.A03.original_Eq30,
-    ``FQHEResearch.Results.A03.original_physical_rank]
+    ``FQHEResearch.Results.A03.original_physical_rank,
+    ``FQHEResearch.Results.A04.MDP_independent,
+    ``FQHEResearch.Results.A04.actual_physical_general_A04,
+    ``FQHEResearch.Results.A04.paper_eq7_exponentsP,
+    ``FQHEResearch.Results.A04.paper_eq7_flux_boundP,
+    ``FQHEResearch.Results.A04.actual_target_tensor_A04P,
+    ``FQHEResearch.Results.B01.chargedB01PowerShellCapacity,
+    ``FQHEResearch.Results.B01.chargedPowerActualProjection_scaled,
+    ``FQHEResearch.Results.B01.chargedPowerActualProjection_injective,
+    ``FQHEResearch.Results.B01.chargedPowerActualLinear_eq,
+    ``FQHEResearch.Results.B01.chargedPowerActualLinear_finrank,
+    ``FQHEResearch.Results.B01.chargedPowerActualProjection_bosonic,
+    ``FQHEResearch.Results.B01.chargedPowerActualProjection_fermionic]
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut seen : NameSet := {}
   let mut axioms : NameSet := {}

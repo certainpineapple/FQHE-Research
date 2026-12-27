@@ -34,8 +34,8 @@ Xiang-Jian Hou called for distinguishing the lowest CF branch from the full two-
 
 ## Lean 4
 
-ChatGPT 参与了 [A01、A02、A03](lean/COVERAGE.md) 的 Lean 证明编写、整理和公理检查。物理命题与形式化定义的对应关系可按编号逐项复核。
+ChatGPT 参与了 [A01–A04 和 B01](lean/COVERAGE.md) 的 Lean 证明编写、整理和公理检查。物理命题与形式化定义的对应关系可按编号逐项复核。
 
-ChatGPT contributed to writing, organizing and auditing the Lean proofs of [A01, A02 and A03](lean/COVERAGE.md). The coverage table links each physical claim to its formal statements for review.
+ChatGPT contributed to writing, organizing and auditing the Lean proofs of [A01–A04 and B01](lean/COVERAGE.md). The coverage table links each physical claim to its formal statements for review.
 
 [Overview](README.md)

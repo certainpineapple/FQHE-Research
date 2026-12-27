@@ -1,12 +1,12 @@
 # Lean coverage · 形式化证明索引
 
-[Overview](../README.md) · [Build and audit · 编译与核验](README.md) · [A01](#a01) · [A02](#a02) · [A03](#a03)
+[Overview](../README.md) · [Build and audit · 编译与核验](README.md) · [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) · [B01](#b01)
 
-These three results are general theorems on the sphere. The audit checks the Lean declarations and their proof dependencies. The links below let readers compare the formal objects with the physical claims in the [result index](../checks/results.txt).
+These five results are general theorems on the sphere. A01–A04 concern closed shells. B01 also covers open shells and odd particle numbers. The audit checks the Lean declarations and their proof dependencies. The links below connect each formal statement to the [result index](../checks/results.txt).
 
-三项均为球面上任意允许闭壳层的定理。公理检查覆盖 Lean 声明及其证明依赖。下表给出物理命题与形式化对象的对应，便于对照[成果索引](../checks/results.txt)逐项复核。
+五项均为球面上的一般性定理。A01–A04 讨论闭壳层，B01 还覆盖开壳层和奇数粒子。公理检查覆盖 Lean 声明及其证明依赖。下表给出物理命题与形式化对象的对应，便于对照[成果索引](../checks/results.txt)逐项复核。
 
-## Conventions · 约定
+## A01–A03 conventions · A01–A03 的约定
 
 - **N = 2n, p ≥ 1, N<sub>φ</sub> = 2Q = p(N−1)+n−2, d = ⌊(N+2)/4⌋.** The integer p fixes the exchange character sign^(p−1). Even p gives fermions and odd p gives bosons. 整数 p 为偶数时取费米子，为奇数时取玻色子。
 - **N ≥ 6.** Lean uses n = k+3, so the [particle index](FQHEResearch/JainA02OriginalEq13.lean#L18) `Fin (N k + 1)` has 2(k+3) elements and `(k+4)/2` is d. 四粒子边界单列在 A01、A02。The N = 4 cases are listed separately there.
@@ -94,3 +94,53 @@ Exported under `FQHEResearch.Results.A03` · 已纳入默认构建与公理检�
 | Each measurement kills the target · 测量湮灭目标态 | `original_target_measure_zero` | [JainA03PhysicalCusp.lean#L125](FQHEResearch/JainA03PhysicalCusp.lean#L125) |
 | Equality of the two spaces · 测量张成整个超平面 | `original_Eq30` | [JainA01OriginalEq30.lean#L168](FQHEResearch/JainA01OriginalEq30.lean#L168) |
 | Rank · 六体测量的秩 | `original_physical_rank` | [JainA01Eq30Rank.lean#L87](FQHEResearch/JainA01Eq30Rank.lean#L87) |
+
+## A04
+
+**Selected amplitudes · 指定构型的振幅**
+
+[Lean · A04](FQHEResearch/Results/A04.lean) · [Paper I](../papers/01-jain.en.md#transfer) · [第一篇](../papers/01-jain.md#transfer)
+
+For any p,q ≥ 1 and n ≥ 3, two 2 × 2 matrices give all root-normalized R,S word amplitudes of Eq. (7). The target has q = p. This covers only the specified paired exponents.
+
+任意 p,q ≥ 1、n ≥ 3，式 (7) 的 R、S 串由两个 2 × 2 矩阵给出，目标态取 q = p。仅限指定成对指数，按根系数归一化。
+
+Write N = 2n and n = k+3. Factor the projected polynomial as Ψ<sub>q</sub> = Δ<sup>q−1</sup>Q and form Y = Δ<sup>p−1</sup>Q. The denominator is the nonzero all-R coefficient of Y. Each word `w : Fin (k+1) → Bool` specifies the n−2 interior pairs. At x = 3+1/q the [ordered product](FQHEResearch/JainA04GeneralMatrices.lean#L38) multiplies [R](FQHEResearch/JainA04LiteralMatrices.lean#L12) for `false` and [S](FQHEResearch/JainA04GeneralMatrices.lean#L15) for `true` from left to right. At q = p the last theorem gives the ratio directly for the projected tensor coefficients.
+
+取 N = 2n，n = k+3。先从投影多项式 Ψ<sub>q</sub> 提取 Δ<sup>q−1</sup> 得 Q，再令 Y = Δ<sup>p−1</sup>Q。分母是 Y 中全选 R 的非零根系数。首尾两对固定，中间 n−2 对由 `w` 指定。取 x = 3+1/q，按串的顺序从左到右相乘，`false` 取 R，`true` 取 S。最后一条定理在 q = p 时直接给出投影张量系数之比。
+
+Exported under `FQHEResearch.Results.A04` · 已纳入默认构建与公理检查
+
+| Statement · 命题 | Lean · 声明 | Source · 源码 |
+|---|---|---|
+| Paired exponents in Eq. (7) · 式 (7) 的成对指数 | `paper_eq7_exponentsP` | [JainA04GeneralPhysicalTarget.lean#L11](FQHEResearch/JainA04GeneralPhysicalTarget.lean#L11) |
+| Flux bound on each exponent · 逐粒子磁通上界 | `paper_eq7_flux_boundP` | [JainA04GeneralPhysicalTarget.lean#L47](FQHEResearch/JainA04GeneralPhysicalTarget.lean#L47) |
+| S + (p+1)R is independent of p at fixed x · 固定 x 时该组合与 p 无关 | `MDP_independent` | [JainA04GeneralMatrices.lean#L22](FQHEResearch/JainA04GeneralMatrices.lean#L22) |
+| Nonzero root and ratios for independent p,q · 一般 p,q 的根系数非零与振幅比 | `actual_physical_general_A04` | [JainA04GeneralMatrices.lean#L110](FQHEResearch/JainA04GeneralMatrices.lean#L110) |
+| Physical tensor at q = p · 目标态的投影张量 | `actual_target_tensor_A04P` | [JainA04GeneralPhysicalTarget.lean#L72](FQHEResearch/JainA04GeneralPhysicalTarget.lean#L72) |
+
+## B01
+
+**Injectivity on two levels · 两层投影的单射性**
+
+[Lean · B01](FQHEResearch/Results/B01.lean) · [Paper II](../papers/02-charged.en.md#injection) · [第二篇](../papers/02-charged.md#injection)
+
+At fixed p ≥ 1, effective flux N<sub>φ</sub><sup>∗</sup> ≥ 0 and N ≥ N<sub>φ</sub><sup>∗</sup>+4, multiplication by Δᵖ followed by exact projection is injective on the full two-level CF space for either parity of N.
+
+固定 p ≥ 1。有效磁通 N<sub>φ</sub><sup>∗</sup> ≥ 0、N ≥ N<sub>φ</sub><sup>∗</sup>+4 时，两层 CF 态乘 Δᵖ 再完全投影的映射单射。奇偶粒子数均适用。
+
+Here Lean uses `m` for N<sub>φ</sub><sup>∗</sup> and `q` for N−1, so N<sub>φ</sub> = pq+m. The two levels have m+1 and m+3 orbitals. The [exterior coordinates](FQHEResearch/ChargedB01LiteralDomain.lean#L23) describe their full N-particle exterior power. The [projection](FQHEResearch/ChargedB01PowerPhysicalFinal.lean#L10) uses the [spinor basis](FQHEResearch/ChargedB01PowerPhysicalBasis.lean#L27) and the [sphere integral](FQHEResearch/ChargedB01PowerIntegralEq4.lean#L7) for each LLL coefficient. Multiplication by (N<sub>φ</sub>+2)ᴺ gives the algebraic map. The image has complex dimension C(2m+4,N), zero when N exceeds the shell capacity.
+
+本节 Lean 参数 `m` 表示有效磁通 N<sub>φ</sub><sup>∗</sup>，`q` 表示 N−1，电子磁通为 N<sub>φ</sub> = pq+m。两层分别有 m+1 和 m+3 个轨道。定义域取整个 N 粒子外幂，允许任意 Slater 行列式的线性组合。对每个最低朗道能级系数计算球面积分后，乘以公共因子 (N<sub>φ</sub>+2)ᴺ 即得到代数映射。像空间复维数为 C(2m+4,N)，超过壳层容量时为零。
+
+Exported under `FQHEResearch.Results.B01` · 已纳入默认构建与公理检查
+
+| Statement · 命题 | Lean · 声明 | Source · 源码 |
+|---|---|---|
+| Two-level capacity · 两层总轨道数 | `chargedB01PowerShellCapacity` | [ChargedB01PowerFluxVacancy.lean#L13](FQHEResearch/ChargedB01PowerFluxVacancy.lean#L13) |
+| Integral and algebraic maps · 积分投影与代数映射的比例 | `chargedPowerActualProjection_scaled` | [ChargedB01PowerPhysicalFinal.lean#L17](FQHEResearch/ChargedB01PowerPhysicalFinal.lean#L17) |
+| Injectivity of the physical projection · 物理投影单射 | `chargedPowerActualProjection_injective` | [ChargedB01PowerPhysicalFinal.lean#L37](FQHEResearch/ChargedB01PowerPhysicalFinal.lean#L37) |
+| Linear map agrees with the integral · 线性映射与积分逐点相等 | `chargedPowerActualLinear_eq` | [ChargedB01PowerPhysicalFinal.lean#L50](FQHEResearch/ChargedB01PowerPhysicalFinal.lean#L50) |
+| Dimension of the image · 像空间维数 | `chargedPowerActualLinear_finrank` | [ChargedB01PowerPhysicalFinal.lean#L65](FQHEResearch/ChargedB01PowerPhysicalFinal.lean#L65) |
+| Odd p gives bosons · 奇 p 的交换对称性 | `chargedPowerActualProjection_bosonic` | [ChargedB01PowerStatistics.lean#L7](FQHEResearch/ChargedB01PowerStatistics.lean#L7) |
+| Even p gives fermions · 偶 p 的交换反对称性 | `chargedPowerActualProjection_fermionic` | [ChargedB01PowerStatistics.lean#L15](FQHEResearch/ChargedB01PowerStatistics.lean#L15) |

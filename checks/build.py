@@ -243,13 +243,15 @@ lean_results = {
  'A01': 'N = 2n ≥ 4, p ≥ 1',
  'A02': 'N = 2n ≥ 4, p ≥ 1',
  'A03': 'N = 2n ≥ 6, p ≥ 1',
+ 'A04': 'N = 2n ≥ 6, p, q ≥ 1',
+ 'B01': 'p ≥ 1, N<sub>φ</sub><sup>∗</sup> ≥ 0, N ≥ N<sub>φ</sub><sup>∗</sup>+4',
 }
 
 def lean_coverage():
  count, total = len(lean_results), len(results)
  intro = (f'**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **{count} of {total} results**. '
           f'本仓库列出的 **{total} 项成果**中，以下 **{count} 项**已公开完整的 Lean 证明。')
- table = ['| ID | Result | 结论 | Range · 适用范围 (n, p ∈ ℤ) |', '|---|---|---|---|']
+ table = ['| ID | Result | 结论 | Integer parameters · 整数参数范围 |', '|---|---|---|---|']
  for key, scope in lean_results.items():
   zh, en = results[key][1]
   table.append(f'| [{key}](lean/COVERAGE.md#{key.lower()}) | {en} | {zh} | {scope} |')
