@@ -1,12 +1,18 @@
-# Exact six-body parent Hamiltonians for the two-level Jain sequence
+# Exact local parent Hamiltonians for fully projected two-level Jain states
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-Select a result to jump to its proof. The pages below reproduce the typeset paper. Use the PDF or source to search and copy text.
+At the closed-shell flux on a sphere, two- through five-body constraints leave ⌊(N+2)/4⌋ singlets. Excluding one more six-body direction selects the fully projected Jain state as the unique densest zero mode. On the fermionic sequence even signed lower orders with growing cutoff limsup T<sub>N</sub>/N < 1/2 cannot isolate that state.
 
-The spherical flux is N<sub>φ</sub> = 2Q and the effective flux is N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1). N<sub>φ,0</sub> denotes the original closed-shell flux for 2n particles. The relative angular momentum is m.
+At 2/5 the additional six-body projection imposes one linear constraint at relative angular momentum 33. See (I.3) for the coefficients.
+
+> 49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
+
+[A01](#parent) · [A02](#clustering) · [A03](#geometry) · [A04](#transfer) · [A05](#minimality) · [A06](#reduction) · [A07](#contact) · [A08](#squeezing) · [A09](#rotation) · [A10](#growing)
+
+<details><summary>Statements, scope and proof links</summary>
 
 **[A01 · Unique densest zero mode](#parent)**
 
@@ -44,27 +50,31 @@ On every closed shell the singlets dominated by the Jain root form exactly the c
 
 One test collects all coefficients at the chosen degree and can penalize many multiplets. At closure N = 2n, n ≥ 3, the rotational average at six-body degree 15p+3 has the kernel of A01. Use four bodies at degree 6p for n = 2. With h extra flux units, n ≥ 4+5h suffices. At p = 2, n = 3, h = 1 the dimensions are 36 and 28.
 
-**Six-body condition**  Exclude every channel below the two- through five-body thresholds (p−1, 3p−1, 6p, 10p+1), respectively. At six-body m = 15p+3 exclude a single multiplet. The labeled coefficients in the condition below are defined in Eq. (16).
+**[A10 · Six-body minimality for growing cutoffs](#growing)**
 
-> (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0
+Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five with limsup T<sub>N</sub>/N < 1/2 in relative angular momentum, eigenstate status of the projected closed shell forces degeneracy with the full lower-body clustering kernel at large size. Signed size-dependent terms are allowed.
 
-[2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
+</details>
 
-The single averaged operator in [A09](#rotation) can exclude many multiplets. [Coefficient equations and dimension checks](../VERIFICATION.md#rotation)
+## Microscopic
 
-[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer) · [Minimality](#minimality) · [Reduction](#reduction) · [Contact](#contact) · [Squeezing](#squeezing) · [Rotation](#rotation)
-
-## Geometry
-
-**A03 · The parameter curve and coefficient coordinates**
+**A local interaction after full projection**
 
 ![Page 2](../pages/01-jain.en/02.png)
 
+## Select
+
+**How six-particle correlations lift the degeneracy**
+
 ![Page 3](../pages/01-jain.en/03.png)
+
+## Geometry
+
+**Appendix · A03 · The parameter curve and coefficient coordinates**
 
 ![Page 4](../pages/01-jain.en/04.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 5](../pages/01-jain.en/05.png)
 
@@ -72,33 +82,33 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ![Page 7](../pages/01-jain.en/07.png)
 
-## Clustering
-
-**A02 · Upper bound on the full space and completeness of the candidate states**
-
 ![Page 8](../pages/01-jain.en/08.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
+
+## Clustering
+
+**Appendix · A02 · Upper bound on the full space and completeness of the candidate states**
 
 ![Page 9](../pages/01-jain.en/09.png)
-
-## Functional
-
-**A03 · Construction of the six-body functional**
 
 ![Page 10](../pages/01-jain.en/10.png)
 
 ![Page 11](../pages/01-jain.en/11.png)
 
-## Parent
+## Functional
 
-**A01 · Uniqueness and maximal density**
+**Appendix · A03 · Construction of the six-body functional**
 
 ![Page 12](../pages/01-jain.en/12.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 13](../pages/01-jain.en/13.png)
+
+## Parent
+
+**Appendix · A01 · Uniqueness and maximal density**
 
 ![Page 14](../pages/01-jain.en/14.png)
 
@@ -106,25 +116,25 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ![Page 16](../pages/01-jain.en/16.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
-
-## Transfer
-
-**A04 · Two transfer matrices and amplitudes of selected configurations**
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 17](../pages/01-jain.en/17.png)
 
-## Minimality
+## Transfer
 
-**A05 · Minimum body order at fixed pseudopotential cutoff**
+**Appendix · A04 · Two transfer matrices and amplitudes of selected configurations**
 
 ![Page 18](../pages/01-jain.en/18.png)
+
+## Minimality
+
+**Appendix · A05 · Minimum body order at fixed pseudopotential cutoff**
 
 ![Page 19](../pages/01-jain.en/19.png)
 
 ![Page 20](../pages/01-jain.en/20.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 21](../pages/01-jain.en/21.png)
 
@@ -134,7 +144,7 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ![Page 24](../pages/01-jain.en/24.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 25](../pages/01-jain.en/25.png)
 
@@ -142,27 +152,27 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ![Page 27](../pages/01-jain.en/27.png)
 
-## Reduction
-
-**A06 · Four forbidden multiplets and the zero-mode space**
-
 ![Page 28](../pages/01-jain.en/28.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
+
+## Reduction
+
+**Appendix · A06 · Four forbidden multiplets and the zero-mode space**
 
 ![Page 29](../pages/01-jain.en/29.png)
 
 ![Page 30](../pages/01-jain.en/30.png)
 
+![Page 31](../pages/01-jain.en/31.png)
+
 ## Contact
 
-**A07 · Contact integrals and orthogonal projectors**
-
-![Page 31](../pages/01-jain.en/31.png)
+**Appendix · A07 · Contact integrals and orthogonal projectors**
 
 ![Page 32](../pages/01-jain.en/32.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 33](../pages/01-jain.en/33.png)
 
@@ -172,21 +182,21 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ![Page 36](../pages/01-jain.en/36.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 37](../pages/01-jain.en/37.png)
 
 ![Page 38](../pages/01-jain.en/38.png)
 
+![Page 39](../pages/01-jain.en/39.png)
+
 ## Squeezing
 
-**A08 · Singlets squeezed from the Jain root**
-
-![Page 39](../pages/01-jain.en/39.png)
+**Appendix · A08 · Singlets squeezed from the Jain root**
 
 ![Page 40](../pages/01-jain.en/40.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 41](../pages/01-jain.en/41.png)
 
@@ -196,7 +206,7 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ![Page 44](../pages/01-jain.en/44.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
 ![Page 45](../pages/01-jain.en/45.png)
 
@@ -204,13 +214,13 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ![Page 47](../pages/01-jain.en/47.png)
 
-## Rotation
-
-**Appendix A09 · Rotational averaging at fixed total degree**
-
 ![Page 48](../pages/01-jain.en/48.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
+
+## Rotation
+
+**Appendix · A09 · Rotational averaging at fixed total degree**
 
 ![Page 49](../pages/01-jain.en/49.png)
 
@@ -220,6 +230,18 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ![Page 52](../pages/01-jain.en/52.png)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
-[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex)
+## Growing
+
+**Appendix A10 · A cutoff that grows with the particle number**
+
+![Page 53](../pages/01-jain.en/53.png)
+
+![Page 54](../pages/01-jain.en/54.png)
+
+![Page 55](../pages/01-jain.en/55.png)
+
+![Page 56](../pages/01-jain.en/56.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)

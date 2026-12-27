@@ -1,0 +1,801 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{Pairing coexistence and bulk energy under a six-body contact}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+
+\newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
+\newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+{\color{sea}\large FQHE Research \quad / \quad 06}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}Two local probes distinguish two zero modes at the same flux}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+\paperhead{Different local correlations at the same filling}\par
+In the fermionic model at $\nu=2/(2p+1)$ keep the lower-body contacts of the fully projected Jain parent fixed. Vary just one excluded direction when six electrons coincide. A closed shell on a sphere usually has one zero mode along this curve. At $t_*=2/3$ a paired branch appears at the same flux for $N=4k+2\ge10$.\par
+A four-electron contact $A$ responds only to the regular state and a seven-electron contact $B$ only to the paired state. For the two normalized states at sufficiently large coexistence sizes the expectation values per electron obey the following bounds with size-independent $0<c_1\le c_2$.\par
+\paperformula{\begin{array}{c|cc}&\langle A\rangle/N&\langle B\rangle/N\\\hline\text{Regular}&[c_1,c_2]&0\\\text{Paired}&0&[c_1,c_2]\end{array}}
+\paperhead{The coupling that produces a cusp}\par
+Add $gA$ at coexistence. Positive coupling leaves the paired state at zero. Negative coupling lowers the regular state's energy by an amount proportional to the number of electrons. At $g=0$ the ground-state energy per electron has zero right derivative and strictly positive left derivative. Varying the original six-body parameter $t$ alone keeps this energy density zero.\par
+We also classify all directions with zero bulk energy density. Excitation gaps require a separate argument.\par
+
+\vfill{\footnotesize\color{sea}Research manuscript. ChatGPT assisted with derivations and writing. Scope and verification are recorded in the repository.}\par
+\clearpage
+\papersection{Direction}{Keeping the lower-body interactions fixed}
+Consider spin-polarized electrons in the lowest Landau level (LLL) with even $p\ge2$ and $D=2p+1$. Start on a sphere with $N=2n\ge6$ and $N_\phi=Dn-p-2$. Retain the two- through five-body contacts $H_{<6}$ of Paper I. The pair constraint allows the holomorphic form $\Psi=\Delta_N^{p-1}P$, where $\Delta_N=\prod_{i<j}(z_j-z_i)$ and $P$ is symmetric. The remaining constraints are\par
+\paperformula[VI.1]{\operatorname{ord}_3P\ge2,\qquad\operatorname{ord}_4P\ge6,\qquad\operatorname{ord}_5P\ge11 .}
+Order means the minimum total degree in relative coordinates upon expanding any chosen group about a common center. For six particles the first allowed degree is eighteen. In its relative polynomial $f$, merge two pairs at $w,v$ and denote the remaining coordinates by $\xi,\eta$. Put $h=(w+v)/2$. Three coefficients read out the local amplitudes.\par
+\paperformula[VI.2]{\begin{aligned}\frac{f(w,w,v,v,\xi,\eta)}{(w-v)^6\prod_{u=\xi,\eta}(u-w)^2(u-v)^2}&=c\prod_{u=\xi,\eta}(u-w)(u-v)\\&\quad+(\xi-\eta)^2[a(w-v)^2+b(\xi-h)(\eta-h)],\\ X&=-8a+2b,\quad Y=12a-b,\quad C=c.\end{aligned}}
+Each direction $\ell=(x,y,z)\ne0$ defines a contact $V[\ell]$. For each group of six electrons integrate the squared modulus of $xX+yY+zC$ over its center and the external particles, then sum over the groups. The electronic relative degree is $15p+3$. Use fixed magnetic-length units and size-independent couplings. Extend each functional by zero on the orthogonal complement of its allowed local subspace at that degree. The bulk-energy appendix specifies the local gauge and area normalization.\par
+\paperformula[VI.3]{H[\ell]=H_{<6}+V[\ell],\qquad H(t)=H[(1,t,t^2)],\qquad H(\infty)=H[(0,0,1)].}
+Rescaling the direction changes the strength but preserves the kernel. At $t_{\rm J}=3+1/p$ one recovers the zero-mode condition for the fully projected Jain state. Write $Y(t)$ for the regular closed-shell state along the curve. This symbol with an argument denotes a wavefunction. The bare $Y$ denotes a local amplitude in (VI.2).\par
+\papersection{Coexistence}{Local signatures of the two branches}
+Put $t_*=2/3$ and $H_*=H(t_*)$. The closed-shell count is\par
+\paperformula[VI.4]{\dim\ker H(t)=1+\mathbf1_{\{t=t_*,\ N=4k+2\ge10\}} .}
+At the sizes with one extra zero mode, let $\psi_{\rm R}$ be the normalized $Y(t_*)$. Different intra-group repulsions produce the second state $\psi_{\rm P}$. Summation over partitions removes any physical group label.\par
+\paperformula[VI.5]{\psi_{\rm P}\ \propto\ \Delta_N^{p-1}\sum_{|I|=(n+1)/2}\Delta_I^6\Delta_{I^c}^2 .}
+If two pairs merge, each pair must straddle the two groups. Their centers therefore have a relative zero of order at least eight. The four-body contact $A$ detects the sixth-order term between pairs after stripping the statistics factor. It vanishes on the paired state. The seven-body contact $B$ extracts the six-particle degree-eighteen term from the degree-twenty-six seven-particle form, then reads $12a+(1+t_*)c$. This contact vanishes on the regular state. Both use the squared modulus of the amplitude.\par
+\paperformula[VI.6]{\ker(H_*+A)=\mathbb C\psi_{\rm P},\qquad \ker(H_*+B)=\mathbb C\psi_{\rm R}.}
+Equation (VI.6) alone does not say whether a signal survives increasing size. If both signals were weak, occupancies of local orbitals would have to approach those allowed by the joint constraints. The appendices show that these constraints force the attainable filling strictly below $2/D$. At the target filling at least one signal thus has a positive lower bound per electron. Setting the vanishing entry of each state to zero gives the table on the first page.\par
+\papersection{EnergyDensity}{Ground-state energy under changes of coupling}
+Let $d=N_\phi+1$ on a sphere and $d=N_\phi$ on a fixed-shape torus. For a model $K$ write $e(K)$ for the limit of the ground-state energy divided by $N$ as $N/d\to2/D$. With matching planar contact normalizations the two geometries give the same limit. Set $e_A(g)=e(H_*+gA)$.\par
+\paperformula[VI.7]{e_A(g)=0\quad(g\ge0),\qquad c_2g\le e_A(g)\le c_1g\quad(g<0).}
+At $g<0$ the regular state gives the upper bound. The operator norm of an integrated contact grows at most linearly with the area and gives the lower bound. Concavity in $g$ guarantees the existence of the two distinct one-sided slopes. The regular state need not remain an exact ground state at negative coupling.\par
+For an arbitrary six-body direction the following criterion exhausts the possibilities for zero energy density.\par
+\paperformula[VI.8]{\boxed{e(H[\ell])=0\quad\Longleftrightarrow\quad z(x-3y/2)(xz-y^2)=0.}}
+Each factor has its own witnesses. The line $z=0$ admits a Gaffnian-type state, the line $x=3y/2$ admits the paired state and $xz=y^2$ contains the entire $H(t)$ curve. In the other direction a twelve-electron calculation excludes the local leading forms for all remaining directions. Local occupation estimates then force positive energy density.\par
+A vanishing energy per particle allows a nonzero total energy at finite size. The criterion leaves the phase classification open. Paper VII separately bounds the first positive energy at two endpoints.\par
+
+\clearpage
+
+
+\clearpage
+\newcounter{kpair}
+\renewcommand{\thekpair}{K.\arabic{kpair}}
+\newcommand{\kpeq}[2]{\refstepcounter{kpair}\label{kpair:#1}\paperformula[\thekpair]{#2}}
+\newcommand{\kpref}[1]{\eqref{kpair:#1}}
+\newcommand{\kphead}[1]{\subsection*{\large\color{sea}#1}}
+\newcommand{\kpend}{\hfill$\square$\par}
+\newcommand{\kpa}{\mathfrak a}
+\newcommand{\kpb}{\mathfrak b}
+\newcommand{\kpc}{\mathfrak c}
+\newcommand{\kpe}{\mathfrak e}
+\newcommand{\kpR}{\mathsf R}
+\newcommand{\kpD}{\mathsf D}
+\newcommand{\kpord}{\operatorname{ord}}
+\newcommand{\kpPhi}{\Phi_{\rm P}}
+
+\papersection{Interpolation}{Appendix · H01 · Regular and paired states on the sphere}
+On the sphere take $N=2n\ge6$ and $N_\phi=p(N-1)+n-2$. We compute the rank of the six-particle constraint in the kernel of $H_{<6}$ and construct the extra state at the exceptional point. Write $t$ in projective coordinates $[u:v]$ with $t=u/v$ and $v=0$ at infinity. Use the homogeneous row
+\kpeq{line}{\mathcal L_{[u:v]}=v^2 X+uv Y+u^2 C,\qquad
+ X=-8a+2b,\quad Y=12a-b,\quad C=c .}
+A nonzero rescaling preserves the kernel. In this appendix $Y(\lambda)$ denotes a state, while $Y$ without an argument is the six-particle reading.
+
+\textbf{Theorem.} Put $t_*=2/3$. The regular state $Y(t)$ defined below is nonzero. All spherical zero modes are rotational singlets, and
+\kpeq{result}{\boxed{\ker H(t)=
+ \begin{cases}
+  \mathbb C Y(t_*)\oplus\mathbb C\kpPhi
+       &t=t_*,\quad n\ge5,\quad n\ \text{odd},\\
+  \mathbb C Y(t)&\text{otherwise}.
+ \end{cases}}}
+The direct sum asserts linear independence. For odd $n$ the paired state $\kpPhi$ also spans the kernel at infinity.
+
+\kphead{The parameter state and two coefficient operations}
+Write $\Delta=\prod_{i<j}(z_j-z_i)$. Let $\Psi_q$ be the fully projected two-level filled shell with positive integer Jastrow exponent $q$. Multiplication by $\Delta^{p-q}$ restores the present flux. We use Paper I, A02, equations (3), (4), (7), (8) and (13), changing the variable there from $X$ to $\lambda$. The required inputs are
+\kpeq{space}{\begin{aligned}
+ d_0&=\left\lfloor(n+1)/2\right\rfloor,\qquad W_n=\ker H_{<6},\\
+ Y(\lambda)&=\lambda^2\operatorname{monic}\!\left(\Delta^{p-q}\Psi_q\right)
+       \quad(\lambda=3+1/q),\\
+ W_n^*&\ \xrightarrow{\ \simeq\ }\
+ \operatorname{span}\{1-n\lambda/2,\lambda^2,\ldots,\lambda^{d_0}\},
+ \qquad \varphi\longmapsto \varphi(Y(\lambda)).
+\end{aligned}}
+Paper I proves the divisibility, the unique polynomial continuation of the displayed values and the fact that $W_n$ consists of $d_0$ singlets. The operation $\operatorname{monic}$ normalizes the all-$\kpR$ coefficient below to one. Thus $Y(t_J)$ is proportional to the fully projected Jain state. Define $Y(\infty)=[\lambda^{d_0}]Y(\lambda)$. The displayed basis polynomials have no common finite zero and at infinity one of them has leading coefficient one. Hence every state is nonzero.
+
+Group labelled variables successively into $n$ pairs. At the two ends take exponents $(0,p-1)$ and $(N_\phi-p+1,N_\phi)$. Brackets extract ordinary monomial coefficients in the indicated pair. On interior pair $j$ define
+\kpeq{letters}{b_j=Dj-1,\qquad
+ \kpR_j=[(b_j,b_j+p+1)],\qquad
+ \kpD_j=[(b_j+1,b_j+p)]+(p+1)\kpR_j,\qquad 1\le j\le n-2.}
+Write the choices as an ordered word of length $n-2$. A word containing $\kpR$ evaluates on $Y(\lambda)$ to $\lambda^2$ times one factor for each maximal run of $\kpD$. The run formula of Paper I is
+\kpeq{runs}{\begin{array}{c|c}
+ \text{position of the run}&\text{factor}\\ \hline
+ \kpR\kpD^h\kpR&(-2)^h(1+h\lambda/2)\\
+ \text{length $h$ touching one end}&(-2)^h(1+h)
+ \end{array}
+ \qquad
+ [\kpD^{n-2}]Y(\lambda)=(-2)^{n-2}(2n\lambda-4).}
+
+\kphead{Conversion of the six-particle coordinates}
+Take the component of degree $15(p-1)+18$ in the first six coordinates of a state in $W_n$ about zero. It is $\Delta_6^{p-1}f$ with $f$ symmetric of degree 18, the spectators treated as coefficients. Define $a,b,c$ by the two-pair restriction with $h=(w+v)/2$,
+\kpeq{abc}{\frac{f(w,w,v,v,\xi,\eta)}
+ {(w-v)^6\prod_{\theta=\xi,\eta}(\theta-w)^2(\theta-v)^2}
+ = c\prod_{\theta=\xi,\eta}(\theta-w)(\theta-v)
+   +(\xi-\eta)^2[a(w-v)^2+b(\xi-h)(\eta-h)].}
+With the first pair fixed at $(0,p-1)$, denote the four readings of pairs two and three by
+\kpeq{change}{\begin{pmatrix}\kpa&\kpb\\\kpe&\kpc\end{pmatrix}
+ =\begin{pmatrix}
+ \kpR_1\kpR_2&\kpR_1\kpD_2\\
+ \kpD_1\kpR_2&\kpD_1\kpD_2
+ \end{pmatrix}
+ \quad\Longrightarrow\quad
+ (\kpa,\kpb,\kpe,\kpc)=(-b/4,a+b/4,b,c).}
+The left side denotes coefficient readings on the six-particle term. For six electrons one may formally use $j=2$ in \kpref{letters}, counting exponents above the flux as zero.
+
+\textbf{Proof.} After fixing the first pair, call the four remaining variables $r,s,\xi,\eta$. The triple condition gives
+\kpeq{small}{f(0,0,r,s,\xi,\eta)=(rs\xi\eta)^2 G(r,s,\xi,\eta),\qquad
+ G_2=[\epsilon^2]G(\epsilon r,\epsilon s,\xi,\eta).}
+The four-particle condition forces degree at least two in $r,s$ in $G$. The five-particle condition requires at least three powers each of $\xi,\eta$ in $G_2$, with joint degree eight. Extracting the first pair in the electron polynomial leaves
+\kpeq{small2}{(rs\xi\eta)^{2p}
+ (s-r)^{p-1}(\eta-\xi)^{p-1}
+ \prod_{\alpha=r,s}\prod_{\theta=\xi,\eta}(\theta-\alpha)^{p-1}\ G.}
+The total degree requested from the second pair is $5p+1=4p+(p-1)+2$, so only $G_2$ and the cross factor $(\xi\eta)^{2(p-1)}$ contribute. Remove $(\xi\eta)^3$ from $G_2$. For each pair the remaining dependence is a symmetric quadratic times a difference to power $p-1$. In $(s-r)^{p-1}[u(r^2+s^2)+vrs]$, the exponents $(0,p+1)$ and $(1,p)$ read $u$ and $v-(p-1)u$. Thus $\kpD$ reads $2u+v$, evaluating the quadratic at $(1,1)$. Taking the leading terms of the two restrictions in \kpref{abc} gives
+\kpeq{twoeval}{\begin{aligned}
+ G_2(1,1,\xi,\eta)/(\xi\eta)^3&=c\xi\eta+b(\xi-\eta)^2,\\
+ G_2(r,s,1,1)&=crs+(a+b/4)(r-s)^2 .
+\end{aligned}}
+Thus $\kpe=b,\ \kpc=c,\ \kpb=a+b/4$. The relation $\kpe=-4\kpa$ of Paper I, A03, equations (16)–(20), holds for every leading six-particle term in $W_n$ because the projected family spans it. This gives the remaining coordinate.\kpend
+
+\kphead{Rank from spectator readings}
+Substitution of \kpref{change} gives
+\kpeq{row}{\mathcal L_{[u:v]}=\alpha\kpa+\beta\kpb+\gamma\kpc,\qquad
+ (\alpha,\beta,\gamma)=\bigl(16v(u-v),4v(3u-2v),u^2\bigr).}
+To check the regular state, Paper I, A03, equations (18)–(21), places every spectator coefficient of $(\kpa,\kpb,\kpc)^{\mathsf T}$ at $\lambda=3+1/q$ in the column space of the displayed matrix. Direct multiplication gives
+\kpeq{ann}{\begin{pmatrix}16(\lambda-1)&12\lambda-8&\lambda^2\end{pmatrix}
+ \begin{pmatrix}0&\lambda^2\\ \lambda^2&-4\lambda^2\\
+ 8-12\lambda&32\lambda-16\end{pmatrix}
+ =\begin{pmatrix}0&0\end{pmatrix}.}
+Thus $\mathcal L_{[\lambda:1]}Y(\lambda)=0$ at infinitely many points, hence identically by \kpref{space}. The coefficient of $\lambda^{d_0+2}$ also gives $CY(\infty)=0$. A rotation of all coordinates takes zero to any center. The states are singlets and the spectator coordinates remain arbitrary, so all centers obey the row.
+
+Conversely, hold the Hamiltonian parameter $[u:v]$ fixed and vary the state parameter $\lambda$. By \kpref{space}, the number of independent polynomials produced by any set of spectator coefficient operations $\eta$ is the rank of those readings on $W_n$. Three groups of readings suffice for the required upper bound,
+\kpeq{rank}{ f_\eta(\lambda)=\eta\bigl(\mathcal L_{[u:v]}Y(\lambda)\bigr),
+ \qquad \dim\ker H(t)\le d_0-\dim\operatorname{span}\{f_\eta\}.}
+
+Suppose $n\ge4$. After the six particles there are $n-4$ interior pairs, with the end pair fixed. Pad the first two displayed words on the right with $\kpR$. In the third group use only $\kpD$. A negative upper limit means an empty group.
+\kpeq{words}{\begin{array}{c|c|c}
+ \text{spectator word}&\text{range}&\text{reading}\\\hline
+ \kpR(\kpD\kpR)^j &0\le j\le d_0-3& f_j\\
+ \kpD\kpR(\kpD\kpR)^j&0\le j\le\lfloor(n-6)/2\rfloor&g_j\\
+ \kpD^{n-4}&\text{one row}& f_*
+ \end{array}}
+Join the prefixes for $\kpa,\kpb,\kpc$ to the first spectator $\kpR$. The following entries omit $\lambda^2$. For example, in the second data column $\kpR\kpD\kpD\kpR$ contributes $4(1+\lambda)$ by \kpref{runs}, and $\kpD\kpD\kpD\kpR$ contributes $-32$.
+\kpeq{prefix}{\begin{array}{c|cc}
+ &\kpR&\kpD\kpR\\\hline
+ \kpa\ (\kpR\kpR)&1&-(\lambda+2)\\
+ \kpb\ (\kpR\kpD)&-(\lambda+2)&4(1+\lambda)\\
+ \kpc\ (\kpD\kpD)&12&-32
+ \end{array}}
+Each further $\kpD\kpR$ multiplies by $-(\lambda+2)$. For the last spectator choice the prefixes produce terminal runs of length $n-4$, $n-3$, or the all-$\kpD$ word. Hence
+\kpeq{values}{\begin{aligned}
+ P_j(\lambda)&=\lambda^2[-(\lambda+2)]^j,\\
+ f_j&=P_j[\alpha-(\lambda+2)\beta+12\gamma],\\
+ g_j&=P_j[-(\lambda+2)\alpha+4(1+\lambda)\beta-32\gamma],\\
+ f_*&=(-2)^{n-4}
+ \left\{[(n-3)\alpha-2(n-2)\beta]\lambda^2
+      +4\gamma(2n\lambda-4)\right\}.
+\end{aligned}}
+For $n=3$ there are no spectators. In \kpref{change} one has $\kpa=0$ since $5p+2>N_\phi$ in the last slot. The readings $\kpb,\kpc$ reduce to $\kpR,\kpD$ for the sole interior pair. Hence $f_*=\beta\lambda^2+\gamma(8-12\lambda)$, agreeing with the same formula.
+
+\textbf{Generic points and endpoints.} Substitution of \kpref{row} gives
+\kpeq{ordinary}{ f_j=(12u-8v)(u-v\lambda)P_j,\qquad
+ f_*(0)=-16(-2)^{n-4}u^2 .}
+For $u\ne0$ and $12u\ne8v$ the $f_j$ have distinct degrees, giving $d_0-2$ rows. The constant term of $f_*$ adds one. This includes $v=0$. At $t=0$ choose $(u,v)=(0,1)$. Then $f_j=8\lambda P_j$ and $f_*=16(-2)^{n-4}\lambda^2$ again have distinct degrees. In both cases the rank is at least $d_0-1$. The regular state is nonzero in the kernel, proving dimension one.
+
+\textbf{Exceptional point.} At $t_*$ rescale the row to $(\alpha,\beta,\gamma)=(-12,0,1)$. Thus
+\kpeq{special}{ f_j=0,\qquad g_j=(12\lambda-8)P_j,\qquad f_*(0)\ne0 .}
+For even $n$ there are $d_0-2$ distinct degrees among the $g_j$. With $f_*$ this permits at most a one-dimensional kernel. If $n=3$ then $d_0=2$ and $f_*$ suffices by itself. For odd $n\ge5$ there are only $d_0-3$ such $g_j$, giving an upper bound of two. The last case requires a second state satisfying every spectator reading.
+
+\kphead{The explicit paired state}
+For $n=2k+1$ and $N=4k+2$ use subscripts for group Vandermondes and put
+\kpeq{paired}{\kpPhi=\Delta^{p-1}P_{\rm P},\qquad
+ P_{\rm P}=\sum_{\substack{I\subseteq\{1,\ldots,N\}\\ |I|=k+1}}\Delta_I^6\Delta_{I^c}^2 .}
+Every term is positive at distinct real coordinates. Both groups have individual degree $6k=3n-3$, as required by the flux. A cluster of $r$ with $j$ from $I$ has internal degree $6\binom j2+2\binom{r-j}2$. The lower bounds at $r=3,4,5,6$ are $2,6,12,18$. Upon merging two pairs, each pair must split between the two groups to survive. Their centers therefore have at least $6+2=8$ powers of the difference. Set the centers equal in \kpref{abc}, first taking $\xi=\eta$ and then generic $\xi,\eta$. This gives $c=b=0$. Consequently
+\kpeq{both}{\kpPhi\in\ker H(t_*)\cap\ker H(\infty),\qquad
+ \mathbb C\kpPhi=\mathbb C Y(\infty).}
+The second statement uses uniqueness at infinity just proved. For $n\ge5$ one has $d_0\ge3$. The all-$\kpR$ reading is $\lambda^2$ on $Y(\lambda)$, hence $4/9$ on $Y(t_*)$ and zero on $Y(\infty)$. Independence proves \kpref{result}. For six electrons the one-dimensional kernel makes the two states proportional.\kpend
+
+\clearpage
+\papersection{Seven}{Appendix · H04 · Four- and seven-body selection of the two branches}
+In the symmetric quotient of $\Phi=\Delta^{p-1}P$, take the degree-six four-particle part $f_4$ and the degree-26 seven-particle part $f_7$. Variables are offsets from the collision center. Read $a,b,c$ from $f=[z_7^8]f_7$ by \kpref{abc}. The two extra rows and their positive terms are
+\kpeq{AB}{\begin{array}{c|c|c}
+ \text{positive term}&\text{row on the symmetric quotient}
+ &\text{electron degree}\\\hline
+ A&f_4(0,0,1,1)&6(p-1)+6\\
+ B_t&12a+(t+1)c&21(p-1)+26
+ \end{array}
+ \qquad B=B_{t_*},\quad H_*=H(t_*).}
+For electron rows divide only by the internal statistical factor, retaining cross factors in the coefficients. At leading order these contribute a common factor, so one can first fix generic spectators and then extend. Use fixed linear extensions to the full electron coefficient space of the same degree and integrate the squared moduli in physical area. For $p=2$ the respective relative degrees are 12 and 47.
+
+\textbf{Theorem.} For finite $t\ne t_*$ the term $B_t$ vanishes automatically on the kernel of $H(t)$. On the closed-shell sphere, for any $\mu>0$,
+\kpeq{select}{\ker(H_*+\mu B)=\mathbb C Y(t_*),\qquad
+ \ker(H_*+\mu A)=
+ \begin{cases}
+ \mathbb C\kpPhi& n\ \text{odd},\\
+ \{0\}& n\ \text{even}.
+ \end{cases}}
+At the sizes with two independent states, each positive term excludes the other branch. The key is a common factor in the six-particle row acting on the leading seven-particle term.
+
+\kphead{The lowest seven-particle degree}
+\textbf{Lemma.} Under the local conditions of $H_{<6}$, $\kpord_7P\ge26$. For its degree-26 term $f_7$, the polynomial $f$ above is a degree-18 term obeying the six-particle lower-body constraints, and $3b+c=0$.
+
+\textbf{Proof.} Simultaneously scale the seven offsets. The low-body collision conditions pass to each homogeneous part. In a nonzero part $Q$ merge a maximal number $m$ of pairs with nonzero result at centers $w_i$, leaving $s=7-2m$ singles $z_j$. The three- and four-particle bounds and maximality give
+\kpeq{sevenfactor}{Q(w^{[2]},z)=
+ \Delta(w)^6\Delta(z)^2\prod_{i,j}(z_j-w_i)^2\,T(w,z),
+ \qquad
+ \prod_j(z_j-h)\ \big|\ T\big|_{w_1=w_2=h}\quad(m\ge2).}
+The notation $w^{[2]}$ repeats each center twice. The last divisibility holds because two centers and a single have $6+2+2=10$ powers already and need 11. The extracted degrees for $m=0,1,2,3$ are $42,30,24,24$. For a total degree at most 26 only the last two cases remain.
+
+For $m=2$, the degree of $T$ is at most two but three factors are required at equal centers. It must vanish there, and symmetry gives a squared difference. For $m=3$, call the single $z$ and put $u_i=z-w_i$. Setting any two $u_i$ to zero kills $T$. Every monomial in $u_1,u_2,u_3,z$ contains at least two distinct $u_i$. Both cases therefore need degree two, with
+\kpeq{sevenT}{T=\begin{cases}
+ \rho(w_1-w_2)^2&m=2,\\
+ \gamma(u_1u_2+u_2u_3+u_3u_1)&m=3 .
+ \end{cases}}
+This proves the lower bound 26. The six-particle lower bound 18 limits each individual degree in $f_7$ to eight. Taking the coefficient of $z_7^8$ leaves degree 18 in the other six, with their lower-body conditions preserved. Merge only two pairs, leaving the differences among the three singles inside the quotient, and put
+\kpeq{quotient}{R(w,v;\xi,\eta,z)=
+ \frac{f_7(w,w,v,v,\xi,\eta,z)}
+ {(w-v)^6\prod_{\theta=\xi,\eta,z}(\theta-w)^2(\theta-v)^2}.}
+The total degree is eight, with individual degree at most four in each single. At $w=v=0$, the quintuple condition requires divisibility by $\xi\eta z$. Let $m_{ijk}$ be the sum of distinct permutations of $\xi^i\eta^jz^k$. Thus
+\kpeq{R0}{R(0,0;\xi,\eta,z)=u\,m_{431}+v_0\,m_{422}+w_0\,m_{332}.}
+Set $\eta=\xi$. Substitute the three-pair formula \kpref{sevenT} at generic $w,v$ before setting $w=v=0$. The remaining center differences give $\xi^4$ and the single contributes $(z-\xi)^2$, so
+\kpeq{R3}{R(0,0;\xi,\xi,z)=\gamma\,\xi^4(z-\xi)^2(3z^2-2\xi z).}
+Take $\gamma=0$ if the three-pair restriction vanishes. Comparing $\xi^7 z,\xi^6 z^2,\xi^5 z^3,\xi^4z^4$ gives
+\kpeq{solve}{\begin{pmatrix}2&0&0\\0&2&1\\2&0&2\\2&1&0\end{pmatrix}
+ \begin{pmatrix}u\\v_0\\w_0\end{pmatrix}
+ =\gamma\begin{pmatrix}-2\\7\\-8\\3\end{pmatrix}
+ \quad\Longrightarrow\quad(u,v_0,w_0)=\gamma(-1,5,-3).}
+The denominator in \kpref{quotient} is monic of degree four in $z$ after removing the factors independent of $z$, and $R$ has degree at most four in $z$. Thus extracting $z^8$ from $f_7$ amounts to extracting $z^4$ from $R$ and restoring those independent factors. Comparison with the right side of \kpref{abc} at $w=v=0$ gives
+\kpeq{bc}{c\xi^2\eta^2+b\xi\eta(\xi-\eta)^2
+ =\gamma[-\xi\eta(\xi^2+\eta^2)+5\xi^2\eta^2]
+ \quad\Longrightarrow\quad b=-\gamma,\quad c=3\gamma.}
+\kpend
+
+Taking degree 18 in the first six particles and then degree eight in the seventh reads exactly $[z_7^8]f_7$. A state in the kernel of $H(t)$ must therefore satisfy
+\kpeq{critical}{0=4(3t-2)a+(2-t)b+t^2c
+ =\boxed{(t-2/3)\,[12a+(t+1)c]}.}
+At finite $t\ne t_*$ cancel the first factor to obtain the vanishing amplitude for $B_t$. The spherical regular state $Y(t)$ is polynomial in $t$ and this seven-particle reading is continuous. Hence $Y(t_*)$ still lies in the kernel of $B$. At the exceptional point the six-particle equation in \kpref{critical} alone no longer forces the bracket to vanish.
+
+\kphead{The seven-body reading under the four-body condition}
+In the lower-body kernel the collision of two pairs already costs six powers. Exchange of centers permits only even powers of their difference, so removal of the sixth coefficient is equivalent to
+\kpeq{Afactor}{A\Phi=0\quad\Longleftrightarrow\quad
+ (w-v)^8\ \big|\ P(w,w,v,v,\ldots)\quad\text{for all spectators}.}
+Three pairs and one single among seven now have internal degree at least $3\cdot8+3\cdot2=30$, so the three-pair restriction of $f_7$ vanishes. For $f_7\ne0$ only the $m=2$ case of \kpref{sevenT} remains. The quotient \kpref{quotient} is $\rho(w-v)^2\Delta(\xi,\eta,z)^2$, whose $z^4$ coefficient is $\rho(w-v)^2(\xi-\eta)^2$. Thus $a=\rho\ne0$ and $b=c=0$. We have proved
+\kpeq{joint}{\Phi\in\ker(H_{<6}+A)\quad\Longrightarrow\quad
+ \bigl(B\Phi=0\ \Longleftrightarrow\ \kpord_7P\ge27\bigr).}
+
+For any $M$ particles obeying $A$ and the lower-body constraints merge a maximal number $m$ of pairs with nonzero result, leaving $s=M-2m$ singles. Equation \kpref{Afactor} yields
+\kpeq{maximal}{P(w^{[2]},z)=
+ \Delta(w)^8\Delta(z)^2\prod_{i,j}(z_j-w_i)^2\,R(w,z),\qquad R\ne0.}
+If $B$ also vanishes, bring together two centers and three singles. The extracted internal degree is $8+2\binom32+2\cdot2\cdot3=26$. Equation \kpref{joint} requires one more power, hence
+\kpeq{vanish}{ R\big|_{w_1=w_2=z_1=z_2=z_3}=0\qquad(m\ge2,\ s\ge3).}
+
+\textbf{Proof of the selection theorem.} Return to $M=2n$ on the sphere. The individual degree bound for $P$ is $3n-3$. A merged center has at most twice this degree. Removing the factors in \kpref{maximal} gives
+\kpeq{caps}{\begin{aligned}
+ \deg_{w_i}R&\le 2(3n-3)-8(m-1)-2s=2(n+1-2m),\\
+ \deg_{z_j}R&\le 3n-3-2(s-1)-2m=2m-n-1 .
+\end{aligned}}
+For $m=0$ the second bound is negative. For $s=0$ the first is negative. Hence both bounds apply and must be nonnegative, forcing $2m=n+1$, $s=n-1$ and constant $R$. There is no solution for even $n$. For odd $n$ the map reading the constant is injective because every nonzero state has this same maximal pair number. The paired state \kpref{paired} attains the bound of one.
+
+For odd $n\ge5$, equation \kpref{vanish} excludes the nonzero constant. Thus $B$ excludes the paired state while retaining the regular state, proving \kpref{select} by \kpref{result}. At the remaining sizes the kernel of $H_*$ was already one-dimensional. For $n=3$ there is no seven-body term and the two states coincide up to scale.\kpend
+
+\kphead{Degree cost of the joint constraints}
+The energy-density argument requires \kpref{vanish} for arbitrary $M$, without the spherical individual degree cap.
+
+\textbf{Proposition.} If a nonzero homogeneous electron polynomial $\Phi=\Delta_M^{p-1}P$ satisfies the conditions of $H_{<6}+A+B$ on every subset and at every center, then
+\kpeq{slope}{\boxed{\deg\Phi\ge
+ \left(\frac D4+\frac{19}{1028}\right)M^2-
+ \left(\frac{p-1}2+3\right)M .}}
+\textbf{Proof.} In $R$ of \kpref{maximal} first merge a maximal number $a$ of disjoint pairs of centers, leaving $r=m-2a$ unmerged centers. On this nonzero restriction merge a maximal number $b$ of disjoint triples of singles, leaving $v=s-3b$ singles. Both restrictions must stay nonzero. Write $U_i$ for the new centers and $V_j$ for the triple coordinates. By \kpref{vanish} and maximality of the first step, the restricted polynomial contains the factors
+\kpeq{more}{\prod_{i=1}^a\prod_{j=1}^b(U_i-V_j)\,
+    \Delta(w_{\rm rem})^2 .}
+Any three of the remaining $v$ singles give zero when coincident, a property retained after removing the displayed factors since they are independent of these coordinates. Among these $v$ singles merge a maximal number $j$ of pairs with nonzero result, leaving $l=v-2j$. At a collision of a single with a pair the three partial derivatives are equal and sum to zero, giving a squared difference. Two separate singles each contribute this square before they are merged into a second pair, giving at least four powers between two pairs. Maximality gives squares between remaining singles. Hence
+\kpeq{rem}{\begin{aligned}
+ 4\binom j2+2jl+2\binom l2&=\tfrac12 v(v-2)+\tfrac12l^2,\\
+ \deg R&\ge ab+r(r-1)+\tfrac12v(v-2),\qquad
+ ab=\tfrac16(m-r)(s-v).
+\end{aligned}}
+Add this bound to the degree extracted in \kpref{maximal}. Using $s=M-2m$ gives
+\kpeq{quadratic}{8\binom m2+2ms+2\binom s2=
+ \tfrac34 M^2+4(m-M/4)^2-M-2m,\qquad
+ M+2m+r+v\le3M.}
+After restoring the electron statistical factor, the quadratic lower bound beyond $DM^2/4$ is $M^2 f(\mathbf u)$. Put $\mathbf u=(x,y,z)^{\mathsf T}=(m,r,v)^{\mathsf T}/M$. Completing the square gives
+\kpeq{square}{\begin{aligned}
+ f(\mathbf u)&=4(x-1/4)^2+(x-y)(1-2x-z)/6+y^2+z^2/2\\
+ &=\frac{19}{1028}+
+ \tfrac12(\mathbf u-\mathbf u_0)^{\mathsf T}
+ \begin{pmatrix}
+ 22/3&1/3&-1/6\\1/3&2&1/6\\-1/6&1/6&1
+ \end{pmatrix}
+ (\mathbf u-\mathbf u_0),\qquad
+ \mathbf u_0=\frac1{257}\begin{pmatrix}64\\10\\9\end{pmatrix}.
+\end{aligned}}
+Each positive diagonal entry exceeds the sum of the absolute off-diagonal entries in its row. Bounding each cross term by $2|xy|\le x^2+y^2$ proves positive definiteness. The linear loss is bounded by \kpref{quadratic} and the term $-(p-1)M/2$ from $\Delta_M^{p-1}$, proving \kpref{slope}.\kpend
+
+
+\clearpage
+\newcounter{llocal}
+\renewcommand{\thellocal}{L.\arabic{llocal}}
+\newcommand{\lceq}[2]{\refstepcounter{llocal}\label{llocal:#1}\paperformula[\thellocal]{#2}}
+\newcommand{\lcref}[1]{\eqref{llocal:#1}}
+\newcommand{\lchead}[1]{\subsection*{\large\color{sea}#1}}
+\newcommand{\lcend}{\hfill$\square$\par}
+\newcommand{\lcdir}{\mathcal L_{\ell}}
+\newcommand{\lcord}{\operatorname{ord}}
+\newcommand{\lctop}{\mathcal W_{12}}
+
+\papersection{Locus}{Appendix · Six-body directions and the leading twelve-electron term}
+Fix $\ell=(x,y,z)\ne0$ and write $\lcdir=xX+yY+zC$ for the six-particle row. Checking for exact zero modes at one flux cannot determine whether the energy density vanishes. We first identify a leading term that the row can exclude on a small cluster. We then apply this local constraint to arbitrary particle numbers.
+
+\textbf{Proposition.} Let $M$ denote the local electron number. In planar coordinates take a nonzero homogeneous electron polynomial $\Phi=\Delta_M^{p-1}P$, with $\Delta_M=\prod_{i<j}(u_j-u_i)$. The symmetric polynomial $P$ obeys, on all subsets and at all collision centers,
+\lceq{low}{\lcord_3P\ge2,\qquad\lcord_4P\ge6,\qquad\lcord_5P\ge11.}
+If the degree-18 term of every six-particle cluster also satisfies $\lcdir=0$, then
+\lceq{main}{\boxed{z(x-3y/2)(xz-y^2)\ne0\quad\Longrightarrow\quad
+ \deg\Phi\ge\left(\frac D4+\frac1{88}\right)M^2-
+ \left(\frac{p-1}2+2\right)M .}}
+When the product vanishes, exact zero modes exist on an unbounded sequence of spherical closed shells. The next two sections turn these facts into a necessary and sufficient criterion for zero energy density.
+
+\lchead{Dimension bound at the lowest twelve-particle degree}
+\textbf{Lemma.} With only \lcref{low} imposed,
+\lceq{dM}{\begin{gathered}\deg P\ge d_M=\left\lfloor\tfrac34 M(M-2)\right\rfloor,
+ \qquad \dim\lctop\le6,\\
+ \lctop=\{P:\ M=12,\ P\ \text{homogeneous of degree 90 obeying}\ \lcref{low}\}.\end{gathered}}
+Symmetry of $P$ is part of the definition of $\lctop$.
+
+\textbf{Proof.} Merge the largest possible number $k$ of disjoint pairs in $P$ with nonzero result. Denote their centers by $w_1,\ldots,w_k$ and the remaining $s=M-2k$ singles by $u_1,\ldots,u_s$. Two centers meet with at least the four-particle order, and a single meets a center with at least the three-particle order. Two more singles cannot merge, so exchange symmetry gives a squared difference. Thus
+\lceq{base}{P(w_1,w_1,\ldots,w_k,w_k,u)=
+  \Delta(w)^6\,\Delta(u)^2\prod_{i,j}(u_j-w_i)^2\,T(w,u),
+ \qquad T\ne0.}
+Write any two centers as $h-\delta/2,h+\delta/2$. When these meet a single, the factors already extracted have internal degree $6+2+2=10$. The five-particle bound requires 11. At $\delta=0$, each $u_j-h$ therefore divides $T$. Since $T$ is even in $\delta$,
+\lceq{pair}{T=\prod_{j=1}^s(u_j-h)\,T_0+\delta^2T_2,\qquad
+ \partial_\delta T_0=0 .}
+Make the next substitutions in the quotient $T$. Place some singles on centers, at most two per center. Write $m_i$ for the number placed at center $i$, and $a,l,b$ for the numbers of centers carrying $0,1,2$ singles, respectively. Let $v$ be the number of free singles. Among nonzero restrictions maximize $l+b$ first and then $b$. Thus
+\lceq{marks}{ k=a+l+b,\qquad s=l+2b+v,\qquad M=2a+3l+4b+v.}
+For centers $i,j$, exactly $m_i+m_j$ factors in the first term of \lcref{pair} become $\pm\delta/2$, and the second term contains $\delta^2$. Placing a free single on any unfilled center would increase one of the two maximized counts. Writing $T_*$ for the restricted $T$ and $U$ for the free coordinates gives
+\lceq{marked}{ T_*=
+ \prod_{i<j}(w_j-w_i)^{\min(m_i+m_j,2)}
+ \prod_{\substack{\xi\in U\\m_i<2}}(\xi-w_i)\ R,\qquad R\ne0 .}
+The quotient $R$ is symmetric within each of the three types of center and within the free singles. Extracted differences between centers of the same type have even powers. Set $\epsilon_M=3M(M-2)/4-d_M$. Counting degrees in \lcref{base} and \lcref{marked} gives
+\lceq{count}{\begin{aligned}
+ \deg P &=
+ 6\binom k2+2ks+2\binom s2+
+ (l+2b)(k-1)-b(b-1+l)+v(k-b)+\deg R\\
+ &=d_M+\frac{(l+v)^2}{4}+\frac{v-l}2+\epsilon_M+\deg R .
+\end{aligned}}
+In the first line we first sum $m_i+m_j$ over center pairs. Subtract two for each pair of doubly marked centers and one for each pair with one double and one single mark, giving the subtraction $b(b-1+l)$. With $r=(l-v)/2$ the excess in the second line is $r(r-1)+lv+\epsilon_M+\deg R$. For even $M$, $r$ is integral. For odd $M$ it is half-integral, with $r(r-1)\ge-1/4$ and $\epsilon_M=1/4$. Both cases give the degree bound.
+
+For $M=12$ and $\deg P=90$, equality forces constant $R$, $v=0$ and $l=0$ or 2. Equation \lcref{marks} leaves six choices,
+\lceq{six}{\begin{array}{c|cc}
+ l & a+2b & b\\\hline
+ 0&6&0,1,2,3\\
+ 2&3&0,1
+ \end{array}}
+Process the six choices in decreasing lexicographic order of $(k,l+b,b)$. In the common kernel of previous steps, a nonzero current restriction has the required maximality and reads off just a constant after removing fixed factors. Substitutions with the same counts are related by permutation, so each step has rank at most one. The final kernel is zero since every nonzero $P$ has a maximal nonzero restriction. This proves $\dim\lctop\le6$.\lcend
+
+\lchead{Six candidate polynomials}
+We construct six columns and evaluate the six-particle row at six fixed spectator configurations. An invertible matrix will both certify a basis and exclude nonzero vectors passing all the measurements.
+
+Use twelve labelled variables. For $I\subseteq\{1,\ldots,12\}$ let $\sigma(I)$ be the sign of listing $I^c$ followed by $I$, in increasing order within each group. Write $\Delta_I$ for the Vandermonde in the group. For this fixed $I$ define
+\lceq{match}{\begin{aligned}
+ J_i &=\sum_{j\ne i}\frac{1-\rho\mathbf1_{j\in I}}{u_i-u_j},
+       \qquad i\in I,\qquad W(\varnothing)=1,\\
+ W(U)&=J_i W(U\setminus\{i\})
+ +(t-3+\rho^2)\sum_{j\in U\setminus\{i\}}
+       \frac{W(U\setminus\{i,j\})}{(u_i-u_j)^2},
+ \qquad i=\min U,\quad\varnothing\ne U\subseteq I .
+\end{aligned}}
+The first term leaves $i$ unmatched and the second pairs $i$ with $j$. The recursion counts every partial matching of $I$ exactly once. Always compute $J_i$ using the original $I$. With auxiliary parameter $t$ put
+\lceq{columns}{\begin{aligned}
+ \mathcal D_{b,\rho}(t)&=\Delta_{12}\sum_{|I|=b}
+       \sigma(I)\Delta_{I^c}\Delta_I W(I),\\
+ S(t)&=\mathcal D_{7,11/6}(t)=\sum_{j=0}^3 S_jt^j,\qquad
+ T(t)=\mathcal D_{6,2}(t)=\sum_{j=0}^3 T_jt^j,\\
+ \mathcal E&=(S_0,S_2,S_3,T_1,T_2,T_3).
+\end{aligned}}
+Here $b$ counts members of $I$ and $T(t)$ is a twelve-particle polynomial. These symbols are local to the construction and distinct from the marking counts and quotient in \lcref{marked}.
+
+\textbf{Lemma.} Each of the six columns in $\mathcal E$ belongs to $\lctop$.
+
+\textbf{Proof.} The matching sum $W(I)$ is invariant under permutations within each group. The signed sum is antisymmetric, so multiplication by $\Delta_{12}$ gives symmetry. A difference between two members of $I$ has pole order at most two, canceled by $\Delta_{12}\Delta_I$. A mixed difference has at most a simple pole, canceled by $\Delta_{12}$. There are at most three matched pairs, so the degree in $t$ is at most three. Unmatched labels contribute degree $-1$ each and matched pairs contribute $-2$. The total degree and the internal degree in a cluster of $r$ containing $g$ members of $I$ obey
+\lceq{degreer}{\begin{aligned}
+ \deg &=\binom{12}2+\binom b2+\binom{12-b}2-b=90,\qquad b=6,7,\\
+ \lcord_r &\ge \binom r2+\binom g2+\binom{r-g}2-g .
+\end{aligned}}
+Each internal member of $I$ can lower the internal degree by at most one. Minimization for $r=3,4,5,6$ gives $2,6,11,18$, respectively. Thus every column satisfies \lcref{low}. To reach degree 18 for six particles, $g$ must be 3 or 4 and every internal member of $I$ must contribute inside the cluster. This fixes the evaluation rule below.\lcend
+
+\lchead{An exact determinant at six spectator configurations}
+Put the first six particles near zero and the other six at $r=(1,2,3,4,5,\lambda)$, in order $\lambda=6,7,9,11,18,24$. Use the column order of \lcref{columns} and this row order to define the matrix $E(\ell)$,
+\lceq{E}{E_{\lambda j}(\ell)=
+ \frac{\lcdir\bigl([\epsilon^{18}]\mathcal E_j
+    (\epsilon u_1,\ldots,\epsilon u_6,r)\bigr)}
+ {\Delta(r)\prod_{i=1}^6 r_i^6}.}
+Each $\mathcal E_j$ is a symmetric quotient. The denominator removes a common nonzero factor in the calculation on that quotient.
+
+\textbf{Lemma.} In the polynomial ring over the rationals,
+\lceq{det}{\begin{gathered}\det E(\ell)=\kappa\,z(x-3y/2)(xz-y^2)^2,\\
+ \kappa=-\frac{2^{70}3^{28}5^{16}\cdot7\cdot11^4\cdot43\cdot53\cdot1637\cdot13780858444963}{19\cdot23}.\end{gathered}}
+
+\textbf{Proof.} Here is the finite rational computation starting at \lcref{match}. To extract $a,b,c$ for \lcref{E}, use internal coordinates $(0,0,2,2,\xi,\eta)$ with $(\xi,\eta)=(1,3),(1,5),(3,4)$ in order. Divide the three values by the denominator in \lcref{E} and by $2^6[\xi(\xi-2)\eta(\eta-2)]^2$. Write $d_1,d_2,d_3$ for the results. The six-particle definition gives
+\lceq{read}{\begin{pmatrix}d_1\\d_2\\d_3\end{pmatrix}
+ =U\begin{pmatrix}a\\b\\c\end{pmatrix},\qquad
+ U=\begin{pmatrix}16&0&-3\\64&0&-15\\4&6&24\end{pmatrix},
+ \qquad
+ \begin{pmatrix}X\\Y\\C\end{pmatrix}
+ =V\begin{pmatrix}a\\b\\c\end{pmatrix},\qquad
+ V=\begin{pmatrix}-8&2&0\\12&-1&0\\0&0&1\end{pmatrix}.}
+
+\textbf{Step 1. Lowest internal degree.} Put $e_i=\mathbf1_{i\in I}$ and $q=(0,0,2,2,\xi,\eta,r_1,\ldots,r_6)$. Each $i<j$ contributes a sign and a first or second power of a difference to $\sigma(I)\Delta_{12}\Delta_{I^c}\Delta_I$. Only the external value of a mixed cluster difference survives at the lowest degree. Write
+\lceq{pairfac}{d_{ij}=\begin{cases}
+ q_j&i\le6<j,\\ q_j-q_i&\text{otherwise},
+ \end{cases}
+ \qquad
+ F_{ij}=(-1)^{e_i(1-e_j)}d_{ij}^{\,1+\mathbf1_{e_i=e_j}}.}
+By \lcref{degreer} retain only sets with $\sum_{i\le6}e_i=3,4$. Exclude matches across the cluster boundary. For an internal unmatched $i$ keep only the first six labels in $J_i$. For an external unmatched label set all six internal coordinates to zero in $J_i$.
+
+\textbf{Step 2. Coincident-pair denominators.} For $(i,j)=(1,2),(3,4)$ keep $\delta=u_j-u_i$ nonzero until taking the limit. If both are outside $I$ there is no compensating pole. If exactly one is inside, the only surviving pole times the signed difference gives one. If both are inside, only two terms compensate the squared difference. Their sum is
+\lceq{cancel}{\delta^2\left(-\frac{(1-\rho)^2}{\delta^2}
+       +\frac{t-3+\rho^2}{\delta^2}\right)=t+2\rho-4 .}
+The first term uses the mutual poles of $J_iJ_j$ and the second uses a direct match. Replace $F_{ij}$ and the recursion contributions of these labels together by $G_{ij}$ for both pairs. Use $\widetilde J_i$ for the remaining unmatched coefficients,
+\lceq{residue}{\begin{aligned}
+ G_{ij}&=\begin{cases}0&e_i+e_j=0,\\1&e_i+e_j=1,\\t+2\rho-4&e_i+e_j=2,\end{cases}
+ \\
+ \widetilde J_i
+ &=\begin{cases}
+ \displaystyle\sum_{\substack{j\le6\\j\ne i}}\frac{1-\rho e_j}{q_i-q_j}
+      &i=5,6,\\[4pt]
+ \displaystyle\frac{6-\rho\sum_{j\le6}e_j}{q_i}
+     +\sum_{\substack{7\le j\le12\\j\ne i}}\frac{1-\rho e_j}{q_i-q_j}
+      &i>6 .
+ \end{cases}
+\end{aligned}}
+Define $\widetilde W$ by \lcref{match} with $\widetilde J_i$ and coordinates $q$, omitting cross-boundary matches. Let $\mathcal P_0=\{(1,2),(3,4)\}$. For either family $\mathcal D_{b,\rho}$ in \lcref{columns}, the normalized reading at any of the three points is
+\lceq{sample}{d(\xi,\eta;t)=
+ \frac{\displaystyle\sum_{\substack{|I|=b\\\sum_{i\le6}e_i\in\{3,4\}}}
+ G_{12}G_{34}
+ \!\!\prod_{\substack{i<j\\(i,j)\notin\mathcal P_0}}\!\! F_{ij}\,
+ \widetilde W(I\setminus\{1,2,3,4\})}
+ {2^6[\xi(\xi-2)\eta(\eta-2)]^2\Delta(r)\prod_{i=1}^6 r_i^6}.}
+
+\textbf{Step 3. Six columns.} Build a three-by-four numerical matrix $D_{b,\rho}$ from \lcref{sample} with rows indexed by the three points and columns by $t=0,1,2,3$. These four values determine a cubic. Put
+\lceq{interpolate}{R=\begin{pmatrix}
+ 1&1&1&1\\0&1&2&3\\0&1&4&9\\0&1&8&27
+ \end{pmatrix},\qquad
+ C_{b,\rho}=VU^{-1}D_{b,\rho}R^{-1}.}
+The three rows of $C_{b,\rho}$ are $X,Y,C$, with columns numbered $0,1,2,3$ for $1,t,t^2,t^3$. Write $S'=C_{7,11/6}$ and $T'=C_{6,2}$ and use subscripts for columns. The whole row for this spectator configuration is
+\lceq{row}{ E_{\lambda,\cdot}=(x,y,z)
+ \begin{pmatrix}S'_0&S'_2&S'_3&T'_1&T'_2&T'_3\end{pmatrix}.}
+
+\textbf{Step 4. Determinant.} Number the six rows $1,\ldots,6$ in order and write $E_{ij}=\sum_{\mu=1}^3 E_{ij}^{(\mu)}\ell_\mu$. Let $\mathfrak d(J,\alpha)$ be the coefficient of $\ell^\alpha=x^{\alpha_1}y^{\alpha_2}z^{\alpha_3}$ in the minor with the last $|J|$ rows and columns $J$ in increasing order. Start from $\mathfrak d(\varnothing,0)=1$. Negative powers and incorrect total degrees give zero. For $J=\{j_1<\cdots<j_s\}$ and unit vectors $\mathbf e_\mu$, expansion in the first row gives
+\lceq{laplace}{\mathfrak d(J,\alpha)=\sum_{h=1}^s(-1)^{h-1}
+ \sum_{\mu=1}^3 E^{(\mu)}_{7-s,j_h}
+ \mathfrak d(J\setminus\{j_h\},\alpha-\mathbf e_\mu).}
+Substituting \lcref{sample}, \lcref{interpolate}, \lcref{row} and \lcref{laplace} in order gives the complete list of nonzero coefficients,
+\lceq{table}{\begin{array}{c|rrrrrr}
+ \alpha &(3,0,3)&(2,1,3)&(2,2,2)&(1,3,2)&(1,4,1)&(0,5,1)\\\hline
+ \mathfrak d(\{1,\ldots,6\},\alpha)/\kappa
+ &1&-3/2&-2&3&1&-3/2
+ \end{array}}
+The file \texttt{checks/edge/independent.py} implements these four formulas over the rationals, computing every coefficient before checking the table. As an arithmetic check, $\kappa$ reduces to $359489$ modulo $1000003$. Collecting terms gives \lcref{det}.\lcend
+
+The nonzero determinant at $(x,y,z)=(1,0,1)$ proves independence. By \lcref{dM} the columns are a basis of $\lctop$. For any direction with nonzero determinant, if $P_{12}=\sum_j v_j\mathcal E_j$ obeys every six-particle constraint, it satisfies in particular $E(\ell)v=0$, hence $v=0$. Only the necessity of these six evaluations is used. No function identity at arbitrary spectator positions is inferred from finitely many samples.
+
+\lchead{From twelve-particle exclusion to arbitrary particle numbers}
+\textbf{Lemma.} A nonzero symmetric polynomial $f$ in $n$ variables that vanishes whenever any $h+1$ variables coincide satisfies
+\lceq{cluster}{\deg f\ge n(n-h)/h,\qquad h\ge1.}
+\textbf{Proof.} The bound is nonpositive for $n\le h$. For $h=1$ the squared Vandermonde divides $f$. Induct on $n$, and for fixed $n$ use increasing $h$. If any $h$ coincident variables already force zero, use the stronger bound with $h-1$. Otherwise merge $h$ variables at $w$ with nonzero result. At $u_i=w$ for any remaining variable the restriction vanishes. The $h+1$ partial derivatives there are equal by symmetry, and their sum along the common diagonal is zero. Thus every $u_i-w$ divides the restriction at least twice. After division, the remaining $n-h$ variables retain the same collision condition, as one may first collide them away from $w$. Induction now gives
+\lceq{induct}{\deg f\ge 2(n-h)+(n-h)(n-2h)/h=n(n-h)/h.}
+\lcend
+
+\textbf{Proof of the degree bound in the proposition.} Suppose \lcref{det} is nonzero. Fix spectators and scale the twelve offsets about any common center. The low-body vanishings and six-body row are homogeneous, hence apply to each homogeneous coefficient. More explicitly, scale a subcluster center and all other offsets together. A fixed-degree reading picks up only a power of the scale, and comparison of coefficients gives the assertion. Terms below degree 90 vanish by \lcref{dM}. The invertible matrix excludes degree 90 as well. Thus
+\lceq{ninetyone}{\lcord_{12}P\ge91 .}
+Return to \lcref{base} and \lcref{marked} for arbitrary $M$. If $a\ge6$, merge six unmarked centers. The internal factors already extracted have degree just $6\binom62=90$. Taking the other coordinates generic shows that $R$ vanishes when these six centers coincide.
+
+If $b\ge3$, select three doubly marked centers. First keep their six assigned singles free. They and the three electron pairs form twelve particles. Only merge the two electrons of each pair at this stage. The internal degree removed by \lcref{base} is
+\lceq{eightyfour}{6\binom32+2\binom62+2\cdot3\cdot6=84.}
+The product of nonzero leading forms is nonzero, so collision orders add under multiplication. Equation \lcref{ninetyone} leaves order at least $91-84=7$ in $T$. Only now put each single at its assigned center in $T$. Linear substitution cannot lower the order. Equation \lcref{marked} removes another $2\binom32=6$, so $R$ also vanishes at coincidence of the three selected centers. Polynomial identity extends both conclusions from generic to all external coordinates.
+
+Decompose $R$ by degrees in the two center groups separately. Both restrictions are preserved under separate rescaling of each group, so each nonzero component still satisfies both. Apply \lcref{cluster} with $h=5,2$ and add the resulting bounds. Equation \lcref{count} now yields
+\lceq{sum}{\begin{aligned}
+ \deg R&\ge a(a-5)/5+b(b-2)/2,\\
+ \deg\Phi&\ge(p-1)\binom M2+\tfrac34 M(M-2)
+ +\tfrac14(l+v)^2+\tfrac12(v-l)
+ +\tfrac15a(a-5)+\tfrac12 b(b-2).
+\end{aligned}}
+By \lcref{marks} and Cauchy--Schwarz,
+\lceq{cs}{\begin{aligned}
+ M^2 &\le[2a+4b+3(l+v)]^2\\
+ &\le(4\cdot5+16\cdot2+9\cdot4)
+       \bigl[a^2/5+b^2/2+(l+v)^2/4\bigr],\\
+ a+b+(l-v)/2&\le M/2 .
+\end{aligned}}
+The numerical factor is 88. Inserting both bounds into \lcref{sum} proves \lcref{main}.\lcend
+
+\lchead{Spherical trial states for the three allowed sets}
+Take $N=2n$ and $N_\phi=Dn-p-2$. After removing $\Delta_N^{p-1}$ the symmetric quotient has individual degree limit $3n-3$.
+
+\textbf{Line $z=0$.} Split the coordinates into two groups $u,v$ of equal size. Use the symmetric Gaffnian polynomial, with $\operatorname{Sym}$ denoting a sum over all permutations of the labelled variables,
+\lceq{gaff}{P_{\rm G}=\operatorname{Sym}\left[
+ \Delta(u)^2\Delta(v)^2\prod_{i\ne j}(u_i-v_j)\right],
+ \qquad \Phi_{\rm G}=\Delta_N^{p-1}P_{\rm G}.}
+The individual degree is at most $2(n-1)+(n-1)=3n-3$. Merge all electrons in pairs at distinct centers. Only permutations assigning each pair to $u_i,v_i$ of matching index survive. These terms give the same nonzero product, so the state is nonzero. Three particles in one group have order at least six. A split triple contains a squared intragroup difference and at least one cross-group difference, hence $\lcord_3P_{\rm G}\ge3$.
+
+Let $r_j$ denote a lower bound on the $j$-particle order implied by the triple condition. Consider a nonzero homogeneous term. If pair restriction vanishes identically it contains $\Delta_j^2$. Otherwise merge a pair at $w$. Each other variable contributes $(u_i-w)^3$, and the quotient retains the triple condition on the other $j-2$ particles. Thus we can take
+\lceq{gafforders}{r_2=0,\quad r_3=3,\qquad
+ r_j=\min\{j(j-1),3(j-2)+r_{j-2}\},\quad
+ (r_4,r_5,r_6)=(6,12,18).}
+After merging two pairs in the six-particle term of degree 18, remove the sixth power between centers and squared differences from each single to each center. There remains one difference from each single to each center. These four factors exhaust the remaining degree four, leaving only the $c$ term and $a=b=0$. Hence $X=Y=0$, so \lcref{gaff} works for the whole line $z=0$.
+
+\textbf{Line $x=3y/2$.} Use the paired state constructed above for $N=4k+2\ge10$. The condition $A=0$ gives at least eight powers of the center difference in the two-pair restriction. After removing the common factors, setting both centers to $h$ must give zero,
+\lceq{pairtrial}{ c(\xi-h)^2(\eta-h)^2+
+ b(\xi-\eta)^2(\xi-h)(\eta-h)=0
+ \quad\Longrightarrow\quad c=b=0.}
+First put $\xi=\eta\ne h$, then use generic values. Thus $\lcdir=(-8x+12y)a=0$.
+
+\textbf{Conic $xz=y^2$.} For $x\ne0$ put $t=y/x$. Then $\ell=x(1,t,t^2)$ and the spherical closed-shell state $Y(t)$ above satisfies the row. The vector polynomial identity extends to complex $t$. When $x=0$, necessarily $y=0$, and this point already lies on the paired line. All three constructions allow unbounded electron numbers, proving the other direction of the proposition.\lcend
+
+
+\clearpage
+\newcounter{wlocal}
+\renewcommand{\thewlocal}{W.\arabic{wlocal}}
+\newcommand{\weq}[2]{\refstepcounter{wlocal}\label{wlocal:#1}\paperformula[\thewlocal]{#2}}
+\newcommand{\wref}[1]{\eqref{wlocal:#1}}
+\newcommand{\whead}[1]{\subsection*{\large\color{sea}#1}}
+\newcommand{\wend}{\hfill$\square$\par}
+\newcommand{\wflux}{N_\phi}
+\newcommand{\wproj}{P_{\rm LLL}}
+\newcommand{\wnum}{\mathcal N}
+\newcommand{\wocc}{\mathcal S}
+\newcommand{\wmean}[1]{\overline{\langle #1\rangle}}
+\newcommand{\wc}{\mathcal C}
+\newcommand{\wket}[1]{\lvert #1\rangle}
+\newcommand{\wbra}[1]{\langle #1\rvert}
+
+\papersection{Energy}{Appendix · From local degree to bulk energy}
+The degree bounds exclude certain occupations of local orbitals. An energy estimate for arbitrary states needs two more steps. We first bound the probabilities of these occupations by the contact energy. We then show that the target filling forces a positive total probability, regardless of how the electrons are distributed.
+
+\textbf{Proposition.} Let $K$ be either of the following positive Hamiltonians, with the six-body direction fixed where present.
+\weq{models}{K=H_{<6}+A+B,\qquad
+ K=H[\ell]\quad\bigl(z(x-3y/2)(xz-y^2)\ne0,\ \ell=(x,y,z)\bigr).}
+Let $d$ be the one-electron lowest Landau level (LLL) dimension, $\wflux+1$ on the sphere and $\wflux$ on the torus. We use the bound proved above for every nonzero homogeneous $M$-electron polynomial $\Phi$ satisfying the local conditions of $K$ on all subsets and at all centers,
+\weq{degree}{\deg\Phi\ge\alpha M^2-\beta M,\qquad \alpha>D/4,\quad\beta>0 .}
+Fix $1/(2\alpha)<\nu_0<2/D$. At fixed magnetic length and positive couplings, on the sphere and any fixed-shape torus, all sufficiently large $\wflux$ obey
+\weq{extensive}{N/d\ge\nu_0\quad\Longrightarrow\quad K|_N\ge cN I,\qquad c>0.}
+The constant can depend on the model, $\nu_0$ and the torus shape. The estimates below are independent of size and boundary twists.
+
+\whead{Local Taylor orbitals}
+Use unit magnetic length and physical area measure $dA$, of total mass $2\pi\wflux$. Center an oriented orthonormal frame at $a$. In the plane put $\zeta=(r_1+i r_2)/\sqrt2$ for Cartesian coordinates $(r_1,r_2)$. On the sphere use spinor coordinates rotated to $a$ and put $\zeta=\sqrt{\wflux}\,v/u$. In a rotationally symmetric gauge the physical wavefunction is a holomorphic function $f_a(\zeta)$ times the real weight below. Local torus coordinates have the planar weight.
+\weq{weights}{\begin{array}{c|cc}
+ &\text{weight}&dA\\ \hline
+ \mathbb R^2 &e^{-|\zeta|^2/2}&2\,d^2\zeta\\
+ S^2 &(1+|\zeta|^2/\wflux)^{-\wflux/2}
+ &2(1+|\zeta|^2/\wflux)^{-2}\,d^2\zeta
+ \end{array}}
+Define $v_{j,a}$ in the physical area inner product. Write $c(v)$ for fermionic annihilation in $v$. The corresponding local holomorphic field is
+\weq{field}{\langle v_{j,a},f\rangle=[\zeta^j] f_a(\zeta),\qquad
+ c_a(\zeta)=\sum_{j\ge0}\zeta^j c(v_{j,a}),\qquad \|c(v)\|=\|v\|.}
+The norm identity follows from the fermionic anticommutation relations and evaluation on $v/\|v\|$ for $v\ne0$. A bar denotes normalized area average in $a$.
+
+\textbf{Lemma.} Fix $L$ and apply Gram--Schmidt to $v_{0,a},\ldots,v_{L-1,a}$ in order, obtaining $u_{j,a}$. At large flux the transformation and its inverse are uniformly bounded. Each orbital satisfies
+\weq{frame}{\overline{\wket{u_{j,a}}\wbra{u_{j,a}}}=I/d,\qquad 0\le j<L .}
+For fixed $j$ the reproducing vector also satisfies a bound in physical distance,
+\weq{tail}{|v_{j,a}(b)|\le C_j e^{-c_j\,{\rm dist}(a,b)^2}.}
+
+\textbf{Proof.} Radial integration in \wref{weights} normalizes the monomials. Summing the outer products of the resulting orbitals gives the physical projection kernels
+\weq{kernels}{\begin{aligned}
+ P_{\rm pl}(\zeta,\eta)
+ &=\frac1{2\pi}\exp\bigl(\zeta\bar\eta-|\zeta|^2/2-|\eta|^2/2\bigr),\\
+ P_{S^2}(\zeta,\eta)
+ &=\frac{\wflux+1}{2\pi\wflux}
+ \frac{(1+\zeta\bar\eta/\wflux)^{\wflux}}
+ {(1+|\zeta|^2/\wflux)^{\wflux/2}(1+|\eta|^2/\wflux)^{\wflux/2}} .
+\end{aligned}}
+Remove the real weight of the evaluation variable before extracting a coefficient at zero. On bounded sets the spherical kernel and fixed derivatives converge uniformly to the planar ones. Thus the Gram matrix tends to $\operatorname{diag}(1/(2\pi j!))$. For points separated by angle $\theta$ on the sphere the $j$th vector has modulus bounded by
+\weq{polar}{C_j\bigl(\sqrt{\wflux}\sin(\theta/2)\bigr)^j
+             \cos^{\wflux-j}(\theta/2),\qquad
+ {\rm dist}(a,b)=\sqrt{\wflux/2}\,\theta.}
+Using $\cos u\le e^{-u^2/2}$ proves \wref{tail}.
+
+For the torus, sum magnetic translates of the plane kernel in one variable over the period lattice. The two generators commute since their commutation phase is $e^{2\pi i\wflux}=1$. Dress them with the required boundary phases and take their integer powers. The sum has the required boundary conditions and holomorphic structure. Unfolding the fundamental-domain integral gives the plane reproducing integral on a lifted section. Its physical modulus is bounded, so the Gaussian ensures absolute convergence. Move the evaluation point to zero. Angular integration retains only the constant holomorphic coefficient and the radial integral gives one, proving reproduction.
+
+The shortest period has order $\sqrt{\wflux}$. Fixed center derivatives multiply each Gaussian image by at most a fixed polynomial in distance. Nontrivial images on bounded patches therefore contribute $O_L(e^{-c\wflux})$. On the whole torus use half of each Gaussian exponent for the nearest-image distance and sum the other half uniformly. This proves the same Gram limit and \wref{tail}.
+
+Each orbital projector transforms covariantly under sphere rotations or torus magnetic translations preserving the twists. Rotation of the local frame changes each coefficient by a phase, a property preserved by ordered orthogonalization. The average projector therefore commutes with this action. On the sphere the one-electron space is the irreducible spin-$\wflux/2$ representation. On the torus translations by the two periods divided by $\wflux$ commute up to a primitive $\wflux$th root of unity. Applying one translation to an eigenvector of the other generates $d=\wflux$ distinct eigenvalues, proving irreducibility. The averaged projector is scalar and its trace gives \wref{frame}.\wend
+
+\whead{From the common kernel to a probability estimate}
+Write each contact of $K$ as a linear combination $L_\lambda(a)$ of electron coefficients of fixed total degree, absorbing the square root of the coupling. For a $k$-particle row of degree $s_\lambda$, move the evaluation point within the same chart by writing
+\weq{move}{\begin{aligned}
+ J_{\lambda,a}(y)
+ &=\sum_{\sum_i b_i=s_\lambda}\lambda_{\mathbf b}
+  [h_1^{b_1}\cdots h_k^{b_k}]\,c_a(y+h_k)\cdots c_a(y+h_1),\\
+ L_\lambda(a)&=J_{\lambda,a}(0),\qquad
+ K=\sum_\lambda\int L_\lambda(a)^\dagger L_\lambda(a)\,dA(a).
+\end{aligned}}
+The local polynomial bound requires control of the Taylor coefficients in the moving center of $J_{\lambda,a}$.
+
+\textbf{Lemma.} For fixed $r\ge0$ and any unit vector $\psi$,
+\weq{deriv}{\overline{\bigl\|([y^r]J_{\lambda,a})\psi\bigr\|^2}
+          \le C_{\lambda,r}\langle K\rangle_\psi/d .}
+Consequently, let $T$ be a fixed linear functional on homogeneous $M$-electron polynomials of degree $s$, vanishing on those obeying all the local conditions. Applying it to $c_a(\zeta_M)\cdots c_a(\zeta_1)$ gives an operator $T_a$ with
+\weq{functional}{\overline{\|T_a\psi\|^2}\le C_T\langle K\rangle_\psi/d .}
+
+\textbf{Proof.} For \wref{deriv}, let $b$ have coordinate $y$ in the chart at $a$, with $|y|\le1$. With compatible choices of phase and axis at $b$, the frame changes are
+\weq{transition}{ f_a(y+h)=
+\begin{cases}
+ e^{|y|^2/2+\bar y h}f_b(h)&\text{plane or torus},\\[2pt]
+ \displaystyle\frac{(1+\bar y(y+h)/\wflux)^{\wflux}}
+ {(1+|y|^2/\wflux)^{\wflux/2}}\,
+ f_b\!\left(\frac{h}{1+\bar y(y+h)/\wflux}\right)& S^2 .
+\end{cases}}
+The first formula is magnetic translation. The second projects the spinor into the orthonormal basis whose first vector is the normalization of $(1,y/\sqrt{\wflux})$. All fixed Taylor coefficients of the prefactors and coordinate changes are uniformly bounded. The leading contribution to $[h^j]$ is the constant prefactor times the $j$th power of the linear coordinate coefficient times $[\zeta^j]f_b$. Thus the leading total degree of $J_{\lambda,a}(y)$ is a bounded scalar times $L_\lambda(b)$, and all other terms have lower total degree at the same particle number.
+
+Suppose first that the lower coefficients just encountered are controlled by the rows of $K$. The change from $y$ to area in $b$ has bounded Jacobian, and for fixed $b$ the possible $a$ lie within bounded distance. Angular orthogonality of the holomorphic series in the unit disk gives
+\weq{disk}{\begin{aligned}
+ \frac{\pi}{r+1}\overline{\|([y^r]J_{\lambda,a})\psi\|^2}
+ &\le\overline{\int_{|y|<1}\|J_{\lambda,a}(y)\psi\|^2\,d^2y}\\
+ &\le \frac{C}{2\pi\wflux}\sum_\mu
+        \int\|L_\mu(b)\psi\|^2\,dA(b)
+ \le \frac{C'}d\langle K\rangle_\psi .
+\end{aligned}}
+No zero-energy condition is imposed on $\psi$. Knowledge of the common kernel at one point alone would not give this disk estimate.
+
+For \wref{functional}, work in the finite-dimensional polynomial space of fixed $M,s$. Replace the first $k$ variables by $y+h_i$, apply a row $\lambda$, then take the coefficient of $y^r\zeta_{k+1}^{b_{k+1}}\cdots\zeta_M^{b_M}$. Let $U$ be the matrix of these readings for all rows and all nonnegative indices satisfying
+\weq{joint}{s_\lambda+r+\sum_{i=k+1}^M b_i=s.}
+A polynomial vanishes identically exactly when all coefficients vanish. Antisymmetry allows any subset in the first $k$ slots. Hence $\ker U$ is precisely the homogeneous solution space. Since $\ker U\subseteq\ker T$, the map $U\Phi\mapsto T\Phi$ is well-defined on $\operatorname{im}U$. Extend it linearly to obtain $T=\gamma U$ with coefficients independent of flux. On the annihilation fields each row of $U$ becomes
+\weq{spectator}{c(v_{b_M,a})\cdots c(v_{b_{k+1},a})\,([y^r]J_{\lambda,a}).}
+Only the degree-$s$ part of the $M$ fields contributes by \wref{joint}. Each spectator annihilator on the left has uniformly bounded norm. Applying \wref{deriv} to this finite linear combination proves \wref{functional}.
+
+It remains to justify the use of lower coefficients in \wref{disk}. All rows explicitly included below a low-body cutoff can be used directly. For automatic vanishings, proceed in increasing particle number and, within it, increasing total degree. For a missing lower coefficient restrict $U$ to rows previously treated. Automatic vanishing means the coefficient is zero on $\ker U$. The proof of \wref{functional} then bounds its area integral using only earlier instances of \wref{deriv}. This permits \wref{disk} at the next degree. In particular, coefficients below $A$ are controlled by the original four-body cutoff and lower particle numbers. Degrees below $15(p-1)+18$ and $21(p-1)+26$ for the six- and seven-body rows are already excluded by the low-body polynomial bounds. This induction never uses \wref{deriv} for a row still to be controlled.\wend
+
+\whead{Joint occupation of low orbitals}
+\textbf{Proof of the proposition.} At center $a$ consider the first $L$ orthonormal orbitals, their occupation projections and two moments,
+\weq{occ}{n_j(a)=c^\dagger(u_{j,a})c(u_{j,a}),\qquad
+ M_a=\sum_{j=0}^{L-1}n_j(a),\qquad J_a=\sum_{j=0}^{L-1}j n_j(a).}
+Summing \wref{frame} over electrons in any $N$-particle state gives
+\weq{moments}{\nu_N=N/d,\qquad
+ \wmean{M_a}=L\nu_N,\qquad
+ \wmean{J_a}=\tfrac12 L(L-1)\nu_N.}
+Define a family of orbital subsets by
+\weq{forbid}{\wocc=\left\{S\subseteq\{0,\ldots,L-1\}:
+      \sum_{j\in S}j<\alpha |S|^2-\beta |S|\right\}.}
+For $S\in\wocc$, annihilate all its orbitals in order. Triangular orthogonalization involves only $|S|$-electron coefficients of total degree at most $\sum_{j\in S}j$. Each such degree has zero solution space by \wref{degree}, so \wref{functional} applies separately. The canonical anticommutation relations for orthonormal orbitals give the joint probability
+\weq{prob}{\wmean{\prod_{j\in S}n_j(a)}
+ =\overline{\left\|\Bigl(\prod_{j\in S}c(u_{j,a})\Bigr)\psi\right\|^2}
+ \le C_L\langle K\rangle_\psi/d .}
+At a fixed center the $n_j$ commute, so the next inequality can be checked on each binary occupation string. If $J_a$ is below the first two terms on the right, the full set of occupied low orbitals belongs to $\wocc$. The last term then subtracts at least $\alpha L^2$.
+\weq{binary}{J_a\ge\alpha M_a^2-\beta M_a
+   -\alpha L^2\sum_{S\in\wocc}\prod_{j\in S}n_j(a).}
+By \wref{moments}, \wref{prob} and $\wmean{M_a^2}\ge(\wmean{M_a})^2$ we obtain
+\weq{density}{\frac{C'_L}d\langle K\rangle_\psi
+  \ge L\nu_N\left[L(\alpha\nu_N-1/2)-(\beta-1/2)\right].}
+Choose $L$ so that $L(\alpha\nu_0-1/2)>\beta-1/2$, then increase the flux. The constant $C'_L$ can be large but is now fixed. After division by $\nu_N$ the right side has a uniform positive lower bound, proving \wref{extensive}.\wend
+
+\textbf{Two local measurements.} At closed-shell flux on the sphere with $N=4k+2\ge10$, take normalized regular and paired states $\psi_{\rm R},\psi_{\rm P}$. Both are in $\ker H_{<6}$ and $B\psi_{\rm R}=A\psi_{\rm P}=0$. For sufficiently large such sizes, \wref{extensive} and integration of bounded local fields give
+\weq{branches}{\begin{array}{c|cc}
+  &\langle A\rangle/N&\langle B\rangle/N\\\hline
+ \psi_{\rm R}&[c,C]&0\\
+ \psi_{\rm P}&0&[c,C]
+ \end{array}\qquad (0<c\le C).}
+Each one-dimensional branch is rotation invariant on the sphere, so its expected contact intensity at each center equals its area average. Since $N/(2\pi\wflux)$ tends to a positive number, even the difference at a single center has a size-independent positive lower bound.
+
+\clearpage
+\papersection{Limit}{Appendix · Fixed filling and the cusp}
+\textbf{Theorem.} Now allow $K$ to be any fixed real linear combination of the contacts in this paper, including negative couplings. Use the same magnetic-length units and the same planar local densities on both geometries. For $N/d\to\nu\in(0,1)$ the following limit exists, agrees on the sphere and any fixed-shape torus, and is independent of twists,
+\weq{limit}{E_m(K)=\min\operatorname{spec}(K|_m),\qquad
+ \mathfrak e(\nu,K)=\lim_{\wflux\to\infty} E_N(K)/d .}
+We use two steps. In the full one-electron space we can put trial states in disjoint squares. After assembling the squares, we control fluctuations of the number of LLL electrons and then transfer the energy estimate to the specified $N$-particle sector.
+
+\whead{Large systems and planar squares}
+Embed the one-electron LLL isometrically in the full space of square-integrable sections. Continue to use the original $v_{j,a}$ in the fermionic Fock space of this enlarged space. Let $\wproj$ be the one-electron orthogonal projection onto the LLL. Below, $\wnum$ counts only electrons in the LLL, and $h_a$ is a finite linear combination of products with equal numbers of creators and annihilators,
+\weq{extended}{\wnum={\rm d}\Gamma(\wproj)
+       =\int c^\dagger(v_{0,a})c(v_{0,a})\,dA(a),\qquad
+ K=\int h_a\,dA(a),\qquad \|K\|\le C d.}
+The number identity on the one-electron space is the definition of the physical inner product. The norm estimate follows from the uniform bounds on $c(v_{j,a})$. Both operators act on the LLL Fock factor alone and commute with one another. Extending an LLL state by the vacuum on the complement or restricting an enlarged state to the LLL factor preserves their joint distribution.
+
+Fix $R\ge1$ and replace $v_{j,a}$ in the two densities by $v^R_{j,a}$. By \wref{tail} and the annihilation norm identity the density error is uniformly $O(e^{-cR^2})$. Indeed,
+\weq{truncate}{v^R_{j,a}=\mathbf1_{\{{\rm dist}(\cdot,a)<R\}}v_{j,a},\qquad
+  \|c(v_{j,a})-c(v^R_{j,a})\|^2
+       \le C\int_R^\infty r e^{-c r^2}\,dr.}
+A spherical geodesic circle has circumference at most $2\pi r$. On the torus integrate over the nearest-image domain. Expanding a product difference one factor at a time gives the asserted error. Truncation is only an operator comparison. The final particle count still uses \wref{extended}.
+
+On each patch of fixed size, \wref{kernels} and the torus image sum give uniform planar limits for the projection kernels and fixed derivatives. Equation \wref{transition} moves the evaluation center anywhere in the patch. Identify the patch unitarily with planar coordinates by multiplying by the square root of the area Jacobian. Displacements of the cutoff circle sweep out annuli of uniformly vanishing area, so the truncated vectors converge uniformly in $L^2$. Center phases and rotations of the axes cancel in the squared modulus of a row of fixed degree. This proves operator-norm convergence of both truncated densities in fixed squares.
+
+Let $Q_L$ be a planar square of physical side $L>4R$. On the Fock space over $L^2(Q_L,dA)$ integrate the truncated planar number and energy densities over centers farther than $R$ from the boundary. Call the operators $M_{L,R},K_{L,R}$. Normalize by the flux through the entire square and define
+\weq{convex}{q_L=\frac{L^2}{2\pi},\qquad
+ \wc_{L,R}=\overline{\left\{
+ q_L^{-1}(\operatorname{Tr}\rho M_{L,R},\operatorname{Tr}\rho K_{L,R}):
+ \rho\ge0,\quad \operatorname{Tr}\rho=1\right\}} .}
+The bar here denotes closure. This set is bounded, closed and convex. Averaging $\rho$ over the total-number $U(1)$ phase preserves both expectations and allows both odd and even particle sectors.
+
+\textbf{Square comparison lemma.} Fix $L,R$ and write $\epsilon_{L,R}=C(e^{-cR^2}+R/L)$. Any state of the large system satisfies
+\weq{forward}{\operatorname{dist}\!\left(
+ d^{-1}(\langle\wnum\rangle,\langle K\rangle),\wc_{L,R}\right)
+ \le\epsilon_{L,R}+o(1).}
+Conversely, for every $(u,v)\in\wc_{L,R}$ there are states at every sufficiently large size with
+\weq{reverse}{\begin{aligned}
+ \left|d^{-1}(\langle\wnum\rangle,\langle K\rangle)-(u,v)\right|
+ &\le\epsilon_{L,R}+o(1),\\
+ d^{-1}\sqrt{\operatorname{Var}(\wnum)}&\le\epsilon_{L,R}+o(1).
+\end{aligned}}
+The $o(1)$ terms refer to $\wflux\to\infty$ at fixed $L,R$.
+
+\textbf{Proof.} Tile a torus fundamental domain by disjoint squares. The uncovered area fraction is $O(L/\sqrt{\wflux})$. On the sphere project the six faces of a cube radially and subdivide each into patches of physical diameter comparable to $s=\wflux^{1/4}$. On each patch use a linear change making the metric Euclidean at its center. The face metrics and inverses are smooth and bounded on the unit sphere, so the relative metric error is $O(s/\sqrt{\wflux})$. Tile in these coordinates. Each patch has perimeter $O(s)$, and deleting a strip of width $O(L)$ costs an area fraction $O(L/s)$. Choose a fresh centered gauge in each square. After a rigid alignment, its coordinates differ from orthonormal tangent coordinates by a vanishing error for fixed $L$. Shrink the center integration region by a further $o(1)$ if needed so truncated balls lie within their squares.
+
+Write $n_Q$ for the number of squares. Then $n_Q q_L/d\to1$ because the total flux is $\wflux=d+O(1)$. The strips along square boundaries cost a fraction $O(R/L)$. Apply \wref{truncate} and convergence on fixed squares in the rest. After unitary transport of each plane square operator to its corresponding factor,
+\weq{error}{\frac1d\left(\left\|\wnum-\sum_{i=1}^{n_Q}M_{L,R}^{(i)}\right\|
+      +\left\|K-\sum_{i=1}^{n_Q}K_{L,R}^{(i)}\right\|\right)
+      \le\epsilon_{L,R}+o(1).}
+The square one-electron spaces are orthogonal. In the fermionic Fock decomposition each even square operator acts on its own factor, since signs from earlier factors cancel in even products. Average the reduced states of these factors. Convexity and \wref{error} give \wref{forward}.
+
+Conversely, use the same phase-averaged state in each square, approximating $(u,v)$ to $o(1)$, and put the uncovered region in the vacuum. The product state has the expectations in the first line of \wref{reverse}. Independence and the norm bound $C q_L$ on each square number operator give
+\weq{variance}{\operatorname{Var}\!\left(\sum_i M_{L,R}^{(i)}\right)
+    =\sum_i\operatorname{Var}(M_{L,R}^{(i)})
+    \le C n_Q q_L^2=O(d q_L).}
+Standard deviation equals $\inf_{b\in\mathbb R}\langle(X-b)^2\rangle^{1/2}$. By the triangle inequality its change is at most the norm of an operator perturbation. Use \wref{error} and $q_L/d\to0$ to obtain the second line of \wref{reverse}.\wend
+
+\whead{Returning to a fixed electron number}
+\textbf{Lemma.} Fix $0<\eta<1/2$. For $\eta d\le m\le(1-\eta)d$,
+\weq{neighbor}{|E_{m+1}(K)-E_m(K)|\le C_\eta .}
+\textbf{Proof.} Fix the flux and use annihilators $c_i$ in an orthonormal LLL basis. From ground-state density matrices $\rho_m,\rho_{m+1}$ construct trial states in the neighboring sectors,
+\weq{trials}{\rho^+=\frac{\sum_i c_i^\dagger\rho_m c_i}{d-m},
+    \qquad \rho^-=\frac{\sum_i c_i\rho_{m+1} c_i^\dagger}{m+1}.}
+The denominators follow from anticommutation. Commuting $K$ past one operator gives, on the respective original sectors,
+\weq{commute}{\begin{aligned}
+ \frac1{d-m}\sum_i c_i K c_i^\dagger
+ &= K+\frac1{d-m}\sum_i[c_i,K]c_i^\dagger,\\
+ \frac1{m+1}\sum_i c_i^\dagger K c_i
+ &= K+\frac1{m+1}\sum_i[c_i^\dagger,K]c_i .
+\end{aligned}}
+Move $c_i$ through any even product in $h_a$. The terms without contractions cancel in the commutator. Each remaining term contains one scalar contraction $\{c_i,c^\dagger(v)\}=\langle e_i,v\rangle$. Summation over $i$ reconstructs $\sum_i\langle e_i,v\rangle c_i^\dagger=c^\dagger(v)$ at the right. In the second identity $\{c_i^\dagger,c(v)\}$ similarly reconstructs $c(v)$. At each center both correction numerators therefore have a bounded number of terms of bounded norm. Integration gives numerator norms at most $Cd$. The denominators give a uniform estimate, and the two variational bounds imply \wref{neighbor}.\wend
+
+\textbf{Proof of the limit theorem.} Take any two sequences at the same limiting filling $\nu$, possibly on different geometries. In the first sequence take ground states along a subsequence attaining the lower limit $e_-$ of $E_N(K)/d$. With $L,R$ fixed, \wref{forward} yields
+\weq{point}{\operatorname{dist}((\nu,e_-),\wc_{L,R})\le\epsilon_{L,R}.}
+Use \wref{reverse} on a closest point to construct states in the second sequence. Restrict to the LLL factor and write $\pi_m$ for the probability of sector $m$. This restriction preserves the mean and variance of $\wnum$ and the energy. Using $\langle|\wnum-N|\rangle\le\sqrt{\operatorname{Var}(\wnum)}+|\langle\wnum\rangle-N|$ gives
+\weq{transfer}{d^{-1}\sum_m\pi_m|m-N|\le C\epsilon_{L,R}+o(1),
+   \qquad \langle K\rangle/d\le e_-+C\epsilon_{L,R}+o(1).}
+Choose $\eta<\min(\nu,1-\nu)/3$. For $m$ in the interior interval sum \wref{neighbor} to obtain $E_N(K)\le E_m(K)+C_\nu|m-N|$. In other sectors $|m-N|\ge\eta d$, so the bound $\|K\|\le Cd$ gives the same inequality by increasing $C_\nu$. Since $K$ preserves LLL number,
+\weq{bound}{E_N(K)\le\sum_m\pi_m E_m(K)+C_\nu\sum_m\pi_m|m-N|
+   \le \langle K\rangle+C_\nu\sum_m\pi_m|m-N|.}
+Divide by $d$ and take the upper limit in the second sequence. It is at most $e_-+C_\nu'\epsilon_{L,R}$. Finally send $R\to\infty$ with $L=R^2$. The second upper limit is at most the first lower limit. The two sequences were arbitrary and may even coincide, proving \wref{limit}.\wend
+
+\whead{Zeros of the energy density and response to a four-body field}
+At the target filling write $e(K)=\tfrac D2\mathfrak e(2/D,K)$ for energy per electron. If $z(x-3y/2)(xz-y^2)\ne0$, then \wref{extensive} gives $e(H[\ell])>0$. For the converse one sequence of spherical zero modes at the limiting filling suffices. The three constructions above cover $z=0$, $x=3y/2$ and $xz=y^2$, respectively. For the paired state one may use just $N=4k+2$. By \wref{limit} and positivity,
+\weq{locus}{\boxed{e(H[\ell])=0\quad\Longleftrightarrow\quad
+ z(x-3y/2)(xz-y^2)=0.}}
+
+Put $e_A(g)=e(H_*+gA)$ for real $g$. On the spherical coexistence subsequence the paired state makes both terms vanish when $g\ge0$. For $g<0$ the regular trial state and \wref{branches} give an upper bound $cg$ per electron. Also $H_*\ge0$ and $\|A\|\le CN$ give a lower bound $Cg$. By \wref{limit},
+\weq{cusp}{e_A(g)=0\quad(g\ge0),\qquad Cg\le e_A(g)\le cg\quad(g<0).}
+Finite-size ground energy is the infimum over states of affine functions of $g$, hence concave. The Lipschitz constant per electron is at most $\|A\|/N$, uniformly bounded near the target filling. Both properties pass to the limit, so one-sided derivatives exist. Dividing \wref{cusp} by negative $g$ on the left gives
+\weq{slopes}{\boxed{e_A'(0^+)=0,\qquad 0<c\le e_A'(0^-)\le C.}}
+The cusp occurs along the independent four-body coupling $g$. Varying the original six-body parameter $t$ stays on the conic in \wref{locus} with zero ground energy per electron. The estimates give no lower bound on positive excitation energies above the zero modes.
+
+\papersection{Credits}{Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT contributed to the mathematical constructions, proofs, literature checks, and writing. See AI contributions and Verification for the division of work and scope of verification.\par
+
+\end{document}

@@ -1,0 +1,336 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{Entanglement ranks and disk edge zero modes of projected Jain states}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+
+\newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
+\newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+{\color{sea}\large FQHE Research \quad / \quad 05}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}A common counting rule for three cuts and its limits}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+\paperhead{Testing a disk count with one state on the sphere}\par
+Consider fermionic Jain states at filling $2/(2p+1)$ with even $p\ge2$. Partition a closed shell on a sphere by particle number, by a polar cap, or by a string of orbitals near the pole. At fixed low excess angular momentum with both sides large and the orbital boundary placed as specified below, all three blocks have exactly the same rank. It equals the zero-mode count of the disk parent for the retained number of particles.\par
+\paperhead{A local deformation separating the counts}\par
+Rotate one six-body direction and keep the lower orders fixed. At $t_*=2/3$ the regular branch survives and an additional paired family appears on the disk. For an even number of retained electrons the first three counts are\par
+\paperformula{\begin{array}{l|rrr} j &0&1&2\\\hline \text{Jain point, disk and three cuts}&2&4&12\\ \text{Special point, three cuts of the regular state}&2&4&12\\ \text{Special point, full disk kernel}&3&6&18\end{array}}
+For even retained particle number this difference persists at each fixed low order. The paired branch adds no Schmidt rank to the regular state. The two families of edge states are linearly independent. The proof does not assume orthogonality.\par
+The observable here is the number of nonzero Schmidt values. In the absence of an edge confinement potential these integers determine neither an edge dispersion nor an entanglement-level spacing.\par
+
+\vfill{\footnotesize\color{sea}Research manuscript. ChatGPT assisted with derivations and writing. Scope and verification are recorded in the repository.}\par
+\clearpage
+\papersection{Edge}{Edge angular momentum and level populations}
+Use the disk lowest Landau level (LLL) without an orbital cap. Here $m$ counts disk particles and total degree is angular momentum. Set $\epsilon_m=\mathbf1_{m\ {\rm odd}}/4$ and $D=2p+1$. Measure $j$ from the onset of the regular branch.\par
+\paperformula[V.1]{L_0(m)=(p-1)\binom m2+\tfrac34m(m-2)-\epsilon_m,\qquad j=L-L_0(m).}
+Use composite-fermion (CF) populations $m/2-u,m/2+u$. Start each level in its lowest consecutive orbitals, then shift outward according to partitions $\lambda_0,\lambda_1$. Each antiholomorphic factor of the excited level costs one degree under full projection. Thus\par
+\paperformula[V.2]{j=u^2-u+\epsilon_m+|\lambda_0|+|\lambda_1|,\qquad u\in\mathbb Z-m/2 .}
+At fixed populations the two partitions give $1,2,5,10,20,\ldots$. Counting all populations requires summing over $u$. Write $(x)_a=\prod_{d=1}^a(1-x^d)$ and use formal power series\par
+\paperformula[V.3]{\mathcal J_m(x)=\frac{\sum_{u\in\mathbb Z-m/2}x^{u^2-u+\epsilon_m}}{(x)_\infty^2},\qquad\mathcal P_m(x)=\frac{\sum_{u\in2\mathbb Z-m/2}x^{u^2-u+\epsilon_m}}{(x)_\infty^2}.}
+\subsection*{\large\color{sea}The disk kernel}
+Define the contact model $H(t)$ as follows. After division by $\Delta_m^{p-1}$ the symmetric quotient $P$ vanishes to orders at least $2,6,11$ at triple, quadruple and quintuple coincidence. For its degree-18 six-particle leading term $f$ let $c_0=(w+v)/2$. Use the two-pair evaluation of Paper IV to define $a,b,c$.\par
+\paperformula[V.4]{\begin{aligned}\frac{f(w,w,v,v,X,Y)}{(w-v)^6\prod_{z=X,Y}(z-w)^2(z-v)^2}&=c\prod_{z=X,Y}(z-w)(z-v)\\&\quad+(X-Y)^2[a(w-v)^2+b(X-c_0)(Y-c_0)],\\ 4(3t-2)a+(2-t)b+t^2c&=0.\end{aligned}}
+The last line gives the Jain model at $t_J=3+1/p$. The parameter $t$ rotates the constrained direction at fixed relative angular momentum. The value $t_*=2/3$ denotes a coupling, independent of filling.\par
+Fix $R\ge0$, set $L_R=\lfloor1+\sqrt{1+4R}\rfloor$ and take $m>4R+2+5L_R$. For finite $t\ne0$ and $0\le j\le R$,\par
+\paperformula[V.5]{\dim\ker H(t)|_{L_0(m)+j}=[x^j](\mathcal J_m+\mathbf1_{t=t_*}\mathcal P_m).}
+The additional states allow only one parity of the neutral population. For even $m$, the map $u\mapsto1-u$ preserves the exponent and exchanges parities, so $\mathcal P_m=\mathcal J_m/2$.\par
+\papersection{Schmidt}{Three sphere cuts}
+Take $N=2n$ on the sphere with $N_\phi=p(N-1)+n-2$. In the regular shell defined below retain $k$ particles and trace out $l=N-k$. Particle cuts retain all orbitals. Real-space cuts use a nondegenerate polar cap. Orbital cuts retain indices $0,\ldots,h-1$ from the north pole. At interior orbital sum $L_0(k)+j$ write $M_j$ for the coefficient matrix in the two subsystem bases.\par
+\paperformula[V.6]{\operatorname{rank}\rho_{A,j}=\operatorname{rank}M_j=[x^j]\mathcal J_k(x).}
+For the first two cuts it suffices that $k,l>4R+2+5L_R$. For the orbital cut require bounded $|h-Dk/2|$ and sufficiently large sides. Compare (V.5) and (V.6) at the same $k$. At the Jain point they agree at each fixed low order. For the regular state at the special point the paired modes occur only in (V.5). Thus the complete edge count alone does not determine the rank for a chosen state.\par
+\subsection*{\large\color{sea}Body order in an orbital window}
+Fix $\ell$ polar orbitals and first take a sufficiently large sphere. Let $b_\ell$ be the minimum body order of a common number-conserving operator with kernel equal to the Schmidt support in every particle-number sector. At the Jain point Appendix F05 gives\par
+\paperformula[V.7]{\liminf_{\ell\to\infty}\frac{b_\ell}{\sqrt{\ell}}\ge2.}
+Even cancellations between orders cannot remove every unwanted direction at bounded order. The full kernel matters here. Equal ranks alone do not identify subspaces.\par
+
+\clearpage
+
+\papersection{DiskBound}{Appendix · Bounding the disk kernel at fixed angular momentum}
+\subsection*{\large\color{sea}Pairing particles and marking centers}
+For a nonzero symmetric quotient $P$ merge the largest possible number $a$ of pairs with nonzero restriction, leaving $s=m-2a$ singles. Repeat each center twice in $w^{[2]}$. Two centers contribute order six and a center with a single contributes order two. Any further pair kills the restriction, so symmetry gives squared differences between singles. Distinct linear factors are coprime, hence\par
+\paperformula[R.1]{P(w^{[2]},z)=\Delta(w)^6\Delta(z)^2\prod_{i,\alpha}(z_\alpha-w_i)^2 T(w;z).}
+Set two centers to $h\pm d/2$ and $y_\alpha=z_\alpha-h$. Center exchange and the five-particle condition give\par
+\paperformula[R.2]{T=\Big(\prod_\alpha y_\alpha\Big)U(y)+d^2T_2(y)+O(d^4).}
+Two pairs and one single already contribute $6+2+2=10$ degrees and need one more. For two pairs and two singles the internal factors in (R.1) give $6+8+2=16$. Removing spectator factors, (V.4) yields\par
+\paperformula[R.3]{c=0,\quad a_6=T_2(0,0,y'),\quad b_6=\prod_{\alpha\ge3} y_\alpha\,U(0,0,y'),\qquad 4(3t-2)a_6+(2-t)b_6=0.}
+Here $a_6,b_6$ stand for $a,b$ of (V.4). In $T$ put zero, one or two singles at each center. Among nonzero restrictions maximize the number of marked centers, then the number of double marks. Denote the counts of empty, single and double centers and free points by $A,l,b,v$, so $m=2A+3l+4b+v$.\par
+\markproof{Lemma.} Centers marked $m_i,m_j$ times supply a further $\min(2,m_i+m_j)$ differences, or $m_i+m_j$ when $t\ne t_*$. A double and an empty center supply one further power. Each free point supplies one difference with each center that is not full.\par
+\markproof{Proof.} Each placed $y$ equals $\pm d/2$, proving the first assertion. For $t\ne t_*$, setting any two arguments of $T_2$ to zero makes it divisible by the product of the others by (R.3). With three marks its constant term vanishes. With four, every linear term also vanishes by setting another pair to zero. Thus $d^2T_2$ has the required order. For a double mark facing an empty center, splitting the two marks increases the number of occupied centers and gives zero. The quadratic coefficients obey\par
+\paperformula[R.4]{a_6-b_6/4=0,\quad 8(t-1)(a_6-b_6/4)+4t(a_6+b_6/4)=0.}
+Since $t\ne0$, the quadratic coefficient for same-side placement also vanishes. Placing a free point at a center with room would increase one of the maximized counts, proving the last factor.\hfill$\square$\par
+\subsection*{\large\color{sea}Residual degree and dimension}
+Put $\chi=1$ for $t\ne t_*$ and zero otherwise. Add the factors in (R.1) and the lemma, then subtract the reference degree of the symmetric quotient.\par
+\paperformula[R.5]{\begin{aligned}&6\binom a2+2as+2\binom s2+(l+2b)(a-1)+bA+v(a-b)\\&\quad-(1-\chi)b(b-1+l)-\tfrac34m(m-2)+\epsilon_m\\&=e(l,v)+bA+\chi b(b-1+l),\qquad e(l,v)=\tfrac14(l+v)^2+(v-l)/2+\epsilon_m .\end{aligned}}
+Set $u=(l-v)/2\in\mathbb Z-m/2$. Then $e(l,v)=u^2-u+\epsilon_m+lv\ge0$, since $u(u-1)\ge0$ on integers and $u(u-1)\ge-1/4$ on half-integers.\par
+In descending order of $(a,l+b,b)$ evaluate on the joint kernel of previous restrictions. Placements with the same data differ by permutation. Removing the factors leaves a polynomial symmetric within four groups. Every nonzero state has a first nonzero restriction, so adding ranks bounds the generating series by\par
+\paperformula[R.6]{\sum_{2A+3l+4b+v=m}\frac{x^{e(l,v)+bA+\chi b(b-1+l)}}{(x)_A(x)_l(x)_b(x)_v}.}
+When $e\le R$ we have $l+v\le L_R$. If $\chi=1,b\ge1$, then $A\le R$ and $b(b-1)\le R$, yielding $m\le2R+5L_R$. If $\chi=0,Ab>0$, then $A+b\le R+1$, giving $m\le4R+2+3L_R$. Both cases are excluded. This leaves $b=0$ and, at the special point, $A=0$. The large variable equals $(m-3l-v)/2$ or $(m-3l-v)/4$, respectively. Both are at least $R$, so their denominators can be replaced by $(x)_\infty$ through the required order.\par
+Set $u=(l-v)/2$ and $r=\min(l,v)$. The two divisibility conditions give the lattices in (V.3) and $e=u^2-u+\epsilon_m+r(r+2|u|)$. For any nonnegative integer $d$ sort partitions by the largest upper-left rectangle of $r$ rows and $r+d$ columns. Independent pieces to the right and below have at most $r$ rows and $r+d$ columns, respectively. Thus\par
+\paperformula[R.7]{\sum_{r\ge0}\frac{x^{r(r+d)}}{(x)_r(x)_{r+d}}=\frac1{(x)_\infty}.}
+With $d=2|u|$, (R.6) now gives the upper bound in (V.5).\par
+\papersection{DiskLift}{Appendix · Constructing the regular and paired states}
+\subsection*{\large\color{sea}Two types of projected rows}
+First take $\delta=t-3=1/Q$ for positive integer $Q$ and $\gamma=(1-\delta)/2$. Use $U_f=f,\ V_g=-\gamma g'+\delta g\partial$. Each column derivative acts only on the common factor on the right. The symmetric quotient and the derivative expansion are\par
+\paperformula[R.8]{\begin{aligned}P&=\Delta_m^{1-Q}\det[D_i(z_j)]\Delta_m^Q,\qquad D_i=U_{f_i}\ \text{or}\ V_{g_i},\\ \Delta_m^{-Q}\prod_{i\in I}(\delta\partial_i)\Delta_m^Q&=\sum_{M}\prod_{\{i,j\}\in M}\frac{\delta}{(z_i-z_j)^2}\prod_{i\in I\setminus V(M)}\sum_{j\ne i}\frac1{z_i-z_j}.\end{aligned}}
+Here $M$ ranges over disjoint pairs in $I$ and $V(M)$ denotes their endpoints. Each derivative either hits an earlier logarithmic derivative, completing a pair, or contributes its own sum. Group columns into pure derivative and multiplier columns. Each group supplies its own Vandermonde. Together with the outer $\Delta_m$ this cancels double poles in a group, while poles across groups are at most simple. Polynomial continuation in $\delta$ is therefore valid.\par
+Among $r$ particles with $g$ derivative columns the lower bound is $\binom r2+\binom g2+\binom{r-g}2-g$, giving $2,6,11$ for three through five. At degree 18 for six particles only $g=3,4$ contribute, and every degree loss is internal. After removal of the two alternating factors only constants remain. For the internal calculation take $I\subset[6]$ of size $g$ and let $\sigma_I$ be the sign of ordering $I^c,I$. Denote the right side of (R.8) by $D_I$ and use\par
+\paperformula[R.9]{P_g=\Delta_6\sum_{|I|=g}\sigma_I\Delta_{I^c}\Delta_I D_I,\qquad \begin{pmatrix}a_3&b_3&c_3\\a_4&b_4&c_4\end{pmatrix}=\begin{pmatrix}t&4t&-8\\t(t-5)&-20t&-12(t-4)\end{pmatrix}.}
+At distinct coordinates use $D_I=J_iD_{I-i}+\sum_{j\in I-i}\delta D_{I-i-j}/(z_i-z_j)^2$, $J_i=\sum_{j\ne i}(z_i-z_j)^{-1}$, $D_\varnothing=1$. Merge two pairs and solve three independent evaluations of (V.4). Since the degree is at most two, three values of $t$ suffice. The rational calculation is in \texttt{checks/edge/local.py} at $\rho=0$. Both rows obey (V.4).\par
+\subsection*{\large\color{sea}Realizing each summand without double marks}
+Take $b=0$, $a=A+l$. Lists $C,B$ of lengths $a+v,a+l$ encode the $U,V$ rows. Products of two monomial determinants form a basis of separately alternating inputs. Replace each product by its two lists of projected rows and extend linearly. For a partition $\lambda$ with at most $v$ parts, padded by zeros, put\par
+\paperformula[R.10]{\sum_{j\ge0}h_j(C-B)y^j=\frac{\prod_{\beta\in B}(1-\beta y)}{\prod_{\alpha\in C}(1-\alpha y)},\qquad L_\lambda=\det[h_{l+\lambda_i-i+j}(C-B)]_{i,j=1}^v .}
+Negative indices give zero. For $C=(w,X),B=(w,Y)$ the common variables cancel. For $j\ge l-v+1$ partial fractions give\par
+\paperformula[R.11]{h_j(X-Y)=\sum_{\alpha=1}^v\frac{x_\alpha^{j+v-l-1}\prod_{y\in Y}(x_\alpha-y)}{\prod_{\beta\ne\alpha}(x_\alpha-x_\beta)} .}
+For negative $j$ the numerator has degree at most $v-2$, so interpolation gives zero in the top coefficient. The matrix in (R.10) factors as\par
+\paperformula[R.12]{[x_\alpha^{\lambda_i+v-i}]_{i,\alpha}\ \operatorname{diag}\left(\frac{\prod_{y\in Y}(x_\alpha-y)}{\prod_{\beta\ne\alpha}(x_\alpha-x_\beta)}\right)\ [x_\alpha^{j-1}]_{\alpha,j}.}
+Taking determinants gives $s_\lambda(X)\prod_{x\in X,y\in Y}(x-y)$, with $s_\lambda$ the first determinant divided by its value at $\lambda=0$. Use the empty determinant one for $v=0$. For arbitrary symmetric $F,G$ take\par
+\paperformula[R.13]{\Phi=\Delta(C)\Delta(B)L_\lambda F(C)G(B).}
+On merging a pair, $UU$ vanishes and $UV$ gives twice the product at the center. For $VV$ the double and single derivatives contribute $\delta-1$ and $2\gamma$, which cancel. Each pair thus uses one row of each kind. Before the derivatives on the singles, the input after $a$ mergers is\par
+\paperformula[R.14]{\Phi((w,X),(w,Y))=\pm\Delta(w)^2\Delta(X,Y)\prod_{z\in X\cup Y}W(z)\ s_\lambda(X)F(w,X)G(w,Y),\quad W(z)=\prod_i(z-w_i).}
+Here $\Delta(X,Y)$ uses the concatenation. A further common coordinate kills the right side, excluding more pairs. Let $Y$ be the singles using $V$ and $z=(X,Y)$. Write $R_0=s_\lambda(X)F(w,X)G(w,Y)$, $H(z)=\Delta(z)\prod_i W(z_i)R_0$, $J(z)=\Delta(z)^Q\prod_iW(z_i)^{2Q}$. Separate row and Jastrow variables, then divide by the factors of (R.1). This assignment contributes\par
+\paperformula[R.15]{\frac{\pm 2^a}{\Delta(z)J(z)}\left.\prod_{i\in Y}(-\gamma\partial_{\xi_i}+\delta\partial_{\eta_i})\,[H(\xi)J(\eta)]\right|_{\xi=\eta=z}.}
+Place $l$ singles at distinct centers $S$. Each zero of $W$ needs one derivative, so $Y$ must consist of those positions. The coefficient is $(2Q\delta-\gamma)W'=(t/2)W'$. If more singles are placed, even with repeated marks, approach along distinct slopes. Each contributes one zero of $W$, while each derivative loses at most one degree, forcing a zero limit. With $A'$ the empty centers, remove $\prod_{w_i\in S}W'(w_i)\prod_{x\in X}W(x)$ to get\par
+\paperformula[R.16]{\pm 2^a(t/2)^l s_\lambda(X)F(w,X)G(w,S),\qquad \begin{pmatrix}p_j(X)\\p_j(w,X)\\p_j(w,S)\end{pmatrix}=\begin{pmatrix}1&0&0\\1&1&1\\0&1&2\end{pmatrix}\begin{pmatrix}p_j(X)\\p_j(A')\\p_j(S)\end{pmatrix}.}
+The list $(w,S)$ counts $S$ twice. Schur polynomials span by the alternating basis, power sums $p_j$ generate the symmetric rings, and the determinant is one. This gives every residual polynomial. Since $L_\lambda$ has degree $lv+|\lambda|$, homogeneous choices do not mix angular momenta. In any relation maximize $a$, then $l$. Only the independent residuals of this group remain, proving independence across groups.\par
+By (V.2) the number of inputs through order $R$ is exactly that of $\mathcal J_m$ because each population is at least $R$. This proves low-degree injectivity. Changing $\gamma$ adds a multiplier to each $V_g$, an invertible triangular change by row count. At $t_J$ planar LLL projection sends $\bar z g$ to a derivative row plus a multiplier with nonzero derivative coefficient. Thus the two levels supply precisely this input space.\par
+\subsection*{\large\color{sea}The other family at the special point}
+Keep the triple condition and require $(w-v)^8\mid P(w,w,v,v,\ldots)$ for every two pairs. For $r=4,5,6$ minimizing $8\binom a2+2as+2\binom s2$ over maximum pair counts $a$, $s=r-2a$, gives $6,12,18$. For the local leading form, divide out the displayed factors in (V.4) and set $w=v$, first with $X=Y$ then with arbitrary $X,Y$. This gives $c=b=0$, satisfying the row at $t_*$. The paired quotients are spanned by\par
+\paperformula[R.17]{\sum_{|C|=a}\Delta_C^6\Delta_{\bar C}^2 F(C)G(\bar C),\quad 0\le a\le m/2.}
+A triple has two members in one group, a pair must cross groups, and two pairs supply order eight. The residual after $a$ mergers is $2^a F(w)G(w,z)$. Since $p_j(z)=p_j(w,z)-p_j(w)$ these span all residuals. Subtraction strictly reduces the maximum pair count. Each layer starts at $u^2-u+\epsilon_m$ above (V.1) with $u=2a-m/2$ and partition denominators $(x)_a(x)_{m-2a}$. Through order $R$ both admit infinite-product replacement, giving $\mathcal P_m$.\par
+Paired states admit at most $(m+L_R)/4$ pairs, while any nonzero regular combination admits at least $(m-L_R)/2$. These bounds are disjoint, so the two spaces are linearly independent and attain (V.5). Orthogonality is not required.\hfill$\square$\par
+
+\papersection{CutsProof}{Appendix · Exact support for particle and real-space cuts}
+\textbf{Goal.} Retain all orbitals first. A sufficiently large exterior allows exterior coefficients of the wave function to recover every interior regular projected vector. Only the second step uses the interior size condition to count this space by (V.6). Take positive even $p$, $D=2p+1$, finite $t\ne0$, $\delta=t-3$ and $m_0(R)=4R+2+5L_R$.\par
+\subsection*{\large\color{sea}Projection rows and the closed shell}
+Split $m$ variables into groups $C,B$ of sizes $a,b$ and let $\Delta_m(z)=\prod_{i<j}(z_j-z_i)$. Write the preceding projection rows as $U_f=f,\ V_g=-\gamma g'+\delta g\partial_z$, allowing $\gamma$ to change. Restore the statistical factor $\Delta_m^{p-1}$ on the symmetric quotient. Start with $\delta=1/Q$ for a positive integer $Q$. For inputs alternating within each group, define the map linearly on the determinant basis by\par
+\paperformula[U.1]{\begin{aligned}
+ \Phi(C,B)&=\det[f_i(C_j)]\det[g_i(B_j)],\\
+ \mathcal D_m^{(\gamma)}(\Phi)&=\Delta_m^{p-Q}
+ \det\begin{pmatrix}
+ U_{f_1}(z_1)&\cdots&U_{f_1}(z_m)\\
+ \vdots&&\vdots\\
+ U_{f_a}(z_1)&\cdots&U_{f_a}(z_m)\\
+ V_{g_1}(z_1)&\cdots&V_{g_1}(z_m)\\
+ \vdots&&\vdots\\
+ V_{g_b}(z_1)&\cdots&V_{g_b}(z_m)
+ \end{pmatrix}\Delta_m^Q .
+\end{aligned}}
+All derivatives act only on the rightmost difference product. At general $\delta$ use the preceding matching expansion. Partition the chosen derivative columns into singles and disjoint pairs. A single $i$ gives $\sum_{j\ne i}(z_i-z_j)^{-1}$, a pair $i,j$ gives $\delta/(z_i-z_j)^2$, and the terms are multiplied by the corresponding $g$ factors and common $\Delta_m^p$ and summed. Every coefficient is polynomial in $\delta$, so polynomial identities proved for all positive integers $Q$ below also hold at $\delta=0$.\par
+Write $\Phi=\Delta(C)\Delta(B)P(C,B)$ with $P$ separately symmetric and homogeneous of degree $r$. A multiplication row preserves degree and a first-order row removes one power, giving\par
+\paperformula[U.2]{\begin{aligned}
+ u&=b-m/2,\qquad e_m(b)=u^2-u+\epsilon_m,\\
+ p\binom m2+\binom a2+\binom b2-b+r&=L_0(m)+e_m(b)+r,\\
+ \mathcal D_{m,b}^{(\gamma)}(j)&=\operatorname{span}\{\mathcal D_m^{(\gamma)}(\Phi): r=j-e_m(b)\},\qquad
+ \mathcal D_m(j)=\sum_{b=0}^m\mathcal D_{m,b}^{(\gamma)}(j).
+\end{aligned}}
+For $r<0$ the summand is zero. Changing $\gamma$ adds a multiple of $U_{g'}$ to $V_g$. The new terms have fewer $V$ rows and the same output degree. The inverse change works in the same way. Thus the full sum and each partial sum starting at $b=0$ are independent of $\gamma$, although a fixed summand can change. The triangular change carries injectivity from the preceding choice $\gamma=(1-\delta)/2$ to every $\gamma$.\par
+On the sphere take $N=2n,\ N_\phi=p(N-1)+n-2$ and define the regular shell by\par
+\paperformula[U.3]{\gamma=\frac{N-1}{n},\qquad
+ \Psi_N(t)=\mathcal D_N^{(\gamma)}\big(\Delta(C)\Delta(B)\big),\quad
+ |C|=n-1,\quad |B|=n+1 .}
+The exponents run from $0$ to $n-2$ and from $0$ to $n$. The $U$ rows remove every multiplication term among the $V$ rows except the last. That row is $-(N-1)z^{n-1}+\delta z^n\partial_z$. At $t=3+1/p$ we have $Q=p$ and recover the fully projected spherical Jain determinant. At $t=2/3$ we still choose the vector (U.3). Its degree by (U.2) is $NN_\phi/2$. The inversion below also verifies the cap $N_\phi$ on each orbital.\par
+\subsection*{\large\color{sea}Expansion on the two sides of the cut}
+Use $x$ for the $k$ interior particles and $y$ for the $l=N-k$ exterior particles. Count exterior orbitals from the south pole using $w_a=1/y_a$. Fix $\gamma$ from (U.3) and suppress its superscript. Brackets select a homogeneous component of specified total degree. Define\par
+\paperformula[U.4]{\begin{aligned}
+ \Xi(x,w)&=\Big(\prod_{a=1}^{l} w_a^{N_\phi}\Big)\Psi_N(t;x,1/w),\qquad
+ \Xi_j=[\deg_x=L_0(k)+j]\,\Xi,\\
+ \mathcal S_{k,j}&=\operatorname{span}\{[w^\nu]\Xi_j:\nu\in\mathbb Z_{\ge0}^{l}\}.
+\end{aligned}}
+The two sizes have the same parity, so (V.1) gives $L_0(l)-L_0(k)=(l-k)N_\phi/2$. The exterior degree in $\Xi_j$ is therefore $L_0(l)+j$. Labeled monomial coefficients differ from Slater coefficients only by permutation signs. Orbital normalization gives nonzero row and column factors, so $\dim\mathcal S_{k,j}=\operatorname{rank}M_j$.\par
+\textbf{Two-sided expansion lemma.} Use $\sigma_i,\tau_a=0,1$ to indicate the $U,V$ groups of $x_i,w_a$. Before projection on each side the blocks at equality in the following sum consist of the within-group difference products multiplied by $K$, up to an overall sign.\par
+\paperformula[U.5]{\Xi_j\in\sum_{b+b'\le n+1}
+ \mathcal D_{k,b}(j)\otimes\mathcal D_{l,b'}(j),\qquad
+ K(x,w)=\prod_{i=1}^k\prod_{a=1}^l(1-x_i w_a)^{p+\mathbf1_{\sigma_i=\tau_a}}.}
+\textbf{Proof.} Start at $\delta=1/Q$. Removing $y_a^{Q(N-1)}$ for each exterior variable from $\Delta_N(x,y)^Q$ leaves $\pm\Delta_k(x)^Q\Delta_l(w)^Q\prod_{i,a}(1-x_iw_a)^Q$. Treat the outer $\Delta_N^{p-Q}$ in the same way. Set $d_Q=Q(N-1)+n-2$. The chain rule gives\par
+\paperformula[U.6]{\begin{aligned}
+ w^{d_Q}U_{y^d}\,[y^{Q(N-1)}f(w)]&=w^{n-2-d}f(w),\\
+ w^{d_Q}V_{y^d}\,[y^{Q(N-1)}f(w)]
+ &=w^{n-1-d}[(N-1-\gamma d)f(w)-\delta w f'(w)]\\
+ &=-V_{w^{n-d}}f(w).
+\end{aligned}}
+The last step uses $\gamma n=N-1$. In particular the apparent negative power at $d=n$ drops out. Invert one coordinate with the others generic. Transformed rows and cross factors are regular at $w=0$, proving the cap $N_\phi$. Exponents reverse within each group. For a group split into $a_1$ interior and $a_2$ exterior columns put $a=a_1+a_2$. Before applying derivatives the coefficient matrix gives\par
+\paperformula[U.7]{\det\!\left[\ \big(x_i^d\big)_{i=1}^{a_1}\ \big|\space
+ \big(w_j^{a-1-d}\big)_{j=1}^{a_2}\ \right]_{d=0}^{a-1}
+ =\pm \Delta_{a_1}(x)\Delta_{a_2}(w)\prod_{i,j}(1-x_i w_j).}
+Factoring $w_j^{a-1}$ from the last $a_2$ columns gives an ordinary Vandermonde at $x_i,1/w_j$. This accounts for the extra same-group power in (U.5).\par
+To track derivatives introduce commuting symbols $\lambda_i,\mu_a$ of square zero on $V$ columns and set them to zero on $U$ columns. Write $\xi_i=x_i-\gamma\lambda_i,\ \omega_a=w_a-\gamma\mu_a$. Extracting the following coefficient column by column applies all $V$ rows.\par
+\paperformula{[\lambda]\,g(z-\gamma\lambda)f(z+\delta\lambda)
+ =-\gamma g'(z)f(z)+\delta g(z)f'(z).}
+Leave the factors within each side untouched. For one cross pair put $A(c)=1-(\xi_i+c\lambda_i)(\omega_a+c\mu_a)$. The contribution from (U.7), the differentiated product and the outer difference product is\par
+\paperformula[U.8]{\begin{aligned}
+ &(1-\xi_i\omega_a)^{\mathbf1_{\sigma_i=\tau_a}}A(\gamma+\delta)^Q A(\gamma)^{p-Q},\\
+ &A(\gamma+\delta)^Q A(\gamma)^{p-Q}
+ =A(\gamma)^p\exp\!\left(\frac{\log A(\gamma+\delta)-\log A(\gamma)}{\delta}\right).
+\end{aligned}}
+Hold $\xi,\omega$ independent for the moment and expand formally at the origin, also for negative exponents. Only finitely many terms contribute at fixed degrees. The term using no explicit symbols gives $K(\xi,\omega)$. It multiplies the row coefficients before (U.1) is applied independently on each side, including derivatives hitting $K$.\par
+If (U.8) contributes an explicit $\lambda_i$, all remaining factors can set $\lambda_i=0$ because a second copy squares to zero. Thus $\xi_i=x_i$ and no derivative on the internal difference product remains in this column, converting $V$ to $U$. The same holds for each explicit $\mu_a$. Fix the columns still carrying symbols on both sides and sum the original assignments with determinant signs. Exchanging two columns with their symbols on one side reverses the sign, so the remaining input is alternating within the two surviving groups. Its determinant expansion gives the image of (U.1). Each correction loses at least one $V$ column and therefore has $b+b'<n+1$.\par
+The log difference in (U.8) is divisible by $\delta$. The quotient still contains square-zero symbols, so the exponential terminates. At fixed degree every term is polynomial in $\delta$. By the matching expansion after (U.1) these identities extend to every $\delta$. Taking homogeneous parts on both sides gives (U.5) by (U.2) and (U.4).\par
+\subsection*{\large\color{sea}Recovering the full interior image from the exterior}
+Fix interior $b$ with $e_k(b)\le j\le R$. The equality block has\par
+\paperformula[U.9]{b'=n+1-b,\qquad b'-l/2=1-u,\qquad
+ e_l(b')=e_k(b),\qquad r=j-e_k(b).}
+Suppose $l>m_0(R)$. From $u^2-u+\epsilon_k\le R$ we have $|1-u|\le(1+\sqrt{1+4R})/2$, so both exterior populations $b',l-b'$ are at least $R$. Let $P_d(x)$ be the two-component column of $d$th power sums in the $U,V$ groups, and define $P_d(w)$ in the same way. Taking the logarithm of (U.5) gives\par
+\paperformula[U.10]{K(x,w)=\exp\!\left(-\sum_{d\ge1}\frac{P_d(x)^{\mathsf T}K_p P_d(w)}{d}\right),\qquad
+ K_p=\begin{pmatrix}p+1&p\\p&p+1\end{pmatrix},\quad\det K_p=D .}
+The first $R$ exterior power sums in each group are algebraically independent. The Jacobian on any $R$ variables is $R!$ times a Vandermonde. We can take $R$ integral, replacing it by its floor otherwise. Thus $B_d=-K_pP_d(w)/d$ for $1\le d\le R$ are independent coordinates as well. For $\sum_{d,i}d a_{d,i}=r$ expansion gives\par
+\paperformula[U.11]{\left[\prod_{d,i} B_{d,i}^{a_{d,i}}\right]K(x,w)
+ =\prod_{d,i}\frac{P_d(x)_i^{a_{d,i}}}{a_{d,i}!}.}
+Newton identities show that these power-sum products span all separately symmetric interior polynomials of degree $r$. Small populations can add relations without changing the spanning assertion. Restoring the two within-group difference products spans the inputs in this block.\par
+The exterior projection is injective on the direct sum of inputs over all $b'$. On its image invert the map, select $b'$ of (U.9), divide off both difference products and take the coefficient in (U.11). This is a legitimate column combination. More precisely, extend the functional to the finite-dimensional space of fixed degree without an orbital cap and then restrict it to the actual spherical orbitals. Its value on $\Xi_j$ is unchanged.\par
+By (U.5), after selecting this $b'$ the interior output consists of $\mathcal D_{k,b}(j)$ and terms with fewer $V$ rows. The equality block is spanned by (U.11). Ascend in $b$, subtracting the smaller terms already recovered, to obtain $\mathcal D_{k,b}(j)\subseteq\mathcal S_{k,j}$. The reverse inclusion follows from (U.5). Without a size requirement on the interior this proves\par
+\paperformula[U.12]{l>m_0(R),\qquad 0\le j\le R
+ \quad\Longrightarrow\quad \boxed{\mathcal S_{k,j}=\mathcal D_k(j)}.}
+When $k>m_0(R)$, injectivity on the regular image from the preceding section and (V.2) give dimension $[x^j]\mathcal J_k(x)$. After normalization $\rho_{A,j}$ is a nonzero multiple of $M_jM_j^\dagger$ and has rank $\operatorname{rank}M_j$. For a polar-cap real-space cut, fix the populations in the two regions. Azimuthal integration keeps distinct orbitals orthogonal on either side, and each orbital has positive squared norm on both nonempty open regions. Normalization only multiplies $M_j$ by invertible diagonal matrices on both sides, with a nonzero combinatorial factor for the assignment of particles. Both cuts therefore give (V.6).\par
+\papersection{HardCut}{Appendix · Rank preservation under a hard orbital cut}
+\textbf{Proposition.} Fix $R\ge0$, $B_0\ge0$ and $p,t$ as above. If $|h-Dm/2|\le B_0$ and $m$ is sufficiently large, deleting all monomials containing an exponent $\ge h$ is injective on each $\mathcal D_m(j)$ for $0\le j\le R$. This requires its own size bound. The condition $m>m_0(R)$ alone supplies the preceding projection rank.\par
+\subsection*{\large\color{sea}Subset degree bounds and saturation}
+\textbf{Slice lemma.} Fix all exterior exponents of $f\in\mathcal D_m(j)$, leaving $a$ variables of total degree $L$. Their coefficient polynomial belongs to $\mathcal D_a(L-L_0(a))$. Thus each nonzero labeled coefficient $[z_1^{d_1}\cdots z_m^{d_m}]f$ satisfies\par
+\paperformula[U.13]{\sum_{i\in I}d_i\ge L_0(|I|)\qquad(I\subseteq\{1,\ldots,m\}),\qquad L_0(0)=0.}
+\textbf{Proof.} Split the columns of (U.1) by variables, first keeping exterior coordinates distinct and nonzero. Expand at the interior origin, leaving internal difference products intact. Apply the coefficient rule of (U.8) to cross factors without inverting the exterior. In the cross differences replace $1-x_i w_a$ by $y_a-x_i$ and expand row coefficients at $x_i-\gamma\lambda_i$. An interior column whose explicit symbol has been used becomes $U$. Exterior derivatives only change the interior coefficients. Alternating within the remaining groups puts each interior homogeneous component in the stated image. Any functional annihilating that image gives a polynomial of the exterior variables vanishing at generic points, hence coefficientwise. Nonnegativity of $e_a(b),r$ in (U.2) gives (U.13).\par
+\textbf{Saturation lemma.} Fix $r,j$. For sufficiently large $m$ each nonzero $f\in\mathcal D_m(j)$ has a nonzero coefficient for which any prescribed $2r$ exponents sum to $L_0(2r)$.\par
+\textbf{Proof.} Use the grouped basis of the regular disk image. Among the nonzero terms take the largest number $a$ of simultaneous pairs, then the largest number $b$ of singly marked centers. With $v$ free singles we have $m=2a+b+v$. All smaller groups vanish at this measurement and the remainders in the selected group are independent. We restate the evaluation to track the original electronic exponents.\par
+Write pair $i$ as $(w_i,w_i+\eta_i)$ and extract $\prod_i\eta_i^{p-1}$. Let $z$ denote the $b+v$ singles. The statistical factor and symmetric quotient contribute $4(p-1),6$ powers between centers, $2(p-1),2$ between a center and a single, and $p-1,2$ between singles. Thus up to a nonzero constant the coefficient is\par
+\paperformula[U.14]{\Delta_a(w)^{2D}\Delta_{b+v}(z)^{p+1}
+ \prod_{i,\alpha}(z_\alpha-w_i)^{2p}\ T(w,z).}
+Put $W(z)=\prod_i(z-w_i)$. Place $b$ singles at distinct centers. Denote the singly marked centers by $S$, the unmarked ones by $A$, and the unplaced singles by $X$. The regular-group evaluation of the disk construction gives\par
+\paperformula[U.15]{\begin{aligned}
+ T(w;S,X)&=\prod_{s\in S}W'(s)\prod_{x\in X}W(x)\,\mathcal R(A,S,X),\qquad\mathcal R\ne0,\\
+ \deg\mathcal R&=j-\left[\frac{(b+v)^2}{4}+\frac{v-b}{2}+\epsilon_m\right]\le j,\quad
+ b+v\le L_R\quad(j\le R).
+\end{aligned}}
+The remainder $\mathcal R$ is separately symmetric and $|A|=a-b$ grows without bound. Set $r$ unmarked centers to zero. When $|A|-r\ge j$, $\mathcal R$ stays nonzero. Indeed expand in monomial symmetric functions of $A$. Each partition has length at most $j$, so after deleting $r$ variables its basis functions remain independent. The explicit factors in (U.15) are also nonzero at generic remaining coordinates. Hence the unmarked $T$ does not vanish identically after setting those $r$ centers to zero.\par
+Scale the $r$ centers to zero together. In (U.14) only the differences among them must vanish, giving minimum degree exactly $2D\binom r2$. Restoring $p-1$ powers per extracted pair shows a nonzero electronic component in these $2r$ variables at degree\par
+\paperformula{r(p-1)+2D\binom r2=L_0(2r).}
+Antisymmetry lets us put the prescribed particles in any positions, proving saturation.\par
+\subsection*{\large\color{sea}Reading the lowest block through its last pair}
+\textbf{Last-pair lemma.} Fix $r\ge7$ and take $f\in\mathcal D_{2r}(0)$. Write $f_{I,c,d}$ for labeled coefficients with first $2r-2$ exponents $I$ and last two $c,d$, and $\sum I$ for the component sum. The following map is injective, using every $\sum I=L_0(2r-2)$.\par
+\paperformula[U.16]{\begin{aligned}
+ S_r&=L_0(2r)-L_0(2r-2)=D(2r-2)+p-1,\\
+ f&\longmapsto\left(\sum_{\substack{c<d\\c+d=S_r}}
+ \left[\binom d{p-1}-\binom c{p-1}\right]f_{I,c,d}\right)_I .
+\end{aligned}}
+\textbf{Proof.} Put the last two particles at $(w,w+\eta)$ and take $[\eta^{p-1}w^{D(2r-2)}]$. Opposite signs of the two orders give (U.16). For nonzero $f$ select the first nonzero group of (U.14), (U.15). The regular basis applies because $2r>m_0(0)=12$. Since $j=0$, $\mathcal R$ is a nonzero constant and $b+v\le2$, so an unmarked center exists. Put the last pair there. In (U.15) that center contributes one power to each $W'(s),W(x)$, giving a nonzero coefficient at degree $b+v$.\par
+Check the top degree before marking. Applying (U.13) to the other $2r-2$ particles bounds the last exponent sum by $S_r$. The merged center degree is at most $D(2r-2)$. The explicit factors of (U.14) contribute degree $2D(a-1)+2p(b+v)$ in this center. Since\par
+\paperformula{2D(a-1)+(2p+1)(b+v)=D(2r-2),}
+the degree of $T$ there is at most $b+v$. No marking substitution uses the unmarked center, so the observed nonzero leading coefficient already came from a nonzero leading coefficient before substitution. Thus (U.16) is nonzero even after all other pair extractions and hence before them.\par
+Introduce a third exponent $H$ and replace the square bracket in (U.16) with\par
+\paperformula[U.17]{D_H(c,d)=
+ \det\begin{pmatrix}
+ 1&1&1\\
+ \binom c{p-1}&\binom d{p-1}&\binom H{p-1}\\
+ \binom c p&\binom d p&\binom H p
+ \end{pmatrix}.}
+After scaling by $p!/H^p$ only the bottom entry of the last column survives in the limit, giving the weight in (U.16). A full-column-rank minor chosen there has nonzero limit. Hence the weighted measurement remains injective for all $H\ge H_*(r)$ for some $H_*(r)$.\par
+\subsection*{\large\color{sea}Induction on total excess beyond the cut}
+\textbf{Proof of the proposition.} For the exponent list $(d_i)$ of a nonzero coefficient put $K=\sum_i(d_i-h+1)_+$ with $x_+=\max(x,0)$. Suppose $s$ particles cross the cut, so that $d_i\ge h$ for those indices. Apply (U.13) to the other $m-s$ particles to get\par
+\paperformula[U.18]{\begin{aligned}
+ K&\le L_0(m)+R-L_0(m-s)-s(h-1)\\
+ &\le R+\tfrac14+s\left(\tfrac{Dm}{2}-\tfrac{p+2}{2}-h+1\right)-\tfrac D4s^2\\
+ &\le K_0=\left\lceil R+\tfrac14+\frac{(B_0-p/2)_+^2}{D}\right\rceil .
+\end{aligned}}
+The second step uses $L_0(m)=Dm^2/4-(p+2)m/2-\epsilon_m$. Maximizing over $s\ge0$ gives a bound independent of $m$. Set $r_{\max}=7+K_0$. Only $7\le r\le r_{\max}$ are needed. Take $m$ large enough that $m>2r_{\max}$, the saturation lemma holds at $r_{\max}$ for all $j\le R$, and\par
+\paperformula{h>\max_{7\le r\le r_{\max}}\{L_0(2r),\, S_r+K_0,\, H_*(r)\}.}
+Suppose all coefficients at $K=0$ vanish. Induct on $K=0,\ldots,K_0$ to prove that a coefficient vanishes if some $2r$ exponents sum to $L_0(2r)$ and $7+K\le r\le r_{\max}$. The base case holds by assumption. For $K>0$ put these $2r$ particles first. All their exponents are below $h$, so another particle has exponent $H\ge h$. Fix all outside exponents including $H$. The slice lemma puts the coefficient polynomial $g$ on the first $2r$ variables in $\mathcal D_{2r}(0)$.\par
+Fix any first $2r-2$ exponents $I$ with $\sum I=L_0(2r-2)$ and write $J$ for the remaining spectator exponents. Temporarily free $H$. At a common center $z$ take offset powers $0,p-1,p$ for the remaining three electrons. The sum $2p-1<3(p-1)+2$ forces zero by the triple condition. Homogeneity fixes their exponent sum to $S_r+H$. The binomial expansion gives the same $z^{S_r+H-2p+1}$ in every term. Combining the six orders by antisymmetry produces (U.17), giving\par
+\paperformula[U.19]{\sum_{\substack{c<d<H'\\c+d+H'=S_r+H}}
+ D_{H'}(c,d)\ f_{I,c,d,H',J}=0 .}
+For any potentially nonzero term, (U.13) on $I,c,d$ gives $c+d\ge S_r$, hence $H'\le H$. Also $H\le h+K_0-1$, so $S_r+H<2h$ and at most one of the three crosses the cut. If $H'<H$, the new excess is $K'=K-(H-h+1)+(H'-h+1)_+<K$. The list $I$ gives a saturated set of $2(r-1)$ particles and $r-1\ge7+K'$. Induction kills this term.\par
+Only $H'=H$ survives, with $c+d=S_r<h$. Since $I$ was arbitrary, (U.19) is precisely the vanishing of every weighted measurement of $g$. The last-pair lemma gives $g=0$, completing induction. If $f\ne0$, saturation at $r=r_{\max}$ supplies a nonzero coefficient with $K\le K_0$, contradicting the result just proved. Deletion is therefore injective.\par
+\textbf{Cutting both sides.} The interior retains $0,\ldots,h-1$. The exterior keeps original orbitals $h,\ldots,N_\phi$, which become $0,\ldots,N_\phi-h$ after inversion. From $k+l=N$,\par
+\paperformula[U.20]{N_\phi+1-h-\frac{Dl}{2}
+ =\frac{Dk}{2}-h-(p+1).}
+Bounded $|h-Dk/2|$ also bounds the exterior offset. By (U.5), $\Xi_j$ belongs to $\mathcal D_k(j)\otimes\mathcal D_l(j)$. With both sides sufficiently large, each deletion is injective on its respective space and admits a linear left inverse there. Applying linear maps on both sides cannot raise matrix rank. Applying the left inverses then restores the original rank, so it has been preserved. This proves (V.6) for hard orbital cuts.\par
+
+\papersection{Window}{Appendix F05 · Body order in a fixed orbital window}
+\textbf{Question and result.} Take positive even $p$. Fix a window of $\ell$ orbitals before taking the spherical closed shell $N=2n$ sufficiently large. Let $A$ be the one-particle space of orbitals $0,\ldots,\ell-1$ counted from the north pole. Trace out the other orbitals of (U.3) and let $S_a\subseteq\bigwedge^a A$ be the support in the $a$-particle sector. The task is to select $\bigoplus_{a=0}^{\ell}S_a$ with a common interaction on the window Fock space.\par
+At the Jain point $t=3+1/p$, let $b_\ell$ be the minimum possible highest body order of a number-conserving Hamiltonian whose kernel is exactly this support. The order counts annihilation operators per normally ordered term. Interactions may have either sign and their coefficients may depend on the window and sphere size. We show that for every fixed window the polynomial description of the support stabilizes on sufficiently large spheres. Normalized orbital bases give invertible orbital rescalings. The lower bound applies at every such size.\par
+\paperformula[W.1]{\begin{aligned}
+ T_k&=(p-1)\binom{k}{2}+k(k-3),\qquad
+ L_{p,k}=T_k-L_0(k-1)+1,\\
+ 3\le k\le\ell,\quad \ell\ge L_{p,k}
+ &\quad\Longrightarrow\quad b_\ell\ge k,\qquad
+ \liminf_{\ell\to\infty}\frac{b_\ell}{\sqrt{\ell}}\ge2 .
+\end{aligned}}
+In the limit each $\ell$ first meets its own sphere-size condition. No fixed ratio between $N$ and $\ell$ is assumed sufficient here. We first determine the support, then construct a state outside it that passes every particle-deletion test, and finally treat cancellation between body orders.\par
+\subsection*{\large\color{sea}All particle sectors in a fixed window}
+Write $\pi_\ell$ for truncation to powers $0,\ldots,\ell-1$ in one variable, which on the sphere is orthogonal orbital projection. Put $\Pi_{\ell,a}=\bigwedge^a\pi_\ell$. Let $\mathcal D_a=\bigoplus_{j\ge0}\mathcal D_a(j)$ denote the uncapped image of (U.2), with $\mathcal D_0=\mathbb C$. For any fixed finite $t\ne0$ we have\par
+\paperformula[W.2]{\boxed{S_a=\Pi_{\ell,a}\mathcal D_a\qquad(0\le a\le\ell).}}
+\textbf{Proof.} Retain $a$ particles inside. After projection to the window the interior degree is at most $a(\ell-1)$ and by (U.2), (U.5) it is at least $L_0(a)$. Thus only finitely many offsets matter. We may take\par
+\paperformula{R=\max_{0\le a\le\ell}\{a(\ell-1)-L_0(a)\}.}
+Project the two sides of each particle-cut block $\Xi_j$ onto the interior and exterior orbitals. This gives the corresponding orbital-cut matrix up to nonzero normalization and basis permutations. On the $l=N-a$ exterior particles inversion leaves $h'=N_\phi+1-\ell$ orbitals. By (U.20),\par
+\paperformula{h'-Dl/2=Da/2-\ell-(p+1).}
+With $\ell$ fixed, the right side is bounded over all $a$. We may simultaneously take every $l>m_0(R)$ and apply the hard-cut proposition on every $\mathcal D_l(j)$. By (U.5) the exterior vectors lie in these spaces. Truncating only the exterior preserves the interior column span since a left inverse on the exterior image recovers every original column combination. By (U.12) the subsequent interior truncation therefore yields $\Pi_{\ell,a}\mathcal D_a(j)$ without requiring injectivity on the interior. Distinct $j$ have distinct exterior degrees, so the blocks add under the partial trace. For $a=0$ use the empty interior determinant. Then $\Xi_0$ consists of the inverted shell, nonzero by disk injectivity and still nonzero after exterior truncation. This proves (W.2).\par
+Use normalized window orbitals $e_i$ in increasing order, writing $e_I$ for their ordered wedge. One annihilation $c_i$ extracts a single-variable coefficient of degree $i$ up to nonzero normalization and the ordering sign. For $i<\ell$ this commutes with truncation of the other variables. By the slice lemma before (U.13) and (W.2),\par
+\paperformula[W.3]{c_iS_a\subseteq S_{a-1}\qquad(1\le a\le\ell,\ 0\le i<\ell).}
+\subsection*{\large\color{sea}A state that remains outside the support after truncation}
+Now fix the Jain point. Here $Q=p$. Taking $\gamma=0$ in (U.1) and absorbing the nonzero factor $\delta=1/p$ gives\par
+\paperformula{\mathcal D_a=\operatorname{span}\left\{
+ \det[f_i(z_j)+g_i(z_j)\partial_{z_j}]\,\Delta_a^p:
+ f_i,g_i\in\mathbb C[z]\right\}.}
+Linearity in the two types of rows identifies this with the first-order row space of F06 in Paper III before imposing the output degree cap. Take the witness from (P.24) there, with $X$ the complement of $Y$ among $k$ particles.\par
+\paperformula[W.4]{\Omega_k=\Delta_k^{p-1}
+ \sum_{|Y|=2}\Delta_X^2\Delta_Y^{2(k-3)},\qquad
+ \deg\Omega_k=(p-1)\binom{k}{2}+2\binom{k-2}{2}+2(k-3)=T_k .}
+The proof of F06 gives, for each $i$ and $d\ge0$,\par
+\paperformula[W.5]{\Omega_k\notin\mathcal D_k,\qquad [z_i^d]\Omega_k\in\mathcal D_{k-1}.}
+These are statements about the polynomials. For $k=3,4$ the triple or quartet order is too low. For $k\ge5$ the two-pair marked table in (P.25), (P.26) fails the divisibility test (F.8) of Paper II. Fixing one particle instead allows all layers to lift to the first-order row space. Equivalently use a sphere in Paper III large enough to contain the entire degree-$T_k$ block. Extracting a coefficient cannot increase the powers of any remaining variables, so the output cap does not affect either conclusion.\par
+Truncation can in principle move an excluded state into the image. To rule this out take $G=\Omega_k$ or any homogeneous degree-$T_k$ vector in $\mathcal D_k$. Use (W.5) for the former and the slice lemma for the latter. Apply (U.13) to the remaining $k-1$ particles to obtain\par
+\paperformula{[z_i^d]G\ne0\quad\Longrightarrow\quad T_k-d\ge L_0(k-1)
+ \quad\Longrightarrow\quad d\le L_{p,k}-1.}
+For $\ell\ge L_{p,k}$ every such vector survives unchanged. If $\Omega_k\in S_k$, (W.2) would supply a preimage in $\mathcal D_k$. Truncation preserves degree, so take only its degree-$T_k$ part. No term is removed from that part, forcing it to equal $\Omega_k$ contrary to (W.5). Together (W.2), (W.3) and (W.5) give\par
+\paperformula[W.6]{\Omega_k\in\bigwedge^k A\setminus S_k,\qquad
+ c_{i_s}\cdots c_{i_1}\Omega_k\in S_{k-s}\qquad(1\le s\le k).}
+\subsection*{\large\color{sea}Cancellation between different body orders}
+We prove a more general statement. Allow $H$ to change particle number and impose neither Hermiticity nor positivity. Write it in normal order. The creation product $c_I^\dagger$ is in increasing orbital order and $c_J$ annihilates in reverse order. Use $B_{r,a}:\bigwedge^a A\to\bigwedge^r A$ for the coefficient matrix with $a$ annihilations and $r$ creations. Define\par
+\paperformula[W.7]{H=\sum_{a,r=0}^\ell\widehat B_{r,a},\qquad
+ \widehat B_{r,a}=\sum_{\substack{|I|=r\\|J|=a}}
+ \langle e_I,B_{r,a}e_J\rangle\,c_I^\dagger c_J.}
+On $\psi\in\bigwedge^m A$ the block vanishes when $a>m$. For $a\le m$ let $K$ index the remaining $m-a$ orbitals. Adjointness of $c_J$ and $c_J^\dagger$ gives\par
+\paperformula[W.8]{\begin{aligned}
+ \psi_K&=\sum_{|J|=a}\langle e_J\wedge e_K,\psi\rangle e_J
+        =(-1)^{a(m-a)}c_K\psi,\\
+ \widehat B_{r,a}\psi&=\sum_{|K|=m-a}(B_{r,a}\psi_K)\wedge e_K .
+\end{aligned}}
+For the second identity expand $c_J\psi$ in $e_K$ and apply $c_I^\dagger$ to each $e_K$. In particular for $m=a$ the only $K$ is empty, so the block acts as the matrix $B_{r,a}$ itself.\par
+Suppose $H$ vanishes on every $S_m$. Induct from $a=0$ to show that each $B_{r,a}$ annihilates $S_a$. On the vacuum only $a=0$ acts, and separating the output numbers $r$ gives the base case. Suppose the claim is known below $a$. On $S_a$ the blocks with $a'>a$ vanish automatically. For $a'<a$, every slice lies in $S_{a'}$ by (W.3), so (W.8) and induction kill these blocks separately. The remaining $B_{r,a}$ map into orthogonal $r$-particle sectors and must vanish separately.\par
+If every term has $a<k$ annihilations, (W.6) and (W.8) now force $H\Omega_k=0$. The argument applies separately to every operator in a common set of constraints. In the number-conserving case $r=a$, proving the body-order bound in (W.1). The induction requires the same coefficients to annihilate the support at every particle number. Restricting attention to a single sector removes this argument against cancellation.\par
+Finally (V.1) gives\par
+\paperformula{L_{p,k}=1+(p-1)(k-1)+\frac{k^2-9}{4}+\epsilon_{k-1}
+ =\frac{k^2}{4}+O_p(k).}
+For fixed $0<\eta<2$ take $k=\lfloor(2-\eta)\sqrt{\ell}\rfloor$. For large enough $\ell$ this gives $3\le k\le\ell$ and $L_{p,k}\le\ell$. Taking the lower limit and then sending $\eta\downarrow0$ proves (W.1).\hfill$\square$\par
+
+\papersection{Credits}{Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT contributed to the mathematical constructions, proofs, literature checks, and writing. See AI contributions and Verification for the division of work and scope of verification.\par
+
+\end{document}

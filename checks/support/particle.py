@@ -1,4 +1,4 @@
-"""Finite cross-checks for Paper V, F04. Run with Python 3.10+, NumPy and SymPy.
+"""Finite cross-checks for Paper III, F04. Run with Python 3.10+, NumPy and SymPy.
 
 The diagonal colour blocks use integer samples reduced modulo a prime. A full
 row rank certifies a nonzero minor over C. No floating-point rank decisions.

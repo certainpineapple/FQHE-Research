@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [Build and audit · 编译与核验](README.md) · [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) · [B01](#b01)
 
-These five results are general theorems on the sphere. A01–A04 concern closed shells. B01 also covers open shells and odd particle numbers. The audit checks the Lean declarations and their proof dependencies. The links below connect each formal statement to the [result index](../checks/results.txt).
+Complete Lean proofs cover five of the 54 indexed results. All five concern the sphere. A01–A04 concern closed shells. B01 also covers open shells and odd particle numbers. The audit checks the Lean declarations and their proof dependencies. The links below connect each formal statement to the [result index](../RESULTS.md).
 
-五项均为球面上的一般性定理。A01–A04 讨论闭壳层，B01 还覆盖开壳层和奇数粒子。公理检查覆盖 Lean 声明及其证明依赖。下表给出物理命题与形式化对象的对应，便于对照[成果索引](../checks/results.txt)逐项复核。
+已收录的 54 项中有五项公开了完整的 Lean 证明，均为球面上的一般性定理。A01–A04 讨论闭壳层，B01 还覆盖开壳层和奇数粒子。公理检查覆盖 Lean 声明及其证明依赖。下表给出物理命题与形式化对象的对应，便于对照[成果索引](../RESULTS.md)逐项复核。
 
 ## A01–A03 conventions · A01–A03 的约定
 

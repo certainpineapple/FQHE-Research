@@ -1,4 +1,4 @@
-"""Exact finite checks for F03 in Paper V. Run with Python 3.9+.
+"""Exact finite checks for F03 in Paper II. Run with Python 3.9+.
 
 Without arguments compare characters from two filtrations, test two-center
 obstructions by rational arithmetic, and check the sufficient threshold.

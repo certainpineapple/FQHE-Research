@@ -1,4 +1,4 @@
-"""Paper IV, Eq. (26), exact rational specializations of the two determinants."""
+"""Paper VIII, Eq. (26), exact rational specializations of the two determinants."""
 from itertools import combinations
 from math import prod, comb
 from fractions import Fraction as Q

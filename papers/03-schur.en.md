@@ -1,14 +1,22 @@
-# Landau-level elimination and long-range many-body pseudopotentials
+# The cost of locality in selecting projected quasiholes
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-Select a result to jump to its proof. The pages below reproduce the typeset paper. Use the PDF or source to search and copy text.
+Keep k ≥ 3 particles in a spherical closed shell with N ≥ 2(p+1)k+4. Full projection raises the minimum order of positive terms selecting the particle support from two to k. Static Schur elimination recovers the projected kernel but can retain an energy difference between arbitrarily distant clusters.
 
-The spherical flux is N<sub>φ</sub> = 2Q and the effective flux is N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1). N<sub>φ,0</sub> denotes the original closed-shell flux for 2n particles. The relative angular momentum is m.
+[F04](#particlesupport) · [F06](#orderjump) · [D01](#elimination) · [D02](#kernel) · [D03](#sphere) · [D04](#plane) · [D05](#threshold) · [D06](#widths) · [D07](#envelopes)
 
-Static elimination fixes the all-LLL component while allowing the norm of the full state to vary. The long-range widths concern this prescription and the stated contacts.
+<details><summary>Statements, scope and proof links</summary>
+
+**[F04 · Body order required to select the lowest branch](#particlesupport)**
+
+With s,h ≥ 1 as in F03, the lowest branch and the full two-level image have the same k-particle support for k ≤ ⌊s/(p+1)⌋. For s ≥ S(h) the entire local kernel shares this support. A sum of positive terms selecting either CF space as its kernel needs body order at least 1+⌊s/(p+1)⌋, even with size-dependent coefficients and arbitrary orbital range.
+
+**[F06 · Projection changes the minimum order for particle support](#orderjump)**
+
+Take even N ≥ 2(p+1)k+4 on a sphere, p ≥ 1 and k ≥ 3. Keep k particles and all orbitals of the closed shell. The minimum order of positive terms selecting the particle support is two before full projection and k after projection.
 
 **[D01 · Static effective operator](#elimination)**
 
@@ -38,111 +46,119 @@ For the contacts (D.2) at every p ≥ 3, finite pair matrices determine both lim
 
 The bounds in (D.47) give computable sufficient thresholds for the widths to exceed half the respective cluster differences. They apply to five bodies for p ≥ 1 and four for p ≥ 3. At 2/9 these are m = 130 for four bodies and m = 253 for five. The thresholds need not be optimal.
 
-[Elimination](#elimination) · [Kernel](#kernel) · [Sphere](#sphere) · [Plane](#plane) · [Threshold](#threshold) · [Widths](#widths) · [Envelopes](#envelopes) · [TKElimination](#tkelimination) · [TKKernel](#tkkernel) · [TKSphere](#tksphere) · [TKPlane](#tkplane)
+</details>
 
-## Elimination
+## Selection
 
-**D01 · Contact model on two degenerate Landau levels**
+**Selecting quasiholes after projection**
+
+## Distance
+
+**Persistent interactions after static elimination**
 
 ![Page 2](../pages/03-schur.en/02.png)
 
-## Kernel
-
-**D02 · Full kernel after elimination**
-
 ![Page 3](../pages/03-schur.en/03.png)
+
+## Elimination
+
+**Appendix · D01 · Contact model on two degenerate Landau levels**
 
 ![Page 4](../pages/03-schur.en/04.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
 
-## Sphere
+## Kernel
 
-**D03 · Mixed energy of two separated clusters**
+**Appendix · D02 · Full kernel after elimination**
 
 ![Page 5](../pages/03-schur.en/05.png)
 
 ![Page 6](../pages/03-schur.en/06.png)
 
+## Sphere
+
+**Appendix · D03 · Mixed energy of two separated clusters**
+
 ![Page 7](../pages/03-schur.en/07.png)
-
-## Plane
-
-**D04 · Long-range connected interactions**
 
 ![Page 8](../pages/03-schur.en/08.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
 
 ![Page 9](../pages/03-schur.en/09.png)
 
+## Plane
+
+**Appendix · D04 · Long-range connected interactions**
+
 ![Page 10](../pages/03-schur.en/10.png)
-
-## Threshold
-
-**D05 · First body order with persistent spectral width**
 
 ![Page 11](../pages/03-schur.en/11.png)
 
 ![Page 12](../pages/03-schur.en/12.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
+
+## Threshold
+
+**Appendix · D05 · First body order with persistent spectral width**
 
 ![Page 13](../pages/03-schur.en/13.png)
-
-## Widths
-
-**Appendix D06 · The two limiting four-body widths**
 
 ![Page 14](../pages/03-schur.en/14.png)
 
 ![Page 15](../pages/03-schur.en/15.png)
 
-## Envelopes
+## Widths
 
-**Appendix D07 · Finite thresholds for the width bounds**
+**Appendix · D06 · The two limiting four-body widths**
 
 ![Page 16](../pages/03-schur.en/16.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
+
+## Envelopes
+
+**Appendix · D07 · Finite thresholds for the width bounds**
 
 ![Page 17](../pages/03-schur.en/17.png)
 
-## TKElimination
-
-**Appendix D01 · 2/5 · Static elimination and the variational formula**
-
 ![Page 18](../pages/03-schur.en/18.png)
-
-## TKKernel
-
-**Appendix D02 · 2/5 · The zero-mode space and its projected image**
 
 ![Page 19](../pages/03-schur.en/19.png)
 
-## TKSphere
+## TKElimination
 
-**Appendix D03 · 2/5 · Nonadditivity of the energy at opposite poles of the sphere**
+**Appendix · D01 · 2/5 · Static elimination and the variational formula**
 
 ![Page 20](../pages/03-schur.en/20.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
+
+## TKKernel
+
+**Appendix · D02 · 2/5 · The zero-mode space and its projected image**
 
 ![Page 21](../pages/03-schur.en/21.png)
+
+## TKSphere
+
+**Appendix · D03 · 2/5 · Nonadditivity of the energy at opposite poles of the sphere**
 
 ![Page 22](../pages/03-schur.en/22.png)
 
 ![Page 23](../pages/03-schur.en/23.png)
 
-## TKPlane
-
-**Appendix D04 · 2/5 · A rigorous lower bound on the irreducible five-body term in the plane**
-
 ![Page 24](../pages/03-schur.en/24.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
 
 ![Page 25](../pages/03-schur.en/25.png)
+
+## TKPlane
+
+**Appendix · D04 · 2/5 · A rigorous lower bound on the irreducible five-body term in the plane**
 
 ![Page 26](../pages/03-schur.en/26.png)
 
@@ -150,8 +166,38 @@ The bounds in (D.47) give computable sufficient thresholds for the widths to exc
 
 ![Page 28](../pages/03-schur.en/28.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
 
 ![Page 29](../pages/03-schur.en/29.png)
 
-[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex)
+![Page 30](../pages/03-schur.en/30.png)
+
+## ParticleSupport
+
+**Appendix · F04 · Particle support of the lowest CF branch and a bound on body order**
+
+![Page 31](../pages/03-schur.en/31.png)
+
+![Page 32](../pages/03-schur.en/32.png)
+
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
+
+![Page 33](../pages/03-schur.en/33.png)
+
+![Page 34](../pages/03-schur.en/34.png)
+
+![Page 35](../pages/03-schur.en/35.png)
+
+![Page 36](../pages/03-schur.en/36.png)
+
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)
+
+## OrderJump
+
+**Appendix F06 · Minimum body order after a particle cut**
+
+![Page 37](../pages/03-schur.en/37.png)
+
+![Page 38](../pages/03-schur.en/38.png)
+
+[Overview](../README.md) · [中文](03-schur.md) · [PDF](../pdf/03-schur.en.pdf) · [LaTeX](03-schur/en.tex) · [Index](../RESULTS.md)

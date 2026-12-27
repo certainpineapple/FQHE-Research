@@ -23,6 +23,8 @@
 
 - [Feigin、Jimbo、Miwa 与 Mukhin，式 (3.7)、(3.8) 与定理 4.2](https://arxiv.org/pdf/math/0112127#page=9) 给出适用的 Jack 降阶公式与三点重合空间的基。B07 采用 β = −1/3，按升序记录指数。文中六体列、配对读出及[整数证书](checks/series_data/)是本稿针对带电零模的计算。B07 也整理了本地工作稿中的双空穴构造及此前 2/5 的配对方法。
 
+- [F03](papers/02-charged.md#manyholes) 用第一篇的局域核、第二篇的投影行和单、双空穴定理。先在逐元次数上限内计算一阶行空间，再用五体与六体条件给出它与整个局域核相等的充分尺寸。标记点的提升使用 [射影空间上同调](https://stacks.math.columbia.edu/tag/01XS)、[Künneth 公式](https://stacks.math.columbia.edu/tag/0BEC) 和[仿射直像](https://stacks.math.columbia.edu/tag/0AVV)。
+
 ## III　静态消元
 
 - [Chen、Bandyopadhyay 与 Seidel](https://arxiv.org/pdf/1702.00706#page=13) 给出 p = 2 的球面相互作用和轨道约定。有限球面与式 (D.1) 的比例由原文式 (31b)、(32) 计算。其他 p 使用本稿另行指定的正权重接触项。静态 Schur 补的零模恒等式是一般的有限维正半定分块矩阵事实。将商空间识别为物理的最低两层 CF 态时要求有效磁通非负。单空穴 2n+2 的计数从 n = 2 起，与 B03 比较时取 n ≥ 4。
@@ -30,22 +32,30 @@
 
 The papers distinguish the projected and unprojected models, an exact zero-mode count and a rank lower bound, and a fixed-particle separation limit and a thermodynamic gap. No priority claim is made by this index.
 
-## IV　Laughlin 轨道纠缠谱
+- [F04](papers/03-schur.md#particlesupport) 式 (P.16) 采用 [Raicu、Sam、Weyman、Yang 的定理 1.4](https://arxiv.org/pdf/2602.15175#page=2)。二元式次数为 k，幂次为 l，系数式次数 m ≥ k。该定理给出幂映射上的限制满射。两色分解、投影单射的使用及正项的体数下界在本文推导。此处粒子切割保留全部轨道，与第八篇的轨道切割不同。
 
-- [Hermanns、Chandran、Regnault 与 Bernevig，式 (1)、(2)](https://arxiv.org/pdf/1009.4199#page=2) 提出有限尺寸计数猜想。本文对所有正整数 m 给出上界，证明 m = 2、3 时每个单次切割的各分块均取等号。
-- [Chandran 等](https://arxiv.org/pdf/1102.2218#page=9) 在完整单元数和越界距离满足条件时比较轨道与粒子切割。[Gangl、Gutiérrez、Szwej，推论 5.1](https://arxiv.org/pdf/2507.06220v3#page=14) 证明粒子切割的饱和。轨道切割同时限制行与列，需另证所得子矩阵的秩。
-- [Matsumoto，式 (2.5)](https://arxiv.org/pdf/math/0608751#page=3) 给出有限变量范数所用的 Macdonald 公式。[Nazarov 与 Sklyanin](https://arxiv.org/pdf/1212.2781#page=6) 给出 Sekiguchi–Debiard 算符与特征值。Jack 多项式约定另见 Macdonald, *Symmetric Functions and Hall Polynomials*, 第二版，第六章第 10 节。
-- [Bai、Gorsky、Kivinen，引理 3.3 与推论 3.4](https://arxiv.org/pdf/1805.01593#page=7) 给出自由系数的乘法核。第四篇引理 7 通过形式坐标变换与[完备化的平坦性](https://stacks.math.columbia.edu/tag/00MB) 处理首一约束。
-
-## V　球面多空穴与粒子切割
-
-- [F03](papers/05-holes.md#manyholes) 用第一篇的局域核、第二篇的投影行和单、双空穴定理。先在逐元次数上限内计算一阶行空间，再用五体与六体条件给出它与整个局域核相等的充分尺寸。标记点的提升使用 [射影空间上同调](https://stacks.math.columbia.edu/tag/01XS)、[Künneth 公式](https://stacks.math.columbia.edu/tag/0BEC) 和[仿射直像](https://stacks.math.columbia.edu/tag/0AVV)。
-- [F04](papers/05-holes.md#particlesupport) 式 (P.16) 采用 [Raicu、Sam、Weyman、Yang 的定理 1.4](https://arxiv.org/pdf/2602.15175#page=2)。二元式次数为 k，幂次为 l，系数式次数 m ≥ k。该定理给出幂映射上的限制满射。两色分解、投影单射的使用及正项的体数下界在本文推导。此处粒子切割保留全部轨道，与第四篇的轨道切割不同。
-
-## VI　环面零模与空穴钉扎
+## IV　环面零模与空穴钉扎
 
 - 环面复合费米子态与直接投影的背景见 [Pu、Wu、Jain](https://arxiv.org/pdf/1708.08816#page=10)，模协变性见 [Fremling](https://arxiv.org/pdf/1810.10391)。本文对整个乘积作最低朗道能级正交投影，固定电子边界扭转。改变内部扭转分配时，它们的总和保持不变。
-- [G01](papers/06-torus.md#torus) 单独证明最密磁通下局域核的上界与投影态张成。[G04](papers/06-torus.md#pinning) 分别计算固定位置的核及所有位置的线性张成。这里的计数不确定空穴电荷、交换相位或能隙。
+- [G01](papers/04-torus.md#torus) 单独证明最密磁通下局域核的上界与投影态张成。[G04](papers/04-torus.md#pinning) 分别计算固定位置的核及所有位置的线性张成。这里的计数不确定空穴电荷、交换相位或能隙。
+- Jeon、Graham 与 Jain 用 Berry 相位研究复合费米子准粒子的统计。[原文](https://arxiv.org/abs/cond-mat/0307303) 本文另在 [I02–I04](papers/04-torus.md#pump) 中固定环面钉扎条件、几何泵送的平均方式和交换路径。
+
+## V　圆盘边缘与纠缠切割
+
+- Rodriguez、Davenport、Simon 与 Slingerland 用纠缠波函数分析 Jain 态的实空间和粒子切割。[相关工作](https://arxiv.org/abs/1305.5834) [第五篇](papers/05-edge.md#schmidt) 把普通态在三种切割下的低阶秩与六体模型的完整圆盘零模数逐项比较。配对项修正的是后者。
+
+## VI、VII　配对、能量密度与端点能隙
+
+- Simon、Rezayi、Cooper 与 Berdnikov 构造了 2/5 的三体母模型及其配对波函数。[原文](https://arxiv.org/abs/cond-mat/0608376) [第六篇](papers/06-pairing.md#locus) 用 Gaffnian 型试探态证明一个方向族容许零能量密度。[第七篇](papers/07-gap.md#zero) 的零参数端点使用六体模型的整个核。
+- Gosset 与 Huang 研究了无挫折格点系统的关联长度与能隙。[原文](https://arxiv.org/abs/1509.06360) [传播估计](papers/07-gap.md#propagation) 在投影的连续费米场中重新证明所需的界。
+
+
+## VIII　Laughlin 轨道纠缠谱
+
+- [Hermanns、Chandran、Regnault 与 Bernevig，式 (1)、(2)](https://arxiv.org/pdf/1009.4199#page=2) 提出有限尺寸计数猜想。本文对所有正整数 m 给出上界，证明 m = 2、3 时每个单次切割的各分块均取等号。 [E04–E05](papers/08-laughlin-oes.md#oddranks) 对更高奇数 m 限于 2 ≤ ℓ ≤ N−1 的连续极区轨道，另用[二元式幂映射的限制定理 1.4](https://arxiv.org/pdf/2602.15175#page=2)。
+- [Chandran 等](https://arxiv.org/pdf/1102.2218#page=9) 在完整单元数和越界距离满足条件时比较轨道与粒子切割。[Gangl、Gutiérrez、Szwej，推论 5.1](https://arxiv.org/pdf/2507.06220v3#page=14) 证明粒子切割的饱和。轨道切割同时限制行与列，需另证所得子矩阵的秩。
+- [Matsumoto，式 (2.5)](https://arxiv.org/pdf/math/0608751#page=3) 给出有限变量范数所用的 Macdonald 公式。[Nazarov 与 Sklyanin](https://arxiv.org/pdf/1212.2781#page=6) 给出 Sekiguchi–Debiard 算符与特征值。Jack 多项式约定另见 Macdonald, *Symmetric Functions and Hall Polynomials*, 第二版，第六章第 10 节。
+- [Bai、Gorsky、Kivinen，引理 3.3 与推论 3.4](https://arxiv.org/pdf/1805.01593#page=7) 给出自由系数的乘法核。第八篇引理 7 通过形式坐标变换与[完备化的平坦性](https://stacks.math.columbia.edu/tag/00MB) 处理首一约束。
 
 ## English source notes
 
@@ -59,9 +69,13 @@ The papers distinguish the projected and unprojected models, an exact zero-mode 
 - **Jack input for B07.** [Feigin, Jimbo, Miwa and Mukhin, Eqs. (3.7), (3.8) and Theorem 4.2](https://arxiv.org/pdf/math/0112127#page=9) supply the Jack translation rule and the basis for vanishing at triple coincidence. We set β = −1/3 and use increasing exponents. The six-body matrix and [integer certificates](checks/series_data/) concern the present model. B07 incorporates the two-hole construction and earlier 2/5 pairing method from local working notes.
 - **III.** [Chen, Bandyopadhyay and Seidel](https://arxiv.org/pdf/1702.00706#page=13) supply the p = 2 spherical model and conventions. Their Eqs. (31b), (32) set the conversion factor in D01. At other p the manuscript specifies its own positive contact weights. D02 uses the kernel identity for a positive block matrix. Compare the [energy-dependent Feshbach–Schur map](https://arxiv.org/pdf/2105.02058#page=5) for spectral questions. D03 through D07 concern the specified static elimination. The physical two-level CF identification assumes nonnegative effective flux. The one-hole count holds for n ≥ 2 and the comparison to B03 uses n ≥ 4.
 
-- **IV.** [Hermanns et al.](https://arxiv.org/pdf/1009.4199#page=2) proposed the finite-size orbital count. The restricted comparison of [Chandran et al.](https://arxiv.org/pdf/1102.2218#page=9) and the particle-cut result of [Gangl et al.](https://arxiv.org/pdf/2507.06220v3#page=14) concern different rank statements. Paper IV bounds the orbital blocks at every Laughlin exponent and proves saturation for 2 and 3.
-- **Mathematical inputs for IV.** [Matsumoto](https://arxiv.org/pdf/math/0608751#page=3) gives the finite norm formula and [Nazarov and Sklyanin](https://arxiv.org/pdf/1212.2781#page=6) the eigenoperators. Lemma 7 transfers the free-coefficient annihilator of [Bai, Gorsky and Kivinen](https://arxiv.org/pdf/1805.01593#page=7) to a monic polynomial using formal coordinates and [flat completion](https://stacks.math.columbia.edu/tag/00MB).
+- **[II · F03](papers/02-charged.en.md#manyholes).** The proof uses the local parent of I and the projected rows and one- and two-hole theorems of II. Imposing a degree cap on the unrestricted row space gives a space whose equality with the local kernel needs a separate size bound. Lifting marked values uses [projective space cohomology](https://stacks.math.columbia.edu/tag/01XS), the [Künneth formula](https://stacks.math.columbia.edu/tag/0BEC) and [affine pushforward](https://stacks.math.columbia.edu/tag/0AVV).
+- **[III · F04](papers/03-schur.en.md#particlesupport).** Equation (P.16) uses [Raicu, Sam, Weyman and Yang, Theorem 1.4](https://arxiv.org/pdf/2602.15175#page=2) for powers of binary forms of degree k. The coefficient restriction is surjective in degree m ≥ k. The paper combines this input with two-component determinants and injectivity on the traced side to bound the body order of positive interactions. A particle cut retains every orbital, unlike the orbital cut in VIII.
 
-- **[V · F03](papers/05-holes.en.md#manyholes).** The proof uses the local parent of I and the projected rows and one- and two-hole theorems of II. Imposing a degree cap on the unrestricted row space gives a space whose equality with the local kernel needs a separate size bound. Lifting marked values uses [projective space cohomology](https://stacks.math.columbia.edu/tag/01XS), the [Künneth formula](https://stacks.math.columbia.edu/tag/0BEC) and [affine pushforward](https://stacks.math.columbia.edu/tag/0AVV).
-- **[V · F04](papers/05-holes.en.md#particlesupport).** Equation (P.16) uses [Raicu, Sam, Weyman and Yang, Theorem 1.4](https://arxiv.org/pdf/2602.15175#page=2) for powers of binary forms of degree k. The coefficient restriction is surjective in degree m ≥ k. The paper combines this input with two-component determinants and injectivity on the traced side to bound the body order of positive interactions. A particle cut retains every orbital, unlike the orbital cut in IV.
-- **VI.** [Pu, Wu and Jain](https://arxiv.org/pdf/1708.08816#page=10) give the background for torus CF states and direct projection. [Fremling](https://arxiv.org/pdf/1810.10391) studies modular covariance. Paper VI projects the full product orthogonally, keeping the electronic twists fixed. [G01](papers/06-torus.en.md#torus) proves an upper bound and spanning at the densest flux. [G04](papers/06-torus.en.md#pinning) counts the fixed-position kernel and the span obtained by varying positions. These results alone do not establish the hole charge, exchange phase or a spectral gap.
+- **IV.** [Pu, Wu and Jain](https://arxiv.org/pdf/1708.08816#page=10) give the background for torus CF states and direct projection. [Fremling](https://arxiv.org/pdf/1810.10391) studies modular covariance. Paper IV projects the full product orthogonally, keeping the electronic twists fixed. [G01](papers/04-torus.en.md#torus) proves an upper bound and spanning at the densest flux. [G04](papers/04-torus.en.md#pinning) counts the fixed-position kernel and the span obtained by varying positions. These results alone do not establish the hole charge, exchange phase or a spectral gap.
+- **IV, response.** Jeon, Graham and Jain calculated Berry phases of composite-fermion quasiparticles. [Original paper](https://arxiv.org/abs/cond-mat/0307303) The [transport and exchange arguments](papers/04-torus.en.md#pump) here specify a torus, pinning conditions, averaging and a path for quasiholes.
+- **VIII.** [Hermanns et al.](https://arxiv.org/pdf/1009.4199#page=2) proposed the finite-size orbital count. The restricted comparison of [Chandran et al.](https://arxiv.org/pdf/1102.2218#page=9) and the particle-cut result of [Gangl et al.](https://arxiv.org/pdf/2507.06220v3#page=14) concern different rank statements. Paper VIII bounds the orbital blocks at every Laughlin exponent and proves saturation for 2 and 3. [E04–E05](papers/08-laughlin-oes.en.md#oddranks) apply [the restriction theorem for powers of binary forms, Thm. 1.4](https://arxiv.org/pdf/2602.15175#page=2) to higher odd m with 2 ≤ ℓ ≤ N−1 consecutive polar orbitals.
+- **Mathematical inputs for VIII.** [Matsumoto](https://arxiv.org/pdf/math/0608751#page=3) gives the finite norm formula and [Nazarov and Sklyanin](https://arxiv.org/pdf/1212.2781#page=6) the eigenoperators. Lemma 7 transfers the free-coefficient annihilator of [Bai, Gorsky and Kivinen](https://arxiv.org/pdf/1805.01593#page=7) to a monic polynomial using formal coordinates and [flat completion](https://stacks.math.columbia.edu/tag/00MB).
+- **V.** Rodriguez, Davenport, Simon and Slingerland studied real-space and particle entanglement of composite-fermion states using entanglement wavefunctions. [Original paper](https://arxiv.org/abs/1305.5834) [Paper V](papers/05-edge.en.md#schmidt) compares three ranks of the regular state with the full disk character of the six-body model.
+- **VI and VII.** Simon, Rezayi, Cooper and Berdnikov gave a paired trial state at 2/5 and a three-body parent. [Original paper](https://arxiv.org/abs/cond-mat/0608376) The [zero-energy locus](papers/06-pairing.en.md#locus) uses a Gaffnian-type witness. [J02](papers/07-gap.en.md#zero) concerns the full zero space of a different six-body Hamiltonian.
+- **VII.** Gosset and Huang related correlation length and gap for frustration-free lattice systems. [Original paper](https://arxiv.org/abs/1509.06360) The [propagation argument](papers/07-gap.en.md#propagation) derives its estimates for projected continuum fields.

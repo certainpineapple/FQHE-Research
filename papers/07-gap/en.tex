@@ -1,0 +1,503 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{Gap closure at two endpoints of a six-body Jain family}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+\renewcommand{\theequation}{J.\arabic{equation}}
+\newcommand{\je}[2]{\refstepcounter{equation}\label{j:#1}\paperformula[\theequation]{#2}}
+\newcommand{\jr}[1]{\eqref{j:#1}}
+\newcommand{\FP}{N_{\phi}}
+\newcommand{\Ord}{\operatorname{ord}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hinf}{H_{\infty}}
+\newcommand{\Hz}{H(0)}
+\newcommand{\qend}{\hfill$\square$\par}
+\newcommand{\subtit}[1]{\subsection*{\large\color{sea}#1}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\begin{document}
+
+{\color{sea}\large FQHE Research \quad / \quad 07}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}Single-component fermions in the lowest Landau level at fixed magnetic length}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+
+{\color{sea}\bfseries Neutral excitations at fixed interaction strength}\par
+At the closed-shell flux of the two-level Jain sequence we vary the relative wave function penalized when six electrons approach one another. The three- through five-body conditions stay fixed. We study two endpoints of this family. At each endpoint the couplings stay fixed as the electron number and flux increase.
+
+\textbf{\color{navy}J01\quad Pairing endpoint}\quad On the sphere and on a torus of fixed shape, the first positive energy is bounded above by a constant times $(\log N)^2/N$. A fully paired ground state exists on only one of the two subsequences of closed shells. Even when full pairing is possible, two contacts a system diameter apart carry a joint signal. In these spherical shells the gap already closes in the sector of zero total angular momentum.
+
+\textbf{\color{navy}J02\quad Zero-parameter endpoint}\quad On the torus the six-body model admits additional exact zero modes. After all zero modes have been removed, the first positive energy obeys the same upper bound. At $2/5$ one must remove fifteen zero modes. The ten ground states of the three-body Gaffnian account for only part of this space.
+
+\medskip{\color{sea}\bfseries Scope}\par
+The energy levels compared at each size have the same particle number and flux. The bounds exclude a uniform positive gap for these endpoints along the stated closed-shell sequences. They leave open the dispersion, the local low-frequency response on the infinite plane, and the neutral gaps of the physical Jain point and the three-body Gaffnian.
+\par\vfill{\footnotesize Research manuscript for review. ChatGPT contributed to the derivations and writing.}\clearpage
+
+\setlength{\parskip}{.4em}
+\papersection{Gap}{J01 · Neutral gap at the pairing endpoint}
+\subtit{Closed shells and excitation energy}
+Take $N=2n$ electrons and a fixed even Jastrow exponent $p\ge2$. Write $D=2p+1$. Set the magnetic length to one and the area to $2\pi\FP$. The filling approaches $2/D$ along
+\je{flux}{\FP=\begin{cases}Dn-p-2 & (S^2),\\ Dn & (\C/(\Z+\tau\Z)),\quad T=\operatorname{Im}\tau>0.\end{cases}}
+The torus shape is fixed and common electronic boundary twists are arbitrary. For a Hamiltonian $H$ at this flux define
+\je{energy}{\gamma_N(H)=\min_{\substack{\|\psi\|=1\\ \psi\perp\ker H}}\langle\psi,H\psi\rangle .}
+The local interaction $H(t)$ varies along a real projective family of six-body directions. The physical Jain point is $t_{\rm J}=3+1/p$ and another special point is $t_*=2/3$. We treat only $t=\infty$ and $0$, defined in Appendix A. At $2/5$ the three-, four- and five-body contacts read relative degrees $3,10,20$. Only one direction in the six-body block at relative angular momentum $33$ changes.
+
+\textbf{Theorem J01.} Set $\Hinf=H(\infty)$. For both geometries in \jr{flux} and all sufficiently large even $N$, a constant $C$ independent of size and twist gives
+\je{ginf}{\boxed{0<\gamma_N(\Hinf)\le C\frac{(\log N)^2}{N}.}}
+On the sphere with $N=4k+2$ the same bound holds within total angular momentum $L=0$. The zero-mode multiplicities are shown with the electron numbers in parentheses.
+\je{parity}{\begin{array}{c|cc} & \text{full pairing allowed} & \text{full pairing obstructed}\\\hline S^2 &1\ (4k+2)&1\ (4k)\\ \mathbb T^2&4D\ (4k)&D\ (4k+2)\end{array}}
+A local four-electron contact tests pairing. When full pairing is obstructed, a ground state carries a nonzero signal but cannot give a joint signal at two positions. A low energy in this column alone could reflect the motion of a compulsory defect. In the fully paired column we instead construct two defects that can separate. They give a four-electron signal at each of two distant positions, yet both have to enter the same cluster to cost six-body energy. Appendices E and G give the two proofs.
+
+\textbf{Example at $2/5$.} The torus flux is $5N/2$. Increasing the electron number from $4k+2$ to $4k+4$ and adding five flux quanta changes the ground-state count from five to twenty. Counting from one, we therefore track the sixth and twenty-first levels on the respective subsequences. Both excitation energies vanish. The sphere has no such jump in ground-state count but still admits the same gap bound.
+
+\clearpage
+\papersection{Zero}{J02 · The six-body endpoint at zero and the three-body Gaffnian}
+\textbf{Theorem J02.} On the torus sequence in \jr{flux}, for all sufficiently large even $N$,
+\je{gzero}{\boxed{\dim\ker\Hz=3D,\qquad 0<\gamma_N(\Hz)\le C\frac{(\log N)^2}{N}.}}
+The kernel contains a $2D$-dimensional space $\G$ with stronger three-electron vanishing. At $p=2$ this is precisely the zero-mode space of the usual three-body Gaffnian. Write $\U=\ker\Hz\ominus\G$. One three-electron contact detects states in $\U$, but the joint amplitude for two contacts vanishes exactly. Appendix F proves an inverse-power lower bound on the integrated signal, excluding an exponentially weak local signature of the extra zero modes.
+
+\subtit{From local contacts to low energies}
+All three proofs compare local measurements a distance $R$ apart, with $R$ of order $\sqrt N$. For one defect, the two regions have overlapping projections back onto the ground space, whereas simultaneous detection has zero amplitude. For two defects, simultaneous detection is possible but their initial energy comes entirely from encounters.
+
+The underlying dynamical estimate controls propagation between the measurements with $\cos(s\sqrt H)$ for these frustration-free interactions. Gaussian averaging and suppression of positive energies reduce the error for a gap $\gamma$ to
+\je{mechanism}{C N^a\exp[-c R\min(1,\sqrt\gamma)] .}
+An inverse-power lower bound then requires $\sqrt{N\gamma}\le C'\log N$. The logarithm comes from the estimate, and a logarithmic correction to the dispersion remains undetermined. For earlier work on the inverse square root of the gap in lattice frustration-free systems see \href{https://arxiv.org/abs/1509.06360}{Gosset and Huang}. Appendix D derives the bound directly for projected fermion fields without assuming a tensor product over spatial sites.
+
+\textbf{Scope.} The extra $D$ zero modes of $H(0)$ already lie outside the ground space of the three-body model when chosen in $\U$. A lower bound on the three-electron signal cannot establish a low-energy trial state for that model. Neither theorem constrains the neutral gap at $t_{\rm J}$ or $t_*$.
+
+\clearpage
+\papersection{Local}{Appendix A · Physical contacts and normalization}
+\subtit{Wave functions and internal degrees}
+Use $E(z)=z$ in an affine spherical chart and $E(z)=\vartheta_1(z\mid\tau)/\vartheta_1'(0\mid\tau)$ on the torus. Write $\Delta_I=\prod_{i<j\in I}E(z_j-z_i)$ with no subscript for all electrons. After removing the one-particle frames, a spherical state is an alternating polynomial of degree at most $\FP$ per variable. On the torus it is alternating and holomorphic, with multipliers along $1,\tau$ equal to constant phases times $1,e^{-\pi i\FP(\tau+2z)}$, respectively. For flux $g$ the unit-mass area measure and squared holomorphic weight are
+\je{weight}{\begin{array}{c|cc}&d\mu&W_g(z)\\\hline S^2&d^2z/[\pi(1+|z|^2)^2]&(1+|z|^2)^{-g}\\ \mathbb T^2&d^2 z/T& e^{-2\pi g(\operatorname{Im}z)^2/T}\end{array}.}
+The norm $\|\cdot\|_g$ uses $W_g\,d\mu$ for each labelled electron with no factorial. Physical area is $dA=2\pi g\,d\mu$. We use $g=\FP$ for the flux in the proof.
+
+At each center use holomorphic local coordinates in magnetic-length units and a radial magnetic frame. A contact row $L(x)$ takes a fixed linear combination of Taylor coefficients of $h$ electrons at $x$, using fermion annihilators of orbitals normalized with physical area. Its positive term is $\int L^\dagger L\,dA$. The fixed coefficients absorb square roots of positive couplings. To specify the vanishing conditions, first require order at least $p-1$ for each pair. Divisibility along distinct diagonals then gives
+\je{low}{\Psi=\Delta^{p-1}P,\qquad P\ {\rm symmetric},\qquad
+ (\Ord_3P,\Ord_4P,\Ord_5P)\ge(2,6,11).}
+Here $\Ord_h$ denotes the minimum total degree over every $h$-particle cluster, center and set of spectators. The last three conditions specify the remaining lower-body terms. Divide out only the internal differences raised to $p-1$, leaving all cross factors in the remaining wave function. Write $S_j$ for the degree-$j$ part of this quotient. Three successive rows suffice,
+\je{three}{S_0(0,0,0),\qquad S_4(0,0,1,1),\qquad S_{10}(0,0,1,1,2).}
+Each row is prescribed on the local kernel of the earlier constraints. Extend it by any fixed linear functional on the full homogeneous electron Taylor space, for example by zero on the orthogonal complement in the coefficient inner product. For pairs use all orders below $p-1$. Rotations of the local tangent frame change each row by a phase. This fixes an operator on the entire space.
+
+\textbf{Verification by degree.} The first nonzero form is translation invariant since shifting the center by an amount of the same small order leaves that form unchanged. Suppressing the three-body constant kills the symmetric linear term as well. After merging a pair, each single gives at least a squared difference. If at most one pair can merge nontrivially, symmetry gives squared differences between the remaining singles too. For four particles this yields degree at least six. If two pairs merge, their centers have at least four powers of the difference. Removing the second row of \jr{three} raises this to six by exchange symmetry. Any putative term below six vanishing on two pairs then falls under the previous bound. For five particles at most one pair gives degree at least twelve. Two pairs and a single give $6+2+2=10$ with only a constant left at equality, so the third row suffices.
+
+For six particles at most one pair gives degree at least twenty, and three pairs give at least eighteen. Merge two pairs at $w,v$ and leave $x,y$. The required factors are $B=(w-v)^6\prod_{u=x,y}(u-w)^2(u-v)^2$. If a further pair cannot merge, the quotient contains $(x-y)^2$. The five-particle condition forces the remainder to vanish at $x=w=v$. This excludes constants and translation-invariant symmetric linear forms, giving degree at least eighteen. At equality the three-pair value divided by the three-center Vandermonde to power six gives $c$. After subtracting the $c$ term below, imposing both exchange symmetries and the zero at $x=w=v$ gives the two quadratic basis elements displayed, with $s=(w+v)/2$.
+\je{dir}{\begin{aligned}
+ S_{18}(w,w,v,v,x,y)/B
+ &=c(x-w)(x-v)(y-w)(y-v)\\
+ &\quad +(y-x)^2[a(w-v)^2+b(x-s)(y-s)],\\
+ L_6(t)&=4(3t-2)a+(2-t)b+t^2c,\qquad L_6(\infty)=c .
+\end{aligned}}
+The Hamiltonian $H(t)$ adds the integrated square of this six-electron row to the lower-body terms. At infinity use $c$ directly, keeping the coupling finite. Extract the quadratic terms as $x\to w,y\to v$ in \jr{dir} and then the coefficient of $(w-v)^{14}$. This yields $a-b/4$. The six-body row of $\Hz$ is $-8$ times this double triple contact.
+
+\subtit{Auxiliary measurements and scaling}
+The following additional rows are probes. They do not enter the Hamiltonian. Write $Z_h$ for a holomorphic reading, $a_h$ for the physical annihilation row, and $m_h$ for the total electron degree.
+\je{probe}{\begin{array}{c|c|c}h&Z_h&m_h\\\hline
+ 2&S_0(0,0)&p-1\\
+ 3&S_2(0,0,1)&3p-1\\
+ 4&S_6(0,0,1,1)&6p\\
+ 6&S_{18}(0,1,2,3,4,5)&15p+3
+ \end{array}}
+Divide the polynomial before evaluating repeated arguments. At center zero every $M$-particle state with $M\asymp g$ satisfying the corresponding lower-order conditions obeys
+\je{scale}{\frac{\|a_h(0)\Psi\|^2}{\|\Psi\|^2}
+ \asymp g^{-m_h}\frac{\|Z_h(0)\Psi\|_g^2}{\|\Psi\|_g^2}.}
+Physical lengths scale by a constant times $\sqrt g$. Passing from labelled evaluations to Fock normalization gives $(M)_h=M(M-1)\cdots(M-h+1)$ in the squared norm and physical area contributes $(2\pi g)^{-h}$. Their product is bounded above and below. At other centers include the squared weight $W_{hg}$ on the torus and $W_{hg-2m_h}$ on the sphere. Each relative derivative in the spherical affine coordinate supplies an extra $1+|x|^2$. Lower-degree terms from frame derivatives vanish. Constants in $\asymp$ may depend on the fixed model and shape.
+
+\papersection{Kernels}{Appendix B · Complete kernels at the endpoints}
+\subtit{B1\quad Spherical pairing bound}
+At spherical closure $P$ has degree at most $3n-3$ in each variable. For nonzero $P$ merge a maximal number $k=n-h$ of simultaneous pairs without obtaining the zero function, leaving $2h$ singles. If $k=0$, symmetry gives $\Delta^2\mid P$ above the degree cap. Write $w$ for the pair centers, $z$ for the singles and $w^{[2]}$ for duplicated coordinates. The factorization below also applies on the torus.
+\je{factor}{P(w^{[2]},z)=\Delta(w)^6\Delta(z)^2\prod_{i,a} E(z_a-w_i)^2\,U(w,z).}
+The four- and three-body conditions give sixth powers between centers and squares between centers and singles. Any further pair of singles gives zero, hence $\Delta(z)^2$. At $w_i=w_j=z_a$ only $6+2+2=10$ powers have been extracted, so the five-body rule gives $U|_{w_i=w_j=z_a}=0$. For $\Hinf$ we also have $U|_{w_i=w_j=w_l}=0$. These identities extend from generic spectator positions by holomorphy.
+
+The spherical residual degrees in $w_i,z_a$ are at most $2h,k-h-1$. For $h=0$ the constant remainder contradicts the triple-center zero. Let $h>0$ and take the largest $b$ for which $b$ centers can be set to $W$ with nonzero remainder. Denote the other centers by $y$. Then
+\je{common}{U(W,\ldots,W,y,z)\ \text{is divisible by}\space
+ \prod_a(W-z_a)^{b-1}\prod_i(W-y_i)^2 .}
+Shift the first $b$ variables by $-z_a$ for a fixed $a$. Each monomial can omit at most one, since setting any two to zero kills the polynomial. At $b+1$ equal centers maximality gives a zero and symmetry makes the partial derivatives equal with zero sum. This proves the second factor. Comparing degrees in each $z_a$ and in $W$ gives
+\je{balance}{b-1\le k-h-1,\qquad 2h(b-1)+2(k-b)\le 2hb,\qquad b=k-h=n-2h.}
+At equality the quotient by \jr{common} depends only on $h$ variables $y_i$ of degree at most $2h-2$ each. Setting $y_i=y_j=z_1$ forces $\Delta(y)^2$, leaving a scalar. The triple-center zero requires $b\le2$, so parity determines $b$ and $k$ uniquely. The linear extraction of that scalar has zero kernel, proving the bound of one.
+
+\subtit{B2\quad Two local mergers on the torus}
+It suffices to take $n\ge6$. On an integral torus direction $v$ restrict a holomorphic section to $z=z^0+v x$. Integrating the logarithmic derivative around a cell counts its zeros. Each electron contributes $g v_i^2$ and each difference contributes $(v_i-v_j)^2$, subtracted upon division. A negative direction forces zero. Using coordinate names for direction components gives
+\je{degree}{Q_P=3n\sum_i z_i^2+(p-1)(\sum_i z_i)^2,\quad
+ K=\begin{pmatrix}p+1&p\\p&p+1\end{pmatrix},\quad Q_K(u,v)=u^2+v^2+p(u+v)^2.}
+If the degree form only depends on sums completable to an integral unimodular change of variables, with positive definite integer matrix $M$, the dimension is at most $\det M$. Along remaining coordinates the period multipliers are constant, and the second period allows at most one frequency after Fourier expansion along the first. Remove that common exponential. On the sum coordinates the second periods determine all coefficients within one frequency coset modulo $M\Z^r$. Constant twists merely shift frequencies or arguments. With no extra twists the basis is
+\je{theta}{\mathcal T_M=\operatorname{span}\left\{\sum_{j\in\lambda+M\Z^r}
+ e^{\pi i\tau j^{\mathsf T}M^{-1}j+2\pi i j^{\mathsf T}u}:
+ \lambda\in\Z^r/M\Z^r\right\}.}
+Choose both electronic period constants equal to $(-1)^{g-p-1}$. A common magnetic translation in either continuous direction shifts the transverse twist by the flux times the displacement, giving all twists unitarily. Integrated physical contacts transform covariantly.
+
+First maximize $k$ as above. Then maximize the number $r$ of pairs merged with one single each by extracting the quadratic coefficient of $P(u,u,u+\epsilon,\ldots)$. Write $T_{k,r}$ for this nonzero result, $u,w,y$ for the triple, pair and single centers, $r,\ell=k-r,v=2h-r$ for their counts and $R,W,Y$ for their sums. Use $E(u,w)$ for the product of differences between groups.
+\je{Q}{\begin{aligned}
+ B_{k,r}&=\frac{T_{k,r}}{\Delta(u)^{14}\Delta(w)^6\Delta(y)^2 E(u,w)^9 E(u,y)^4 E(w,y)^3},\\
+ Q_{B_{k,r}}&=(h-r)(\sum u_i^2-\sum y_a^2)+Q_K(W+2R,W+R+Y).
+ \end{aligned}}
+The powers involving triple centers are $18-4,11-2,6-2$. No additional pair can merge, giving the square between singles. No additional triple coefficient survives, raising the pair-to-single power to three. Thus the quotient is holomorphic. Repeat directions three, two or one times in \jr{degree} and subtract the denominator. The individual square coefficients are $9n-14r-9\ell-4v,\ 6n-9r-6\ell-3v,\ 3n-4r-3\ell-2v$, equal to $h-r,0,r-h$.
+
+For $r<h$ two singles moving oppositely give negative degree. For $r>h$ one has $r\ge2$ and two opposite triple centers give the same contradiction. Thus $r=h,\ell=n-2h,v=h$. At fixed $k$, the kernel of this extraction admits only smaller maximal pair numbers since every state with maximum exactly $k$ survives at $r=h$. The added dimensions in each layer are therefore bounded by
+\je{ranks}{\begin{array}{c|ccc}
+ &h=0&h\ge1,\ \ell>0&\ell=0\\ \hline
+ \text{sum coordinates}&W&(W+2R,W+R+Y)&(R,Y)\\
+ \text{bound}&2D&D&4D
+ \end{array}.}
+The first column uses $Q_K(W,W)=2D W^2$. In the middle column one pair and one single give a unimodular minor. In the last column $Q_K(2R,R+Y)$ has determinant $4D$.
+
+\subtit{B3\quad Explicit torus layers}
+Split the electrons into $A,B$ of size $n$, counting each choice of $B$ once. Let $U_A,U_B$ be the sums and take $f\in\mathcal T_K$. Write $\partial_-=\partial_{U_A}-\partial_{U_B}$ acting only on $f$. Let $\mathcal M(C)$ denote all partial matchings of $C\subseteq B$ and $V(m)$ their covered vertices.
+\je{fam}{\begin{aligned}
+ \zeta&=E'/E,\quad L=-\zeta',\quad J_i=\sum_{a\in A}\zeta(z_i-z_a)-\sum_{b\in B\setminus\{i\}}\zeta(z_i-z_b),\\
+ B_{AB}&=\Delta_A^2\Delta_B^2\prod_{a\in A,b\in B}E(z_b-z_a),\\
+ S(C;t)f&=\sum_{m\in\mathcal M(C)}(1+t)^{|m|}\prod_{\{i,j\}\in m}L(z_i-z_j)
+ \prod_{i\in C\setminus V(m)}(J_i+\partial_-)\,f(U_A,U_B),\\
+ Y^N(t)&=\Delta^{p-1}\sum_{A,B} B_{AB}S(B;t)f,\qquad Y_h^N=[t^h]Y^N(t).
+ \end{aligned}}
+Moving one $A$ or $B$ electron by $\tau$ changes all $J_i$ by $2\pi i$ or $-2\pi i$, canceled by $\partial_-$ acting on the boundary multiplier of $f$. The function $L$ is elliptic. The poles on $AB,BB$ have orders at most one and two, canceled by the prefactors. For $a$ particles including $b$ from $B$ the quotient degree is at least $\binom a2+\binom b2+\binom{a-b}2-b$. The minima at $a=3,4,5,6$ are $2,6,11,18$.
+
+On merging a pair, $AA$ gives zero, the $AB$ simple pole gives one and the $BB$ double pole gives $-1+(1+t)=t$. With $s$ centers of type $BB$ among $n-j$ merged pairs, there remain $j-s$ particles from $B$. The degree in $t$ is at most $s+\lfloor(j-s)/2\rfloor\le j$. Thus $Y_h^N$ has at most $n-h$ pairs. At this maximum exactly $h$ centers must be $BB$ and all singles are $A$. Up to a common nonzero factor the remainder $U$ in \jr{factor} is
+\je{layer}{\sum_{|I|=h}\Delta_I(w)^2
+ \prod_{i\notin I,a}E(z_a-w_i)\,
+ f(W-W_I+Z,W+W_I),\qquad W_I=\sum_{i\in I}w_i .}
+Here $W=\sum_i w_i,Z=\sum_a z_a$. The power between centers rises from six to eight only for two $BB$ centers. The power from a single to $AB$ rises from two to three. Each $AB$ has two orders and each pair of $AB$ centers has one reversed difference, giving the same factor $2^{n-2h}(-1)^{\binom{n-2h}2}$ for every $I$. Put the singles two each on the selected $h$ centers. Only one term survives, giving $f(u,u)$. If this vanished identically, division by $E(U_A-U_B)$ would leave degree $2-4<0$ along $(1,-1)$, forcing $f=0$. Thus these $D$ independent readings exhaust each middle layer.
+
+\textbf{Pairing endpoint.} For $h=0$ three equal centers force a zero while spanning all $W$, which is impossible. For $h\ge1$ and $\ell=n-2h\ge2$ we have $k=n-h\ge h+2$. The top remainder has form \jr{layer} since subtracting a matching $Y_h^N$ reduces the maximal pair count. Set the first three centers to $u$. The result must vanish. In \jr{layer}, $I$ contains at most one of them. Divide by the common $\prod_a E(z_a-u)^2$ and put two singles at $u$. Terms with none of the three centers selected vanish. Put the other $2h-2$ singles two each on $h-1$ other distinct centers. Three equal terms survive, giving a nonzero factor times $3f(x,x)$. Varying $u$ spans $x$, a contradiction. Thus only $\ell=0$ or $1$ is possible, giving bounds $4D,D$ respectively.
+
+\textbf{Fully paired states.} On a sphere with $N=4k+2$ take $(a_0,b_0)=(k+1,3k+1)$, and on a torus with $N=4k$ take $(k,3k)$. Define
+\je{pi}{\begin{aligned}
+ \Pi&=\Delta^{p-1}\sum_{|A|=a_0,\ B=A^c}\Delta_A^6\Delta_B^2\,\Omega(U_A,U_B),\\
+ K_{\rm p}&=\begin{pmatrix}p+5&p-1\\p-1&p+1\end{pmatrix},
+ \qquad \Omega=1\ (S^2),\quad \Omega\in\mathcal T_{K_{\rm p}}\ (\mathbb T^2).
+ \end{aligned}}
+The spherical spinor differences have total degree $g$ at each electron and give a singlet. On the torus $K_{\rm p}(k,3k)^{\mathsf T}=g(1,1)^{\mathsf T}$ gives the boundary conditions. The quotient degree bound $6\binom i2+2\binom j2$ for internal populations $i,j$ satisfies the lower rules. Only $AB$ pairs survive and their mutual difference occurs at least eight times, so both $a_4$ and $c$ vanish. Merging $a_0$ pairs and stripping the required factors leaves $2^{a_0}\Omega(W,W+Z)$. This proves nonvanishing on the sphere and exhausts $\det K_{\rm p}=4D$ dimensions on the torus. Below we use $\Omega=f(2U_A,U_B-U_A)$ on the torus with the zero coset of \jr{theta} for $K$. The change of variables pulls $K$ back to $K_{\rm p}$ and has independent arguments, so this is a nonzero allowed column. Appendix E attains the other two bounds.
+
+\subtit{B4\quad Additional torus zero modes at zero parameter}
+For $r=h\ge2$, vanishing of the double triple coefficient in \jr{dir} forces \jr{Q} to vanish at $u_1=u_2$. Moving the two centers oppositely has degree zero, so a single zero on that line kills the whole line. Thus $h\le1$, giving the bound $2D+D$. The space $\G$ is defined by $\Ord_3P\ge3$. Its four- and five-particle orders are at least six and twelve since each single has at least three powers against a pair and two pairs give at least six. Hence $\G$ is in the kernel and has $h=0$.
+
+For $\lambda$ outside the period lattice set $S_\lambda(z)=E(z+\lambda)/(E(z)E(\lambda))$. In \jr{fam} replace $S(B;t)f$ by the following sum over bijections,
+\je{G}{f(U_A+\lambda,U_B-\lambda)\sum_{\pi:A\to B}\prod_{a\in A}S_\lambda(z_{\pi(a)}-z_a).}
+At most one pole occurs among three particles, leaving order at least three from the original four or more. The multiplier $e^{-2\pi i\lambda}$ of $S_\lambda$ along $\tau$ cancels the extra phase of the shifted $f$. Full pairing retains only $AB$, leaving a common nonzero factor times $f(W+\lambda,W-\lambda)$. For frequency $j$ in \jr{theta} put $a=j_1+j_2,b=j_1-j_2$. Then $j^{\mathsf T}K^{-1}j=a^2/(2D)+b^2/2$. Each coset fixes $a\bmod D$ and $b$ has the parity of $a$. The two lifts to $a\bmod 2D$ have disjoint even and odd Fourier supports in $\lambda$, both nonzero. Varying $\lambda$ therefore attains $2D$ dimensions.
+
+Only one $A$ and two $B$ particles can contribute to the quadratic triple term of \jr{fam}. With internal positions $a,b,c$ all poles must be internal. Directly,
+\je{tri}{(b-c)^2(b-a)(c-a)
+ \left[\left(\frac1{b-a}-\frac1{b-c}\right)
+ \left(\frac1{c-a}-\frac1{c-b}\right)+\frac{1+t}{(b-c)^2}\right]=t(b-a)(c-a).}
+Thus $Y_0^N\in\G$. Two disjoint triple readings each supply $t$, so $a_3(x)a_3(y)Y_1^N=0$, first at distinct centers and then by continuity. This also gives $\Hz Y_1^N=0$. By \jr{layer}, the $Y_1^N$ supply the remaining $D$ dimensions with zero intersection with $\G$, exhausting $3D$. The direct sum need not be orthogonal.\qend
+
+\papersection{Weights}{Appendix C · Local weights and logarithmic potentials}
+\subtit{C1\quad Uniform estimates at fixed order}
+Write $u_j(x)$ for the one-particle Riesz vector of a local holomorphic Taylor coefficient and $c(u)$ for its fermion annihilator. For any fixed cutoff in degree, uniformly in flux,
+\je{car}{\|c(u_j(x))\|\le C,\quad
+ |\{c(u_j(x)),c(u_l(y))^\dagger\}|\le C e^{-c\,d(x,y)^2}.}
+Distance $d$ is in magnetic lengths. The spherical reproducing kernel is a bounded factor times the spinor inner product to power $g$. Fixed-order derivatives leave $\cos^{g-j-l}(\theta/2)$ times at most a fixed polynomial in $\sqrt g\sin(\theta/2)$ at angular separation $\theta$. On the torus sum the planar LLL reproducing kernel of modulus $(2\pi)^{-1}e^{-d^2/4}$ over lattice translations in one variable with magnetic boundary phases. This gives the prescribed boundaries. Unfolding the cell gives the planar reproducing integral, valid by Gaussian decay for lifted sections of bounded physical modulus, or by angular integration at the origin. Differentiation introduces fixed polynomials in distance. Lattice spacings grow as $\sqrt g$, proving \jr{car}. The fixed-order local Gram matrix tends to a positive diagonal planar limit, so ordered orthonormalization and its inverse are uniformly bounded.
+
+On a torus suppose the density matrix is invariant under magnetic translations by $1/l$ of each period with $l\asymp g$. Every fixed-order squared contact and one-body density differs from its spatial mean by $O(e^{-c g})$, even for a density per unit normalized area. A stronger estimate than continuity is needed here.
+
+At any point choose a radial planar frame with physical modulus $|f(z)|e^{-|z|^2/2}$ after a fixed rescaling of coordinates. The coefficient after displacement $a=X+iY$ is $[w^j]e^{-|a|^2/2-\bar a w}f(a+w)$ up to a phase canceled in the square. Complexify $X,Y$, replacing $\bar a$ by $X-iY$ and reversing the prescription for conjugate columns. The kernel bound $|f(z)|\le C e^{|z|^2/2}\|f\|$ and the Cauchy formula at $|w|=1$ bound the product at imaginary displacement $i\xi$ by $C e^{C(1+|\xi|^2)}$ uniformly in the real base point. Products of a fixed number of fermion operators are bounded by products of row norms. Shift the periodic Fourier integral in the imaginary direction opposite the frequency and optimize $|\xi|$. Each coefficient is at most $C e^{-c|k|^2}$ at frequency $k$. Nonzero frequencies have length at least $c l/\sqrt g$, giving the claim after summation. Fixed powers from area conversion preserve the exponential estimate.
+
+\subtit{C2\quad Two contacts with nonvanishing means}
+As $M/g\to2/D$, two spatial means have positive lower bounds on normalized states. First, if every pair vanishes to order at least $p-1$, then $\overline{\|a_2(x)\psi\|^2}\ge c$. Second, if \jr{low} and $a_4=0$ hold, then $\overline{\|a_6(x)\psi\|^2}\ge c$. The statements also hold for mixtures subject to the same constraints.
+
+\textbf{Proof.} Consider a homogeneous $s$-particle polynomial satisfying the original local conditions and vanishing of the measured row at every center. We seek a total degree bound $\alpha s^2-\beta s$ with $\alpha>D/4$. For the pair probe antisymmetry raises the order to $p+1$, giving $(p+1)\binom s2$ directly.
+
+For the six-particle probe, $a_4=0$ requires at least eight powers between pair centers. A nonzero six-particle degree-eighteen form can merge exactly two pairs at most and must attain this count. The eighth power between centers, square between singles and four mixed squares already exhaust eighteen, giving at most one dimension. The form $\sum_{|A|=2}\Delta_A^6\Delta_{A^c}^2$ belongs to it and is positive on the distinct real arguments of \jr{probe}. Vanishing of the probe therefore forces degree at least nineteen.
+
+Merge a maximal $m$ pairs in the symmetric quotient of $s$ particles, leaving $b=s-2m$ singles. Use \jr{factor} with eighth powers between centers. The remainder vanishes when two centers and two singles coincide since the extracted factors contribute only eighteen. Merge disjoint pairs of centers maximally while retaining a nonzero function, then do the same for singles. Let $r,v$ be the numbers left unmerged. Each merged center pair supplies one difference against each merged single pair, and unmerged variables within either group give squared differences. Thus the electron degree is at least
+\je{alpha}{(p-1)\binom s2+8\binom m2+2mb+2\binom b2+
+ \frac{(m-r)(b-v)}4+r(r-1)+v(v-1).}
+The quadratic part of the first four terms is $Ds^2/4+4(m-s/4)^2$. Set $s=1$ in the normalized quadratic part. Equality would require $m=1/4,r=v=0$, when $(m-r)(b-v)>0$. Compactness on $0\le r\le m,0\le v\le1-2m$ gives a fixed excess above $D/4$. Linear losses are bounded by a constant times $s$.
+
+Use the first $L$ orthonormalized modes at each center and set $M_L=\sum_{j<L}n_j,\ K_L=\sum_{j<L}j n_j$ for their occupations. Averaging a one-orbital projector over centers commutes with rotations or both fundamental magnetic translations. The spherical spin representation is irreducible. On the torus the translations commute up to a primitive $g$th root, and successively translating an eigenvector produces $g$ independent vectors. The trace fixes the averaged projector to $I/d_g$, with $d_g=g+1$ or $g$. For $\nu'=M/d_g$,
+\je{mean}{\overline{\ip{M_L}}=L\nu',\qquad\overline{\ip{K_L}}=\nu'L(L-1)/2.}
+
+For a set $I$ with $\sum_{j\in I}j<\alpha |I|^2-\beta |I|$ and the chosen probe $a$,
+\je{bad}{\overline{\ip{\prod_{j\in I}n_j}}\le C_L\overline{\|a(x)\psi\|^2}.}
+The left side averages the squared norm after removing these orbitals. Orthogonalizing the modes in order adds only lower degrees. In the finite-dimensional homogeneous space of $s=|I|$ coordinates take all center and spectator coefficients of each subcluster constraint. This is a finite list of functionals at each degree. The degree bound proves that the desired orbital row vanishes on their common kernel, hence is a linear combination of them. Exactly satisfied rows drop out. Every remaining functional first applies $a$ to its cluster, then takes finitely many holomorphic center derivatives and annihilates a fixed number of bounded spectator modes. The decomposition uses ordinary differences in a local chart at each fixed total degree, with coefficients independent of $g$. Since all lower forms vanish at every center, on a disk of fixed magnetic radius the holomorphic coefficient in the fixed frame differs from the physical row only by frame and scale factors bounded above and away from zero. The disk integral bound for Taylor coefficients of a vector-valued holomorphic function bounds each squared center derivative by a constant times the disk integral of $\|a(y)\psi\|^2$. Average over centers and interchange the integrations to obtain \jr{bad}.
+
+Apply $K_L\ge\alpha M_L^2-\beta M_L$ configuration by configuration, allowing a deficit of $\alpha L^2$ times the sum of occupation projectors for violating sets. By \jr{mean}, \jr{bad} and convexity,
+\je{density}{C'_L\overline{\|a(x)\psi\|^2}\ge
+ L^2\nu'(\alpha\nu'-1/2)-(\beta-1/2)L\nu'.}
+Fix $L$ large and only then take $g$ large. The right side stays strictly positive, proving both bounds. For \jr{pi}, spherical rotations or the translation estimate in C1 give the six-body bound at every point. On the torus use $l=n$, since both center arguments shift by a period under these common translations.\qend
+
+\subtit{C3\quad Cost of removing one-particle zeros}
+In unit-area coordinates define a normalized separation $e$, potential $V$ and sum
+\je{pot}{\begin{aligned}
+ e(z,x)&=\begin{cases}|z-x|\sqrt{W_1(z)W_1(x)}&(S^2),\\ |E(z-x)|\sqrt{W_1(z-x)}&(\mathbb T^2),\end{cases}\\
+ V_x(z)&=-\log e(z,x)^2,\quad \bar V=\int V_x(z)d\mu(z),\qquad X_x=\sum_{i=1}^l V_x(z_i).
+\end{aligned}}
+The mean is independent of the center. Let $l=2g/D+O(1)$. Suppose the electron Taylor degree of every $s$-particle cluster is at least
+\je{degreeall}{L_0(s)=Ds^2/4-(p+2)s/2-\tfrac14\mathbf1_{\{s\ {\rm odd}\}}.}
+Then $\ip{X_x}\le l\bar V+C\log g$. The complementary bound $\ip{X_x}\ge l\bar V-C\log g$ holds in the normalized output of a fixed $h$-body annihilation row $B$ with $\|B\|\le C,\ \|B\psi\|\ge c>0$ on a normalized $(l+h)$-particle state $\psi$ satisfying \jr{degreeall} with one-body density $l+h+O(1)$ per unit normalized area. Auxiliary variables tensored with the identity are allowed. Here $\|B\|$ is the operator norm on full fermionic Fock space. Extending the one-electron space to all of $L^2$ tensors $B$ with the identity on the added modes, so the norm is unchanged when we split the space into the disk and its exterior.
+
+\textbf{Proof.} In spherical polar orbitals or orthogonal monomial modes on an embedded torus disk, take all occupied modes with $j<u$. Their exponent sum is at least $L_0$ of their number, since angular integration extracts precisely those Taylor coefficients. Maximizing over the number gives, for $u\ge0$,
+\je{occupy}{\sum_j(u-j)_+n_j\le (u+(p+2)/2)^2/D+1/4 .}
+For $Y=\sum_j p_j n_j$, $0\le p_j\le1$, suppose the input is supported on $Y\le U$. Removing $h$ electrons lowers $Y$ by at most $h$ on every input configuration. Hence
+\je{cond}{\begin{aligned}
+ \|\mathbf1_{U-Y>a+h}B\psi\|^2 &\le \|B\|^2\|\mathbf1_{U-Y>a}\psi\|^2,\\
+ \ip{U-Y}_{B\psi}&\le h+\frac{\|B\|^2}{\|B\psi\|^2}\ip{U-Y}_\psi .
+\end{aligned}}
+The second line integrates over $a\ge0$ and normalizes the output. Below we compare only first moments of radial multiplication and weighted orbital occupation.
+
+On the sphere rotate the center to zero. Then $r=|z|^2/(1+|z|^2)$ is uniform on $[0,1]$. For $b_H=(1-r/H)_+$, $0<H\le1$, the mode weights are
+\je{bin}{p_j=(g+1)\binom gj\int_0^H b_H r^j(1-r)^{g-j}dr
+=\frac{\mathbb E(X-j-1)_+}{\Lambda},\quad X\sim{\rm Bin}(g+2,H),\quad \Lambda=(g+2)H.}
+After multiplication by $H$ both derivatives equal $\Pr({\rm Bin}(g+1,H)\ge j+1)$ and both initial values vanish. For $\Lambda\ge1$ use $u=X$ in \jr{occupy} and average. Since $\mathbb E X^2\le\Lambda^2+\Lambda$, one gets $Y\le\Lambda/D+C\le lH/2+C'$. The input expectation is $lH/2+O(1)$, so \jr{cond} supplies the opposite bound. For $\Lambda<1$ use $\sum p_j=(g+1)H/2$. The one-sided error is at most $C\min(1,\Lambda)$. Integration with $-\log r=b_1+\int_0^1b_H\,dH/H$ yields $O(\log g)$.
+
+On the unit-area torus choose an embedded disk of radius $4\rho_0$. Embed the LLL into the full $L^2$ space and split the disk from its complement orthogonally. Inside the disk the local wave function is holomorphic times a radial Gaussian. Only monomial modes normalized on the disk and extended by zero are needed there. The original annihilation row extends with unchanged norm. For $b_\rho(r)=(1-r^2/\rho^2)_+$ with $\rho\le\rho_0$, set $\Lambda=\pi g\rho^2,\ M=16\pi g\rho_0^2$. Then
+\je{poisson}{p_j=\frac{\int_0^\Lambda(1-v/\Lambda)v^j e^{-v}\,dv}
+ {\int_0^M v^j e^{-v}\,dv},\qquad
+ \widetilde p_j=\frac{\int_0^\Lambda(1-v/\Lambda)v^j e^{-v}\,dv}{j!}
+ =\frac{\mathbb E(X-j-1)_+}{\Lambda},\quad X\sim{\rm Pois}(\Lambda).}
+The last identity follows by multiplying by $\Lambda$ and differentiating. For $j\le M/2$ the relative error of the denominator from $j!$ is $O(e^{-cM})$ by a Poisson tail bound. For $j>M/2$ restrict the denominator to $[M/4,M/4+1]$ to get $p_j\le e^{M/4+1}\Lambda(4\Lambda/M)^j\le e^{M/4+1}\Lambda 4^{-j}$. Since $\sum\widetilde p_j=\Lambda/2$, the total error is $O(\Lambda e^{-cM})$. Using \jr{occupy} and \jr{cond} as before gives the one-sided error $C\min(1,\Lambda)$ relative to $l\pi\rho^2/2$.
+
+On the torus $V=V_0$ satisfies $\nabla^2 V=-4\pi(\delta_0-1)$. Put $\kappa=2 b_{\rho_0}/(\pi\rho_0^2)$. Then
+\je{green}{V=V*\kappa+H-\int H\,d\mu,\qquad H=\int_0^1 b_{\rho_0\sqrt v}(v^{-1}-v)\,dv.}
+For $u=r^2/\rho_0^2<1$, $H=-\log u-3/2+2u-u^2/2$, and it is zero outside. Its first derivative vanishes at the boundary. Thus $\nabla^2H=-4\pi(\delta_0-\kappa)$, proving equality by matching Laplacians and means. Add a constant to $V$ to make it nonnegative for the convolution. Integrating the fixed-radius estimate then costs $O(1)$. The second term costs at most $C\int_0^1\min(1,\pi g\rho_0^2v)\,dv/v=O(\log g)$.\qend
+
+For $G_l=\prod_{i=1}^l E(z_i)^D$, $\Phi'=G_l\Phi$ and $g'=g+D$, the density ratio in \jr{weight} gives $\|\Phi\|_g^2/\|\Phi'\|_{g'}^2=\ip{e^{DX_0}}_{\Phi'}=1/\ip{e^{-DX_0}}_\Phi$. Applying Jensen twice yields
+\je{jensen}{D\ip{X_0}_{\Phi'}\le\log\frac{\|\Phi\|_g^2}{\|\Phi'\|_{g'}^2}\le D\ip{X_0}_{\Phi}.}
+
+\papersection{Propagation}{Appendix D · Propagation with one defect}
+Extend $H=\sum_\alpha\int L_\alpha(z)^\dagger L_\alpha(z)\,dA_z$ at fixed flux to the entire fermionic Fock space. Each $L$ contains only annihilators. Here $P_0$ projects onto all zero modes at the specified particle number. Choose a probe $a$ with $a(x)a(y)P_0=0$. For a unit zero mode $\psi$ write $A=\int a^\dagger a\,dA,\ w=\ip{A}_\psi>0$. On a region $\Omega$ put $O_\Omega=\int_\Omega a^\dagger a\,dA,\ f_\Omega=\int_\Omega d\mu$. Assume
+\je{proj}{P_0 O_\Omega\psi=f_\Omega w\psi .}
+This follows by rotation for a one-dimensional spherical singlet kernel. On the torus take unions of cells dividing each period into $n$ parts. The two collective magnetic translations commute up to $e^{\pm2\pi i\,2/D}$. Every invariant space of dimension $D$ is irreducible and their $D$th powers, translations by $1/n$ of a period, act as scalars there. In Appendix E use the full $D$-dimensional kernel. In Appendix F use $\U$ with $a$ annihilating the orthogonal complement $\G$ in the kernel. In both cases $P_0 A$ acts as a scalar on the indicated space and each translated cell gives exactly $1/n^2$ of it, proving \jr{proj}.
+
+\textbf{Lemma.} For two regions $\Omega,\Theta$ separated by $R$, both with area fractions bounded below,
+\je{onebound}{w\le C\exp[-cR\min(1,\sqrt{\gamma_N(H)})].}
+\textbf{Proof.} Write $[B,C]_{\rm g}=BC-(-1)^{p_B p_C}CB$, where $p_B$ denotes fermion parity. By \jr{car}, a graded commutator of an annihilation row with another row's adjoint has norm at most $Ce^{-c d^2}$ since it requires a contraction. Exchange the middle rows in $\ip{O_\Omega O_\Theta}$. The term without a contraction vanishes by the two-probe identity. Hence
+\je{inner}{\begin{aligned}
+ |\ip{O_\Omega O_\Theta}|&\le C\int_\Omega\int_\Theta
+ e^{-c d(x,y)^2}\|a(x)\psi\|\,\|a(y)\psi\|\,dA_xdA_y\\
+ &\le C e^{-c'R^2}w\sqrt{f_\Omega f_\Theta}.
+ \end{aligned}}
+Factor out half the Gaussian and use Cauchy--Schwarz with the remaining kernel, whose integrals in both variables are uniformly bounded. Taking equal regions also gives $\|O_\Omega\psi\|^2\le C w f_\Omega$.
+
+Set $v(s)=\cos(s\sqrt H) O_\Theta\psi$ and $b_\alpha(z,s)=L_\alpha(z)v(s)$. Pure annihilation rows graded commute, so
+\je{wave}{\begin{aligned}
+ {}[L_\alpha(z),H]&=\sum_\beta\int B_{\alpha\beta}(z,x)L_\beta(x)dA_x,\qquad
+ B_{\alpha\beta}=[L_\alpha(z),L_\beta(x)^\dagger]_{\rm g},\\
+ b''+Hb&=-B b,\qquad b'(0)=0,\\
+ b_\alpha(z,0)&=\int_\Theta[L_\alpha(z),a(y)^\dagger]_{\rm g}a(y)\psi\,dA_y.
+ \end{aligned}}
+The last equality uses $L_\alpha\psi=0$. Multiply each component by $e^{\mu d(z,\Theta)}$ before taking the $L^2(dA_z)$ norm, denoted by $\|\cdot\|_\mu$ for fixed $\mu>0$. The weighted kernel is bounded by $Ce^{-c d^2+\mu d}$ with bounded integrals in both directions. Hence $\|B\|_{\mu\to\mu}\le B_0$, and likewise $\|b(0)\|_\mu\le C\sqrt{w f_\Theta}$. The operator $H$ leaves the center fixed and is nonnegative in every particle sector. Variation of constants gives
+\je{volterra}{\begin{aligned}
+ b(s)&=\cos(s\sqrt H)b(0)-\int_0^s\frac{\sin((s-u)\sqrt H)}{\sqrt H}B b(u)\,du,\\
+ \|b(s)\|_\mu&\le\|b(0)\|_\mu+B_0\int_0^s(s-u)\|b(u)\|_\mu du
+ \le C\sqrt{w f_\Theta}\cosh(\sqrt{B_0}s).
+ \end{aligned}}
+Here $s\ge0$ and the quotient at zero energy has continuous value $s-u$. Iteration sums $(B_0s^2)^j/(2j)!$, with a vanishing remainder on each compact interval at each finite size. Use evenness for negative times.
+
+For $K(s)=\langle O_\Omega\psi,v(s)\rangle$ differentiate twice and split $H$ between the two sides. Use the initial estimate based at $\Omega$ on the static side. Since $d(z,\Omega)+d(z,\Theta)\ge R$, we get $|K''(s)|\le C w\sqrt{f_\Omega f_\Theta} e^{-\mu R+\sqrt{B_0}|s|}$. The initial derivative vanishes. Integrate twice and use \jr{inner} and the trivial cosine bound to obtain
+\je{cos}{|K(s)|\le Cw\sqrt{f_\Omega f_\Theta}\min(1,e^{-\mu R+v_0|s|}),\qquad v_0>0.}
+Averaging with $(4\pi\beta)^{-1/2}e^{-s^2/(4\beta)}$ changes the cosine to $e^{-\beta H}$. Use the exponential estimate for $|s|\le\mu R/(2v_0)$ and the constant bound with the Gaussian tail elsewhere. Use $\|P_0-e^{-\beta H}\|=e^{-\beta\gamma_N(H)}$ only in the original particle sector. Substituting \jr{proj} gives
+\je{heat}{f_\Omega f_\Theta w^2=|\langle O_\Omega\psi,P_0 O_\Theta\psi\rangle|
+ \le Cw\sqrt{f_\Omega f_\Theta}
+ (e^{-cR}+e^{-c R^2/\beta}+e^{-\beta\gamma_N(H)}).}
+Take $\beta=R/\min(1,\sqrt{\gamma_N(H)})$ to obtain \jr{onebound}. Opposite caps or small parallelograms made of whole cells half a period apart have positive fixed area fractions and $R\asymp\sqrt N$. Thus any $w\ge N^{-B}$ suffices by taking logarithms.\qend
+
+\papersection{Odd}{Appendix E · Four-electron signal when full pairing is obstructed}
+Take $N=4k$ on the sphere or $N=4k+2$ on the torus. At the neighboring closed shell with two extra electrons and $g'=g+D$ use the fully paired state $\Pi$ of \jr{pi}. Use $f=1$ on the sphere and the choice at the end of B3 on the torus. Mark electron $j$ and partition the others into $A,B$ with $|A|=k$. Define
+\je{Rj}{\begin{aligned}
+ R_j&=\Delta^{p-1}\sum_{A,B}\Delta_A^6\Delta_B^2
+ \prod_{a\in A}E(z_j-z_a)^3\prod_{b\in B}E(z_j-z_b)
+ f(2U_A+z_j,U_B-U_A),\\
+ T_j&=\begin{cases}
+ \partial_j-\lambda\sum_{i\ne j}\zeta(z_j-z_i),\quad\lambda=(g+2)/(N-1)&(S^2),\\
+ 2\partial_j-\frac2N\sum_i\partial_i-D\sum_{i\ne j}\zeta(z_j-z_i)&(\mathbb T^2),
+ \end{cases}
+ \qquad \Xi=\sum_j T_j R_j .
+\end{aligned}}
+The derivative $\partial_j$ acts on the whole term. On the sphere electron $j$ has flux $g+2$ and the rest have flux $g$. The coefficient of $z_j^{g+1}$ cancels since $g+2-\lambda(N-1)=0$. Only differences remain at total degree $Ng/2$, so $\Xi$ is a singlet. On the torus the increments of the arguments for types $A,B,j$ are $(2,-1),(0,1),(1,0)$. Their Gram matrix for $K$ is
+\je{M}{M=\begin{pmatrix}p+5&p-1&p+2\\p-1&p+1&p\\p+2&p&p+1\end{pmatrix},
+ \quad M(k,3k+1,1)^{\mathsf T}=g(1,1,1)^{\mathsf T}.}
+The entries give the difference powers. Thus by $E(z+\tau)=-e^{-\pi i\tau-2\pi i z}E(z)$ and \jr{theta}, spectator-dependent exponentials cancel and the diagonal entries have the same parity, giving common boundaries. Translating the marked electron or another one gives extra coefficients in $T_j$ of $-2g+2g/N+D(N-1)$ and $2g/N-D$ in units of $2\pi i$, both zero.
+
+On each partition $T_j$ replaces $f$ by
+\je{replace}{\left[u\sum_{a\in A}\zeta(z_j-z_a)+b\sum_{l\in B}\zeta(z_j-z_l)+\partial_-\right]f,\qquad
+ (u,b)=\begin{cases}(2+b,-n/(N-1))&(S^2),\\(3,-1)&(\mathbb T^2).\end{cases}}
+Here $\partial_-=0$ on the sphere. On the torus the collective derivative gives $n(\partial_{U_1}+\partial_{U_2})$. The existing differences absorb all poles. For $i$ particles of type $A$, $j'$ of type $B$ and $l=0,1$ marked particles in a cluster, the quotient degree has the lower bound below. We include $l=2$ for Appendix G and display the minima at fixed total size.
+\je{tab}{\begin{aligned}
+ d(i,j',l)&=6\binom i2+2\binom{j'}2+3il+j'l+2\binom l2-l,\\
+ &\begin{array}{c|rrrr}l\backslash(i+j'+l)&3&4&5&6\\\hline
+ 0&2&6&12&18\\1&3&6&11&18\\2&2&6&12&18\end{array}.
+\end{aligned}}
+Each mark lowers the degree by at most one. The six-particle degree eighteen permits only $(2,4,0)$ or $(1,4,1)$ here. Three pairs must include a same-group pair, so $c=0$. A four-particle cluster without the mark is also killed by $a_4$. Thus $\Hinf\Xi=0$ and $a_4(x)a_4(y)\Xi=0$.
+
+\subtit{E1\quad Two identities between sizes}
+Write $G_l=\prod_{i=1}^l E(z_i)^D$. Read at the origin and put the marked electron at zero in $R_j(0)$. Up to ordering signs,
+\je{cross}{Z_3\Pi=\kappa_3 G_{N-1} R_j(0),\qquad
+ Z_6\Pi=\frac{c_6}{8b} G_{N-4} Z_4\Xi,\qquad
+ c_6=\sum_{|I|=2}\Delta_I(x)^6\Delta_{I^c}(x)^2,\quad x=(0,1,2,3,4,5).}
+Use ordinary differences in $c_6$. The triple reading uses $1A,2B$ and the sum of squared $B$ differences on $(0,0,1)$ is $\kappa_3=2$. The six-body reading uses $2A,4B$ with coefficient $c_6>0$. A four-body signal needs a mark, one $A$ and two $B$. The mark must pair with a $B$, extracting the simple pole with coefficient $b$. The other pair is $AB$. Four positions of the mark and two orders of $AB$ give $8b$ with a common sign. The center arguments match. The powers against an external $A,B$ are
+\je{crosspowers}{\begin{array}{c|cc}
+ &A&B\\\hline Z_3\Pi &3p+3&3p+1\\ R_j(0)&p+2&p\\
+ Z_6\Pi &6(p-1)+12&6(p-1)+8\\ Z_4\Xi&4(p-1)+9&4(p-1)+5
+ \end{array}.}
+The differences in both comparisons equal $D$, proving \jr{cross}. By C2 and \jr{scale},
+\je{twoest}{\|Z_6\Pi\|_{g'}^2\ge c(g')^{m_6}\|\Pi\|_{g'}^2,\qquad
+ \|Z_3\Pi\|_{g'}^2\le C(g')^{m_3}\|\Pi\|_{g'}^2.}
+Thus $\Xi\ne0$. It exhausts the spherical dimension one. Its magnetic translates span at least $D$ dimensions on the torus, attaining the bound in B3. The joint reading vanishes for every translate and hence on the whole kernel.
+
+Use the right side of \jr{jensen} for the first identity in \jr{cross}, and the left side for the second. For $i$ particles of type $A$ among $s$ the degree condition follows from
+\je{ABdeg}{(p-1)\binom s2+6\binom i2+2\binom{s-i}2
+ -L_0(s)=(2i-s/2)^2-(2i-s/2)+\tfrac14\mathbf1_{\{s\ {\rm odd}\}}\ge0.}
+The remaining electrons of $R_j(0)$ and $Z_4\Xi$ have only additional one-particle factors. The conditional bound for $Z_6\Pi$ uses \jr{twoest} and the density estimate of C1. For some fixed $B$,
+\je{bound1}{\begin{aligned}
+ \|R_j(0)\|_g^2&\le C N^B e^{D(N-1)\bar V}\|Z_3\Pi\|_{g'}^2,\\
+ \|Z_4\Xi\|_g^2&\ge c N^{-B}e^{D(N-4)\bar V}\|Z_6\Pi\|_{g'}^2.
+\end{aligned}}
+
+\subtit{E2\quad Differentiation and one simple pole}
+\textbf{Lemma.} With the mixed flux norm of \jr{Rj}, $\|\Xi\|_g\le C N^4\|R_j\|$ and $\|R_j\|^2\le2\|R_j(0)\|_g^2$. For the second claim, the spherical spinor differences make the normalized marked density constant one. Common translations by $1/n$ of either torus period preserve $R_j$ up to magnetic phase, so C1 applies. The marked electron may be distinguishable. Normalize $R_j$ and trace out the other coordinates. The resulting positive operator has trace one. Its spectral resolution is a convex combination of one-particle projectors, so the Fourier bound of C1 survives the weighted average.
+
+On the sphere $\|z^a\|_f^2=[(f+1)\binom fa]^{-1}$. Termwise comparison gives $\|\partial u\|_{f-1}\le(f+1)\|u\|_f$ and $\|u\|_f\le\sqrt{f+2}\|u\|_{f+1}$ for degree at most $f$ in the latter. Fix $z_i$ and rotate it to zero. Direct integration of squared normalized chord distance at flux $f-1$ gives minimal compressed eigenvalue $1/(f+1)$. Thus $\|u/(z_j-z_i)\|_{f-1,j}\le\sqrt{f+1}\|u\|_{f,j}$. First estimate the bracket with $f=g+2$, then use cancellation of the highest power to descend to $g$.
+
+On the torus the ordinary derivative is a covariant derivative plus multiplication of order $O(g)$ on the cell. Integration by parts for the covariant derivative uses the vanishing of the conjugate derivative on the LLL and a commutator proportional to $g$. Thus ordinary differentiation costs at most $Cg$. The function $\zeta$ is bounded by a constant times $1+r^{-1}$ for distance $r$ to the nearest lattice point. Inside radius $c/\sqrt g$ the constant mode vanishes. For each $j\ge1$,
+\je{div}{\int_0^{c/\sqrt g}r^{2j-1}e^{-\pi g r^2}dr\le
+ Cg\int_0^{c/\sqrt g}r^{2j+1}e^{-\pi g r^2}dr .}
+In unit-area coordinates the weight has a positive lower bound on this interval, so integrate the powers directly. Outside, $r^{-2}\le Cg$. There are at most $O(N^2)$ summands with equal marked norms before differentiation. The triangle inequality proves the lemma.\qend
+
+Take $\psi=\Xi/\|\Xi\|$. By \jr{scale}, C1, \jr{bound1} and the lemma,
+\je{un}{\int\|a_4(x)\psi\|^2dA_x+O(Ne^{-cg})\ \ge
+ c g^{1-m_4}\frac{\|Z_4\Xi\|_g^2}{\|\Xi\|_g^2}
+ \ge c' g^{1-m_4}N^{-8-2B} e^{-3D\bar V}(g')^{m_6-m_3}.}
+Only fixed powers remain, giving a lower bound $N^{-B'}$ for some $B'$. Appendix D proves \jr{ginf} for both obstructed subsequences.
+
+\papersection{Triple}{Appendix F · Triple signal at zero parameter}
+Use \jr{fam} on the torus with the zero coset $f$. Let $P_\G$ denote orthogonal projection onto $\G$. Omit one differentiated column to define
+\je{rzero}{R_j^N=\Delta^{p-1}\sum_{A,B:\ j\in B}B_{AB}S(B\setminus\{j\};0)f,\qquad
+ -\sum_{j=1}^N T_j R_j^N=nY_0^N+2Y_1^N.}
+Each $J_i$ retains particle $j$. The functions $R_j^N$ are alternating in the other electrons with the boundaries of \jr{fam}. Acting on the difference product, $-T_j$ gives $J_j$ since $D-2p=1,\ D-2(p+1)=-1$. On $f$ it gives $\partial_-$, and $\partial_jJ_b=-L(z_b-z_j)$. A matching with $s$ pairs receives one contribution for each of $n-2s$ singles and two for each of $2s$ endpoints, totaling $n+2s$ as required. Each $R_j^N$ vanishes when the mark meets any other particle. By E2 and $Y_0^N\in\G$,
+\je{rproj}{\|(1-P_\G)Y_1^N\|_g^2\le C N^8\|R_1^N(0)\|_g^2 .}
+
+Put $Z_N(w)=Z_3(w)Y_1^N$ and let $P_2=Z_2(0)$ act only on two external electrons. For $g'=g+D$, up to ordering signs,
+\je{Zid}{Z_{N+2}(0)=G_{N-1}R_1^N(0),\qquad
+ (P_2Z_{N+2})(w)=2E(w)^{3D}G_{N-3}Z_N(w).}
+\textbf{First identity.} On $(0,0,1)$ in \jr{tri} only $a=1$ survives. The cluster contributes $t$ with the outside evaluated at zero parameter. The remaining $n$ particles of type $A$ and $n-1$ of type $B$ give the same two center arguments as a marked $B$ at zero. The cluster contributes $(1-2)\zeta(z_i)$ to each external $J_i$, exactly the contribution of that mark. The powers for external $A,B$ rise from $p,p+1$ to $3(p-1)+4,3(p-1)+5$, both differences equal to $D$.
+
+\textbf{Second identity.} Merge a pair at zero in $Y^{N+2}(t)$. The $AA$ term vanishes. Each order of $AB$ contributes one from the internal pole and the two terms in each external $J_i$ cancel. Each remaining electron gains $D$ powers, yielding $\pm2G_NY^N(t)$. A $BB$ merger already contributes one $t$ and a triple at a distinct center needs another. It does not contribute to the linear coefficient. Three factors of $G_N$ give $E(w)^{3D}$ upon merging the triple. Continue to $w=0$ by holomorphy.
+
+Set $I_N=\|Z_N\|_{g;3g}^2$ where the flux after the semicolon is for $w$, and likewise for $I_{N+2}$. The triple coefficient vanishes on $\G$ whereas $Y_1^N$ has a nonzero $h=1$ reading, so $I_N,I_{N+2}>0$. By B4 the external electrons of $Z_{N+2}$ obey the stronger triple condition. To verify \jr{degreeall}, take at most $r$ nontrivial pairs in a leading form of $s=2r+b$ electrons. A pair and a single give at least three powers, two pairs at least six. The bound exceeds $L_0(s)$ by
+\je{ordG}{(p-1)\binom s2+6\binom r2+3rb+2\binom b2-L_0(s)
+ =\tfrac14(b^2+2b+\mathbf1_{\{s\ {\rm odd}\}}).}
+After division by $G_l$ work away from zero and extend by holomorphy. Normalize $Z_{N+2}$ and trace out $w$. The remaining $N-1$ electrons are invariant under common translations by $1/(n+1)$ of each period. By C1 and C2 their density is $N-1+O(1)$ and the pair signal at zero is bounded below. Thus
+\je{pairmin}{\|P_2 Z_{N+2}\|_{g';3g'}^2\ge c(g')^{p-1}I_{N+2}.}
+Apply the right bound in \jr{jensen} to the first identity in \jr{Zid}. Evaluation in $w$ costs at most $Cg'$ in squared norm by the holomorphic mean-value inequality on radius $1/\sqrt{g'}$. Apply the left bound to the second identity with $P_2 Z_{N+2}$ as conditioned output. Both sides have auxiliary flux $3g'$ and $|E(w)|^2 W_1(w)$ is bounded. Hence
+\je{ratioZ}{\begin{aligned}
+ \|R_1^N(0)\|_g^2&\le Cg'N^B e^{D(N-1)\bar V}I_{N+2},\\
+ C I_N&\ge4\|E(w)^{3D} Z_N\|_{g;3g'}^2
+ \ge cN^{-B}e^{D(N-3)\bar V}(g')^{p-1}I_{N+2}.
+\end{aligned}}
+Eliminating $I_{N+2}$ leaves a constant exponential ratio. Normalize $(1-P_\G)Y_1^N$ to obtain $\psi$. By \jr{rproj} and \jr{scale},
+\je{weightZ}{\int\|a_3(w)\psi\|^2dA_w\asymp
+ \frac{g^{1-m_3}I_N}{\|(1-P_\G)Y_1^N\|_g^2}\ge N^{-B'} .}
+Appendix D applies and proves J02.\qend
+
+\papersection{Double}{Appendix G · Two defects in the fully paired shells}
+\subtit{G1\quad State with two marked electrons}
+Take $N=4k+2$ on the sphere or $N=4k$ on the torus. Use $\Pi$ of \jr{pi} at this same size. Mark an unordered pair $I=\{i,j\}$ and split the rest into $|A|=a_0-1, |B|=b_0-1$. Set
+\je{dual}{\begin{aligned}
+ R_{ij}&=\Delta^{p-1}\sum_{A,B}\Delta_A^6\Delta_B^2 E(z_j-z_i)^2
+ f(2U_A+U_I,U_B-U_A)\\
+ &\hspace{16mm}\times\prod_{r\in I}\left(\prod_{a\in A}E(z_r-z_a)^3\prod_{l\in B}E(z_r-z_l)\right),\qquad
+ \Phi=\sum_{i<j}T_iT_jR_{ij}.
+\end{aligned}}
+The operators $T_i,T_j$ from \jr{Rj} commute by equality of cross derivatives and because the total derivative kills differences. The marks originally have $p+1$ powers between them, leaving at least $p-1$ after both operations. On the sphere each mark has flux $g+2$. Its operator cancels the highest power and cannot raise the other degree. The resulting total degree is $Ng/2$. Dependence only on differences makes the raising operator vanish, so $\Phi$ has $L=0$. On the torus \jr{M} gives $M(k-1,3k-1,2)^{\mathsf T}=g(1,1,1)^{\mathsf T}$, allowing the same boundary check after each operation.
+
+Explicitly, let $r'$ be the other mark and take $u,b$ from \jr{replace}. In each term substitute
+\je{dualJ}{\begin{aligned}
+ J_r&=u\sum_{a\in A}\zeta(z_r-z_a)+b\sum_{l\in B}\zeta(z_r-z_l)+v\zeta(z_r-z_{r'}),\\
+ f&\longmapsto[(J_i+\partial_-)(J_j+\partial_-)-s\zeta'(z_i-z_j)]f,\qquad
+ (v,s)=\begin{cases}(1+b,1+b)&(S^2),\\(1,2)&(\mathbb T^2).\end{cases}
+\end{aligned}}
+The last term differentiates $J_j$ with $T_i$, so the $l=2$ row of \jr{tab} loses at most two powers. All lower contacts vanish. The six-body row $c$ can only come from $(1,3,2)$ with both marks. Denote its holomorphic extraction by $Z_c$. Up to overall signs,
+\je{same}{Z_c(x)\Phi=\frac{24b^2}{c_6}Z_6(x)\Pi .}
+One pair is $AB$ and the other two each contain a mark and a $B$. Marks in the same pair leave a $BB$ coincidence and contribute zero. Each mark takes its own simple pole, giving $b^2$ in $3\cdot 2^3$ placements of common sign. Comparing with $2A,4B$ in $\Pi$, the extra powers against external $A,B$ are $12,8$ on both sides and both center increments are $(4x,2x)$. The remaining wave function retains the paired form up to one-particle factors. Thus, writing $a=a_4$, we have for any Hamiltonian rows
+\je{kills}{a(x)L_\alpha(z)\Phi=L_\beta(y)L_\alpha(z)\Phi=0,\qquad
+ 0<S:=\|\Hinf^{1/2}\Phi\|\le C\sqrt{N}\|\Pi\|.}
+The last estimate follows from \jr{same}, equal physical degrees on both sides, C2's positive six-body strength and the norm bound \jr{car}.
+
+\subtit{G2\quad Two distant four-particle contacts}
+Set $h_0=0$ on the sphere and $h_0=(x-y)/n$ on the torus. Write $z$ for the remaining $N-8$ electrons. Up to an overall sign,
+\je{separate}{\begin{aligned}
+ Z_4(x)Z_4(y)\Phi(z)&=\frac{64b^2}{2c_6} E(y-x)^{2D}
+ \prod_{j=1}^{N-8}\left(\frac{E(z_j-x)}{E(z_j-y)}\right)^D\\
+ &\quad\times[Z_2(x+h_0)Z_6(y+h_0)\Pi](z+h_0).
+\end{aligned}}
+Each four-particle cluster requires one mark, one $A$ and two $B$, giving $8b$ per cluster. On the paired side take $AB$ and $2A,4B$ with coefficient $2c_6$. The remaining populations agree. Including the statistics factors gives
+\je{powers}{\begin{array}{c|ccccc}
+ &x\to A&x\to B&y\to A&y\to B&x\leftrightarrow y\\\hline
+ (4,4)&4p+5&4p+1&4p+5&4p+1&16p+10\\
+ (2,6)&2p+4&2p&6p+6&6p+2&12p+8\\
+ \text{difference}&D&D&-D&-D&2D
+ \end{array}}
+On the torus the two center contributions are $(3,1)(x+y)$ and $(2,0)x+(4,2)y$. The difference $(1,1)(x-y)$ is supplied by shifting all electrons by $h_0$, used only as a change of integration variables. Define $\Gamma=a_2(x+h_0)a_6(y+h_0)\Pi/\|\Pi\|$. Taking expectation in its normalized distribution gives
+\je{physsep}{\frac{\|a(x)a(y)\Phi\|^2}{\|\Pi\|^2}
+ \asymp g^{2D}e(x,y)^{4D}\|\Gamma\|^2
+ \left\langle e^{D(X_{y+h_0}-X_{x+h_0})}\right\rangle_\Gamma .}
+Indeed $m_2+m_6-2m_4=2D$ and both sides remove eight particles. The sphere center weights differ in flux by $D(N-6),-D(N-10)$, exactly the sums of the difference powers in \jr{separate}. On the torus let $u=\operatorname{Im}x,v=\operatorname{Im}y,d=u-v$, and change variables to $z'=z+h_0$. The relation $g h_0=D(x-y)$ cancels the terms depending on $\operatorname{Im}z$. After the normalized differences are removed from \jr{weight}, the remaining logarithm divided by $-2\pi/T$ is
+\je{exp}{2g(u^2-v^2)-D(4u+12v)d-8Dd^2/n-(N-8)D(u^2-v^2+d^2/n)-2Dd^2=0.}
+
+Choose any $y'$ with the positive six-particle bound from C2. Each pair in the normalized remainder still has order at least $p-1$, so C2 gives a positive mean pair signal over $x'$. Removing a disk of radius $\epsilon\sqrt g$ about $y'$ costs at most $C\epsilon^2$ by boundedness. At small fixed $\epsilon$ one can choose $x'$ outside with joint strength bounded below. On the sphere take $x=x',y=y'$. On the torus set $x=x'-(x'-y')/n,\ y=y'-(x'-y')/n$, so $x+h_0=x',y+h_0=y'$.
+
+The parent satisfies \jr{ABdeg}, inherited by the remaining electrons. C3 bounds $\ip{X_{y+h_0}}_\Gamma$ below and $\ip{X_{x+h_0}}_\Gamma$ above. The common $(N-8)\bar V$ cancels and the difference is at least $-C\log g$. Jensen's inequality, a positive lower bound on normalized separation and \jr{kills} give a fixed $B$ with
+\je{power}{R=d(x,y)\asymp\sqrt N,\qquad \|a(x)a(y)\Phi\|\ge N^{-B}S.}
+
+\subtit{G3\quad Propagation controlled by the energy norm}
+Let $H=\Hinf,\ v(s)=\cos(s\sqrt H)\Phi$. Then $\sum_\alpha\int\|L_\alpha(z)v(s)\|^2dA_z\le S^2$. Let $P_x,Q_y$ be $a$ or any Hamiltonian row. Suppress and sum the index of $L_z$. With $B_{xz}=[P_x,L_z^\dagger]_{\rm g}$ and $B_{yz}=[Q_y,L_z^\dagger]_{\rm g}$, applying the commutator identity of \jr{wave} twice gives
+\je{second}{\begin{aligned}
+ {}[P_x Q_y,H]=\int\big(&B_{xz}L_z Q_y
+ +(-1)^{p_P(p_Q+p_L)}B_{yz}P_x L_z\\
+ &+[P_x,B_{yz}]_{\rm g}L_z\big)\,dA_z .
+\end{aligned}}
+The first graded commutator requires a contraction. On commuting again with an annihilation row, only the remaining creators can contract. Consequently
+\je{gauss2}{\|B_{xz}\|\le Ce^{-c d(x,z)^2},\qquad
+ \|[P_x,B_{yz}]_{\rm g}\|\le Ce^{-c(d(x,z)^2+d(y,z)^2)} .}
+Put $W_{P,Q}=P_xQ_yv(s)$. Then $W''+HW=-[P_xQ_y,H]v(s)$ with $W'(0)=0$. First consider cases with at least one $L$ row and let $M(s)$ be the supremum of $\|W_{P,Q}\|e^{\mu d(x,y)}$ over these rows and all positions, for fixed $\mu>0$. By \jr{kills}, $M(0)=0$. The first two terms of \jr{second} always retain an $L$ row, so use the triangle inequality for distance and integrate one Gaussian. For the last term use the double Gaussian, Cauchy--Schwarz and the bound by $S$. The weighted source is at most $C_\mu(M(s)+S)$. As in \jr{volterra},
+\je{Mbound}{M(s)\le C_\mu\int_0^s(s-u)(M(u)+S)du
+ \le S[\cosh(\sqrt{C_\mu}s)-1]\qquad(s\ge0).}
+Now take $P_x=a(x),Q_y=a(y)$. By \jr{kills}, $L_z a(x)a(y)\Phi=0$ so the free solution is the constant $a(x)a(y)\Phi$. The source is still bounded by \jr{Mbound}. Also use $|1-\cos(s\sqrt E)|\le|s|\sqrt E$ to obtain
+\je{out}{\|a(x)a(y)(\cos(s\sqrt H)-1)\Phi\|
+ \le CS\min(e^{-\mu R+v_0|s|},|s|).}
+For Gaussian averaging use the exponential bound at $|s|\le\mu R/(2v_0)$ and the linear bound in the tail. Let $\delta$ be the least positive energy actually present in $\Phi$, which exists by \jr{kills}. Since $a$ kills the whole ground space, spectral decomposition gives
+\je{final}{\begin{aligned}
+ \|a(x)a(y)(e^{-\beta H}-1)\Phi\|&\le CS(e^{-cR}+\sqrt\beta\,e^{-cR^2/\beta}),\\
+ \|a(x)a(y)e^{-\beta H}\Phi\|&\le CS\delta^{-1/2}e^{-\beta\delta}.
+\end{aligned}}
+If $\delta\le1/N$ the desired bound follows. Otherwise set $\beta=R/\min(1,\sqrt\delta)$ so that $\sqrt\beta,\delta^{-1/2}\le C\sqrt N$. Apply \jr{power} and cancel $S>0$ to get
+\je{end}{N^{-B}\le C\sqrt N\exp[-c\sqrt N\min(1,\sqrt\delta)],\qquad
+ \gamma_N(\Hinf)\le\delta\le C'\frac{\log^2 N}{N}.}
+The last step takes logarithms. The spherical state $\Phi$ is a singlet and $H$ commutes with rotations, so $\delta$ occurs in the $L=0$ sector. Together with Appendix E this proves Theorem J01.\qend
+
+\papersection{Credits}{Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT contributed to the mathematical constructions, derivations, internal checks and writing. See AI contributions and Verification for roles and scope of verification.\par
+\end{document}

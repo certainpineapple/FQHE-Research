@@ -1,0 +1,719 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{Fractional charge and exchange of fully projected Jain quasiholes on a torus}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+\renewcommand{\theequation}{G.\arabic{equation}}
+\newcommand{\toruseq}[2]{\refstepcounter{equation}\label{#1}\paperformula[\theequation]{#2}}
+\newcommand{\FP}{N_{\phi}}
+\newcommand{\FS}{N_{\phi}^{*}}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ord}{\operatorname{ord}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\LLL}{\mathrm{LLL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\bp}{\boldsymbol\eta}
+\newcommand{\vect}{\boldsymbol}
+\newcommand{\qend}{\hfill$\square$\par}
+
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hf}{\mathcal F}
+\newcommand{\ha}{\mathcal A}
+\newcommand{\barp}{\bar\partial}
+\newcommand{\adg}{\operatorname{diag}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Pv}{\mathsf P}
+\newcommand{\Qv}{\mathsf Q}
+\newcommand{\Gm}{\mathcal G}
+\newcommand{\cm}{\mathcal B}
+\newcommand{\bft}{\mathbf t}
+\newcommand{\bfx}{\mathbf x}
+\newcommand{\bk}{\mathbf k}
+\newcommand{\ve}{\varepsilon}
+\begin{document}
+{\color{sea}\large FQHE Research \quad / \quad 04}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}Pumping charge and exchanging holes within the lowest Landau level}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+
+{\color{sea}\bfseries Local pins resolve composite-fermion occupations}\par
+At filling $2/5$, fixing two quasihole positions still leaves a choice of which composite-fermion level each hole occupies. Pair pins at both sites leave twenty zero modes. Adding a three-body pin at one site selects an upper-level hole there and halves the count. With both sites resolved, five states remain.
+
+{\color{sea}\bfseries One circuit of a hole}\par
+Move one pin around the torus. All three spaces give the same mean pumped charge. With both holes in the upper level, the magnitude of the adiabatically pumped charge approaches this value for every initial state and boundary twist as the system grows.
+\paperformula{\begin{array}{c|ccc} \dim\ker H&20&10&5\\[2pt]\hline |\overline Q|/e&1/5&1/5&1/5\end{array}}
+
+{\color{sea}\bfseries Exchanging two holes}\par
+Hold the center fixed. Move the relative coordinate counterclockwise along half the boundary of a centered fundamental parallelogram. Parallel transport in the physical electronic inner product, followed by subtraction of the uniform magnetic phase, gives the limiting five-dimensional exchange matrix
+\paperformula{ e^{3\pi i/5}\,I_5 .}
+We treat the positive-field two-level fermionic Jain sequence. We take the adiabatic limit at each size before increasing the area at fixed torus shape. The exchange result concerns the specified path. The last appendix treats a different interaction at the point supporting paired defects.
+\par\vfill{\footnotesize Research manuscript for review. ChatGPT contributed to the derivation and writing.}\clearpage
+
+\setlength{\parskip}{.4em}
+\papersection{Response}{Charge and exchange of quasiholes}
+\subsection*{\large\color{sea}Resolving positions and levels}
+Consider spin-polarized electrons in the lowest Landau level (LLL) on a flat torus. Attach a positive even number $p$ of vortices to each electron, fill two composite-fermion (CF) $\Lambda$ levels and project the full product orthogonally to the LLL. This gives the Jain state at filling $\nu=2/D$, where $D=2p+1$. At a closed shell, its collective magnetic translates span exactly the $D$ zero modes of the local six-body parent Hamiltonian.
+
+Each $\Lambda$ level has $m$ orbitals. Removing $h$ CFs from the upper level leaves $b=m-h\ge3$. The particle and flux counts are
+\paperformula{ N=2b+h,\qquad \FS=m=b+h,\qquad \FP=pN+m,\qquad 2\FP-DN=h .}
+Here $\FP$ counts electronic flux quanta and $\FS$ counts effective CF flux quanta. At this same electronic flux, we ask which holes the electron model can resolve. A pair pin suppresses the leading pair contact amplitude at a specified position. Suppressing the center derivative of a three-electron contact there selects an upper-level hole. Appendix A gives both measurements in the electronic LLL.
+
+Apply pair pins at $h\ge1$ distinct sites, then three-body pins at $s$ of them. For $b\ge\max(3,h+1)$ each unresolved site allows two independent choices. Every assignment contributes $D$ dimensions after full projection.
+\paperformula{ \dim\ker H_{\rm pinned}=2^{h-s}D .}
+Resolving the labels in the projected states can require coherent combinations. With every hole fixed to the upper level, $b\ge3$ suffices. The solutions as the positions vary span $\FP\binom mh/m$ dimensions. Removing every pin from the Hamiltonian can leave additional zero modes beyond this span.
+
+\subsection*{\large\color{sea}Measuring pumped charge}
+Carry one pin straight around the first cycle, avoiding the other sites. Use the first boundary twist as a probe and integrate the conjugate uniform current. Average first with equal weights within the degenerate space and then over this twist. The table gives exact finite-size results for two holes at $2/5$. The mixed Chern number $C_{\rm mix}$ measures the response between pin motion and the twist.
+\paperformula{ \begin{array}{c|ccc}s&\dim\ker H_{\rm pinned}&C_{\rm mix}&|\overline Q|/e\\\hline 0&20&4&1/5\\1&10&2&1/5\\2&5&1&1/5\end{array}}
+Resolving the levels changes the microscopic degeneracy while preserving the mean charge $e/D$. The two level labels therefore do not establish distinct fractional charges. The average alone still allows the response to depend on the initial state.
+
+When every hole occupies the upper level, a direct estimate in the electronic inner product gives, for fixed $h,p$ and shape and for every normalized initial state and twist,
+\paperformula{ \left|\frac{|Q|}{e}-\frac1D\right|\le C\FP e^{-c\FP}.}
+This measures the geometric current over a complete cycle. The charge within a disk of fixed radius is a separate observable. Even on a disk containing a pin, states within this same $D$-dimensional space at fixed positions become locally indistinguishable. Appendix F gives the bound.
+
+\subsection*{\large\color{sea}Exchange from matrix parallel transport}
+Use coordinates with periods $1,\tau$. Fix the center $Z$ of two holes and set $\eta_{1,2}=Z\pm\rho/2$. Move $\rho$ along the two straight segments
+\paperformula{ -\frac{1+\tau}{2}\ \longrightarrow\ \frac{1-\tau}{2}\ \longrightarrow\ \frac{1+\tau}{2}.}
+This exchanges two upper-level holes while keeping their separation of order the linear system size. Their joined trajectories enclose one quarter of the area. A charge $e/D$ gives the uniform magnetic phase $-2\pi\FP/(4D)$. Subtracting it gives
+\paperformula{ \left\|e^{2\pi i\FP/(4D)} W_{\rm ex}-e^{i\pi(p+1)/D}I_D\right\|_{\op}\le C\FP e^{-c\FP}.}
+The estimate controls the full unitary matrix. A Chern number only constrains the integrated curvature trace. Appendices D and E first suppress the traceless part by magnetic translations and then integrate over half a cell using inversion of the relative coordinate. The curvature can still vary strongly with separation, leaving general exchange paths open.
+
+Appendix G gives a contrast. Changing the six-body parameter from $3+1/p$ to $2/3$ allows two paired defects at the flux of a single hole. Moving one pumps a charge of magnitude approaching $e/(2D)$. This requires a change in interaction. All transport results take the adiabatic limit at fixed size before increasing the area. They give neither a bulk gap in the thermodynamic limit nor a uniform operation time.
+\clearpage
+
+\papersection{Torus}{Appendix A · G01 · Electronic boundaries, local interaction and densest zero modes}
+\subsection*{\large\color{sea}1\quad Flux and closed shells}
+
+Fix $\tau_2=\operatorname{Im}\tau>0$ and write $E_\tau=\C/(\ZZ+\tau\ZZ)$. In the lowest Landau level (LLL) the electronic wave function $\Psi$, with the Gaussian removed, is holomorphic on the cover and alternating. Each coordinate $z_i$ separately obeys the same twists $\boldsymbol\varphi=(\varphi_1,\varphi_2)\in(\mathbb R/\ZZ)^2$, with all others fixed.
+\toruseq{g:bc}{\begin{aligned}\Psi(\ldots,z_i+1,\ldots)&=e^{2\pi i\varphi_1}\Psi,\\ \Psi(\ldots,z_i+\tau,\ldots)&=e^{2\pi i\varphi_2-\pi i\FP(\tau+2z_i)}\Psi .\end{aligned}}
+Use area measure on a fundamental cell with weight $e^{-2\pi\FP(\operatorname{Im}z)^2/\tau_2}$ per coordinate. At positive integral flux $d$ the first period gives frequencies $\ZZ+\varphi_1$, and the second relates coefficients separated by $d$. This gives $d$ guiding-center orbitals in a Landau level. The first excited level is obtained by raising those same orbitals.
+
+Write $\Phi_r^{(d)}(\boldsymbol\theta)$ for the Slater determinant filling the lowest $r$ levels at flux $d$ and twists $\boldsymbol\theta$. Closing two CF levels requires $N=2n$ and $\FS=n$. A filled lowest level of $N$ particles supplies flux $N$, so its $p$th power brings the total to $\FP=n+pN=Dn$. Add twists modulo one.
+\toruseq{g:jain}{\begin{gathered}\boldsymbol\theta+p\boldsymbol\omega=\boldsymbol\varphi,\qquad D=2p+1,\\ \Psi_{\mathrm J}=\PP_{\LLL}^{(Dn)}\!\left[\Phi_2^{(n)}(\boldsymbol\theta)\big(\Phi_1^{(N)}(\boldsymbol\omega)\big)^p\right].\end{gathered}}
+Here $\PP_{\LLL}$ projects the entire product orthogonally. Let $\mathsf T$ denote the collective magnetic translations preserving \eqref{g:bc}. The closed-shell result concerns the interaction defined in Section 2.
+
+\textbf{Theorem 1 (G01).}
+For every positive even $p$, $n\ge3$, torus shape and common electronic twists, at $\FP=Dn$ and for any fixed compatible split in \eqref{g:jain},
+\toruseq{g:closed}{\boxed{\ker H_{\mathrm{bulk}}=\spann\{T\Psi_{\mathrm J}:T\in\mathsf T\},\qquad \dim\ker H_{\mathrm{bulk}}=D.}}
+At $0\le\FP<Dn$ the common kernel of the two- through five-body constraints already vanishes. Both statements hold at each size without a gap assumption.
+
+\subsection*{\large\color{sea}2\quad Local vanishing orders and the six-particle relation}
+Use the odd theta function to set
+\toruseq{g:prime}{E(x)=\frac{\vartheta_1(x\mid\tau)}{\vartheta'_1(0\mid\tau)},\qquad \Delta(z)=\prod_{i<j}E(z_j-z_i).}
+Here $E(x)=x+O(x^3)$ with zeros precisely at lattice points. Shifts by $1,\tau$ multiply it by $-1,-e^{-\pi i(\tau+2x)}$, respectively. For any $s$ electrons write their coordinates as $u+x_j$. Let $\Ord_s$ denote the lowest total degree in the $x_j$ that can be nonzero as a function of the center and the other electrons. First require
+\toruseq{g:lower}{\boxed{\Psi=\Delta(z)^{p-1}P,\qquad P\ \text{holomorphic},\quad P\ \text{symmetric},\qquad(\Ord_3P,\Ord_4P,\Ord_5P)\ge(2,6,11).}}
+A zero of order at least $p-1$ for every pair allows simultaneous division by all pair factors. The pair diagonals are distinct irreducible divisors, and the boundary conditions provide all lattice translates of their zeros. Since $p-1$ is odd, $P$ is symmetric. Fermi statistics already gives the pair condition for $p=2$.
+
+With $z'$ denoting spectators, divide holomorphically before making each substitution. Define
+\toruseq{g:ops}{\begin{aligned} C_uP(z')&=P(u,u,z'),\\ A_uP(z')&=\left.\frac{C_uP(x,z')}{E(x-u)^2}\right|_{x=u},\qquad B_uP(z')=\left.\frac{A_uP(y,z')}{E(y-u)^4}\right|_{y=u}.\end{aligned}}
+The operation $A_u$ takes a quadratic coefficient, leaving at least four powers from the order-six bound for four particles. Hence $B_u$ exists. These operations commute on disjoint groups of electrons.
+
+\textbf{The leading six-particle term.}
+Equation \eqref{g:lower} implies $\Ord_6P\ge18$. Write $R$ for the degree-18 part, possibly zero. At fixed center and spectators, the following restriction determines $R$. Use ordinary differences here and put $s=(u+v)/2$.
+\toruseq{g:shape}{\begin{aligned}\frac{R(u,u,v,v,x,y)}{(v-u)^6\prod_{\zeta=x,y}(\zeta-u)^2(\zeta-v)^2}&= c\prod_{\zeta=x,y}(\zeta-u)(\zeta-v)\\ &\quad +(y-x)^2\big[\alpha(v-u)^2+\beta(x-s)(y-s)\big].\end{aligned}}
+
+To prove this, take the first nonzero homogeneous part $R_d$ for six particles. It inherits the subcluster bounds by homogeneity and is invariant under a common shift of the six local variables. For the latter assertion, change the center from $u$ to $u+\epsilon a$ and compare coefficients of $\epsilon^d$. Consider the largest number of pairs that can be merged simultaneously without killing $R_d$.
+
+With no possible pair, symmetry gives a double zero for every pair, so $d\ge30$. With just one pair, all differences between the four remaining singles and between any single and the pair enter at least quadratically. Thus $d\ge2\binom42+8=20$. With three pairs each center difference occurs at least six times, giving $d\ge18$. This also proves injectivity of the two-pair restriction at degree 18.
+
+With exactly two pairs, remove the degree-14 denominator in \eqref{g:shape} and $(y-x)^2$. At $u=v=x$ the removed factors supply $6+2+2=10$ orders, so the five-body condition requires the quotient to vanish there. It is symmetric in $u,v$ and in $x,y$ separately, and translation invariant. This excludes the constant and the sole linear candidate $x+y-2s$. Among the quadratic basis elements $(v-u)^2,(x-s)^2+(y-s)^2,(x-s)(y-s)$ it excludes only the second. If three pairs are possible at degree 18, setting $x=y$ determines $c$ from the sixth powers of the three differences. Subtracting this term leaves a multiple of $(y-x)^2$ with the same five-body bound. This proves \eqref{g:shape}.
+
+Set $(x,y)=(u,v),(u,u)$ or $x=y$ in \eqref{g:shape} and cancel the remaining difference powers. Since $E'(0)=1$, the torus expressions carry no additional constants.
+\toruseq{g:d}{\begin{aligned} d_{33}&=\left.\frac{A_u A_v P}{E(v-u)^{14}}\right|_{v=u}=\alpha-\beta/4,\qquad d_{42}=\left.\frac{B_u C_v P}{E(v-u)^{12}}\right|_{v=u}=\alpha+\beta/4,\\ d_{222}&=\left.\frac{C_u C_v C_w P}{\Delta(u,v,w)^6}\right|_{v=w=u}=c.\end{aligned}}
+At every center and for all spectators impose the six-particle condition
+\toruseq{g:six}{\boxed{8(t-1)d_{33}+4t\,d_{42}+t^2d_{222}=0,\qquad t=3+\frac1p.}}
+
+\textbf{Positive operator in the electronic Hilbert space.}
+Equation \eqref{g:lower} is equivalent to killing all electronic coefficients below the following total degrees for clusters of size two through five.
+\toruseq{g:threshold}{(c_2,c_3,c_4,c_5)=(p-1,\,3p-1,\,6p,\,10p+1).}
+On this kernel the six-particle part of $\Psi$ at degree $15p+3$ is $R$ times the internal ordinary Vandermonde to power $p-1$ and a factor nonzero for generic spectators. Thus \eqref{g:six} is a single linear measurement on electronic coefficients of this degree. Section 8 gives its explicit coefficients.
+
+Let $L_I(u)$ collect these electronic coefficients for the measured subset $I$, using the specified linear combination for six particles. Take coefficients in local holomorphic frames and retain the original spectator inner product. Define
+\toruseq{g:bulk}{H_{\mathrm{bulk}}=\sum_{k=2}^6\lambda_k\sum_{|I|=k}\int_{E_\tau} L_I(u)^\dagger L_I(u)\,d^2u,\qquad \lambda_k>0.}
+One may combine positive forms on charts by a partition of unity. Changes of frame mix lower orders into higher ones, leaving the successive common kernel invariant. By continuity, a zero integral enforces pointwise vanishing. The divisions above serve to analyze these local conditions.
+
+\papersection{Pinning}{G04 · Upper-level holes at prescribed positions}
+\subsection*{\large\color{sea}3\quad Occupations, local pins and two different counts}
+Take $b\ge3$, $h\ge0$. Keep $\boldsymbol\varphi$ fixed and use the twist addition of \eqref{g:jain}. Fill the lower level and retain $b$ CFs in the upper level, leaving $h$ holes. Then
+\toruseq{g:flux}{m=\FS=b+h,\qquad N=m+b=2b+h,\qquad \FP=pN+m=Db+(p+1)h.}
+In the $m$-dimensional guiding-center space of the upper level, select lowest-level sections vanishing at $\bp=(\eta_1,\ldots,\eta_h)$ before raising them to the first excited level. At a point $\eta$ occurring $\mu$ times require a zero of order at least $\mu$. Division by $H$ below leaves one-body sections of degree $m-h=b>0$, a space of dimension $b$. Fill this subspace, form the Slater determinant with the filled lower level, multiply by $(\Phi_1^{(N)}(\boldsymbol\omega))^p$ and project fully to the electronic LLL. Denote the resulting state, up to normalization, by $\Psi_{\bp;\boldsymbol\theta,\boldsymbol\omega}$.
+
+On the electronic side impose, in addition to \eqref{g:lower} and \eqref{g:six},
+\toruseq{g:pins}{H(u)=\prod_{a=1}^h E(u-\eta_a),\qquad \boxed{H(u)\mid C_uP,\qquad H(u)^2\mid A_uP.}}
+Divisibility holds for every choice of spectators. A point of multiplicity $\mu$ requires vanishing of the center derivatives of $C_uP$ and $A_uP$ for $0\le j<\mu$ and $0\le j<2\mu$, respectively. Repetitions therefore require higher derivatives. At a simple pin, $C_\eta P=0$ already forces $A_\eta P=0$, leaving $\partial_u A_uP|_{u=\eta}$ to be killed.
+
+Let $[j_1,\ldots,j_k]_u\Psi$ denote the labeled Taylor coefficient at $z_i=u+x_i$, with derivatives divided by their factorials. For each measured subset take
+\toruseq{g:elpin}{C^{\mathrm{el}}_u=[0,p-1]_u\Psi,\qquad A^{\mathrm{el}}_u=[0,p-1,2p]_u\Psi.}
+Exponent zero fixes the first variable at the center. The second exponent exhausts the pair difference of order $p-1$. In the triple the two differences to the last electron then supply $2(p-1)$ powers, leaving the two that give $A_uP$. Thus \eqref{g:elpin} differs from \eqref{g:ops} by holomorphic factors nonzero for generic spectators, preserving zero multiplicities. Define $H_{\mathrm{pin}}(\bp)$ by summing squared norms of the stated electronic center derivatives, retaining the spectator inner product and assigning positive weights to every point and electron subset.
+
+\textbf{Theorem 2 (G04).}
+For all parameters in \eqref{g:flux}, positive even $p$, shapes, electronic twists and multisets of positions,
+\toruseq{g:claims}{\begin{gathered}\Z_{\bp}:=\ker\big(H_{\mathrm{bulk}}+H_{\mathrm{pin}}(\bp)\big)=\spann_{\boldsymbol\theta+p\boldsymbol\omega=\boldsymbol\varphi}\{\Psi_{\bp;\boldsymbol\theta,\boldsymbol\omega}\},\quad \dim\Z_{\bp}=D,\\ \mathcal U_h:=\spann_{\bp}\Z_{\bp},\qquad\boxed{\dim\mathcal U_h=\frac{\FP}{m}\binom mh.}\end{gathered}}
+Each compatible split gives a nonzero state. Empty products at $h=0$ recover Theorem 1. For $h>0$ we have $\mathcal U_h\subseteq\ker H_{\mathrm{bulk}}$. Formula \eqref{g:claims} counts the pinned span only and makes no completeness assertion for the unpinned problem.
+
+\papersection{Counting}{Upper bounds from merged pairs}
+\subsection*{\large\color{sea}4\quad Counting along integral directions}
+Restrict to $z=z^0+v x$ with integral $v$ and write $Q(v)$ for the one-variable degree. By \eqref{g:bc} and \eqref{g:prime}, each electron gives $\FP v_i^2$ and each difference gives $(v_i-v_j)^2$. Degrees add under products and subtract under division. We also use coordinate names for direction components. By \eqref{g:flux},
+\toruseq{g:degree}{\begin{aligned} Q_P&=\FP\sum_i z_i^2-(p-1)\sum_{i<j}(z_i-z_j)^2=(N+m)\sum_i z_i^2+(p-1)\Big(\sum_i z_i\Big)^2,\\ K&=\begin{pmatrix}p+1&p\\p&p+1\end{pmatrix},\qquad Q_K(x,y)=x^2+y^2+p(x+y)^2,\qquad \det K=D.\end{aligned}}
+
+Integrating the logarithmic derivative around a fundamental cell shows that a nonzero holomorphic section has as many zeros, counted with multiplicity, as its degree. A single negative direction forces the entire section to vanish. On a degree-zero line one zero forces vanishing along the whole line.
+
+For all functions here the two period multipliers in direction $e_i$ are a constant and a constant times $e^{-\pi i(\tau M_{ii}+2(Mz)_i)}$, where $M$ is the degree matrix. If the form depends only on sums that extend to an integral invertible change of coordinates, both multipliers in each remaining direction are constant. Fourier expansion along the first period then leaves at most one frequency compatible with the second. Up to a fixed nowhere-zero exponential the function depends only on the sums. For positive definite integral $M$ the dimension is $\det M$. The second periods relate coefficients within each frequency coset modulo $M\ZZ^d$, leaving one free number per coset. Symmetry of $M$ ensures consistency, and positivity gives Gaussian decay and local uniform convergence.
+
+\subsection*{\large\color{sea}5\quad Triples, pairs and singles}
+Take $r$ triples, $\ell$ pairs and $v$ singles at positions $u,w,y$. Each triple starts by merging a pair, so $k$ pairs are merged in total. Put
+\toruseq{g:T}{\begin{gathered} k=r+\ell,\qquad a=b-k,\qquad 3r+2\ell+v=N,\qquad v=h+2a-r,\\ R=\sum_i u_i,\qquad L=\sum_j w_j,\qquad Y=\sum_s y_s,\\ T_{k,r}(u,w,y)=\Big(\prod_{i=1}^r A_{u_i}\prod_{j=1}^{\ell} C_{w_j}\Big)P(y_1,\ldots,y_v).\end{gathered}}
+In this section $R$ is the sum of triple centers. For any nonzero solution, $T_{0,0}=P\ne0$. Among nonzero readings first maximize $k$, then $r$. Merging two remaining singles, or taking a triple from a pair and a single, must give zero.
+\toruseq{g:max}{T_{k+1,r}=0\quad(v\ge2),\qquad T_{k,r+1}=0\quad(\ell v>0).}
+
+Whenever \eqref{g:max} holds, the following quotient is holomorphic. Here $E(u,w)=\prod_{i,j}E(u_i-w_j)$, and likewise for other groups.
+\toruseq{g:quot}{\Phi=\frac{T_{k,r}}{\Delta(u)^{14}\Delta(w)^6\Delta(y)^2 E(u,w)^9 E(u,y)^4 E(w,y)^3 \prod_i H(u_i)^2\prod_j H(w_j)} .}
+Two triples approaching one another retain at least $18-2-2=14$ powers after extraction of their two quadratic coefficients. A triple approaching a pair or a single retains at least $11-2=9$ or $6-2=4$ powers. Two pairs require six. The first condition of \eqref{g:max} and symmetry give double zeros between singles, and the second raises the pair-single order from two to three. Applying \eqref{g:pins} and dividing simultaneously along distinct divisors gives \eqref{g:quot}.
+
+Only the constant term of a boundary multiplier contributes at the lowest allowed order. The degree for $T_{k,r}$ thus follows by repeating coordinates three or two times in \eqref{g:degree}. Subtract the denominator of \eqref{g:quot}, using identities such as $\sum_{i<j}(w_i-w_j)^2=\ell\sum w_i^2-L^2$. The individual square coefficients are
+\toruseq{g:sq}{\begin{aligned}u_i^2:\quad&3(N+m)-14r-9\ell-4v-2h=a-r,\\ w_j^2:\quad&2(N+m)-9r-6\ell-3v-h=0,\\ y_s^2:\quad&N+m-4r-3\ell-2v=r-a.\end{aligned}}
+The sum terms are $14R^2+6L^2+2Y^2+18RL+8RY+6LY+(p-1)(3R+2L+Y)^2$. Collecting terms yields
+\toruseq{g:form}{\boxed{Q_\Phi=(a-r)\left(\sum_i u_i^2-\sum_s y_s^2\right)+Q_K(L+2R,L+R+Y).}}
+
+\textbf{Lower flux at closure.}
+Take $h=0,b=n$ and decrease the electronic flux to $Dn-\delta$ with $\delta>0$. Use only the two- through five-body constraints. They already imply order 18 for six particles, so \eqref{g:quot} stays holomorphic, and \eqref{g:form} loses precisely
+\toruseq{g:loss}{\delta\left(3\sum_i u_i^2+2\sum_j w_j^2+\sum_s y_s^2\right).}
+Here $a=n-k\ge0$. If $r<a$, then $v=2a-r\ge2$. Moving two singles with components $1,-1$ and fixing the others already makes \eqref{g:form} negative. If $r>a$, then $a\ge1,r\ge2$, and opposite motions of two triples work. For $r=a$ find a nonzero direction preserving both sums. Move two pairs oppositely for $r=0$ or two triples oppositely for $r\ge2$. When $r=a=1$ we have $\ell=n-2\ge1,v=1$. Set $(u_1,w_1,y_1)=(1,-2,1)$ with all other components zero. This also preserves both sums. In every case subtracting \eqref{g:loss} gives a negative direction, proving the density assertion of Theorem 1.
+
+\subsection*{\large\color{sea}6\quad The six-particle relation fixes the maximal pair count}
+
+Restore the flux in \eqref{g:flux}. For any nonzero solution, first maximize $k$, then maximize $r$ at that $k$. If $T_{k,r}\ne0$ then $T_{k,0}\ne0$, since the former is obtained from the latter by dividing out specified powers of differences and evaluating. The six-particle relation also holds after taking readings on external groups. Fix distinct generic spectators first, then perform the divisions and evaluations of \eqref{g:ops} on the external groups. The operations commute on disjoint sets of variables.\par
+
+\textbf{Excluding $k>b$.} Here $a<0$. If $r\ge2$, move two triple centers with components $1,-1$, keeping all others fixed. The degree is $2(a-r)<0$. If $r=1$ then $\ell\ge1$. Moving $u_1,w_1$ with components $2,-3$ gives
+\toruseq{g:neg}{4(a-1)+Q_K(1,-1)=4(a-1)+2<0.}
+Thus $r=0$. Go back one step to $k'=k-1$. If a positive number of triples gives a nonzero reading here, take the largest such $r'$. Merging another pair still leaves a triple, so the resulting reading at $k$ vanishes. Thus both conditions of \eqref{g:max} hold. Since $a'=b-k'\le0$ and $k'\ge3$, the same two negative directions apply. Consequently, whenever the readings are defined and $r>0$,
+\toruseq{g:toomany}{T_{k,r}=T_{k-1,r}=0.}
+Select three of the $k$ pairs and leave the other $k-3$ pairs and all singles as spectators. The reading $d_{33}$ comes from $T_{k-1,2}$, and $d_{42}$ from $T_{k-1,1}$ by merging one more single into the triple. Both vanish, so \eqref{g:six} gives $d_{222}=0$. Divide out the sixth powers of differences among the three pairs in \eqref{g:quot} before bringing the three centers together. Then
+\toruseq{g:triplezero}{\Phi|_{w_1=w_2=w_3}=0,\qquad Q_\Phi=-a\sum_s y_s^2+Q_K(L,L+Y).}
+First cancel the nonzero factors at a common position away from the pins and other coordinates, then extend holomorphically. With $y,L$ fixed, all relative directions of the centers have degree zero. On each such fiber one can make three centers coincide. Moving two centers oppositely at a time reaches the whole fiber while preserving the sum and propagating the zero. This contradicts $T_{k,0}\ne0$.\par
+
+\textbf{Excluding $k<b$.} Here $a>0$. If $r<a$, then $v=h+2a-r\ge2$, and opposite motions of two singles give negative degree. If $r>a$, then $r\ge2$, and opposite motions of two triple centers also give negative degree. This leaves
+\toruseq{g:toofew}{r=a,\qquad\ell=b-2a,\qquad v=h+a,\qquad
+ Q_\Phi=Q_K(L+2R,L+R+Y).}
+
+First suppose $\ell>0$. Test six electrons at a triple center $u_1$, a pair center $w_1$ and a single $y_1$. Regrouping them into two triples preserves $k$ and increases $r$ by one. Regrouping into three pairs increases $k$ by one. Thus $d_{33}=d_{222}=0$ and \eqref{g:six} gives $d_{42}=0$. In \eqref{g:quot}, divide by $E(y_1-u_1)^4$ before setting $y_1=u_1$. As $w_1$ then joins them, the remaining difference has precisely the extracted power $9+3=12$. Hence $\Phi|_{u_1=w_1=y_1}=0$.\par
+
+Call their common position $z$ and use primes to omit these entries. The two sums now become
+\toruseq{g:equal}{(L+2R,L+R+Y)=(3z+L'+2R',\,3z+L'+R'+Y').}
+Since $\ell,v\ge1$, the minor in the $w_1,y_1$ columns of the two sums is one, so Section 4 reduces the problem to a function of two variables. For $v\ge2$, varying $z$ and one more single sweeps out both sums, forcing $\Phi=0$. For $v=1$ we have $h=0,a=r=1$, and the sums sweep out the diagonal. A function of degree matrix $K$ vanishing on this diagonal is divisible by $E(X_1-X_2)$, where $X_1,X_2$ are the two sums. Division lowers the degree along $(1,-1)$ from $2$ to $2-4<0$. Again the function vanishes.\par
+
+It remains to handle $\ell=0$. Now $b=2a$ and $k=a\ge2$. Return to $T_{k,0}$ with $s=h+2k=m$ singles. In this paragraph $L,Y$ denote the sums of the $k$ pair centers and the $s$ singles, respectively. Maximality of the pair count and the three- and four-particle bounds make the following quotient holomorphic. Here we remove only two powers between a pair and a single.
+\toruseq{g:exception}{\begin{aligned}
+ G(w;y)&=\frac{T_{k,0}}{\Delta(w)^6\Delta(y)^2 E(w,y)^2\prod_i H(w_i)},\\
+ Q_G&=s\sum_i w_i^2+Q_K(L,L+Y)-2LY .
+\end{aligned}}
+The coefficient of the separate squares of the singles is $m-s=0$. When two centers coincide and any single joins them, the factors removed account for $6+2+2=10$ orders. The five-particle bound forces $G=0$ there. At fixed $Y$ one can move that single to any position, so $G=0$ whenever two centers coincide. Symmetry in the centers then gives $\Delta(w)^2\mid G$.\par
+
+We can also remove another copy of $\prod_i H(w_i)$. Indeed, when one single is set equal to $w_i$ after the quadratic division in \eqref{g:exception}, we obtain the reading $A_{w_i}P$. The pinning condition requires two factors of $H(w_i)$ and the denominator has used only one. Keep $Y$ fixed by moving a second single to compensate for the first. By Section 4 the dependence on relative single coordinates is a fixed nowhere-zero exponential, so the divisibility with its full multiplicity holds at all configurations of the singles. First argue at generic positions of the other coordinates and then extend holomorphically. Thus
+\toruseq{g:exception2}{G=\Delta(w)^2\prod_i H(w_i)\,G_0,\qquad
+ Q_{G_0}=Q_K(L,L+Y)-2LY+2L^2.}
+Up to a fixed nowhere-zero factor, $G_0$ depends only on $L,Y$. Select two pairs and two singles. In \eqref{g:shape}, $c=0$ because no further pair can merge. The extra squared center difference forces $\beta=0$. Equation \eqref{g:six} then gives $4(3t-2)\alpha=0$, so $\alpha=0$. Among these six electrons, \eqref{g:exception} and \eqref{g:exception2} have removed $8+2+8=18$ powers, precisely all difference factors of the $\alpha$ term. Thus $G_0$ vanishes when these two pairs and two singles coincide. Varying the common position sweeps out $L$ and the remaining $s-2\ge2$ singles can vary $Y$ independently. Hence $G_0=0$, again contradicting $T_{k,0}\ne0$.\par
+
+\textbf{Dimension at the maximal count.} We now have $k=b$. Opposite motions of two triple centers or \eqref{g:neg} exclude all $r\ge1$. This gives a linear injection on the entire kernel,
+\toruseq{g:read}{\begin{gathered}
+ P\longmapsto\frac{T_{b,0}}{\Delta(w)^6\Delta(y)^2 E(w,y)^3\prod_{i=1}^b H(w_i)}
+ =f(X_1,X_2),\\
+ X_1=L+Y,\qquad X_2=L,\qquad \#w=b,\quad \#y=h .
+\end{gathered}}
+Injectivity follows because every nonzero solution has the same maximal pair count. For $h\ge1$ the determinant in the $w_1,y_1$ columns of the two sums is $-1$. Both period multipliers agree among the $w_i$, and likewise among the $y_s$, so the flat multipliers in relative directions within a group are one. By \eqref{g:form} the degree matrix of $f$ is $K$, giving dimension at most $D$.\par
+
+For $h=0$ the reading is confined to $X_1=X_2=L$, where the diagonal degree is $2D$. To sharpen the bound, merge one fewer pair. At $k=b-1$, $a=1$ there are at most two triples. With $r=2$ no singles remain, so \eqref{g:max} holds automatically. Opposite motions of the two triples give negative degree, forcing $T_{b-1,2}=0$. With $r=1$ only one single remains and both conditions of \eqref{g:max} now hold. Since $\ell=b-2\ge1$, the two sums are independent and extend to an integral invertible change of coordinates. This gives
+\toruseq{g:oneback}{Q_\Phi=Q_K(L+2u_1,L+u_1+y_1),\qquad \dim\operatorname{im}T_{b-1,1}\le D.}
+If $T_{b-1,1}=0$, select three pairs in the fully paired reading. Again $d_{33}=d_{42}=0$ and hence $d_{222}=0$. As in \eqref{g:triplezero}, the fully paired quotient vanishes when three centers coincide. These configurations already sweep out all $L$, so \eqref{g:read} gives $P=0$. Thus \eqref{g:oneback} is injective as well. Both cases give $\dim\Z_{\bp}\le D$.\par
+
+\papersection{Projection}{Full projection spans the pinned kernel}
+\subsection*{\large\color{sea}7\quad Filled guiding-center determinants and first-order projection}
+
+For a filled-level determinant at flux $d>0$, divide out one power of every pair difference. Only the square of the coordinate sum remains in the degree form. Both period multipliers in relative directions are one, so the quotient is a nonzero level-one theta function of the sum. If the original twists are $\boldsymbol\zeta$, the twists after division are $\zeta_i+(d-1)/2$ for $i=1,2$, as can also be read from \eqref{g:prime}. Denote the level-one functions obtained at fluxes $m,N$ and twists $\boldsymbol\theta,\boldsymbol\omega$ by $\chi,\psi$, respectively.\par
+
+Expand the two-level Slater determinant by levels using Laplace expansion. Write $A,B$ for the two groups of electron columns of sizes $m,b$, keeping the original order within each group, and $\epsilon(A,B)$ for the permutation sign. Put $U_A=\sum_{i\in A}z_i$, $U_B=\sum_{i\in B}z_i$ and $\Xi=\sum_a\eta_a$. Before raising the upper level, the two guiding-center determinants and the Jastrow factor can be written as
+\toruseq{g:factors}{\begin{aligned}
+ D_A&=\Delta(z_A)\chi(U_A),\qquad
+ D_B=\Delta(z_B)\prod_{i\in B}H(z_i)\,\chi(U_B+\Xi),\\
+ J&=\Delta(z)^p\psi(U_A+U_B)^p .
+\end{aligned}}
+To obtain $D_B$, put the $h$ position columns first in the filled determinant at flux $m$, followed by the $b$ electron columns, and divide by $\Delta(\bp)$. This gives the stated formula at distinct positions. For coincident positions choose consistent local lifts and expand the columns in Taylor series. Each group of $\mu$ coincident evaluation columns becomes the derivatives of orders zero through $\mu-1$, divided by their factorials. The $h=m-b$ conditions are independent since their common kernel has dimension $b$ after division by $H$. Expanding in a one-particle basis adapted to that kernel shows that $D_B$ is a nonzero determinant filling the specified subspace, including at repeated positions. The overall normalization does not affect the zero-mode space.\par
+
+In the holomorphic frame of \eqref{g:bc} write $\nabla_d=\partial_z+2\pi i d\,\operatorname{Im}z/\tau_2$. It preserves the boundary conditions at flux $d$ and has adjoint $-\partial_{\bar z}$ under the inner product of Section 1. Their commutator is constant, so $\nabla_d$ raises the lowest level to the first excited level up to a common normalization. For holomorphic factors $f,g$ at fluxes $m,pN$, respectively,
+\toruseq{g:project}{\begin{aligned}
+ \PP_{\LLL}^{(\FP)}[(\nabla_m f)g]
+ &=(\nabla_m f)g-\frac m{\FP}\nabla_{\FP}(fg)\\
+ &=\frac{pN}{\FP}f'g-\frac m{\FP}fg' .
+\end{aligned}}
+Indeed the subtracted term is orthogonal to the LLL, and the remainder is holomorphic with the boundary conditions at total flux. The one-particle projections commute and their product restricted to alternating states is the many-electron orthogonal projection. Applying \eqref{g:project} once per upper-level electron and extracting the common nonzero factor $(-pm/\FP)^b$ gives
+\toruseq{g:group}{\Psi_{\bp;\boldsymbol\theta,\boldsymbol\omega}\ \propto\
+ \sum_{A,B}\epsilon(A,B) D_A\prod_{i\in B}
+ \left(\frac1p\partial_i^{(J)}-\lambda\partial_i^{(B)}\right)(D_B J),
+ \qquad \lambda=\frac Nm .}
+Each derivative acts only on the factor indicated by its superscript. Equation \eqref{g:group} retains all mixed derivatives from different columns acting on the same difference factor.\par
+
+For a pair in different groups at most one derivative can reduce the power of the pair difference. Two electrons in $B$ can supply two derivatives, but $D_B$ contributes an extra difference. Thus every term is divisible by $\Delta^{p-1}$. If $j$ members of a cluster of $s$ electrons are from the upper level, the total order after division is at least
+\toruseq{g:localorder}{\binom{s}{2}+\binom{s-j}{2}+\binom j2-j .}
+The first three terms count the single powers left in $J$ after removing the statistics factor and the differences within the two groups. The last term bounds the loss from derivatives inside the cluster. The minima at $s=3,4,5,6$ are $2,6,11,18$. Order zero for a pair requires $j=1$ or $2$, and order two for a triple requires $j=2$. In each saturating term every internal derivative acts on an internal difference, so $C_uP$ retains at least one factor of $H(u)$ and $A_uP$ at least two. Exterior derivatives cannot act on an internal $H$ factor. This proves \eqref{g:pins} with all multiplicities.\par
+
+\subsection*{\large\color{sea}8\quad The electronic six-body measurement and leading projected terms}
+
+First write \eqref{g:six} directly as a measurement in the electronic coordinates. For six electrons use the Taylor coefficient convention of \eqref{g:elpin}. Define
+\toruseq{g:coeff}{\begin{aligned}
+ a_{il}&=[0,p-1,2p+i,3p+1-i,4p+1+l,5p+2-l]_u\Psi,\qquad i,l=0,1,\\
+ B_*&=a_{01}+(p+1)a_{00},\qquad E_*=a_{10}+(p+1)a_{00},\\
+ C_*&=a_{11}+(p+1)(a_{01}+a_{10})+(p+1)^2a_{00}.
+\end{aligned}}
+On the common kernel in \eqref{g:lower} we can take the six-body measurement to be
+\toruseq{g:measure}{\boxed{(12t-8)B_*-4(t-1)E_*+t^2 C_* .}}
+To verify this, put $\delta_6(x)=\prod_{i<j\le6}(x_j-x_i)$ for the local ordinary Vandermonde. Temporarily omit the spectator factor common to the leading six-body term and compute $a_{il}$ from $\delta_6^{p-1}R$, where $R$ is the degree-18 part in Section 2. Write
+\paperformula{r_{il}=[0,0,2+i,4-i,5+l,7-l]R .}
+The first two and the first four exponents each attain the local lower bound on their sum. Hence every difference in $\delta_6^{p-1}$ crossing from one pair to another can supply powers only to the later pair. Within each pair the smaller exponent is at most one step above its minimum. Thus the two indices of $r$ each transform by $(r_0,r_1)\mapsto(r_0,r_1-(p-1)r_0)$ to give $a$. Consequently
+\toruseq{g:three}{\begin{aligned}
+ B_*&=2r_{00}+r_{01}=\alpha+\beta/4,\\
+ E_*&=2r_{00}+r_{10}=\beta,\qquad
+ C_*=4r_{00}+2r_{01}+2r_{10}+r_{11}=c .
+\end{aligned}}
+For the last equalities, extract $[v^{12}x^2y^4]$ and $[v^6x^5y^7]$ from $R(0,0,v,v,x,y)$ in \eqref{g:shape}, then set $y=x$ and extract $[v^6x^{12}]$. The orders for three and five particles are at least two and eleven. Thus a pair of total degree six contributes only the splits $(2,4),(3,3),(4,2)$, and the last pair of total degree twelve only $(5,7),(6,6),(7,5)$. Substitution into \eqref{g:measure} gives $(12t-8)\alpha+(2-t)\beta+t^2c$, exactly the left side of \eqref{g:six}. Restoring the spectator factor leaves the vanishing condition unchanged. By Paper II, (B.19) and (B.20), we may also use $E_*=-4a_{00}$ to eliminate $a_{10}$. Multiplication by $p^2$ then gives Paper I, (22).\par
+
+\textbf{Two leading six-particle terms after projection.} At $s=6$ in \eqref{g:localorder}, precisely $j=3,4$ attain order eighteen. Fix the grouping of the exterior electrons. At equality every internal derivative acts on an internal difference. The other factors are evaluated at the common center and depend on the internal grouping only through the two occupation counts. Summing over internal assignments with their signs gives a linear combination of the following two local determinants, with absent assignments contributing zero. Write $e_i=x^i$, $d_i=x^i\partial_x/p-\lambda i x^{i-1}$ and $d_0=\partial_x/p$. Then
+\toruseq{g:localdet}{R_j=\delta_6^{1-p}
+ \det[e_0,\ldots,e_{5-j},d_0,\ldots,d_{j-1}]\,\delta_6^p,\qquad j=3,4 .}
+One determinant index runs through the six coordinates and the other through the displayed operators. The derivatives act only on $\delta_6^p$ to the right. The term $-\lambda i x^{i-1}$ comes from differentiating an ordinary monomial of $D_B$ in \eqref{g:group}. The same subcluster order bounds show that $R_j$ satisfies the lower-body conditions of Section 2.\par
+
+\textbf{Direct calculation of the three coefficients.} Reorder the operators in \eqref{g:localdet} as $d_0,e_0,d_1,e_1,d_2$ and a last column $e_2$ or $d_3$. The respective signs are $+,-$. Use $e_0,e_1$ to remove the multiplication terms of $d_1,d_2$. The shifts of the input powers are now $-1,0,0,1,1,2$. In \eqref{g:coeff} the first two and the first four variables simultaneously reach their minimum total degrees. Thus each Vandermonde in $\delta_6^p$ assigns $\{0,1\},\{2,3\},\{4,5\}$ to the three successive pairs, and the column shifts must be grouped in the displayed order. Columns of equal shift still require an alternating sum.\par
+
+The first pair has output $(0,p-1)$. With $d_0$ in the first position the input power is one, so its coefficient $-p$ times the derivative weight $1/p$ gives $-1$. In the second position the input power is $p$, again giving $-1$ after the exchange sign. The other column receives input powers $p-1,0$, respectively. Its weight is affine in the input power, so we may extract $-2$ and replace the input by its mean $(p-1)/2$.\par
+
+Index the next two pairs by $i=1,2$. In order of increasing shift, write their input powers as $(2ip+w,2ip+p-w)$ and denote $w/p$ in the two pairs by $u,v$, respectively. An index zero in \eqref{g:coeff} permits only $w=0$ with weight one. For an index one, the original order gives $w=1$ with weight $-p$, and the exchange gives $w=p$ with weight $-1$. The index-zero reading and the index-one reading plus $p+1$ times the index-zero reading therefore act as
+\toruseq{g:moments}{\begin{aligned}
+ \mathsf R f&=f(0),\qquad \mathsf M f=(p+1)f(0)-pf(1/p)-f(1),\\
+ (\mathsf M 1,\mathsf M u,\mathsf M u^2)&=(0,-2,2-t).
+\end{aligned}}
+The alternating sum for the two columns of shift zero gives $2+u-(p-1)/(2p)=t/2+u$. For shift one it gives $4+v-(3-u)=1+u+v$. Including the reordering sign, the last column gives one for $j=3$ and $3\lambda-5+v$ for $j=4$. With $\gamma=3\lambda-5$ we obtain
+\toruseq{g:eval}{\begin{aligned}
+ F_j(u,v)&=-2(t/2+u)(1+u+v)
+ \begin{cases}1&j=3,\\ \gamma+v&j=4,\end{cases}\\
+ (B_*,E_*,C_*)_j&=(\mathsf R_u\mathsf M_v,\mathsf M_u\mathsf R_v,\mathsf M_u\mathsf M_v)F_j\\
+ &=\begin{cases}
+ (2t,4t,-8)&j=3,\\
+ (t(2\gamma+t),4t\gamma,-12t-8(\gamma-1))&j=4 .
+ \end{cases}
+\end{aligned}}
+Both rows give zero in \eqref{g:measure}. Thus the fully projected state for every compatible split of the twists satisfies the bulk and pinning conditions.\par
+
+\subsection*{\large\color{sea}9\quad Nonvanishing after pair restriction and magnetic translations}
+
+When $b$ pairs merge, two electrons from $A$ cannot form a pair since their extra difference cannot be removed. There are only $b$ upper-level electrons, so each pair contains exactly one member of $A$ and one of $B$, and the remaining $h$ electrons all belong to $A$. Each derivative in \eqref{g:group} must act on its own pair difference in $J$. Since $E'(0)=1$, the derivative contributes $p$, canceling $1/p$. Exchanging the two columns in a pair changes both the derivative sign and the permutation sign, so all $2^b$ assignments add with the same sign. The remaining powers between two centers, a center and a single, and two singles are $6,3,2$, respectively, exactly as in the denominator of \eqref{g:read}. Hence
+\toruseq{g:projectread}{f(X_1,X_2)\ \propto\
+ \chi(X_1)\chi(X_2+\Xi)\psi(X_1+X_2)^p.}
+The proportionality constant is nonzero. The sums are independent when $h\ge1$. For $h=0$ we evaluate on $X_1=X_2=L$ and the right side is still not identically zero. Thus every compatible split gives a nonzero state.\par
+
+Keep the electronic twists fixed. For integers $a_1,a_2$ set $\epsilon=(a_1+a_2\tau)/D$ and vary the internal split by
+\toruseq{g:shift}{\chi(x)\longmapsto e^{2\pi i a_2x/D}\chi(x+\epsilon),\qquad
+ \psi(x)\longmapsto e^{4\pi i a_2x/D}\psi(x+2\epsilon).}
+The twists of the two level-one functions change by $(a_2,-a_1)/D$ and twice that vector, respectively, leaving $\boldsymbol\theta+p\boldsymbol\omega$ unchanged. At the new twists the one-dimensional level-one space determines each filled determinant's center-of-mass function up to a constant. In \eqref{g:projectread} both variables shift by $\epsilon$ and the result acquires $e^{2\pi i a_2(X_1+X_2)}$ up to a nonzero factor independent of the electrons. Taking $(a_1,a_2)=(1,0),(0,1)$ gives two invertible actions $U_1,U_2$ preserving the span of the readings over all splits. They obey
+\toruseq{g:weyl}{U_1U_2=e^{4\pi i/D}U_2U_1.}
+Since $D$ is odd, the phase is a primitive $D$th root of unity. Start with an eigenvector of $U_1$ and apply $U_2$ successively. The first $D$ vectors have distinct eigenvalues, giving dimension at least $D$. Together with the upper bound in Section 6 this proves the fixed-position equality in Theorem 2, including $h=0$.\par
+
+At closure we must also show that one fixed split suffices. Up to overall normalization, set
+\toruseq{g:magnetic}{\begin{aligned}
+ T_1\Psi(z)&=\Psi(z+\one_N/\FP),\\
+ T_2\Psi(z)&=e^{2\pi i\sum_i z_i}\Psi(z+\tau\one_N/\FP),
+ \qquad \one_N=(1,\ldots,1)^{\mathsf T}.
+\end{aligned}}
+These translations preserve \eqref{g:bc} and the bulk local conditions, which use only the lowest orders and their linear relation at all centers. Their commutation phase is $e^{2\pi iN/\FP}=e^{4\pi i/D}$. Hence the collective magnetic translations of any one nonzero projected closed-shell state span at least $D$ dimensions, attaining the upper bound. The lower-flux result of Section 5 completes the proof of Theorem 1.\qend
+
+\papersection{Span}{G04 · The linear span as the pin positions vary}
+\subsection*{\large\color{sea}10\quad Upper bound from the position variables}
+
+Theorem 1 already gives the result for $h=0$. Assume $h\ge1$. Fix the electronic twists and choose real representatives on the cover. Put
+\paperformula{\rho_i=\varphi_i+\frac{m-1+p(N-1)}2,\qquad
+ \mathbf t=(1,1)^{\mathsf T},\quad e_B=(0,1)^{\mathsf T},\quad
+ \xi_0=(\tau\rho_1-\rho_2)\mathbf t,\quad \xi=\xi_0+\Xi e_B .}
+By \eqref{g:projectread} and the filled-level multipliers in Section 7, factoring the common exponential $e^{2\pi i\rho_1(X_1+X_2)}$ out of $f$ leaves both first-period multipliers equal to one. The multiplier for shifting coordinate $i$ by $\tau$ is $e^{-\pi i\tau K_{ii}-2\pi i((KX)_i+\xi_i)}$. A basis with these boundary conditions is
+\toruseq{g:theta}{\Theta_j(X;\xi)=\sum_{\nu\in j e_B+K\ZZ^2}
+ \exp\!\left(\pi i\tau\nu^{\mathsf T}K^{-1}\nu+
+ 2\pi i\nu^{\mathsf T}(X+K^{-1}\xi)\right),\qquad j\in\ZZ/D\ZZ .}
+Indeed $K^{-1}e_B=(-p,p+1)^{\mathsf T}/D$, so the multiples of $e_B$ run through all $D$ cosets. Shifting the summation index gives the stated multipliers, and different cosets have disjoint Fourier supports. Section 9 shows that at each configuration the readings fill this space.\par
+
+Write $V_j(\bp)$ for the unique electronic preimage under \eqref{g:read} with $f=e^{2\pi i\rho_1(X_1+X_2)}\Theta_j(X;\xi)$. These columns are symmetric and holomorphic in $\bp$. To check holomorphic dependence even at repeated positions, choose at any given configuration $D$ fixed twist splits giving independent functions in \eqref{g:projectread}. Choose $D$ center-of-mass evaluations making their evaluation matrix invertible. Its determinant stays nonzero nearby, so the expansion coefficients of each theta basis vector are holomorphic. Equations \eqref{g:factors} and \eqref{g:group} give a holomorphic family of corresponding electronic states since the common zero at coinciding position columns has already been divided out. Combining these states with the same coefficients gives $V_j$ by uniqueness. Uniqueness also makes the local choices agree on overlaps.\par
+
+Let $g=e_B^{\mathsf T}K^{-1}e_B=(p+1)/D$, $c_0=e_B^{\mathsf T}K^{-1}\xi_0$ and let $e_a$ be the $a$th unit vector of the hole position space. Restoring $\prod_i H(w_i)$ in \eqref{g:read} gives the position boundary conditions
+\toruseq{g:holebc}{\begin{aligned}
+ V_j(\bp+e_a)&=(-1)^b e^{2\pi i g j} V_j(\bp),\\
+ V_j(\bp+\tau e_a)&=(-1)^b
+ e^{-\pi i\tau(b+g)-2\pi i(b\eta_a+g\Xi+c_0)}V_{j+1}(\bp).
+\end{aligned}}
+In the second line the multiplier of $\prod_i H(w_i)$ contains $e^{2\pi i L}$. Completing the square in the theta sum with $\nu\mapsto\nu+e_B$ supplies $e^{-2\pi iX_2}$, canceling that factor. The shifts leave the torus positions and their kernel unchanged, so injectivity lifts the identities for readings to the electronic states.\par
+
+Applying any electronic linear functional to all $V_j$ gives a tuple of symmetric holomorphic functions satisfying \eqref{g:holebc}. The kernel of this linear map is the annihilator of $\mathcal U_h$, so its rank is $\dim\mathcal U_h$. Expand in Fourier modes for the first periods. The second periods identify the following coefficients up to nonzero factors,
+\toruseq{g:fourier}{\begin{aligned}
+ &(j,\nu),\qquad \nu\in\ZZ^h+(b/2+gj)\one_h,\qquad
+ M=bI_h+g\one_h\one_h^{\mathsf T},\\
+ &(j,\nu)\ \sim\ (j+1,\nu+Me_a),\qquad \one_h=(1,\ldots,1)^{\mathsf T}.
+\end{aligned}}
+Choose a representative with $j=0$ in every class. The frequency shifts returning to the same $j$ form the lattice $M\Lambda$, where $\Lambda=\{v\in\ZZ^h:\sum_i v_i\equiv0\pmod D\}$. Since $Dg=p+1$ is integral, $M\Lambda\subseteq\ZZ^h$. Before imposing permutation symmetry on the positions the number of index classes is therefore
+\toruseq{g:index}{[\ZZ^h:M\Lambda]=D\det M=D b^{h-1}(b+hg)=\FP b^{h-1}.}
+
+A permutation $\pi$ fixes an index class exactly when $\nu-\pi\nu=Mv$ for some $v\in\Lambda$. Summing components gives $(b+hg)\sum_i v_i=0$, hence $Mv=bv$. This is equivalent to congruence modulo $b$ of the frequencies within each cycle. Changing the representative shifts all components by the same constant modulo $b$. Thus $(\nu_i-\nu_h)_{i<h}\bmod b$ is well defined on the classes. It ranges over $(\ZZ/b\ZZ)^{h-1}$ with equal fiber sizes by surjectivity of the induced map on lattice quotients. The fraction fixed by a permutation with $c(\pi)$ cycles is precisely $b^{c(\pi)-h}$.\par
+
+Each permutation orbit leaves at most one free coefficient. Averaging the number of fixed classes over all permutations and using $\sum_{\pi\in S_h}b^{c(\pi)}=b(b+1)\cdots(b+h-1)$ gives
+\toruseq{g:spanupper}{\dim\mathcal U_h\le
+ \frac{\FP b^{h-1}}{h!}\sum_{\pi\in S_h}b^{c(\pi)-h}
+ =\frac{\FP}{b}\binom{b+h-1}h=\frac{\FP}{m}\binom mh .}
+The product identity follows by adding the last element either as its own cycle or immediately after an existing element. Only necessary relations between coefficients enter this bound, so we need no assumption that every orbit supports a nonzero solution.\par
+
+\subsection*{\large\color{sea}11\quad Matching lower bound from electronic readings}
+
+To compare different positions we must retain $\prod_i H(w_i)$ in \eqref{g:read}. Dividing only by the position-independent differences and the common exponential gives a single electronic linear map. Its values on all $V_j(\bp)$ are
+\toruseq{g:spanread}{\mathcal F_j(w,Y;\bp,\xi_0)=
+ \left(\prod_{i=1}^b\prod_{a=1}^h E(w_i-\eta_a)\right)
+ \Theta_j((L+Y,L)^{\mathsf T};\xi_0+\Xi e_B).}
+Since $h\ge1$, the sum $Y$ of the singles can range independently over the torus. Treat $Y$ as an independent variable and retain it even at $h=0$ in the auxiliary induction below.\par
+
+For arbitrary $b,h\ge0$ with $b+h>0$ and any constant vector $\xi_0\in\C^2$, let $\mathcal S_{b,h}(\xi_0)$ consist of all holomorphic functions symmetric in $w$ with the same electronic period multipliers as \eqref{g:spanread}. Under $w_i\mapsto w_i+\tau$, the differences contribute $e^{2\pi i\Xi}$ and the theta function contributes $e^{-2\pi i\Xi}$. Shifting $Y$ produces no $\Xi$ term. Thus the multipliers are independent of the positions. The degree form is
+\toruseq{g:spandeg}{h\sum_{i=1}^b w_i^2+Q_K(L+Y,L).}
+We prove that \eqref{g:spanread} over all positions and all $j$ spans this space and compute its dimension at the same time.\par
+
+\textbf{Two boundary cases.} For $h=0,b>0$ only the two sums $L,Y$ remain. Passing to $(L+Y,L)$ is an integral invertible change of variables, and \eqref{g:theta} supplies all $D$ dimensions. For $b=0,h>0$ only $Y$ remains and the target has degree $p+1$. Fix any configuration of positions and restrict \eqref{g:theta} to $X_2=0$. A section vanishes on restriction precisely when divisible by $E(X_2)$. The quotient has degree matrix
+\paperformula{K-e_Be_B^{\mathsf T}=\begin{pmatrix}p+1&p\\p&p\end{pmatrix}>0,\qquad
+ \det(K-e_Be_B^{\mathsf T})=p.}
+Multiplying back gives the inverse correspondence, so the restriction has rank $D-p=p+1$ and fills the target.\par
+
+\textbf{Induction.} Let $b,h>0$ and evaluate at $w_b=z_0$. Equation \eqref{g:spanread} becomes $\prod_a E(z_0-\eta_a)$ times a function of the same form with one fewer center and constant parameter $\xi_0+z_0K\mathbf t$. Choosing positions with $\eta_a\ne z_0$ for all $a$ allows cancellation of the scalar. These configurations are dense and the holomorphic family on this set has the same span as on all configurations. By induction the image of evaluation fills $\mathcal S_{b-1,h}(\xi_0+z_0K\mathbf t)$.\par
+
+A symmetric section vanishing at $w_b=z_0$ vanishes at every $w_i=z_0$ and is therefore divisible by $\prod_i E(w_i-z_0)$. The period multipliers place the quotient in $\mathcal S_{b,h-1}(\xi_0+z_0e_B)$, and conversely any such quotient can be multiplied back. Taking $\eta_h=z_0$ in \eqref{g:spanread} gives precisely these products. By induction they already span the kernel of evaluation. Spanning both the image and the kernel proves the full spanning claim.\par
+
+Write $s_{b,h}$ for the dimension. Both boundary values and the recursion are independent of $\xi_0$. Pascal's identity gives, for $b,h>0$,
+\toruseq{g:spanlower}{\begin{aligned}
+ s_{b,h}&=s_{b-1,h}+s_{b,h-1}\\
+ &=D\binom{b+h-1}h+(p+1)\binom{b+h-1}b
+ =\frac{Db+(p+1)h}{b+h}\binom{b+h}h .
+\end{aligned}}
+Returning to the physical range $b\ge3$, the readings in \eqref{g:spanread} have rank $\FP\binom mh/m$, giving a lower bound on $\dim\mathcal U_h$. Combining it with \eqref{g:spanupper} proves Theorem 2. Equality of the bounds also shows that the pair reading retaining the pinning factors remains injective on the entire span over positions. For $h>0$ there may be additional solutions in the bulk kernel once the pins are removed.\qend
+
+\papersection{Layers}{Appendix B · G05 · Partially resolved pins}
+\subsection*{\large\color{sea}Separating the two local conditions}
+Fix $h\ge1$ distinct sites, $b\ge\max(3,h+1)$ and the flux in \eqref{g:flux}. Impose $H(u)\mid C_uP$ at all sites. In \eqref{g:ops}, start with a generic third coordinate, divide by the second power of the difference and take the limit. This gives $H(u)\mid A_uP$. Impose $A'_{\eta_a}P=0$ as well for $a\in J\subseteq\{1,\ldots,h\}$. Denote the kernel by $\Z_J$. We prove
+\toruseq{i:dim}{\boxed{\dim\Z_J=D\,2^{h-|J|}.}}
+\subsection*{\large\color{sea}A lower bound on the maximal pair count}
+\textbf{Lemma B1.} The pair pins and the bulk conditions alone force the maximal pair count of a nonzero solution to satisfy $k\ge b$.
+
+\textbf{Proof.} If $k=b-a,\ a\ge1$, there are $s=2a+h$ single electrons. Write $W=\sum w_i$, $Y=\sum y_\alpha$, $d=k-a$. Extract the differences forced by \eqref{g:lower} and maximality, and subtract their degrees and those of the pins from \eqref{g:degree}.
+\toruseq{i:weak}{\begin{aligned}G&=\frac{P(w^{[2]},y)}{\Delta(w)^6\Delta(y)^2 E(w,y)^2\prod_i H(w_i)},\\Q_G&=s\sum_i w_i^2+d\sum_\alpha y_\alpha^2+\mathcal B_0(W,Y),\\ \mathcal B_0(W,Y)&=Q_K(W,W+Y)-2WY.\end{aligned}}
+Moving two singles oppositely gives $d\ge0$, so $k\ge2$. At $w_i=w_j=u$ the five-body bound forces $G$ to contain $\prod_\alpha E(y_\alpha-u)$, since the extracted factors only supply $6+2+2=10$ powers.
+
+Place singles on the centers, with $m_i=2,1,0$ marks at a center in $B,S,L_0$, respectively. Leave $v$ singles free and henceforth let $Y$ denote their sum. Set $r_B=|B|,\ r_S=|S|,\ l=|L_0|$. Write $B_0,S_0$ for the corresponding coordinate sums and $A=2B_0+S_0$. Form
+\toruseq{i:marks}{D_{\mathbf m}=\frac{G(w;w_1^{[m_1]},\ldots,w_k^{[m_k]},y_1,\ldots,y_v)}{\prod_i\prod_{j\ne i}E(w_i-w_j)^{m_i}}.}
+Cancellation of the denominator uses the six-body equation. Put two centers at $u\pm z$, keeping all marks independent for now. Symmetry gives $G=G_0+z^2G_2+O(z^4)$. For $e$ marks at these centers, $G_0$ contains the product of their $e$ offsets. This suffices for $e\le2$. If $e=3,4$, choose any two offsets $x,y$. Maximality sets $c=0$ in \eqref{g:shape}. After extracting the relevant factors of \eqref{i:weak}, the quadratic term and \eqref{g:six} become
+\toruseq{i:quadratic}{4\alpha z^2+\beta xy,\qquad 4(3t-2)\alpha+(2-t)\beta=0.}
+A common nonzero spectator factor has been absorbed into the coefficients. Thus $G_2$ at $x=y=0$ is proportional to the $xy$ coefficient of $G_0$, which contains the product of the remaining $e-2$ offsets. This holds for every choice of the pair. For $e=3$ the constant term of $G_2$ vanishes, and for $e=4$ its linear terms vanish too. Substitution now gives at least $e$ powers, proving holomorphy of \eqref{i:marks}. The computation first holds at generic spectators and then by holomorphic continuation.
+
+Induct upwards from $v=0$. If all terms with $v-1$ free singles vanish, placing any free single at an unfilled center gives zero. Divide further by $\prod_{\alpha,i\in S\cup L_0}E(y_\alpha-w_i)$, an empty product at $v=0$. Here are the degree subtractions and the resulting degree of $D'$.
+\toruseq{i:markdegree}{\begin{aligned}Q_{D'}&=Q_G|_{\rm marks}-\sum_i m_i\sum_j(w_i-w_j)^2-\sum_{\alpha,i\in S\cup L_0}(y_\alpha-w_i)^2\\ &=-a\sum_{i\in S} w_i^2+(v-2a)\sum_{i\in B}w_i^2+(r_B-a)\sum_{\alpha=1}^v y_\alpha^2\\ &\quad+\mathcal B_0(W,A+Y)+2WA+2(W-B_0)Y.\end{aligned}}
+For $D'\ne0$ opposite motions of two singly marked centers force $r_S\le1$. If $v\ge2$, opposite motions of two free singles also force $r_B\ge a$. Always $r_B\ge1$, since otherwise $v=2a+h-r_S\ge2$ gives a contradiction.
+
+A doubly marked center meeting an empty one gives another zero. Splitting the marks between these centers would give at least two singly marked centers and hence zero identically. In \eqref{i:quadratic} the split $x=z,y=-z$ gives $4\alpha-\beta=0$. The six-body equation gives $8t\alpha=0$. Thus $4\alpha+\beta$, the value for $x=y=z$ after division by the second power of the difference, vanishes too.
+
+If $l\ge2$, opposite motions of two empty centers have degree zero, hence negative degree upon removal of one new zero. If $l=1$, move a doubly marked and the empty center in directions $1,-2$. Removing the new zero leaves
+\toruseq{i:markone}{v-2a+Q_K(-1,1)-9=v-2a-7.}
+This is impossible for $v<2a$. Otherwise $r_B\ge a$, so $2r_B+r_S+v=2a+h$ gives $2a\le h$. Substituting $r_B=b-a-1-r_S$ yields $v-2a=h-2b+2a+2+r_S\le1$, also impossible. If $l=0$ and $v\ge2a$, the same calculation gives $v-2a=h-2b+2a+r_S<0$. For $l=0,v<2a$, opposite motions of two doubly marked centers are impossible. Thus $r_B=r_S=1$. Give them velocities $3,-4$ and use \eqref{i:markdegree} to get $9(v-2a)-16a+2<0$. All evaluations vanish at each step, eventually giving $G=0$ at $v=s$, a contradiction.\qend
+
+\subsection*{\large\color{sea}An upper bound for each level}
+Use $T_{k,r}$ of \eqref{g:T} and group the evaluations by $k+r$. Set
+\toruseq{i:fil}{\mathcal L_i=\{P\in\Z_J:T_{k,r}=0\ \text{if }k\ge b,\ k+r>b+i\}.}
+Lemma B1 gives $\mathcal L_{-1}=0$. In $\mathcal L_i$, take $k+r=b+i$. Adding a pair or converting a pair to a triple gives zero, so \eqref{g:max} applies. In \eqref{g:quot}, change $H^2$ to $H$ for each triple, leaving all else unchanged. Call the quotient $\Phi_r$. With $j=h-i$ we obtain
+\toruseq{i:level}{\begin{aligned}k&=b+i-r,\quad \ell=b+i-2r,\quad v=h-2i+r,\quad r\le i,\\ Q_{\Phi_r}&=j\sum_\alpha u_\alpha^2+i\sum_\gamma y_\gamma^2+Q_K(L+2R,L+R+Y).\end{aligned}}
+If maximal $k+r$ had $i>h$, then $r\ge2i-h\ge2$ and two triples moving oppositely would give negative degree. Thus $\mathcal L_h=\Z_J$.
+
+\textbf{Lemma B2.} For $0\le i\le h$, $\Phi_i$ determines the entire quotient $\mathcal L_i/\mathcal L_{i-1}$, and
+\toruseq{i:quotdim}{\dim(\mathcal L_i/\mathcal L_{i-1})\le D\binom{h-|J|}{i}.}
+\textbf{Proof.} Descend from $r=i$. Whenever the next term exists, $r,v,\ell$ are all positive. Select a triple, a pair and a single. On these six electrons, forming two triples raises $k+r$, so $d_{33}=0$. Forming three pairs adds one to $k$ and subtracts one from $r$, staying in this level. Equation \eqref{g:six} gives $4t d_{42}=-t^2 d_{222}$. Powers against exterior triples, pairs and singles are $27,18,9$, respectively, for instance $14+9+4=27$. The pin factors are $H(z)^2,H(z)^3$. Cancelling common factors gives
+\toruseq{i:reduce}{\Phi_r(u',z;w',z;y',z)=c_t H(z)\Phi_{r-1}(u';w',z,z,z;y'),\qquad |c_t|=t/4 .}
+First move the single to the triple, retaining the fourth-order term, and next merge it with the pair. The power between these centers is $9+3=12$, as required for the four-plus-two evaluation. Differences are divided out before evaluation. The sign depends on their order. Relative pair-center motions have degree zero and cancelling flat factors, hence the pair centers enter only through $L$. Even three coincident centers on the right cover all $L$ because $z\mapsto3z$ is surjective. Vanishing of $\Phi_i$ thus forces all lower evaluations to vanish.
+
+Now $\Phi_i$ has $i$ triples, $b-i\ge1$ pairs and $j$ singles. When $ij>0$, $b-i\ge2$ and another pair can set $L$ arbitrarily. Substitution of $z=\eta_a$ into \eqref{i:reduce}, and the extra three-body pins, respectively, give
+\toruseq{i:zeros}{\Phi_i|_{u_\alpha=y_\gamma=\eta_a}=0\quad(\forall a),\qquad \Phi_i|_{u_\alpha=\eta_a}=0\quad(a\in J).}
+Place the $i$ triples at distinct pins indexed by $S$. These evaluations determine $\Phi_i$. If all vanish, hold $i-1$ fixed. The last one has at least $j+1$ zeros. Moving it and one pair in directions $2,-3$ gives degree $4j+Q_K(1,-1)=4j+2$, whereas those zeros require at least $4(j+1)$. Thus the evaluations still vanish as we release the triples one by one.
+
+Only $S\cap J=\varnothing$ survives. For $j>0$, divide out all $E(y_\gamma-\eta_a)$ with $a\in S$ by \eqref{i:zeros}. This leaves $Q_K(L,L+Y)$ and at most $D$ dimensions. If $j=0$, then $i=h$ and before substitution the function depends only on $L+2R,L+R$, again giving at most $D$ dimensions. At $i=0$ one reads $Q_K(L,L+Y)$ directly. Summing over the allowed $S$ proves \eqref{i:quotdim}.\qend
+
+\subsection*{\large\color{sea}Projected states satisfying all pair pins}
+Assign lower-level holes to sites in $S$ and upper-level holes to the rest. Write $\bar S$ for the complement, $H_S(x)=\prod_{a\in S} E(x-\eta_a)$ and $\Xi_S=\sum_{a\in S}\eta_a$. In \eqref{g:factors} and \eqref{g:group} substitute
+\toruseq{i:groups}{\begin{aligned}|A|&=m-|S|,\quad |B|=b+|S|,\\D_A&=\Delta(z_A)\prod_{r\in A}H_S(z_r)\,\chi(U_A+\Xi_S),\\D_B&=\Delta(z_B)\prod_{r\in B}H_{\bar S}(z_r)\,\chi(U_B+\Xi_{\bar S}).\end{aligned}}
+Call the result after dividing by $\Delta^{p-1}$ $P_S$. Use common $\chi,\psi$ and the derivative normalization in \eqref{g:group}, choosing signs to give the factors $\Delta(z_A)^2\Delta(z_B)^2\prod_{a\in A,j\in B} E(z_j-z_a)$. Differentiate in position, $\partial_i=\partial_{\eta_i}$, holding electron coordinates and internal twists fixed. Put $C_i=C_{\eta_i}$, $\lambda=N/m$ and $\rho=t-4+2\lambda$.
+
+\textbf{Lemma B3.} Each $P_S$ can be corrected by position derivatives of states with fewer lower-level holes to give $W_S$ satisfying all pair pins and the three-body pins on $\bar S$.
+
+\textbf{Proof.} The bulk conditions are independent of position. Equation \eqref{g:localorder} and Section 8 still apply. For $i\notin S$, a pair requires at least one $B$ and the leading triple requires two, giving both pins. For $i\in S$, an $AB$ pair vanishes at the zero of $A$, leaving $BB$. The two logarithmic derivatives contribute $-(1-\lambda)^2$ and the mixed derivative gives $1/p+\lambda^2$, summing to $\rho$. Compare with an $AB$ pair of $P_{S\setminus\{i\}}$. Both leave $m-|S|,b+|S|-2$ electrons of types $A,B$.
+
+In either evaluation each remaining $A$ has three differences to $\eta_i$ and each $B$ has four. In a remaining $B$ derivative the $BB$ pair gives $2(1-\lambda)$, whereas the $AB$ pair and upper hole give $1+(1-\lambda)-\lambda$. The center arguments are $U_A^{\rm rem}+\Xi_S,U_B^{\rm rem}+2\eta_i+\Xi_{\bar S}$ in both cases. Thus the same residual function $G_{i,S}$ occurs in
+\toruseq{i:comp}{\begin{aligned} C_iP_S&=\rho H_{\bar S}(\eta_i)^2 G_{i,S},\\ C_i\partial_i P_{S\setminus\{i\}}&=-2(-1)^{m-|S|} H_{S\setminus\{i\}}(\eta_i) H_{\bar S}(\eta_i) G_{i,S}.\end{aligned}}
+In the second line differentiate before merging. The position derivative gives a minus sign since $E'(0)=1$. The two $AB$ orders give 2 and the cross differences to the remaining $A$ give $(-1)^{m-|S|}$. Hence
+\toruseq{i:ri}{r_i(S)=\frac{(-1)^{m-|S|}\rho H_{\bar S}(\eta_i)}{2H_{S\setminus\{i\}}(\eta_i)},\qquad C_i(P_S+r_i(S)\partial_iP_{S\setminus\{i\}})=0 .}
+For several sites retain derivatives of the coefficients. Put $D_\varnothing=1$. For nonempty $L\subseteq S$, use in $D_L$ only derivatives $\prod_{a\in A'}\partial_a$ with $\varnothing\ne A'\subseteq L$ and coefficients on the left. Let $[\,]_{\ni i}$ retain terms containing $\partial_i$. Define recursively
+\toruseq{i:rec}{[D_L]_{\ni i}=D_{L\setminus\{i\}}\circ\big(r_i((S\setminus L)\cup\{i\})\partial_i\big),\qquad W_S=\sum_{L\subseteq S}D_LP_{S\setminus L}.}
+The part containing both derivatives $i,j$ may be computed in either order. For $R=(S\setminus L)\cup\{i,j\}$ both routes compose $D_{L\setminus\{i,j\}}$ with the same multiplier below and $\partial_i\partial_j$, proving consistency.
+\toruseq{i:compat}{r_j(R) r_i(R\setminus\{j\})=r_i(R) r_j(R\setminus\{i\})=-E(\eta_i-\eta_j)^2 r_i(R) r_j(R).}
+For $i\in S$, pair the term with $i\notin L$ with that for $L\cup\{i\}$. The part of the latter without $\partial_i$ vanishes under $C_i$. The rest combines to
+\toruseq{i:cancel}{D_L C_i\big(P_{S\setminus L}+r_i(S\setminus L)\partial_i P_{S\setminus(L\cup\{i\})}\big)=0.}
+Here $D_L$ commutes with $C_i$. For $i\notin S$, no derivative acts at that site and both pins survive.\qend
+
+\textbf{Saturation.} Take $|S|=i$ and $S\cap J=\varnothing$. A triple uses at least two $B$ electrons, a pair at least one. Thus $W_S\in\mathcal L_i$. The evaluation $T_{b,i}$ needs exactly $b+i$ of them, so only $P_S$ contributes. Triples are $ABB$, pairs $AB$ and singles $A$. Merge a pair first. Each order of $AB$ contributes $1+(1-\lambda)$ from the remaining $B$ and the $BB$ term gives $\rho$. Their sum is $2(2-\lambda)+\rho=t\ne0$. With $X_A=L+R+Y,\ X_B=L+2R$, removing the differences gives
+\toruseq{i:top}{\Phi_i(W_S)\ \propto\ \prod_\alpha H_{\bar S}(u_\alpha)\prod_\gamma H_S(y_\gamma)\,\chi(X_A+\Xi_S)\chi(X_B+\Xi_{\bar S})\psi(X_A+X_B)^p .}
+Putting the triples at the sites in $S$ isolates that $S$. When $j>0$, $L,Y$ are independently variable. When $j=0$ the difference of the two arguments is fixed and the product along the diagonal is still nonzero as a function. In either case the translations \eqref{g:shift}, \eqref{g:weyl} give $D$ dimensions. Equality holds at each level of \eqref{i:quotdim} and summation over $i$ gives \eqref{i:dim}.\qend
+\papersection{Pump}{Appendix C · I02 · Twist response and geometric charge}
+\subsection*{\large\color{sea}Transport in a degenerate space}
+Let $U$ be a smooth local orthonormal frame and $\Pi=UU^\dagger$. In the physical electronic inner product define the anti-Hermitian connection, curvature and Chern number. Use the orientation $dx\wedge dy$ for $z=x+\tau y$ and let $e>0$ denote the magnitude of the electronic charge.
+\toruseq{i:curv}{\begin{aligned}\ha&=U^\dagger dU,\qquad\hf=d\ha+\ha\wedge\ha=dU^\dagger(1-\Pi)\wedge dU,\\\mathsf C(\Sigma)&=\frac1{2\pi i}\int_\Sigma\tr\hf,\qquad W(\gamma)=\mathcal P\exp\!\left(-\int_\gamma\ha\right).\end{aligned}}
+The last expression is path ordered. A loop includes the endpoint frame identification. With this convention holomorphic columns give positive curvature integrals and the counterclockwise uniform magnetic phase is negative.
+
+Move one site along the first cycle with horizontal coordinate $x_a$. Measure the uniform current conjugate to the first twist $\varphi_1$. For transport $W_x$ from the starting point to the current point, the geometric pump operator in the positive hole convention is
+\toruseq{i:pump}{\mathcal Q=\frac1{2\pi i}\int_{x_0}^{x_0+1}W_x^\dagger\hf_{x_a\varphi_1}W_x\,dx_a,\qquad Q_\psi/e=\langle\psi,\mathcal Q\psi\rangle,\quad\|\psi\|=1.}
+We first identify this expression with adiabatically integrated current. Use physical wavefunctions $e^{\pi i\tau\FP\sum y_j^2}\Psi$ and multiply by $e^{-2\pi i\sum_j(\varphi_1x_j+\varphi_2y_j)}$ to fix their boundary conditions. The unitary taking each one-particle state from zero twist into this gauge and its derivatives are
+\toruseq{i:twist}{\begin{aligned}(\mathcal V_\varphi f)(x,y)&=e^{-2\pi i\varphi_2 y} f(x-\varphi_2/\FP,y+\varphi_1/\FP),\\\mathcal V_\varphi^\dagger\partial_{\varphi_1}\mathcal V_\varphi&=D_y/\FP,\qquad\mathcal V_\varphi^\dagger\partial_{\varphi_2}\mathcal V_\varphi=-D_x/\FP+2\pi i\varphi_1/\FP,\\D_y&=\partial_y,\qquad D_x=\partial_x+2\pi i\FP y.\end{aligned}}
+Substitution verifies \eqref{g:bc}. At zero twist every LLL state satisfies $D_y f=\tau D_x f$. Both operators are anti-Hermitian. Taking adjoints after LLL compression also gives $D_y=\bar\tau D_x$, so both compressions vanish. The LLL orbital frame is therefore parallel along $\varphi_1$ and independent of $x_a$. Its coefficient-space mixed curvature equals the physical one. For $\varphi_2$ the scalar term must be kept.
+
+In this parallel orbital frame, use slow time $s$ and $\hbar=1$. Write $i\ve\dot\psi=H\psi$ and the current as $-e\partial_{\varphi_1}H/(2\pi)$. Constant rank on a compact finite-size path separates the positive spectrum from zero. Denote its inverse by $R_H$, extended by zero on the kernel. Reparametrize smoothly with zero endpoint velocities and take a parallel zero mode $\psi_0$. Put
+\toruseq{i:adiab}{\begin{aligned}\psi_1&=iR_H\dot\psi_0+\chi,\qquad \Pi\chi=\chi,\quad \Pi\dot\chi=-i\Pi\partial_s(R_H\dot\psi_0),\quad \chi(0)=0,\\ \psi_2&=iR_H\dot\psi_1,\qquad \psi_{\rm app}=\psi_0+\ve\psi_1+\ve^2\psi_2.\end{aligned}}
+Integrating in a parallel frame fixes $\chi$. Since $\Pi\dot\psi_0=\Pi\dot\psi_1=0$, the residual is $i\ve^3\dot\psi_2$ and the initial error is $O(\ve^2)$. Integrating the residual with unitary evolution and dividing by $\ve$ gives error $O(\ve^2)$ throughout. Differentiating $\Pi H=0$ yields
+\toruseq{i:dc}{\begin{aligned}\Pi\partial_{\varphi_1}H\,\Pi&=0,\qquad\Pi\partial_{\varphi_1}H\,R_H=-(\partial_{\varphi_1}\Pi)(1-\Pi),\\ -\ve^{-1}\langle\psi,\partial_{\varphi_1}H\,\psi\rangle&=2\Img\langle\dot\psi_0,(\partial_{\varphi_1}\Pi)\psi_0\rangle+O(\ve).\end{aligned}}
+The second line is the first-order cross term from \eqref{i:adiab}. The kernel component $\chi$ drops out. Integrate in $ds$ and take the limit to obtain \eqref{i:pump}. Error constants may depend on size and path.
+
+\subsection*{\large\color{sea}From position multipliers to the mean charge}
+Use the holomorphic columns of \eqref{g:theta} with $z_0=\tau\varphi_1-\varphi_2$ and $z_a=\eta_a$. Up to fixed half-periods, $\xi_0=z_0\bft$. A unit increase of $\varphi_1$ shifts the summation index of \eqref{g:theta} by $\bft$. Its electronic exponential cancels the change of the common factor $e^{2\pi i\varphi_1\sum z_i^{\rm el}}$. In the fixed-boundary gauge also identify the endpoints by multiplication by $e^{2\pi i\sum x_j^{\rm el}}$. The real period of $z_0$ gives only constant phases. Together with \eqref{g:holebc} this gives, around the second period of $z_j$, a constant matrix times $e^{-2\pi i\sum_l M_{jl}z_l}$, where
+\toruseq{i:mat}{M=\begin{pmatrix}2/D&\one_h^{\mathsf T}/D\\\one_h/D&b I_h+g\one_h\one_h^{\mathsf T}\end{pmatrix},\qquad g=(p+1)/D .}
+Indeed $\bft^{\mathsf T}K^{-1}\bft=2/D$ and $\bft^{\mathsf T}K^{-1}e_B=1/D$. The determinant multiplies the exponent by $D$. Apply Stokes' theorem on the square spanned by the real direction of $z_l$ and the second direction of $z_j$. The top minus bottom integral of the trace connection in the real direction is $-2\pi iD M_{jl}$, and the top has reversed orientation. Thus
+\toruseq{i:chern}{\mathsf C(\varphi_1,\varphi_2)=2,\qquad\mathsf C(x_a,\varphi_1)=1 .}
+In $z_0$, $(\varphi_1,\varphi_2)$ corresponds to $(\tau,-1)$, preserving orientation. For closed shells one can use \eqref{i:twist} directly at $N=2b,\FP=Db$. Translation preserves the bulk conditions, so $\ha=2\pi i (2/D)\varphi_1 d\varphi_2 I_D$, giving the same first formula.
+
+For each quotient in \eqref{i:fil}, take $T_{b,i}$ as coordinates and restore all extracted factors in \eqref{i:top}. Set $e_A=(1,0)^{\mathsf T}$. In the column $\Theta_l$ with coset $l e_B$, use
+\toruseq{i:align}{\xi=\xi_0+\Xi_S e_A+\Xi_{\bar S} e_B,\qquad \frac{\Theta_l((X_A,X_B);\xi)}{\prod_{c\in S,d\in\bar S} E(\eta_c-\eta_d)}}
+in place of the center function after removing its common exponential. The denominator is nonzero on ordered distinct positions. As in Section 10, \eqref{g:shift} fills the theta space. The fixed first-period characteristics agree because in either group the counts of same-level and position differences sum to $m-1$.
+
+Check the second period of $\eta_c$. For $c\in S$ each triple, pair and single supplies one such difference, totalling $n_A=m-i$ with coordinate sum $X_A$. Since $K(e_A-e_B)=e_A-e_B$, the shift is again $l\mapsto l+1$. With $e_A^{\mathsf T}K^{-1}e_A=g$ and $e_A^{\mathsf T}K^{-1}e_B=g-1$, the electronic exponentials cancel. Numerator and denominator multipliers are respectively
+\toruseq{i:mult}{\begin{aligned} &(-1)^{n_A}e^{-\pi i\tau(n_A+g)-2\pi i(n_A\eta_c+g\Xi_S+(g-1)\Xi_{\bar S}+c_0)},\\ &(-1)^j e^{-\pi i j\tau-2\pi i(j\eta_c-\Xi_{\bar S})}.\end{aligned}}
+Since $n_A-j=b$, the ratio is precisely \eqref{g:holebc}. The first period follows from $e^{2\pi i(g-1)l}=e^{2\pi igl}$. For $c\in\bar S$, triples supply two differences, pairs one and singles none. This gives $X_B$ and $n_B-i=(b+i)-i=b$, with the same result. Electromagnetic twists use $\bft^{\mathsf T}K^{-1}e_A=\bft^{\mathsf T}K^{-1}e_B$. The multipliers in these electronic evaluations therefore match those of the fully resolved space.
+
+At constant rank, taking successive orthogonal complements in the electronic metric realizes the quotients smoothly. Determinants multiply and Chern numbers add. Put $d=2^{h-|J|}$. Equations \eqref{i:chern} and \eqref{i:pump} give
+\toruseq{i:mean}{\mathsf C_J(\varphi_1,\varphi_2)=2d,\qquad\mathsf C_J(x_a,\varphi_1)=d,\qquad\frac{|\overline Q|}e=\frac{d}{dD}=\frac1D .}
+The last step takes the normalized trace over the kernel, cancelling unitary conjugations, then integrates over $\varphi_1$. Berry transport need not preserve the individual assignments.
+\papersection{Metric}{Appendix D · Physical inner product and state-resolved pumping}
+\subsection*{\large\color{sea}Metric constraints from translations}
+We now strengthen \eqref{i:mean} to a state-resolved limit for fully resolved pins. We specify the boundary data needed so that the paired defects of Appendix G can use the same argument. Write $h$ for the number of sites, $R$ for the number of columns and $L$ for the positive integer in the table. Here $R,L$ are independent of the earlier cluster coordinates.
+\toruseq{i:data}{\begin{array}{c|ccccc} &h&R&L&b_0&\gamma\\\hline \mathrm J&h\ge1&D&D&b&(p+1)/D\\ \mathrm{pair}&2&4D&2D&k&(p+1)/(4D)\end{array}\qquad \cm=b_0+h\gamma=\FP/L .}
+The second row will be used only after checking the hypotheses in Appendix G. In both rows the reduced denominator of $\gamma$ is $R$. Assume that the holomorphic electronic columns of $V$ have full rank everywhere, including collisions. With $\Xi=\sum\eta_a$, require
+\toruseq{i:bc}{\begin{aligned} V(\bp+e_a)&=V(\bp)\Pv,\qquad V(\bp+\tau e_a)=e^{-\pi i\tau(b_0+\gamma)-2\pi i(b_0\eta_a+\gamma\Xi+c_0)}V(\bp)\Qv,\\ \Pv e_j&=(-1)^{b_0} e^{2\pi i\gamma j} e_j,\quad \Qv e_j=(-1)^{b_0}e_{j+1},\qquad j\bmod R .\end{aligned}}
+Here $e_a$ acts on positions and $e_j$ on columns, while $c_0$ is independent of the positions. The Jain case is \eqref{g:holebc}. Assume collective magnetic translations push all sites by $\delta=1/\FP,\tau/\FP$ at fixed twists. The local conditions have this covariance because they prescribe holomorphic zeros and leading coefficients. Normalize $T_\delta$ to be unitary in the physical electronic inner product.
+
+\textbf{Lemma D1.} Fix relative positions and set $Z=\Xi/h$. Let $A,B$ be $V$ or its derivatives along directions fixing $\Xi$. Define
+\toruseq{i:metric}{w(Z)=\exp\!\left[-\frac{2\pi}{\tau_2}\big(h\cm(\Img Z)^2+2h\Img c_0\,\Img Z\big)\right],\qquad G_{AB}=w A^\dagger B .}
+On the unit torus of $Z/R$ all columns have the same scalar multipliers and degree $M_C=h\cm R^2$. Only frequencies divisible by $\FP$ occur in $G_{AB}$. Its mean is scalar in the Jain case and scalar on each of four fixed orthogonal blocks in the paired case.
+
+\textbf{Proof.} Moving all sites through a period in \eqref{i:bc} gives
+\toruseq{i:cent}{V(Z+1)=V(Z)\Pv^h,\quad V(Z+\tau)=e^{-\pi i h\cm(\tau+2Z)-2\pi i h c_0}V(Z)\Qv^h .}
+These multipliers are independent of relative positions. After $R$ iterations only a scalar remains. The factor $w$ cancels its squared modulus, giving the stated degree and metric. Full rank also gives
+\toruseq{i:shift}{T_\delta V(\bp)=V(\bp+\delta\one_h)S_\delta(\bp).}
+Invertible minors give holomorphic local solutions for $S_\delta$ and uniqueness glues them. Shift just the $a$th site and divide the multipliers in \eqref{i:bc} on the two sides.
+\toruseq{i:cocycle}{\begin{aligned}S_\delta(\bp+e_a)&=\Pv^{-1}S_\delta(\bp)\Pv,\\ S_\delta(\bp+\tau e_a)&=e^{2\pi i\cm\delta}\Qv^{-1}S_\delta(\bp)\Qv.\end{aligned}}
+Take $S_1=S_{1/\FP}$ and $S_2=e^{-2\pi i\Xi/L}S_{\tau/\FP}$. Each lattice shift acts by unitary conjugation and a unit-modulus scalar, giving global bounds. Liouville's theorem in each variable makes both matrices constant. Equation \eqref{i:cocycle} gives
+\toruseq{i:conj}{\begin{array}{c|cc}&\Pv^{-1}S_i\Pv&\Qv^{-1}S_i\Qv\\\hline i=1&S_1&e^{-2\pi i/L} S_1\\ i=2&e^{2\pi i/L}S_2&S_2\end{array}.}
+The diagonal entries of $\Pv$ are distinct and $\Qv$ cycles all columns, so their common commutant is scalar. Choose an integer $\ell$ with $\ell\gamma\equiv-1/L\bmod1$. Since $\Pv\Qv=e^{2\pi i\gamma}\Qv\Pv$, $S_1,S_2$ are proportional to $\Pv^\ell,\Qv^\ell$, respectively. Denote these two unitary powers by $U_1,U_2$.
+
+Relative derivatives leave $\Xi$ fixed and obey \eqref{i:shift} as well. Under a shift of $Z$, the weight $w$ in \eqref{i:metric} cancels the $Z$-dependent modulus squared in the imaginary direction. The remaining positive constant equals one by taking the trace for $G_{VV}$ and iterating $R\FP$ times to return to the same point. Thus
+\toruseq{i:short}{G_{AB}(Z+\delta_i)=U_i G_{AB}(Z)U_i^\dagger,\quad (\delta_1,\delta_2)=(1/\FP,\tau/\FP).}
+Iterating $R$ times gives the frequency restriction. The mean commutes with both unitaries. For Jain, $\gcd(\ell,R)=1$, so the mean is scalar. For the pair, $\gcd(\ell,R)=2$, and it commutes with $\Pv^2,\Qv^2$. Use index parity and the sign of $\Qv^{2D}$ as labels. Each joint space has dimension $D$. Within each, $\Pv^2$ has $D$ distinct eigenvalues cycled by $\Qv^2$. Since $\Pv^{2D}$ reads out parity, every commuting matrix preserves all four blocks and is scalar on each.\qend
+
+\subsection*{\large\color{sea}Fourier suppression and relative derivatives}
+\textbf{Lemma D2.} Let $f_1,f_2$ be holomorphic sections on the unit torus with identical scalar multipliers and degree $M>0$. Write $G$ for their pointwise inner product in the magnetic metric and use normalized area for averages. Then
+\toruseq{i:fourier}{|\widehat G(n_1,n_2)|\le \|f_1\|_2\|f_2\|_2 \exp[-\pi|n_1\tau-n_2|^2/(2M\tau_2)] .}
+\textbf{Proof.} A translation and a common exponential remove the flat twists, changing Fourier phases only. First choose $e^{cz}$ to set the first multiplier to one, then shift $z$ to cancel the extra constant in the second multiplier. The metrics agree up to a constant. Use the orthonormal orbitals
+\toruseq{i:orb}{\psi_j(x,y)=(2M\tau_2)^{1/4}\sum_{r\equiv j\bmod M}e^{\pi i\tau(r+My)^2/M+2\pi irx}.}
+Compute the matrix of $e^{-2\pi i(n_1x+n_2y)}$. Integration over $x$ sets the second index equal to the first plus $n_1$. Join the $y$ intervals on the real line using $u=r+My+n_1/2$. Each surviving entry has modulus
+\toruseq{i:gauss}{\frac{\sqrt{2M\tau_2}}{M}e^{-\pi\tau_2 n_1^2/(2M)}\left|\int_{\mathbb R}e^{-2\pi\tau_2 u^2/M+2\pi i(n_1\operatorname{Re}\tau-n_2)u/M}\,du\right|=e^{-\pi|n_1\tau-n_2|^2/(2M\tau_2)} .}
+This is a phased permutation matrix times the displayed factor, so its operator norm gives the bound. For vector-valued sections tensor with the electronic identity.\qend
+
+Fix $p,h,\tau$. Vary relative positions through one holomorphic coordinate $s$ at fixed center. Write $P_\sigma$ for the block projections of Lemma D1 and $\langle\cdot\rangle$ for center averaging. Set
+\toruseq{i:avg}{\begin{aligned}G&=wV^\dagger V,\qquad A=\langle G\rangle=\sum_\sigma a_\sigma P_\sigma,\qquad a_\sigma>0,\\ J_s&=\partial_s V-VA^{-1}\partial_s A,\quad k_\sigma=\partial_{\bar s}\partial_s\log a_\sigma,\quad K_s=\sum_\sigma k_\sigma P_\sigma,\\ B&=wV^\dagger J_s,\quad C=wJ_s^\dagger J_s,\quad \langle B\rangle=0,\quad\langle C\rangle=A K_s .\end{aligned}}
+For the last line expand the square using $\partial_s A=\langle wV^\dagger\partial_sV\rangle$. In particular $k_\sigma\ge0$. Write $\widetilde X=A^{-1/2}XA^{-1/2}$ and $u_s=\max_\sigma\sqrt{k_\sigma}$. For $\epsilon=C_0 e^{-c\FP}$ with constants depending only on the fixed parameters, we have
+\toruseq{i:bounds}{\begin{aligned}\|\widetilde G-I_R\|&\le\epsilon,\quad \|\partial_Z\widetilde G\|+\|\partial_{\bar Z}\widetilde G\|\le\FP\epsilon,\quad \|\partial_{\bar Z}\partial_Z\widetilde G\|\le\FP^2\epsilon,\\ \|\widetilde B\|&\le\epsilon u_s,\qquad\|\partial_{\bar Z}\widetilde B\|\le\FP\epsilon u_s,\qquad\|\widetilde C-K_s\|\le\epsilon u_s^2.\end{aligned}}
+Indeed the integrated norms of $VA^{-1/2}v$ and $J_s A^{-1/2}v$ for any unit vector $v$ are $1$ and at most $u_s$. They obey the same scalar boundary conditions, and $A$ commutes with $U_i$. Applying \eqref{i:fourier} to two unit directions gives the suppression at frequency $\FP(n_1,n_2)$
+\toruseq{i:tail}{\exp\!\left[-\frac{\pi L\FP|n_1\tau-n_2|^2}{2hR^2\tau_2}\right] .}
+Each center derivative costs at most $C_\tau\FP(|n_1|+|n_2|)$. Since $|n_1\tau-n_2|^2\ge c_\tau(n_1^2+n_2^2)$, removing one exponential decay factor leaves a uniformly summable Gaussian times a polynomial of degree at most two. This proves \eqref{i:bounds} without controlling ratios of the $a_\sigma$.
+
+\subsection*{\large\color{sea}Mixed curvature and the full circuit}
+Write $Z=X+\tau Y,\ s=u+\tau v$. Define $D_{\bar i j}=w(\partial_i V)^\dagger(1-\Pi)\partial_j V$ for $i,j\in\{Z,s\}$. The orthogonal complement kills terms in the frame, so $J_s$ can replace $\partial_sV$. Expansion gives
+\toruseq{i:blocks}{\begin{aligned}D_{\bar Z Z}&=\partial_{\bar Z}\partial_Z G-(\partial_{\bar Z}G)G^{-1}(\partial_ZG)-G\partial_{\bar Z}\partial_Z\log w,\\ D_{\bar Z s}&=\partial_{\bar Z} B-(\partial_{\bar Z}G)G^{-1}B,\qquad D_{\bar s s}=C-B^\dagger G^{-1}B.\end{aligned}}
+For instance $w V^\dagger\partial_Z V=\partial_ZG-G\partial_Z\log w$, and $J_s$ is holomorphic in $Z$. Substituting $\Pi=wVG^{-1}V^\dagger$ cancels the first metric derivatives. Orthonormalize with $U=\sqrt w\,V A^{-1/2}\widetilde G^{-1/2}$. In \eqref{i:curv} the coefficient of $d\bar i\wedge dj$ is $\widetilde G^{-1/2}\widetilde D_{\bar i j}\widetilde G^{-1/2}$. Equation \eqref{i:metric} gives $-\partial_{\bar Z}\partial_Z\log w=\pi h\cm/\tau_2$. Using $d\bar Z\wedge dZ=2i\tau_2\,dX\wedge dY$ and \eqref{i:bounds} yields
+\toruseq{i:curvature}{\frac{\hf_{XY}}{2\pi i}=h\cm I_R+O(\FP^2\epsilon),\qquad \|\hf_{uY}\|\le C_1\FP\epsilon u_s .}
+All matrix errors are in operator norm. In particular the leading term comes from $-G\partial_{\bar Z}\partial_Z\log w$, whose $G$ becomes the identity after orthonormalization.
+
+Set $\eta_j=Z+\delta_j^0+(\delta_{ja}-1/h)s$, with $\sum\delta_j^0=0$. Moving site $a$ along the first cycle gives $dX/dx_a=1/h,\ du/dx_a=1$. By \eqref{i:twist} the twisted pinned space is the image under $\mathcal V_\varphi^{\otimes N}$ of the zero-twist space with all pins shifted by $(\tau\varphi_1-\varphi_2)/\FP$. The first twist moves only $Y$, giving
+\toruseq{i:mix}{\frac{\hf_{x_a\varphi_1}}{2\pi i}=\frac{\hf_{XY}/h+\hf_{uY}}{2\pi i\FP}=\frac1L I_R+O((\FP+u_s)\epsilon).}
+An area integral of curvature alone gives no bound along the straight path. The next estimate controls the remaining term.
+
+\textbf{Lemma D3.} Along this path $\int u_s\,|ds|\le C\FP$.
+
+\textbf{Proof.} For a unit direction $v_\sigma$ in each block, view $Vv_\sigma$ as a vector in the space of center sections with metric $w$. It has squared norm $a_\sigma$. By \eqref{i:avg} the perpendicular speed along $s$ divided by the norm is $\sqrt{k_\sigma}$. Put $z=s/h$. One period moves the positions through $h-1,-1,\ldots,-1$ periods. In \eqref{i:bc} the constant matrices cancel because the powers sum to zero. The position sum is unchanged. Every component therefore has the same scalar multipliers in $z$, of degree
+\toruseq{i:lengthdeg}{M=(h e_a-\one_h)^{\mathsf T}(b_0 I_h+\gamma\one_h\one_h^{\mathsf T})(h e_a-\one_h)=b_0 h(h-1).}
+For $h=1$ the speed vanishes. Otherwise denote this finite-dimensional holomorphic vector by $f(z)$. Two independent standard complex Gaussian functionals give scalars $a(z),c(z)$. Resolve $\dot f$ along and perpendicular to $f$. Their Gaussian projections are independent and the parallel term cancels in the logarithmic derivative difference, so
+\toruseq{i:gaussian}{\begin{aligned}\mathbb E\left|\Img\left(\frac{\dot a}a-\frac{\dot c}c\right)\right|&=c_* \sqrt{k_\sigma}\,|\dot s|,\\ c_*&=\mathbb E\left|\Img\left(\frac{\xi_1}{\xi_0}-\frac{\xi'_1}{\xi'_0}\right)\right|\in(0,\infty).\end{aligned}}
+The four $\xi$ are independent standard complex Gaussians. The reciprocal modulus is locally integrable at the origin in the complex plane. Almost surely neither scalar vanishes identically. Choose their $M$ zeros $\alpha_j,\beta_j$ with multiplicity in the same cell. After removal of zeros and poles the logarithmic derivative is entire and doubly periodic, hence constant. The two periods give successively
+\toruseq{i:ratio}{\frac{a(z)}{c(z)}=C e^{2\pi i n z}\prod_{j=1}^M\frac{E(z-\alpha_j)}{E(z-\beta_j)},\qquad n\in\ZZ,\quad n\tau+\sum_j(\alpha_j-\beta_j)\in\ZZ .}
+Imaginary parts give $|n|\le M$. Along a horizontal segment of length at most one, $E'/E$ is bounded on the relevant compact set after subtracting the simple poles of the finitely many nearby lattice points. Each pole contributes at most $\int_{\mathbb R}|y|/(x^2+y^2)\,dx=\pi$ to the absolute variation of argument. For a pole on the line its imaginary part vanishes almost everywhere. Thus the integral inside the expectation in \eqref{i:gaussian} is bounded by $C_\tau M$. Interchange nonnegative integrals and sum over at most four blocks to prove the lemma.\qend
+
+\textbf{Charge for each initial state.} Use \eqref{i:pump}, \eqref{i:mix} and Lemma D3. Unitary conjugation preserves operator norm, yielding uniformly over twists and initial states
+\toruseq{i:fixed}{\boxed{\left\|\mathcal Q-\frac1L I_R\right\|_{\op}\le C\FP e^{-c\FP}.}}
+The conclusion with $L=D$ is for fully resolved upper-level holes. For partial resolution \eqref{i:mean} establishes only the average.\qend
+\papersection{Exchange}{Appendix E · I04 · Exchange matrix of two holes}
+\subsection*{\large\color{sea}Curvature in the relative coordinate}
+Use $h=2$ fully resolved upper holes. Then $N=2b+2$, $\FP=Db+2(p+1)$ and $\cm=b+2g$. Write $\eta_1=Z+\rho/2,\ \eta_2=Z-\rho/2$ with $\rho=x+\tau y$. Fix $Z$ and take $s=\rho$ in Appendix D. There is one block, so $A=a(\rho) I_D$. Define
+\toruseq{i:density}{k=\partial_{\bar\rho}\partial_\rho\log a,\qquad f(\rho)=\frac{\tau_2}{\pi}k\ge0 .}
+Subtract $kG$ in the last identity of \eqref{i:blocks}. By \eqref{i:bounds},
+\toruseq{i:error}{\begin{aligned}\|D_{\bar\rho\rho}-kG\|&\le ak(2\epsilon+\epsilon^2/(1-\epsilon)),\\ \left\|\frac{\hf_{xy}}{2\pi i}-f(\rho)I_D\right\|_{\op}&\le\frac{2\epsilon}{(1-\epsilon)^2}f(\rho)\qquad(\epsilon<1).\end{aligned}}
+The second line uses $G\ge a(1-\epsilon)I_D$ and $d\bar\rho\wedge d\rho=2i\tau_2\,dx\wedge dy$. No positive lower bound on $f$ is needed.
+
+Moving the first hole through the second period sends $Z\mapsto Z+\tau/2,\rho\mapsto\rho+\tau$. The center average is unchanged by shifting its integration region. From \eqref{g:holebc} and \eqref{i:metric},
+\toruseq{i:rel}{\begin{aligned}a(\rho+1)&=a(\rho),\\ \frac{a(\rho+\tau)}{a(\rho)}&=\frac{w(Z+\tau/2)}{w(Z)}\left|e^{-\pi i\tau(b+g)-2\pi i(\cm Z+b\rho/2+c_0)}\right|^2=e^{\pi b\tau_2+2\pi b\Img\rho}.\end{aligned}}
+Thus $a_0=e^{-\pi b(\Img\rho)^2/\tau_2}a$ is positive, smooth and doubly periodic. Put $\mathcal D=\{x+\tau y:-1/2\le x,y\le1/2\}$. Integrating the Laplacian of a periodic function gives zero, so
+\toruseq{i:integral}{f(\rho)=\frac b2+\frac{\tau_2}{\pi}\partial_{\bar\rho}\partial_\rho\log a_0,\qquad \int_{\mathcal D} f\,dx\,dy=\frac b2.}
+\subsection*{\large\color{sea}From half a cell to a unitary matrix}
+Follow $\partial\mathcal D$ counterclockwise from a corner to its opposite. Negating $\rho$ interchanges the two sites. The columns constructed in Section 10 obey $V(Z,\rho)=V(Z,-\rho)$, so $f$ is even. The multiplicity conditions in \eqref{g:pins} keep the rank at $\rho=0$. We use this point for the auxiliary extension only. The exchange itself avoids collisions.
+
+Extend one orthonormal basis by parallel transport along rays from the origin. Opposite rays have identical projectors and hence identical frames at the endpoints of the half circuit. Parametrize the swept region $\mathcal D_+$ by $s\rho(t)$ with $0\le s\le1$. In radial gauge $\ha_s=0$, and $\ha_t=0$ at the origin. By \eqref{i:curv},
+\toruseq{i:radial}{\ha_t(1,t)=\int_0^1\hf_{st}(s,t)\,ds,\qquad \int_{\mathcal D_+} f\,dx\,dy=b/4.}
+Compare the transport $W$ with the transport $W_0$ given by scalar curvature $2\pi i f I_D$. Differentiate $W_0^\dagger W$. The unitaries on the two sides preserve norm, so integration gives
+\toruseq{i:half}{\|W_{\rm ex}-e^{-2\pi i b/4}I_D\|\le \int_{\mathcal D_+}\|\hf_{xy}-2\pi i f I_D\|\,dx\,dy\le\frac{\pi b\epsilon}{(1-\epsilon)^2}.}
+This argument keeps path ordering. Joining the physical trajectories gives a parallelogram with half the side lengths. Subtract the uniform phase for charge magnitude $e/D$ and use $\cm-b=2g$ to obtain
+\toruseq{i:ex}{\boxed{\left\|e^{2\pi i\cm/4}W_{\rm ex}-e^{i\pi g}I_D\right\|_{\op}\le C\FP e^{-c\FP}.}}
+For a proper subregion of the cell, the periodic term in \eqref{i:integral} need not integrate to zero. Equality of exchange phases for arbitrary paths remains open.\qend
+\papersection{Locality}{Appendix F · I01 · Local indistinguishability}
+\subsection*{\large\color{sea}Region and error}
+Fix the shape and magnetic length, using the latter as unit of length. The physical area is $2\pi\FP$ and the shortest period obeys $L_{\min}\ge c_\tau\sqrt{\FP}$. Fix a physical disk $B$ of radius $R_0$. Split the full one-particle $L^2$ space into the disk and its exterior, then trace out the exterior in fermionic Fock space. Let $\sigma_B,\sigma'_B$ come from any two density matrices in the same closed-shell space, or in the fully resolved upper-level space at the same sites. At fixed $p,h,\tau,R_0$,
+\toruseq{i:local}{\boxed{\|\sigma_B-\sigma'_B\|_1\le C\exp[-c\FP^{2/3}(\log\FP)^{1/3}].}}
+The constants are uniform in disk center, twists and upper-hole positions. The norm is trace norm and the comparison includes arbitrary coherent superpositions.
+
+\subsection*{\large\color{sea}Translation selection for particle matrices}
+Define $\Gamma_k(\sigma)=\binom Nk\tr_{k+1,\ldots,N}\sigma$, extended by zero on the $k$-fold LLL tensor product. Restrict both arguments to $B^k$ to obtain $\Gamma_{k,B}$. Let $X,Y$ be unitary one-electron magnetic translations by $1/\FP$ of the two cycles, with $XY=e^{2\pi i/\FP}YX$. The matrices $W_{a,b}=X^aY^b$, indexed modulo $\FP$, form an orthogonal basis. Each nontrivial translation acquires a phase different from one under conjugation by $X$ or $Y$, so its trace vanishes. Hence
+\toruseq{i:weyl}{\delta\Gamma_k:=\Gamma_k(\sigma)-\Gamma_k(\sigma')=\FP^{-k}\sum_{\mathbf a,\mathbf b} c_{\mathbf a,\mathbf b}\bigotimes_{j=1}^k W_{a_j,b_j},\qquad |c_{\mathbf a,\mathbf b}|\le 2\binom Nk .}
+The coefficients are expectation differences of the inverse translations times $\binom Nk$. Extend a tensor by identities on the remaining electrons to obtain $O$. Conjugation by the two collective translations acts by $e^{2\pi i m_i/\FP}$, where $m_i$ are the signed, interchanged sums $\sum a_j,\sum b_j$ reduced to representatives of least absolute value.
+
+At a closed shell the collective translations act irreducibly on the $D$-dimensional kernel because their commutation phase is a primitive $D$th root. Their $D$th powers are scalar there, so $O$ compresses to zero if either $Dm_i$ fails to be a multiple of $\FP$. When $m_1=m_2=0$ the compression commutes with both translations, making it scalar and giving zero difference as well. Remaining terms have some $|m_i|\ge\FP/D$. Only the collective translations must preserve antisymmetry. Individual tensors may be defined on the entire tensor product before compression.
+
+With all sites resolved, translations also move the pins. Set $G_O=w V^\dagger O V$ and include the conjugation phase in \eqref{i:short}. Choose the sign of $m_i$ to match the orientation of $\delta_i$, obtaining
+\toruseq{i:opfourier}{\begin{aligned}G_O(Z+\delta_i)&=e^{2\pi i m_i/\FP}U_i G_O(Z)U_i^\dagger,\\\|\widehat G_O(n)\|&\le a\exp[-\pi |n_1\tau-n_2|^2/(2h\FP D\tau_2)],\qquad \langle G_I\rangle=aI_D.\end{aligned}}
+The second line uses \eqref{i:fourier} in coordinate $Z/D$ and unitarity of $O$. Iterating $D$ times gives $n=Dm+\FP v,\ v\in\ZZ^2$. If $\max|m_i|<\FP/(2D)$, the coefficient for $v=0$ commutes with both $U_i$ and is scalar. Every other frequency has a component of magnitude at least $\FP/2$. Summing the Gaussian tails gives
+\toruseq{i:ops}{G_O=\alpha_O I_D+O(ae^{-c\FP}),\quad |\alpha_O|\le a,\quad G_I=a I_D+O(ae^{-c\FP}).}
+Multiplication by $G_I^{-1/2}$ on both sides gives the operator in an orthonormal frame. Such coefficients in \eqref{i:weyl} are bounded by $C\binom Nk e^{-c\FP}$.
+
+\subsection*{\large\color{sea}From large displacement to small norm}
+The remaining terms all satisfy $\max|m_i|\ge\FP/(2D)$. Write $d_j$ for the distance of each translation vector to the physical period lattice. By the triangle inequality and fixed shape, $\sum_j d_j\ge c_{\tau,D}\sqrt{\FP}$. Summing normalized monomials in symmetric gauge gives the planar LLL kernel modulus $(2\pi)^{-1}e^{-|x-y|^2/4}$. Extend a torus wavefunction to the plane by its magnetic phases, apply this reproducing kernel and split the integral over lattice cells. The extended physical modulus is bounded, ensuring absolute convergence. For $x,y$ in the disk, each image is at least $(d_j-2R_0)_+$ from the translated center. Use half the Gaussian exponent for this minimum and sum the other half over the images to obtain
+\toruseq{i:kernel}{|(W_{a_j,b_j}\Pi_{\LLL})(x,y)|\le C_\tau e^{-(d_j-2R_0)_+^2/8},\qquad t_+=\max(t,0).}
+If $2kR_0\le c_{\tau,D}\sqrt{\FP}/2$, Cauchy's inequality gives $\sum_j(d_j-2R_0)_+^2\ge c\FP/k$. The Hilbert--Schmidt norm on $B^k$ costs at most another factor $|B|^k$. Rank at most $\FP^k$ converts this to trace norm at cost $\FP^{k/2}$. For small total displacement use the unit operator-norm bound and rank on each restriction. Adding the $\FP^{2k}$ terms in \eqref{i:weyl} gives
+\toruseq{i:small}{\|\delta\Gamma_{k,B}\|_1\le \exp(C k\log\FP-c\FP/k).}
+\subsection*{\large\color{sea}The tail of the disk occupation}
+Let $\lambda_1\ge\cdots\ge\lambda_{\FP}$ be the eigenvalues of $\Pi_{\LLL}\mathbf1_B\Pi_{\LLL}$ in the one-particle LLL. In its eigenbasis every fermionic joint occupation probability is at most one. Hence
+\toruseq{i:binom}{\tr\Gamma_{k,B}=\left\langle\binom{N_B}k\right\rangle\le\sum_{j_1<\cdots<j_k}\lambda_{j_1}\cdots\lambda_{j_k}\le\binom{\FP}k\prod_{j=1}^k\lambda_j .}
+Use symmetric gauge at the disk center. Set the first $j$ Taylor coefficients of the holomorphic part to zero, imposing codimension at most $j$. Choose an outer radius $\sqrt{2j}$ and $c_0'$ small enough for the disk to embed whenever $j\le c_0'\FP$. Monomials are orthogonal on both disks. It suffices to bound the ratio of squared norms of each degree $n\ge j$. Put $r_0=R_0^2/2$ and keep only $[j/2,j]$ in the denominator. For sufficiently large $j$,
+\toruseq{i:minmax}{\frac{\int_0^{r_0}t^n e^{-t}\,dt}{\int_0^j t^n e^{-t}\,dt}\le\frac{r_0^{n+1}/(n+1)}{(j/2)^{n+1}e^{-j}}\le e^j (2r_0/j)^{j+1}\le e^{-c j\log j}.}
+The outer norm is bounded by the total norm. Min-max therefore gives $\lambda_{j+1}\le e^{-c j\log j}$. Use the first $r=\min(k,\lfloor c_0'\FP\rfloor)$ terms of \eqref{i:binom} and bound the rest by one, obtaining $\tr\Gamma_{k,B}\le\exp(k\log\FP-c r^2\log r)$.
+
+Let $R_j$ be the unnormalized $j$-particle block of $\sigma_B$. Fixed total number removes coherences between different local occupations. With ordinary trace-preserving partial traces,
+\toruseq{i:inversion}{\Gamma_{k,B}=\sum_{m\ge k}\binom mk\tr_{m\to k}R_m,\qquad R_j=\sum_{k\ge j}(-1)^{k-j}\binom kj\tr_{k\to j}\Gamma_{k,B}.}
+The first identity selects $k$ of the $m$ disk electrons. Substitution into the second gives coefficient $\binom mj(1-1)^{m-j}$ for $R_m$. Take trace norms of the differences. The $k=0$ term cancels and $\sum_j\binom kj=2^k$. Put $K_0=\lfloor(\FP/\log\FP)^{1/3}\rfloor$ to obtain
+\toruseq{i:total}{\|\sigma_B-\sigma'_B\|_1\le\sum_{k=1}^{K_0}2^k e^{Ck\log\FP-c\FP/k}+\sum_{k>K_0}^N2^{k+1}e^{k\log\FP-c r^2\log r}.}
+The two leading negative exponents scale as $\FP/K_0$ and $K_0^2\log K_0$, both of order $\FP^{2/3}(\log\FP)^{1/3}$. In the second sum $r\ge c'k$, absorbing the positive terms. This proves \eqref{i:local}. The bound gives no control of energy denominators for virtual transitions.\qend
+
+\subsection*{\large\color{sea}Supplement · Projective modular transformations at a closed shell}
+At zero electronic twists use the physical gauge preceding \eqref{i:twist}. Take the one-electron operators explicitly as
+\toruseq{i:XY}{Xf(x,y)=f(x+1/\FP,y),\qquad Y f(x,y)=e^{2\pi i x} f(x,y+1/\FP).}
+Denote their collective versions on the closed-shell space by $X_N,Y_N$. Here $N=2b,\FP=Db$. They satisfy
+\toruseq{i:rep}{X_NY_N=\omega Y_NX_N,\qquad\omega=e^{4\pi i/D},\qquad X_N^D=Y_N^D=I_D .}
+For the last two equalities use the projected state with both internal twists zero. A translation by $1/b$ advances each of the two filled levels at flux $b$ by one step. Their determinant signs $(-1)^{b-1}$ cancel. The filled factor at flux $2b$ moves by two steps, giving $(-1)^{2(2b-1)}=1$. The Fourier basis yields the same determinants in the other direction. Raising and projection commute with the corresponding magnetic translations. The central operators are scalar on the irreducible space, proving both identities.
+
+Vary $\tau$ at fixed area in $x,y$ coordinates. The operators \eqref{i:XY} remain fixed. The ground projection $\Pi$ commutes with collective translations throughout, so the parallel transport generated by $[\dot\Pi,\Pi]$ also commutes with them. After $\tau\mapsto-1/\tau$ and $\tau\mapsto\tau+1$, respectively, identify the endpoints using
+\toruseq{i:ST}{I_S f(x,y)=e^{-2\pi i\FP xy} f(y,-x),\qquad I_T f(x,y)=e^{-\pi i\FP y^2} f(x-y,y).}
+These give holomorphic coordinates $z/\tau$ and $z$, respectively, up to a nonvanishing local frame factor. Relative orders and the leading six-body equation survive. The second map introduces $(-1)^{\FP}$ in the physical $y$ boundary condition. Thus at odd flux use $T^2$ to stay at zero twist. Substitution of \eqref{i:XY} into \eqref{i:ST} yields
+\toruseq{i:STact}{S:(X_N,Y_N)\mapsto(Y_N,X_N^{-1}),\qquad T:(X_N,Y_N)\mapsto(X_N,e^{-2\pi i/D}X_NY_N) .}
+In the basis $X_N|j\rangle=\omega^j|j\rangle,\ Y_N|j\rangle=|j+1\rangle$ with $j$ modulo $D$, the first conjugation rule requires $S_{j+1,k}=\omega^{-k} S_{jk}$ and $S_{j,k+1}=\omega^{-j} S_{jk}$. The second requires a diagonal $T$ with consecutive ratio $e^{2\pi i(2j+1)/D}$. Unitarity then fixes the matrices up to individual overall phases,
+\toruseq{i:STmat}{S_{jk}=D^{-1/2}e^{-4\pi i jk/D},\qquad T_{jk}=\delta_{jk}e^{2\pi i j^2/D},\qquad (T^2)_{jk}=\delta_{jk}e^{4\pi i j^2/D}.}
+For odd flux the last matrix also follows directly by conjugating twice. The undetermined common phases leave the chiral central charge outside this calculation.\qend
+\papersection{Paired}{Appendix G · I03 · Pumping one of two defects at the paired point}
+\subsection*{\large\color{sea}Two pinned defects at the flux of a single hole}
+Change the interaction by retaining \eqref{g:lower} and setting $t=t_*=2/3$ in \eqref{g:six}. For $k\ge2$ take
+\toruseq{i:pflux}{N=4k+1,\quad \FP=2kD+p+1,\quad 2\FP-DN=1,\quad H(u)=E(u-\eta_1)E(u-\eta_2).}
+At distinct sites impose only the two pair pins $H(u)\mid C_uP$. For the holomorphic extension to a collision, require a double zero including the first center derivative. Simply duplicating one pair pin does not impose this derivative.
+
+\textbf{Theorem G1.} This kernel has dimension $4D$. Fix one defect and move the other straight around the first cycle without collisions. At fixed $p,\tau$, for any twists and any normalized initial zero mode,
+\toruseq{i:pairresult}{\boxed{\left\|\mathcal Q-\frac1{2D}I_{4D}\right\|_{\op}\le C\FP e^{-c\FP}.}}
+This gives the $e/10$ pump at the paired point for $2/5$. We solve the pinned electronic equations directly, independently of any dimension for the unpinned one-hole space.
+
+\subsection*{\large\color{sea}Step 1 · Bounding the number of mergeable pairs}
+Suppose a nonzero solution admits at most $m'=2k-a$ simultaneous pairs, leaving $s=2a+1$ singles. Set $d=m'-a$, $W=\sum w_i,\ Z_0=\sum z_\alpha$. By maximality and the cluster bounds, factor
+\toruseq{i:pairtop}{\begin{aligned}P(w^{[2]},z)&=\Delta(w)^6\Delta(z)^2E(w,z)^2\prod_i H(w_i)\,T(w;z),\\ Q_T&=2a\sum w_i^2+d\sum z_\alpha^2+\mathcal B_1(W,Z_0),\\ \mathcal B_1(W,Z_0)&=(4p+2)W^2+4pWZ_0+(p+1)Z_0^2.\end{aligned}}
+In \eqref{g:degree}, $\FP-(p-1)N=6k+2$. Removing the differences and the two pins leaves individual coefficients $2(6k+2)-6m'-2s-2$ and $6k+2-2s-2m'$ for centers and singles, respectively. If $d<0$ two opposite singles give a contradiction. Since $d$ is even it remains to exclude $d\ge2$.
+
+As in Appendix B, put $m_i=2,1,0$ marks on groups $B,S,L_0$, leaving $v$ free singles $y_\alpha$. Retain $r_B,r_S,B_0,S_0,A=2B_0+S_0$, so $2r_B+r_S=2a+1-v$ and $Z_0=A+\sum y_\alpha$. Here we use the lower-body constraints alone and include compensating factors. Take
+\toruseq{i:pairmarks}{\Phi=\frac{\Delta(w_B)^2\prod_{i\in B,j\in S}E(w_i-w_j)}{\prod_i\prod_{j\ne i}E(w_i-w_j)^{m_i}}\, T(w;w_1^{[m_1]},\ldots,w_{m'}^{[m_{m'}]},y).}
+Write two centers as $u\pm z'$. Symmetry gives $T=T_0+O((z')^2)$, and the five-body condition puts one difference from $u$ to every single into $T_0$. For $e'$ marks at the two centers this gives at least $\min(e',2)$ powers. At $e'=3,4$ the numerator supplies the missing one or two, making the quotient holomorphic. As in \eqref{i:markdegree}, subtract $m'\sum m_i w_i^2+(s-v)\sum w_i^2-2WA$ from the denominator and add $(2r_B+r_S)\sum_{i\in B}w_i^2+r_B\sum_{i\in S}w_i^2-2B_0^2-2B_0S_0$ from the numerator. This gives
+\toruseq{i:pairdeg}{\begin{aligned}Q_\Phi={}&(v-1-a+r_B)\sum_{i\in S} w_i^2+(v-1)\sum_{i\in L_0}w_i^2+d\sum_{\alpha=1}^v y_\alpha^2\\ &+\mathcal B_1(W,Z_0)+2WA-2B_0^2-2B_0 S_0 .\end{aligned}}
+For $v=0$, $r_S$ is odd. If $r_S\ge3$, two singly marked centers moving oppositely give $2(-1-a+r_B)<0$. If $r_S=1$, then $r_B=a$ and there are $d-1\ge1$ empty centers. When a double mark exists, use directions $-1,2$ on a doubly marked and an empty center. Otherwise use $2,-3$ on a singly marked and an empty center. The two degrees are
+\toruseq{i:dir}{\begin{aligned}-4+\mathcal B_1(1,-2)-4-2&=-4,\\-4-9+\mathcal B_1(-1,2)-4&=-11.\end{aligned}}
+All $v=0$ evaluations thus vanish. Given vanishing for $v-1$, we can further divide $\Phi$ by $\prod_{\alpha,i\in S\cup L_0}E(y_\alpha-w_i)$ because each free point can be placed at any unfilled center. For $v=1,r_S\ge2$, already $r_B\le a-1$ and two opposite singly marked centers exclude the term. For $v=1,r_S=0$, there are $d\ge2$ empty centers and the extra division gives degree $-2$ along opposite empty centers. For $v\ge2$, two free points moving oppositely after division give $2(d-m'+r_B)=2(r_B-a)<0$. Induction to $v=s$ excludes $d\ge2$.
+
+\subsection*{\large\color{sea}Step 2 · Determining all electronic states}
+Only $d=0,\ m'=a=k$ remains. Every nonzero solution admits exactly $k$ pairs, so this evaluation is injective. Relative single motions have degree zero, leaving dependence on the singles only through $Z_0$. If two centers coincide, move one single there and compensate with another to keep the sum fixed. The five-body bound gives zero. Symmetry permits division by $\Delta(w)^2$. Only two sums remain, with degree matrix
+\toruseq{i:pairM}{\begin{aligned} Q_{T/\Delta(w)^2}&=\mathcal B_1(W,Z_0)+2W^2=(W,W+Z_0)M_{\rm p}(W,W+Z_0)^{\mathsf T},\\M_{\rm p}&=\begin{pmatrix}p+5&p-1\\p-1&p+1\end{pmatrix},\qquad\det M_{\rm p}=4D .\end{aligned}}
+The flat multipliers cancel along relative directions, and both sums extend to a unimodular change of variables, giving dimension at most $4D$. At zero twist replace $K,e_B$ in \eqref{g:theta} by $M_{\rm p},e_A$ to define $\Theta_j^{\rm p}$. Since $e_A^{\mathsf T}M_{\rm p}^{-1}e_A=(p+1)/(4D)$ is reduced, $j e_A$ visits all $4D$ cosets. Let $A$ be a subset of $k$ electrons and $B$ its complement, with respective coordinate sums $U_A,U_B$. Form
+\toruseq{i:pairV}{V_j=\Delta(z)^{p-1}\sum_{|A|=k}\Delta(z_A)^6\Delta(z_B)^2 \prod_{i\in A}H(z_i)\,\Theta_j^{\rm p}((U_A,U_B);\Xi e_A),\qquad \Xi=\eta_1+\eta_2 .}
+First-period electron signs are positive since $N-1$ and the powers contributed by the extra differences are even. In the second period the individual square coefficients are $(p-1)N+6k+2$ and $(p-1)N+2(3k+1)$, both equal to $\FP$. The remaining quadratic form $-(p-1)(U_A+U_B)^2-6U_A^2-2U_B^2$ is cancelled by $M_{\rm p}$. The linear position term is cancelled by $\Xi e_A$. Thus every term has the required electronic boundary.
+
+After division by $\Delta^{p-1}$, a group of $l$ with $r$ members in $A$ has order at least $6\binom r2+2\binom{l-r}2$. The minima for $l=3,4,5$ are $2,6,12$. Every pair must contain one member each from $A,B$, supplying $H$. Two pairs have eight powers between them, so $c=\beta=0$ in \eqref{g:shape}. Equation \eqref{g:six} reduces to $4(3t-2)\alpha=0$, satisfied at $t_*$. Merge all $k$ pairs and remove the common factors of \eqref{i:pairtop} and $\Delta(w)^2$. The remainder is
+\toruseq{i:pairread}{2^k\Theta_j^{\rm p}((W,W+Z_0);\Xi e_A).}
+The factor $2^k$ counts two equal-sign assignments per pair. Both sums can vary independently, proving column independence even at collisions with multiplicities. Equation \eqref{i:twist} restores arbitrary electronic twists.
+
+\subsection*{\large\color{sea}Step 3 · Returning to the physical electronic metric}
+Increasing the first position by one gives $(-1)^k$ from the $k$ factors $E$ and $e^{2\pi i\gamma j}$ from the theta column. Adding $\tau$ gives $(-1)^k e^{-\pi i k\tau-2\pi i k\eta_1+2\pi i U_A}$ from the differences. Shifting the theta summation index by $e_A$ contributes $e^{-\pi i\gamma\tau-2\pi i(U_A+\gamma\Xi)}$ and sends $j$ to $j+1$. The electronic exponentials cancel. The other position behaves identically, giving the second set of data in \eqref{i:bc} with $c_0=0$. The same electronic translations preserve these local equations, verifying all hypotheses of Appendix D. Equation \eqref{i:fixed} with $L=2D$ now gives \eqref{i:pairresult}. This did not assume that the four blocks gave mutually orthogonal states in the original electronic inner product.\qend
+
+\papersection{Credits}{Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT contributed to the mathematical constructions, proofs, literature checks, and writing. See AI contributions and Verification for the division of work and scope of verification.\par
+
+\end{document}

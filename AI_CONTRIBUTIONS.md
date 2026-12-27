@@ -4,7 +4,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 Xiang-Jian Hou 提出研究问题并选择物理方向，讨论了复合费米子的构型、母模型的局域性和能谱的物理判据，参与了证明思路的讨论，检查和修改了部分推导与表述，并决定本辑的收录范围。上述致谢中 Ying-Hai Wu 的角色为提供建议。
 
-ChatGPT 实质参与了数学构造与推导、备选路线和反例的探索、文献检索、程序实现、证明复查以及稿件的组织与撰写。第一篇涉及投影态参数族、维数上界、六体选择条件、固定截断下的最小性证明、四项精简与接触算符。第二篇涉及投影反演、额外零模构造及局域限制。第三篇涉及消元公式、电子簇分离和长程尾部估计。第四篇涉及 Laughlin 轨道切割的分拆上界、两种填充的等号证明和商环递推。
+ChatGPT 实质参与了数学构造与推导、备选路线和反例的探索、文献检索、程序实现、证明复查以及稿件的组织与撰写。第一篇涉及投影态参数族、维数上界、六体选择条件、固定截断下的最小性证明、四项精简与接触算符。第二篇涉及投影反演、额外零模构造及局域限制。第三篇涉及消元公式、电子簇分离和长程尾部估计。第八篇涉及 Laughlin 轨道切割的分拆上界、两种填充的等号证明和商环递推。
 
 第一篇 A05 从 2/5 的五体局部空间问题出发。ChatGPT 参与了显式生成元的推导、向整个非负有效磁通的两层序列的推广及复算程序的编写。
 
@@ -18,7 +18,7 @@ Xiang-Jian Hou 指出 A02 与 Regnault、Bernevig、Haldane 原猜想之间需�
 
 Xiang-Jian Hou formulated research questions, directed the physical investigation, examined CF occupations and locality, reviewed parts of the derivations and selected the material. Ying-Hai Wu provided advice. ChatGPT contributed to the mathematical constructions and proofs, literature searches, computational checks, internal review and drafting. The preparation credit does not imply joint authorship or personal verification of every step. No independent human peer review is claimed.
 
-For A05 in Paper I, ChatGPT contributed to the construction of explicit local generators, the extension from 2/5 to the two-level sequence including zero effective flux, and the arithmetic checks. For A06 and A07 this included reducing the interaction to selected multiplets and deriving the contact formulas. For Paper IV it included the Jack coefficient restriction, the two saturation proofs, the quotient-ring recursion, and the exact checks. The AI reviews of these drafts are internal checks.
+For A05 in Paper I, ChatGPT contributed to the construction of explicit local generators, the extension from 2/5 to the two-level sequence including zero effective flux, and the arithmetic checks. For A06 and A07 this included reducing the interaction to selected multiplets and deriving the contact formulas. For Paper VIII it included the Jack coefficient restriction, the two saturation proofs, the quotient-ring recursion, and the exact checks. The AI reviews of these drafts are internal checks.
 
 At Xiang-Jian Hou’s request, ChatGPT worked on the full-sequence versions of A04, A06, A07 and the charged sectors. B07 incorporates removable poles and pairing bounds from local two-hole notes and Jack methods from the earlier 2/5 calculations. This revision adds the proof of independence after taking pair residues, uniform finite-size rank certificates and small-shell comparisons. Paper III specifies the contact model away from p = 2. ChatGPT also contributed to the cluster bounds, four-body compatibility argument, even and odd width limits and the verification programs. The new material remains a research draft without independent review or whole-paper formal verification.
 
@@ -26,11 +26,15 @@ ChatGPT contributed to the two-level rotation average in A09, the successive bou
 
 Xiang-Jian Hou raised the missing space identification between A02 and the conjecture of Regnault, Bernevig and Haldane. An earlier local review of revision 2dfbd9c already sketched both inclusions and the fermionic staircase proof. Section 21 of A08 develops and checks that argument. ChatGPT contributed to the single-group upper bound, the graph basis indexed by maximum pair count, the restriction and root coefficient calculations, the sharp subset bounds and the exact checks. The independent count is logically independent of the dimension formula in A02. The review and computations are internal.
 
-## V and VI · 多空穴、粒子切割与环面
+## Extensions and review · 扩展结果与复核
 
-Xiang-Jian Hou 提出区分最低 CF 分支、全部两层构型和局域母模型的零模，要求检验额外零模在大体系中是否仍存在。ChatGPT 参与了球面配对与标记插值、角动量计数、粒子切割支撑、环面局域条件、投影与钉扎态张成的推导，以及双语写作和复算程序。第一至三篇相应补充了计数基准、相互作用假设和静态消元的适用范围。针对本批证明的反例检查和交叉复核由 AI 在项目内部进行。第五、六篇尚无独立同行评议或 Lean 证明。
+Xiang-Jian Hou 提出区分最低 CF 分支、全部两层构型和局域母模型的零模，要求检验额外零模在大体系中是否仍存在。ChatGPT 参与了球面配对与标记插值、角动量计数、粒子切割支撑、环面局域条件、投影与钉扎态张成的推导，以及双语写作和复算程序。第一至三篇相应补充了计数基准、相互作用假设和静态消元的适用范围。针对本批证明的反例检查和交叉复核由 AI 在项目内部进行。
 
-Xiang-Jian Hou called for distinguishing the lowest CF branch from the full two-level image and the local zero modes, and for testing whether the excess survives at large size. ChatGPT contributed to the pairing and marked-point arguments, angular momentum counts, particle supports, local torus constraints, projection and spanning of pinned states, as well as the bilingual text and check programs. Papers I–III clarify the reference counts, interaction hypotheses and scope of static elimination. The searches for counterexamples and cross-checks in this revision were internal AI reviews. Papers V and VI have no independent peer review or Lean certification.
+Xiang-Jian Hou called for distinguishing the lowest CF branch from the full two-level image and the local zero modes, and for testing whether the excess survives at large size. ChatGPT contributed to the pairing and marked-point arguments, angular momentum counts, particle supports, local torus constraints, projection and spanning of pinned states, as well as the bilingual text and check programs. Papers I–III clarify the reference counts, interaction hypotheses and scope of static elimination. The searches for counterexamples and cross-checks in this revision were internal AI reviews.
+
+Xiang-Jian Hou 要求以可区分的物理后果组织正文，并逐项区分有限尺寸、热力学极限、固定路径和一般结论。ChatGPT 参与新增命题的构造、反例检查、复算、附录证明及中英文整理。此次复核收窄了环面升层和电荷输运的适用范围，区分了圆盘计数和单态纠缠秩，明确了产生能量尖点的外加耦合及闭隙上界适用的端点。复核记录属于内部检查。本次新增的结论没有列作已完成 Lean 形式化的成果。
+
+Xiang-Jian Hou requested a physics-led presentation with explicit distinctions between finite sizes and bulk limits, and between specific paths and general conclusions. ChatGPT contributed constructions, counterexample searches, computational checks, proof appendices and bilingual drafting. Internal review narrowed the torus promotion and transport statements, separated disk counts from the ranks of one state, and specified the added coupling for the cusp and the endpoints for the gap bounds. No newly added claim is counted as Lean-verified.
 
 ## Lean 4
 

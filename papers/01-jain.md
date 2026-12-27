@@ -1,12 +1,18 @@
-# 两层 Jain 序列的精确六体母哈密顿量
+# 完全投影两层 Jain 态的精确局域母哈密顿量
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-点击编号跳至推导。正文按 PDF 原页显示，检索和复制可用 PDF 或排版源文件。
+球面上，二至五体条件在闭壳磁通留下 ⌊(N+2)/4⌋ 个单态。再排斥一个六体方向，完全投影 Jain 态成为唯一最密零模。费米序列上，即使允许二至五体赝势有正负号、截断随 N 增长且 limsup T<sub>N</sub>/N < 1/2，仍无法单独选出它。
 
-球面磁通为 N<sub>φ</sub> = 2Q，有效磁通为 N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1)。N<sub>φ,0</sub> 表示原来 2n 粒子的闭壳磁通。m 表示相对角动量。
+在 2/5，新增的六体投影是相对角动量 33 下的一条线性约束。系数的定义见式 (I.3)。
+
+> 49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
+
+[A01](#parent) · [A02](#clustering) · [A03](#geometry) · [A04](#transfer) · [A05](#minimality) · [A06](#reduction) · [A07](#contact) · [A08](#squeezing) · [A09](#rotation) · [A10](#growing)
+
+<details><summary>精确命题、适用范围与证明入口</summary>
 
 **[A01 · 唯一最密零模](#parent)**
 
@@ -44,77 +50,81 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 固定总次数的检验收集该次数的全部系数，可排斥多个多重态。闭壳 N = 2n、n ≥ 3 时，六体次数 15p+3 的旋转平均与 A01 等核。n = 2 用四体次数 6p。多加 h 个磁通时，n ≥ 4+5h 足够。p = 2、n = 3、h = 1 时两核维数为 36 和 28。
 
-**六体条件**　对每个子集，分别排斥低于 (p−1, 3p−1, 6p, 10p+1) 的二至五体通道。在六体 m = 15p+3 处只排斥一个多重态。以下等式使用式 (16) 定义的标号单项式系数。
+**[A10 · 增长截断下的六体最小性](#growing)**
 
-> (3p+1)² a₁₁ + (9p³+43p²+19p+1) a₀₁ − 4(p−1)²(2p+1) a₀₀ = 0
+球面正偶数 p 固定。二至五体旋转标量的相对角动量截断满足 limsup T<sub>N</sub>/N < 1/2 时，即使允许正负项随尺寸变化，只要闭壳投影 Jain 态是本征态，充分大时整个低体聚类核都与它同能。
 
-[2/5 · m = 33](#functional)　49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
+</details>
 
-[A09](#rotation) 的单个旋转平均算符可以排斥多个多重态。[系数方程与维数复算](../VERIFICATION.md#rotation)
+## Microscopic
 
-[Geometry](#geometry) · [Clustering](#clustering) · [Functional](#functional) · [Parent](#parent) · [Transfer](#transfer) · [Minimality](#minimality) · [Reduction](#reduction) · [Contact](#contact) · [Squeezing](#squeezing) · [Rotation](#rotation)
+**完全投影后的局域相互作用**
 
-## Geometry
+## Select
 
-**A03 · 参数曲线与系数坐标**
+**六粒子关联解除简并**
 
 ![第 2 页](../pages/01-jain/02.png)
 
 ![第 3 页](../pages/01-jain/03.png)
 
+## Geometry
+
+**附录 · A03 · 参数曲线与系数坐标**
+
 ![第 4 页](../pages/01-jain/04.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 5 页](../pages/01-jain/05.png)
-
-## Clustering
-
-**A02 · 全空间上界和竞争态的完备性**
 
 ![第 6 页](../pages/01-jain/06.png)
 
 ![第 7 页](../pages/01-jain/07.png)
 
-## Functional
+## Clustering
 
-**A03 · 六体泛函的构造**
+**附录 · A02 · 全空间上界和竞争态的完备性**
 
 ![第 8 页](../pages/01-jain/08.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 9 页](../pages/01-jain/09.png)
 
-## Parent
+## Functional
 
-**A01 · 唯一性与最密性**
+**附录 · A03 · 六体泛函的构造**
 
 ![第 10 页](../pages/01-jain/10.png)
+
+## Parent
+
+**附录 · A01 · 唯一性与最密性**
 
 ![第 11 页](../pages/01-jain/11.png)
 
 ![第 12 页](../pages/01-jain/12.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
-
-## Transfer
-
-**A04 · 两个传递矩阵与指定构型的振幅**
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 13 页](../pages/01-jain/13.png)
 
+![第 14 页](../pages/01-jain/14.png)
+
+## Transfer
+
+**附录 · A04 · 两个传递矩阵与指定构型的振幅**
+
 ## Minimality
 
-**A05 · 固定赝势截断下的最小体数**
-
-![第 14 页](../pages/01-jain/14.png)
+**附录 · A05 · 固定赝势截断下的最小体数**
 
 ![第 15 页](../pages/01-jain/15.png)
 
 ![第 16 页](../pages/01-jain/16.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 17 页](../pages/01-jain/17.png)
 
@@ -124,27 +134,27 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 20 页](../pages/01-jain/20.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 21 页](../pages/01-jain/21.png)
-
-## Reduction
-
-**A06 · 四个禁戒多重态与等核精简**
 
 ![第 22 页](../pages/01-jain/22.png)
 
 ![第 23 页](../pages/01-jain/23.png)
 
-## Contact
+## Reduction
 
-**A07 · 接触积分与正交投影的算符恒等式**
+**附录 · A06 · 四个禁戒多重态与等核精简**
 
 ![第 24 页](../pages/01-jain/24.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 25 页](../pages/01-jain/25.png)
+
+## Contact
+
+**附录 · A07 · 接触积分与正交投影的算符恒等式**
 
 ![第 26 页](../pages/01-jain/26.png)
 
@@ -152,7 +162,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 28 页](../pages/01-jain/28.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 29 页](../pages/01-jain/29.png)
 
@@ -160,15 +170,15 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 31 页](../pages/01-jain/31.png)
 
-## Squeezing
-
-**A08 · Jain 根构型下的受挤压单态**
-
 ![第 32 页](../pages/01-jain/32.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 33 页](../pages/01-jain/33.png)
+
+## Squeezing
+
+**附录 · A08 · Jain 根构型下的受挤压单态**
 
 ![第 34 页](../pages/01-jain/34.png)
 
@@ -176,7 +186,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 36 页](../pages/01-jain/36.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 37 页](../pages/01-jain/37.png)
 
@@ -184,18 +194,32 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 39 页](../pages/01-jain/39.png)
 
-## Rotation
-
-**附录 A09 · 固定总次数的旋转平均**
-
 ![第 40 页](../pages/01-jain/40.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
 ![第 41 页](../pages/01-jain/41.png)
+
+## Rotation
+
+**附录 · A09 · 固定总次数的旋转平均**
 
 ![第 42 页](../pages/01-jain/42.png)
 
 ![第 43 页](../pages/01-jain/43.png)
 
-[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex)
+![第 44 页](../pages/01-jain/44.png)
+
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
+
+## Growing
+
+**附录 A10 · 允许赝势截断随粒子数增长**
+
+![第 45 页](../pages/01-jain/45.png)
+
+![第 46 页](../pages/01-jain/46.png)
+
+![第 47 页](../pages/01-jain/47.png)
+
+[Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)

@@ -1,0 +1,517 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{Laughlin 态的轨道纠缠计数与最低相互作用体数}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+\usepackage{amsthm}
+\newtheoremstyle{statements}{.6em}{.35em}{\normalfont}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{statements}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{definition}{定义}
+\renewcommand{\proofname}{证明}
+\begin{document}
+{\color{sea}\large FQHE Research \quad / \quad 08}\par\bigskip
+{\LARGE\bfseries\color{navy}\raggedright\papertitle\par}
+{\large\color{sea}有限球面的纠缠谱与极区轨道上的零模}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+
+{\color{sea}\bfseries 轨道切割后的态数}\par
+在球面的最低朗道能级中，从北极开始保留一段连续轨道，迹掉其余轨道。按保留的粒子数和角动量分块后，纠缠谱中有多少个有限能级，受到切口两侧各自能容纳的独立态数的限制。
+
+对玻色 $1/2$ 和费米 $1/3$ Laughlin 态，在任意有限球面、任意切口，每一块都达到两侧计数中较小的那个。对费米 $1/5,1/7,\ldots$，若系统有 $N$ 个粒子，保留 $2$ 至 $N-1$ 个极区轨道，靠北极一侧的计数已给出精确答案。
+
+{\color{sea}\bfseries 用相互作用选出有权重的态}\par
+在保留的轨道上，用同一个守粒子数哈密顿量，让所有有 Schmidt 权重的态恰好成为零模。在上述极区范围内，随着窗口变宽，最低所需体数达到一个由填充率决定的值。
+\paperformula{\begin{array}{c|ccc}\nu&1/3&1/5&1/7\\\hline \ell_{\rm onset}&2&6&12\\ p_{\min}\ (\ell_{\rm onset}\le\ell\le N-1)&2&3&4\end{array}}
+表中 $\ell_{\rm onset}$ 是达到该体数的最小窗口。以 $1/5$ 为例，只留六个轨道时，三个最高轨道同时被占据的构型通过全部二体检验，却没有 Schmidt 权重。一个三体条件就能排除它。
+
+这些结论给出非零权重的个数及其支撑空间。纠缠能级间距和体能隙仍未确定。
+\par\vfill{\footnotesize 研究稿，供复核。ChatGPT 参与推导与写作。}\clearpage
+
+\setlength{\parskip}{.4em}
+\papersection{Orbital}{轨道切割与有限纠缠能级的个数}
+\subsection*{\large\color{sea}按粒子数和角动量分块}
+取 $N$ 粒子的球面 Laughlin 态，填充 $\nu=1/m$，磁通 $N_\phi=2Q=m(N-1)$。正整数 $m$ 为偶数时粒子是玻色子，奇数时是费米子。最低朗道能级轨道 $j=0,\ldots,N_\phi$ 的磁量子数是 $Q-j$。从北极起把前 $\ell_A$ 个轨道划给 A，其余 $\ell_B=N_\phi+1-\ell_A$ 个划给 B。
+
+在两边的归一化占据数基中，固定 A 侧人数 $a$ 和角动量分量 $L_z^A$。B 侧有 $b=N-a$ 人且 $L_z^B=-L_z^A$。记这组基上的波函数系数矩阵为 $M_{a,d}$，用 $d$ 从 Laughlin 根构型的角动量往下量。
+\paperformula[VIII.1]{d=aQ-m\binom a2-L_z^A=\sum_{\alpha=1}^a j_\alpha-m\binom a2,\qquad \rho_{A,a,d}=M_{a,d}M_{a,d}^\dagger .}
+这里 $\rho_{A,a,d}$ 是约化密度矩阵的相应分块。每个正本征值 $\lambda$ 给一个有限纠缠能 $\xi=-\log\lambda$。按重数计，这些能级的个数等于 $M_{a,d}$ 的秩。
+
+\subsection*{\large\color{sea}两个有限轨道窗口的限制}
+在截断轨道前，Laughlin 波函数含有同一侧所有粒子对的 $m$ 次差。先把这些差幂乘到任意对称多项式上，再删去越界的轨道。所得到的独立方向可以用整数分拆计数。记 $B_d(s,t)$ 为把 $d$ 写成至多 $s$ 个正整数之和、每个至多 $t$ 的方法数，不计顺序。若 $d$ 或边长为负则取零，非负边长的空分拆计一次。令
+\paperformula[VIII.2]{r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\qquad v=\ell_B-1-r(b-1).}
+由附录 A 的截断引理，A 侧能提供 $B_d(a,u)$ 个独立方向。将 B 侧轨道从南极重新编号，偏移量仍为 $d$，因此另一侧能提供 $B_d(b,v)$ 个。一个 Schmidt 对必须在两侧各占一个独立方向，这就给出
+\paperformula[VIII.3]{\boxed{\operatorname{rank}\rho_{A,a,d}\le\min\{B_d(a,u),B_d(b,v)\}.}}
+\textbf{玻色 $1/2$ 和费米 $1/3$。}任意尺寸、任意单次切割、任意分块都取等号。较小一侧允许的每个方向都能与另一侧配对，连最高角动量附近和靠近窗口边界的分块也如此。
+
+\textbf{奇分母费米态 $m=2r-1\ge3$。}若 $\ell=\ell_A$ 满足 $2\le\ell\le N-1$，则 $\operatorname{rank}\rho_{A,a,d}=B_d(a,u)$。A 侧真空块秩一，最多有 $\lceil\ell/r\rceil$ 个粒子。此处以外的更大窗口，$m\ge5$ 时保留式 (VIII.3) 的上界。
+\clearpage
+\papersection{Support}{极区轨道上所需的相互作用体数}
+\subsection*{\large\color{sea}在所有粒子数上选择同一支撑空间}
+以下取费米 Laughlin 态 $m=2r-1\ge3$，$2\le\ell\le N-1$。在 A 侧恰有 $a$ 人的扇区，令 $\mathcal S_a$ 为所有正权重 Schmidt 向量的张成空间。我们希望在保留的 $\ell$ 个轨道上实现
+\paperformula[VIII.4]{H_A\ge0,\qquad [H_A,\hat N_A]=0,\qquad \ker H_A=\bigoplus_{a=0}^{\ell}\mathcal S_a .}
+$\hat N_A$ 是粒子数算符。每个 $p$ 体项有 $p$ 个产生和 $p$ 个湮灭算符，所有粒子数共用同一套系数。允许任意轨道范围、任意不同体数项的组合。将哈密顿量中出现的最高体数尽量降低，所得最小值记为 $p_{\min}$。这个条件只选出子空间，未要求重现 $\rho_A$ 的本征值。
+
+\paperformula[VIII.5]{q=\lceil\ell/r\rceil,\qquad \delta=\ell-1-r(q-1),\qquad \boxed{p_{\min}=\begin{cases} r,&q\ge r,\\ q+\mathbf1_{\{\delta\ge q\}},&q<r.\end{cases}}}
+在 $\ell\ge r(r-1)$ 时，答案恒为 $r$。若先施加所有更低体数的条件，下列范围内的每个轨道指标和 $K$ 都还需要一个独立的 $r$ 体湮灭条件。
+\paperformula[VIII.6]{L=\ell-r(r-1),\quad B=r(\ell-1)-\binom r2,\qquad B-2L\le K\le B-L .}
+因此新条件共 $L+1$ 个。给定 $K$，将 $r$ 个轨道指标和为 $K$ 的所有振幅按式 \eqref{o:top} 加权求和，规定该和为零，就是这个额外条件。
+
+\subsection*{\large\color{sea}五分之一填充的六个轨道}
+取 $m=5,\ \ell=6,\ N\ge7$。此时 $r=3$。两粒子块有 $u=2$，其有限纠缠能级按 $d=0,1,2,3,4$ 依次有 $1,1,2,1,1$ 个。三粒子块有 $u=-1$，每个权重都为零。
+
+考察三个最高轨道同时占据的态 $|3,4,5\rangle$。任意删去一人，剩下的两个轨道指标和是 $7,8,9$ 中的一个。附录中式 \eqref{o:fifth} 给出的完整二体条件只涉及指标和不超过 $6$ 的轨道对。因此每一种删法都落在两粒子支撑内，全部二体条件都会放过这个三粒子态。
+
+式 (VIII.6) 在此只给 $K=12$。指标和为 $12$ 的三元组只有 $(3,4,5)$，所以新增的三体项可取为 $n_3n_4n_5$，其中 $n_j$ 是轨道占据数。加上这个条件后，全部粒子数上的核都恰好等于所需支撑。这也说明，完整球面上 Laughlin 态的二体零点条件经过轨道切割后，未必足以选出有非零权重的态。
+\clearpage
+\setlength{\parskip}{.28em}
+
+\papersection{Bound}{附录 A · 任意 Laughlin 指数的计数上界}
+\subsection*{\large\color{sea}1\quad 有限球面上的轨道切割}
+本文研究 \href{https://arxiv.org/pdf/1009.4199\#page=2}{Hermanns、Chandran、Regnault 与 Bernevig 的有限尺寸猜想，第 1、2 式}。所计的是每个轨道纠缠矩阵块的非零奇异值个数，重数计入。本文没有计算这些奇异值的大小。\par
+取 $N$ 个粒子、整数 $m\ge1$，填充 $1/m$，球面磁通量子数 $N_{\phi}=2Q=m(N-1)$。这里 $m$ 是 Laughlin 幂次，轨道 $j$ 的磁量子数为 $Q-j$。去掉单粒子的齐次公因子，$\Psi=\Delta_N^m,\ \Delta_N=\prod_{i<j}(z_j-z_i)$。从编号 0 起，将前 $\ell_A$ 个轨道分给 A，余下 $\ell_B=N_{\phi}+1-\ell_A$ 个分给 B。固定 $a=N_A,\ b=N_B=N-a$。设 $a,b\ge1$，空组情形在附录 E 第 9 节单列。用 A 的轨道指标之和减去其最小可能根值定义\par
+\paperformula[1]{d=\sum_{i\in A}j_i-m\binom a2,\qquad r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\quad v=\ell_B-1-r(b-1).}
+$d$ 就是从最大 $L_z^A$ 往下量的距离。定义 $R_d(s,t)$ 是恰有 $d$ 个格子、行数至多 $s$、每行至多 $t$ 个格子的分拆集合，$B_d(s,t)$ 是它的大小。负边长或 $d<0$ 时取空集。\par
+\paperformula[2]{\sum_{d\ge0} B_d(s,t)x^d=\prod_{i=1}^s\frac{1-x^{t+i}}{1-x^i}\qquad(s,t\ge0).}
+\begin{theorem}
+记 $r_d$ 为轨道纠缠矩阵块的秩。对任意有限 $N$、任意切口、任意分块，\par
+\paperformula[3]{r_d\le\min\{B_d(a,u),B_d(b,v)\}.}
+\end{theorem}
+\begin{theorem}
+玻色 Laughlin $1/2$ 对全部上述切割和全部 $d$ 取等号。
+\end{theorem}
+\begin{theorem}
+费米 Laughlin $1/3$ 在任意有限球面、任意一次连续轨道切割、任意 $(N_A,L_z^A)$ 扇区都取等号。此时 $u+v=a+b$。交换 A、B 后令 $u\le b$，则 $a\le v$，结论可写成\par
+\paperformula[4]{r_d=B_d(a,u)=\min\{B_d(a,u),B_d(b,v)\},\qquad m=3.}
+\end{theorem}
+\textbf{证明路线}\quad 先从轨道上限得到式 (3)。对 $1/3$，只需处理 $u=b,\ v=a$ 的切口，此时所有分块的上界之和为 $\binom{a+b}{a}$。我们对整张矩阵作一次线性映射，证明映射后的秩至少为这个数。若某一块少一个独立方向，其他块都不能补足，故每块都要满秩。\par
+\subsubsection*{\normalsize\color{navy}与已有结果的关系}
+\href{https://arxiv.org/pdf/1009.4199\#page=2}{原论文式 (1)、(2)}给出有限尺寸猜想。\href{https://arxiv.org/pdf/1102.2218\#page=9}{Chandran 等}在两侧都满足完整单元数和越界距离条件时证明了轨道切割与粒子切割等秩。\href{https://arxiv.org/pdf/2507.06220v3\#page=14}{Gangl、Gutiérrez 与 Szwej 的推论 5.1}给出了 Laughlin 粒子切割的饱和结论。轨道切割还需同时删行和删列，原矩阵满秩不能保证保留部分的秩。\par
+\subsection*{\large\color{sea}2\quad 把轨道限制变成分拆矩形}
+反转 B 侧的轨道，把 $w_j$ 变成 $y_j=1/w_j$，并乘 $\prod_j y_j^{N_{\phi}}$。记 A 的变量为 $x_i$。在一个共同符号内有\par
+\paperformula[5]{\Psi=\Delta_a(x)^m\Delta_b(y)^m K(x,y),\qquad K(x,y)=\prod_{i=1}^a\prod_{j=1}^b(1-x_i y_j)^m.}
+此时 A 侧允许 $0,\ldots,\ell_A-1$ 的指数，B 侧允许 $0,\ldots,\ell_B-1$ 的指数。$K$ 的双次数为 $(d,d)$ 的部分记为 $K_d$。取带标号的单项式系数并按统计性去重，与球面归一化 Fock 系数只差可逆的行列缩放和基序，故秩不变。\par
+\begin{lemma}
+取 $s$ 个变量，一侧保留 $\ell$ 个轨道。对称多项式 $f$ 先乘 $\Delta_s^m$ 再做轨道截断，所保留的线性信息恰是 $f$ 在 Jack 基 $P_\lambda^{(\alpha)}$ 上的矩形内系数\par
+\paperformula[6]{\alpha=1/r,\qquad \ell(\lambda)\le s,\qquad \lambda_1\le\ell-1-r(s-1).}
+\end{lemma}
+这里 $\ell(\lambda)$ 是分拆长度。使用单项式首项为一的正参数 Jack，$m=2$ 时就是 Schur 多项式。\par
+\begin{proof}
+记 $\epsilon=m\bmod2,\ h=(m-\epsilon)(s-1)/2$，$Z=\prod_i z_i$。所有允许的测试多项式都可写成 $\Delta_s^\epsilon g$，其中 $g$ 对称，每元次数至多 $\ell-1-\epsilon(s-1)$。事实上，交替多项式在任意两变量相等时为零，故含有因子 $\Delta_s$，除掉该因子后每元次数恰减少 $s-1$。\par
+记 $\operatorname{CT}$ 为所有变量的常数项。与这些测试多项式取系数配对，略去共同符号得到\par
+\paperformula[7]{\begin{aligned}\operatorname{CT}\!\left[\Delta_s(z^{-1})^\epsilon g(z^{-1})\Delta_s(z)^m f(z)\right]&=\pm\operatorname{CT}\!\left[g(z^{-1})Z^h f(z)\mathcal W_r(z)\right],\\ \mathcal W_r(z)&=\prod_{i\ne j}(1-z_i/z_j)^r .\end{aligned}}
+因为 $m+\epsilon=2r$，幂次正好配平。记 $\langle p,q\rangle_{s,r}=\operatorname{CT}[p(z^{-1})q(z)\mathcal W_r(z)]$，在实系数多项式上这是单位圆的 Jack 内积。取 $g=P_\rho^{(\alpha)}$，其标签填满上面的测试矩形。由首项三角性，这确是一组基。利用\par
+\paperformula[8]{Z^h P_\lambda^{(\alpha)}=P_{\lambda+(h^s)}^{(\alpha)},\qquad \langle P_\rho^{(\alpha)},P_\tau^{(\alpha)}\rangle_{s,r}=0\quad(\rho\ne\tau)}
+及严格正的范数，只有 $\rho=\lambda+(h^s)$ 才读到这一系数。条件为 $\lambda_1+h\le\ell-1-\epsilon(s-1)$，等价于式 (6)。矩形内每个标签均可单独读出。
+\end{proof}
+将引理分别应用到两侧，得到更强的秩恒等式\par
+\paperformula[9]{r_d=\operatorname{rank}\left([P_\lambda^{(\alpha)}(x)P_\mu^{(\alpha)}(y)]K_d\right)_{\lambda\in R_d(a,u),\ \mu\in R_d(b,v)} .}
+方括号取相应基的展开系数。式 (8) 表明，轨道测试矩阵换基后，每个保留标签对应一个非零行或列缩放，其他测试方向恒给零。删掉这些零方向就得到式 (9)，由行列数立刻得到式 (3)。圆周内积在此只用于读系数。\par
+\subsubsection*{\normalsize\color{navy}引理中采用的标准恒等式}
+所用 Jack 的有限变量正交性、分拆整体平移和对偶 Cauchy 恒等式可从 \href{https://arxiv.org/pdf/math/0608751\#page=3}{Matsumoto 第 2 节的 Macdonald 公式}取 $q=t^\alpha,\ t\to1$。也可参阅 Macdonald《Symmetric Functions and Hall Polynomials》第二版第六章第 10 节。式 (8) 的平移也直接来自乘 $Z^h$ 保持圆周内积及首项三角性。本文在有限 $s$ 取常数项，在无限变量对称函数环作幂和配对，两种内积的范数并不相同。\par
+
+\papersection{Bosons}{附录 B · 玻色二分之一的精确计数}
+\subsection*{\large\color{sea}3\quad 正定性给出全部玻色 1/2 计数}
+跨切口的全部信息正好由同一组幂和表达。记 $p_j(x)=\sum_i x_i^j$，则\par
+\paperformula[10]{K=\exp\left(-m\sum_{j\ge1}\frac{p_j(x)p_j(y)}{j}\right).}
+固定次数时只需有限项。负号使这个式子本身并非正定核。关键的一步是把一侧的分拆转置。\par
+\begin{proof}[定理 2 的证明]
+当 $m=2$ 时，$r=1$，式 (9) 用 Schur 基。由于 $u+v=a+b-1$ 且边长是整数，总可以交换两边，使 $u\le b,\ a\le v$。于是任意 $\lambda\in R_d(a,u)$ 的转置 $\lambda'$ 都落入 $R_d(b,v)$。\par
+记 $s_\tau[2y]$ 为把变量表 $y$ 重复两遍，等价于每个 $p_j$ 乘 2。对偶 Cauchy 恒等式给出\par
+\paperformula[11]{K_d=(-1)^d\sum_{\lambda\vdash d}s_\lambda(x)s_{\lambda'}[2y].}
+在对称函数环中，若 $\rho$ 有 $m_j$ 个部件 $j$，记 $p_\rho=\prod_j p_j^{m_j}$，$z_\rho=\prod_j j^{m_j}m_j!$。对正实数 $c$ 定义\par
+\paperformula[12]{\langle p_\rho,p_\sigma\rangle_c=\delta_{\rho\sigma}z_\rho\,c^{\ell(\rho)}.}
+在 $c=1$ 时 Schur 正交归一。对式 (9) 保留列 $\nu'$，其中 $\nu\in R_d(a,u)$。略去 $(-1)^d$，所得方阵为\par
+\paperformula[13]{M_{\lambda\nu}=\langle s_{\lambda'}[2y],s_{\nu'}(y)\rangle_1=\langle s_{\lambda'},s_{\nu'}\rangle_2 .}
+这里先在对称函数环展开再代入有限个变量。超长标签变成零，留下的标签保持独立。式 (13) 是一组不同 Schur 函数在严格正内积下的 Gram 矩阵。任意非零组合 $f=\sum_\lambda b_\lambda s_{\lambda'}=\sum_\rho e_\rho p_\rho$ 都满足\par
+\paperformula[14]{b^\dagger M b=\sum_{\rho\vdash d}|e_\rho|^2z_\rho\,2^{\ell(\rho)}>0 .}
+所以较小一侧的每一行均独立，式 (3) 取等。
+\end{proof}
+\textbf{物理含义}\quad 轨道上限固定了允许的分拆，电荷模式的配对保证矩形里留下的方向没有进一步抵消。对 $m=2$ 整个有限体系计数都可以这样得到，无需把任何一侧送到无限大。这里并未证明物理纠缠能的间距或纠缠隙。\par
+
+\papersection{Fermions}{附录 C · 费米三分之一的切口归约}
+\subsection*{\large\color{sea}4\quad 把任意切口归约到两矩形互为转置的情形}
+\begin{lemma}
+对 $m=3$ 只需证明所有 $u=b,\ v=a$ 的切口取等号。
+\end{lemma}
+\begin{proof}
+交换两侧时要同时反转轨道编号。由于两组指标之和固定，B 侧反转后的偏移量仍为 $d$。由 $u+v=a+b$，可设 $u\le b,\ a\le v$。若 $u<0$，式 (3) 已给出零秩。若 $u=0$，仅需验证 $d=0$，此时 $K_0=1$，式 (9) 给出秩一。设 $u\ge1$，则\par
+\paperformula[15]{\lambda\in R_d(a,u)\quad\Longrightarrow\quad\lambda'\in R_d(u,a)\subseteq R_d(b,v).}
+这里 $\lambda'$ 是行列转置的分拆。分别以 $\lambda\in R_d(a,u)$、$\mu\in R_d(u,a)$ 作行列，取式 (9) 中的方阵。它的矩阵元为\par
+\paperformula[16]{C_{\lambda\mu}=[P_\lambda^{(1/2)}(x)P_\mu^{(1/2)}(y)]\prod_{i=1}^a\prod_{j=1}^b(1-x_i y_j)^3 .}
+将 $y_{u+1},\ldots,y_b$ 置零。长度大于 $u$ 的 Jack 消失，其他 Jack 原样变成 $u$ 元 Jack，故所选系数没有改变。这个方阵恰是另一个系统的整个有效矩阵。它有 $a+u$ 个粒子，切口为 $\ell_A=2a+u-1$，两组人数为 $a,u$。若其满秩，原矩阵便达到较小一侧的上界。
+\end{proof}
+以下仅在这个辅助系统中工作，重新把两组人数记为 $a,b$。用 $n$ 表示它的总粒子数，原问题中 $N$ 可以大于 $n$。\par
+\paperformula[17]{n=a+b,\qquad \ell_A=n+a-1,\qquad \ell_B=n+b-1,\qquad u=b,\quad v=a .}
+将固定 $a,b$ 的所有角动量块排成一张矩阵。由于不同块的行、列均互不相交，它们的秩可以相加。记总秩为 $\mathcal R$。由式 (3) 得\par
+\paperformula[18]{\mathcal R=\sum_{d=0}^{ab}r_d\ \le\ \sum_{d=0}^{ab}B_d(a,b)=\binom{n}{a}.}
+最后一个等号也可从矩形内分拆边界的格路计数得到。后文只需证明与式 (18) 方向相反的不等式。\par
+\subsection*{\large\color{sea}5\quad 从中心轨道向两边移动粒子}
+令 $X=(X_1,\ldots,X_a)$、$Y=(Y_1,\ldots,Y_b)$ 是两组辅助变量。我们将各块收在同一个生成函数中。选连续的 $n$ 个轨道 $n-1,\ldots,2n-2$ 作为中心构型。左组从最左端向左移动，右组从最右端向右移动。用两个分拆 $\rho,\sigma$ 记录位移，缺位补零。\par
+\paperformula[19]{L_i=n-1+i-1-\rho_i\quad(1\le i\le a),\qquad H_j=2n-2-(j-1)+\sigma_j\quad(1\le j\le b).}
+任意允许的左组构型都有 $L_i\le n+i-2$，任意允许的右组构型都有 $H_j\ge2n-1-j$。费米条件使位移非增，故式 (19) 恰好逐一给出所有构型。最大位移超过 $n-1$ 时相应系数定义为零。总次数守恒给出\par
+\paperformula[20]{|\rho|=|\sigma|=h,\qquad d=ab-h .}
+记 $D_{\rho\sigma}(z)$ 是按 $L_1,\ldots,L_a,H_b,\ldots,H_1$ 排列指数的 Slater 行列式。中心行列式为 $D_{00}=(\prod_i z_i)^{n-1}\Delta_n(z)$。令 $\mathbb E_n$ 为单位圆上权 $|\Delta_n(z)|^4$ 的归一化平均。系数用常数项读取，因\par
+\paperformula[21]{D_{00}(z^{-1})\Delta_n(z)^3=(-1)^{\binom n2}|\Delta_n(z)|^4 ,}
+中心系数非零。将所有 Slater 系数同除以它，再利用圆周平均在 $z_i\mapsto z_i^{-1}$ 下不变，可得归一化矩阵 $T$ 和生成函数 $\mathcal T$\par
+\paperformula[22]{T_{\rho\sigma}=\mathbb E_n\!\left[\frac{D_{\rho\sigma}(z)}{D_{00}(z)}\right],\qquad \mathcal T(X,Y)=\sum_{\rho,\sigma}T_{\rho\sigma}s_\rho(X)s_\sigma(Y).}
+$s_\rho$ 表示 Schur 多项式。两侧长度分别不超过 $a,b$，超出轨道的零行、零列不影响秩。特别地，$\mathcal R$ 就是把 $\mathcal T$ 视为 $X$ 的多项式时，各系数在 $Y$ 中张成的线性空间维数。\par
+\begin{lemma}
+记 $D(X,Y)=\prod_{i,j}(1-X_iY_j)$，则\par
+\paperformula[23]{\mathcal T(X,Y)=D(X,Y)\,\mathbb E_n\!\left[\prod_{i,k}(1-X_i/z_k)^{-1}\prod_{j,k}(1-Y_jz_k)^{-1}\right] .}
+\end{lemma}
+\begin{proof}
+令 $\delta(W)=\det[W_i^{r-j}]_{i,j=1}^r$，其中 $r$ 为变量数。取下列 $n$ 阶行列式，列标为 $k=1,\ldots,n$\par
+\paperformula[24]{B=\det\begin{bmatrix} z_1^{a-1}/(1-X_1/z_1)&\cdots& z_n^{a-1}/(1-X_1/z_n)\\ \vdots&&\vdots\\ z_1^{a-1}/(1-X_a/z_1)&\cdots&z_n^{a-1}/(1-X_a/z_n)\\ z_1^a/(1-Y_1z_1)&\cdots&z_n^a/(1-Y_1z_n)\\ \vdots&&\vdots\\ z_1^a/(1-Y_bz_1)&\cdots&z_n^a/(1-Y_bz_n)\end{bmatrix}.}
+先将每行按几何级数展开。上组幂次取 $\rho_i+a-i$，下组取 $\sigma_j+b-j$。同组有重复幂次的项为零。分别把幂次按递减排序并对组内排列求和，产生两个交替行列式。下组再反序一次。此时两组的轨道指数分别为 $i-1-\rho_i=L_i-(n-1)$ 和 $n-j+\sigma_j=H_j-(n-1)$，每列相对于 $D_{\rho\sigma}$ 都少一个 $z_k^{n-1}$。所以左边除以 $\Delta_n$ 正好对应右边除以 $D_{00}$。\par
+\paperformula[25]{\frac{(-1)^{\binom b2}B}{\delta(X)\delta(Y)\Delta_n(z)}=\sum_{\rho,\sigma}s_\rho(X)s_\sigma(Y)\frac{D_{\rho\sigma}(z)}{D_{00}(z)}.}
+另一方面，每列提出 $z_k^a$，两组矩阵元成为 $1/(z_k-X_i)$、$1/(1-Y_jz_k)$。用 Cauchy 行列式公式，行参数为 $X_i,Y_j^{-1}$，两组之间的差给出 $\prod_{i,j}(1-X_iY_j)$。公共符号由常数项一固定，于是\par
+\paperformula[26]{\frac{(-1)^{\binom b2}B}{\delta(X)\delta(Y)\Delta_n(z)}=\frac{D(X,Y)}{\prod_{i,k}(1-X_i/z_k)\prod_{j,k}(1-Y_jz_k)}.}
+令式 (25)、(26) 的右侧相等，再取圆周平均即得式 (23)。两边按齐次次数逐项比较，不需要收敛假设。
+\end{proof}
+
+\papersection{Quotient}{附录 D · 商环与 Jack 再生核}
+\subsection*{\large\color{sea}6\quad 用一个多项式的平方处理右侧轨道}
+直接求混合 Jack 矩阵的每个行列式很困难。这里对 $Y$ 侧作一个线性映射。即使它损失信息，得到的维数仍是原矩阵秩的下界。\par
+\begin{definition}
+令 $s=n-1$。定义 $C(t)$ 与商环 $Q$，其中 $[t^j]$ 表示取 $t^j$ 的系数\par
+\paperformula[27]{\begin{aligned} C(t)&=1+c_1t+\cdots+c_s t^s,\\ Q&=\mathbb C[c_1,\ldots,c_s]\Big/\big([t^j]C(t)^2\ \big|\ b<j\le2s\big).\end{aligned}}
+\end{definition}
+记 $e_i$ 为基本对称多项式。$Y$ 的对称多项式环由 $e_1(Y),\ldots,e_b(Y)$ 自由生成。定义环同态 $\phi$ 如下\par
+\paperformula[28]{\phi\!\left(\prod_{j=1}^b(1-Y_jt)\right)=C(t)^2,\qquad \phi((-1)^j e_j(Y))=[t^j]C(t)^2\quad(1\le j\le b).}
+式 (27) 恰好保证右端不会产生高于 $b$ 次的项。引入 $s$ 个辅助变量 $V=(v_1,\ldots,v_s)$，把 $c_j$ 写成 $(-1)^je_j(V)$。运算顺序为先在 $V$ 的对称多项式环中计算，再按式 (27) 取商。因此式 (28) 等价于把 $V$ 这组变量重复两遍再取模。它作用于对称多项式的系数，不能理解为给 $b$ 个 $Y_j$ 各指定一个数值。\par
+令 $D_0=D(X,V)$，$f(z)=\prod_{i,k}(1-X_i z_k)^{-1}$。直接在式 (23) 作代换得到\par
+\paperformula[29]{\phi(\mathcal T)= D_0^2\,\mathbb E_n\!\left[f(z^{-1})\prod_{i=1}^s\prod_{k=1}^n(1-v_i z_k)^{-2}\right]\quad\text{in }Q .}
+重数二使平均号内出现参数 $1/2$ 的 Jack 再生核，正好与圆周权 $|\Delta_n|^4$ 匹配。\par
+\subsubsection*{\normalsize\color{navy}圆周平均的有限粒子修正}
+\begin{definition}
+设 $w=\tfrac12-n$，$(w)_s=\prod_{j=1}^s(w+j-1)$。对 $V$ 的对称多项式定义归一化 Sekiguchi--Debiard 算符\par
+\paperformula[30]{A_\alpha=\frac{1}{(w)_s\,\delta(V)}\det_{1\le i,j\le s}\!\left[v_i^{s-j}\big(w+j-1-\alpha v_i\partial_{v_i}\big)\right].}
+\end{definition}
+按排列展开行列式，每一项中不同行的算符作用于不同变量。$w$ 为半整数，分母中的各个常数都非零。行列式作用于对称多项式后得到交替多项式，能整除 $\delta(V)$。\par
+\begin{lemma}
+式 (29) 的右端化为\par
+\paperformula[31]{\phi(\mathcal T)=D_0^2 A_{1/2}(D_0^{-1})=A_{-1/2}D_0\quad\text{in }Q .}
+\end{lemma}
+\begin{proof}
+先在取商前计算。用 $P_\lambda=P_\lambda^{(1/2)}$，以 $j_\lambda$ 表示它在式 (12) 参数 $1/2$ 下的平方范数。写 $f=\sum_\lambda f_\lambda(X)P_\lambda$。Jack 再生核和圆周正交性给出\par
+\paperformula[32]{\begin{aligned}\prod_{i,k}(1-v_i z_k)^{-2}&=\sum_{\ell(\lambda)\le s}\frac{P_\lambda(V)P_\lambda(z)}{j_\lambda},\\ \mathbb E_n[f(z^{-1})\prod_{i,k}(1-v_i z_k)^{-2}]&=\sum_{\ell(\lambda)\le s}f_\lambda(X) P_\lambda(V)\frac{\mathbb E_n[P_\lambda(z^{-1})P_\lambda(z)]}{j_\lambda} .\end{aligned}}
+此处 $s=n-1<n$，所以每个参与求和的标签都在有限粒子范数公式的适用范围。由 \href{https://arxiv.org/pdf/math/0608751\#page=3}{Matsumoto 式 (2.5) 的 Jack 极限}，有\par
+\paperformula[33]{\begin{aligned}\frac{\mathbb E_n[P_\lambda(z^{-1})P_\lambda(z)]}{j_\lambda}&=\prod_{i=1}^s\prod_{k=1}^{\lambda_i}\frac{2n-2i+1+k}{2n-2i+k}\\ &=\prod_{i=1}^s\frac{2n-2i+1+\lambda_i}{2n-2i+1}=\prod_{i=1}^s\frac{w+i-1-\lambda_i/2}{w+i-1}.\end{aligned}}
+最后的乘积是 \href{https://arxiv.org/pdf/1212.2781\#page=6}{Nazarov 与 Sklyanin 式 (2.8)、(2.11)、(2.15)} 给出的 $A_{1/2}$ 特征值。把它代回式 (32)，得到 $A_{1/2}f(V)=A_{1/2}(D_0^{-1})$。这证明第一个等号。\par
+为证明第二个等号，记 $g(v)=\prod_{i=1}^a(1-X_i v)$，于是 $D_0=\prod_i g(v_i)$。式 (30) 中每行至多求导一次，逐行有\par
+\paperformula[34]{g(v)^2\left(w+j-1-\tfrac12 v\partial_v\right)g(v)^{-1}=\left(w+j-1+\tfrac12 v\partial_v\right)g(v).}
+将 $D_0^2$ 分给各行即得式 (31)。算符只在取商之前作用。这里也无需在负参数处定义 Jack 特征向量。
+\end{proof}
+\subsection*{\large\color{sea}7\quad 零对角元与商环中的消失}
+令 $c_0=1$，对分拆 $\rho$ 记 $c_\rho=\prod_i c_{\rho_i}$。对等重分拆，若每个 $k$ 都有 $\sum_{i=1}^k\nu_i\ge\sum_{i=1}^k\rho_i$，记为 $\nu\unrhd\rho$。再要求两者不同则记为 $\nu\triangleright\rho$。记 $m_\rho$ 为单项式对称多项式，即把 $X^\rho$ 的不同变量排列各加一次。\par
+\begin{lemma}
+在取商之前\par
+\paperformula[35]{\begin{aligned}D_0&=\prod_{i=1}^a C(X_i)=\sum_{\ell(\rho)\le a,\ \rho_1\le s}m_\rho(X)c_\rho,\\ A_{-1/2}c_\rho&=r_\rho c_\rho+\sum_{\nu\triangleright\rho}b_{\rho\nu}c_\nu,\qquad r_\rho=\prod_{j=1}^s\left(1-\frac{\rho'_j}{2n-2j+1}\right).\end{aligned}}
+这里 $\rho'_j=\#\{i:\rho_i\ge j\}$，和式中的分拆均满足 $\ell(\nu)\le a,\ \nu_1\le s$。
+\end{lemma}
+\begin{proof}
+第一行直接按每个 $X_i$ 的次数收集。对任意正参数 $\alpha$，Jack 基和单项式基之间的变换按支配序为单位三角，式 (30) 在 Jack 基中对角，故\par
+\paperformula[36]{A_\alpha m_\lambda(V)=\prod_{j=1}^s\frac{w+j-1-\alpha\lambda_j}{w+j-1}\,m_\lambda(V)+\sum_{\tau\lhd\lambda}d_{\lambda\tau}(\alpha)m_\tau(V).}
+由式 (30)，矩阵元是 $\alpha$ 的多项式，故三角性与上述对角系数在 $\alpha=-1/2$ 时仍成立。另一方面，展开 $\prod_i e_{\rho_i}(V)$ 时，任意 $k$ 个变量从第 $i$ 个因子至多共取 $\min(k,\rho_i)$ 次。因此指数分拆 $\lambda$ 满足\par
+\paperformula[37]{\sum_{j=1}^k\lambda_j\le\sum_i\min(k,\rho_i)=\sum_{j=1}^k\rho'_j,\qquad \prod_i e_{\rho_i}(V)=m_{\rho'}(V)+\sum_{\tau\lhd\rho'}a_{\rho\tau}m_\tau(V).}
+要同时饱和全部不等式，按指数递减排好变量后，每个因子只能选前 $\rho_i$ 个变量，故首项系数为一。转置反转支配序，$c_\rho=(-1)^{|\rho|}\prod_i e_{\rho_i}(V)$。由式 (36)、(37) 换基，对角元取 $\lambda=\rho'$，得式 (35)。若 $\nu\unrhd\rho$，则 $\ell(\nu)\le\ell(\rho)$，而 $V$ 只有 $s$ 个变量。
+\end{proof}
+式 (35) 的对角元可以为零。下一步说明，遇到这样的标签时，$c_\rho$ 在商环里已经等于零。\par
+\begin{definition}
+反转 $C(t)$ 的系数，得到首一多项式 $Z(t)$。令 $M=2s-b=2a+b-2$，则\par
+\paperformula[38]{Z(t)=t^sC(t^{-1})=t^s+\sum_{i=0}^{s-1}z_i t^i,\qquad z_i=c_{s-i},\qquad [t^k]Z(t)^2=0\quad(0\le k<M).}
+\end{definition}
+这里 $z_i$ 为商环中的系数，圆周平均的积分变量已经消去。以下记 $z_s=1$，下标越界时取零。\par
+\begin{lemma}
+若 $\ell(\rho)\le a,\ \rho_1\le s,\ r_\rho=0$，则 $c_\rho=0$ 于 $Q$。
+\end{lemma}
+\begin{proof}
+取使式 (35) 中某一因子为零的 $j$，置 $L=n-j\ge1$。则\par
+\paperformula[39]{\rho'_j=2L+1\le a,\qquad M=2a+b-2\ge4L+1 .}
+于是 $c_\rho$ 至少含有 $2L+1$ 个来自 $z_0,\ldots,z_{L-1}$ 的因子。任取其中 $L+1$ 个，记其下标和为 $S$。我们证明这部分乘积必为零。\par
+\paperformula[40]{S\le(L+1)(L-1)=L^2-1 .}
+若两个下标相差至多一，且下标和 $k<M$，用式 (38) 将这对因子替换为下标更分散的项\par
+\paperformula[41]{\begin{aligned}z_i^2&=-2\sum_{p=0}^{i-1}z_p z_{2i-p} &&(2i<M),\\ z_i z_{i+1}&=-\sum_{p=0}^{i-1}z_p z_{2i+1-p} &&(2i+1<M).\end{aligned}}
+每一项的下标和不变，下标平方和严格增加。把 $z_s=1$ 也保留作一个因子计数，越界项直接删去。由于 $M\le2s$，平方和有上界，过程终止。对任一非零终项，按 $i_0\le\cdots\le i_L$ 排序。必有\par
+\paperformula[42]{i_q\ge2q\quad(0\le q\le L),\qquad S\ge\sum_{q=0}^L2q=L(L+1) .}
+事实上 $i_0\ge0$。若 $i_q\ge2q$ 而 $i_{q+1}<2q+2$，则两者相差至多一，且和至多 $4q+2<M$，与已终止矛盾。式 (42) 又与式 (40) 矛盾，故没有非零终项。
+\end{proof}
+\begin{corollary}
+记 $Q_{\le a}$ 为 $Q$ 中由 $c_1,\ldots,c_s$ 的至多 $a$ 个因子的乘积张成的线性空间，含常数。这是按因子个数给的过滤，和用下标和计算的角动量次数分开。则\par
+\paperformula[43]{\mathcal R\ \ge\ \dim\operatorname{span}_{\mathbb C}\{[m_\rho(X)]\phi(\mathcal T)\}=\dim Q_{\le a}.}
+\end{corollary}
+\begin{proof}
+$\phi$ 是作用在 $Y$ 系数上的线性映射，秩不会增加。由式 (31)、(35)，映射后的系数为 $A_{-1/2}c_\rho$ 的余类。固定下标和，按支配序从大到小依次处理。若 $r_\rho=0$，由引理 6 知所要恢复的 $c_\rho$ 已为零。否则\par
+\paperformula[44]{c_\rho=r_\rho^{-1}\left([m_\rho(X)]\phi(\mathcal T)-\sum_{\nu\triangleright\rho} b_{\rho\nu}c_\nu\right)\quad\text{in }Q .}
+右边只用到已恢复的项。这样全部 $c_\rho$ 都在系数张成的空间中，反向包含由式 (35) 直接得到。这里没有把 $c_\rho$ 假设为线性无关。
+\end{proof}
+
+\papersection{Rank}{附录 E · 费米三分之一的总秩与分块秩}
+\subsection*{\large\color{sea}8\quad 把自由系数的定理转到首一多项式}
+现在只需证明 $\dim Q_{\le a}\ge\binom{n}{a}$。递推的一支令 $Z$ 的常数项为零，另一支计算乘以常数项后还剩下多少独立方向。后者需要知道乘法的核。\par
+\begin{definition}
+允许 $s,M$ 变化。令 $Z_s(t)=t^s+\sum_{i=0}^{s-1}z_i t^i$，并定义\par
+\paperformula[45]{\begin{aligned} I_{s,M}&=\big([t^i]Z_s(t)^2\ \big|\ 0\le i<M\big)\subseteq\mathbb C[z_0,\ldots,z_{s-1}],\\ R_{s,M}&=\mathbb C[z_0,\ldots,z_{s-1}]/I_{s,M},\\ H(s,M,k)&=\dim\operatorname{span}\{\overline{z^\gamma}:\ \sum_i\gamma_i\le k\}\quad\text{in }R_{s,M}.\end{aligned}}
+\end{definition}
+当 $M\le0$ 时无关系。当 $M>2s$ 时，理想包含首项系数一，故商环为零。$s=0$ 时取 $Z_0=1$。式 (38) 给出 $Q=R_{n-1,2a+b-2}$。\par
+\begin{lemma}
+对 $s\ge2,\ 2\le M\le2s$，有\par
+\paperformula[46]{\begin{aligned}R_{s,M}/(z_0)&\simeq R_{s-1,M-2},\\ R_{s,M}/\operatorname{Ann}(z_0)&\simeq R_{s-2,M-3},\qquad \operatorname{Ann}(z_0)=\{f\in R_{s,M}:z_0 f=0\}.\end{aligned}}
+\end{lemma}
+第一行把下标左移一位，第二行移两位。第二行的关系数是 $M-3$，直接把 $z_0,z_1$ 同时设零只会得到 $M-4$，所以还需证明乘法的核。\par
+\begin{proof}
+令 $z_0=0$，则 $Z_s(t)=t Z_{s-1}(t)$，得到第一行。$M=2$ 时理想由 $z_0^2,2z_0z_1$ 生成，第二行也直接成立。以下设 $M\ge3$。\par
+先写出 \href{https://arxiv.org/pdf/1805.01593\#page=7}{Bai、Gorsky 与 Kivinen 引理 3.3、推论 3.4} 的自由系数版本。对 $U(t)=\sum_{i=0}^{M-1}x_it^i$，取 $J_M=([t^i]U^2:0\le i<M)$。记 $(J:x)=\{f:xf\in J\}$，则该定理为\par
+\paperformula[47]{(J_M:x_0)=(x_0,x_1)+\left([t^i]\left(\sum_{j=2}^{M-1}x_j t^{j-2}\right)^2\ \bigg|\ 0\le i<M-3\right).}
+若 $s\ge M$，前 $M$ 个系数都是自由变量，多余变量对理想无影响，直接得到式 (46)。若 $s<M$，首一条件在这 $M$ 个系数内。下面证明此时仍能用式 (47)。\par
+在 $U(t)=t^s$ 处取形式幂级数。引入 $M-s$ 个新变量 $u_i$，作坐标变换\par
+\paperformula[48]{U(t)\equiv B(t)Z_s(t)\pmod{t^M},\qquad B(t)=1+\sum_{i=0}^{M-s-1}u_i t^i.}
+在 $z=u=0$ 处，右边的一阶变化为\par
+\paperformula[49]{\sum_{i=0}^{s-1}z_i t^i+\sum_{i=0}^{M-s-1}u_i t^{s+i}.}
+这 $M$ 个系数恰是所有新变量，线性部分可逆，逐次比较总次数便能构造形式逆。由于 $B(0)$ 是单位，乘 $B(t)^2$ 在模 $t^M$ 下可逆，且 $x_0=B(0)z_0$。于是 $J_M$ 变成 $I_{s,M}$ 的扩张，取冒号理想时 $x_0$ 可换成 $z_0$。\par
+这里用到 \href{https://stacks.math.columbia.edu/tag/00MB}{Noether 环完备化的平坦性}。具体地，$(J_M:x_0)/J_M$ 是商环上乘 $x_0$ 的核，完备化保持这个核，故式 (47) 在上述形式坐标中仍成立。其右端的 $(x_0,x_1)$ 变成 $(z_0,z_1)$。模掉这两个变量后，$U(t)/t^2\equiv B(t)Z_{s-2}(t)\pmod{t^{M-2}}$，足以读取 $M-3$ 个系数。再消去单位 $B^2$，得到\par
+\paperformula[50]{(I_{s,M}:z_0)=(z_0,z_1)+I_{s-2,M-3}(z_2,\ldots,z_{s-1}).}
+为从形式坐标回到多项式，先把无关的 $u_i$ 置零。给 $z_i$ 赋正权 $s-i$，式 (50) 两端理想都齐次。一个多项式若属于这些齐次生成元的幂级数扩张，逐权取分量，每个权次只涉及有限项，所以它已经属于多项式理想。故式 (50) 在原环中成立，得到第二行。
+\end{proof}
+\begin{corollary}
+对引理 7 的范围和 $k\ge1$，有\par
+\paperformula[51]{H(s,M,k)\ge H(s-1,M-2,k)+H(s-2,M-3,k-1).}
+\end{corollary}
+\begin{proof}
+在第一商环取次数至多 $k$ 的独立代表，提升到原环。再从第二商环取次数至多 $k-1$ 的独立代表，按式 (46) 的下标平移后乘 $z_0$。若两组向量的线性组合为零，模 $z_0$ 先推出第一组系数全零。由第二行的乘法核，第二组系数也全零。两组代表的总次数均至多 $k$，得到式 (51)。
+\end{proof}
+\subsection*{\large\color{sea}9\quad 总秩达到上界迫使每一块都取等}
+\begin{lemma}
+设 $s,k\ge0,\ M\ge-1$，记 $w_0=2s-M,\ J=k+s-M-1$。当 $J\ge0$ 时，\par
+\paperformula[52]{H(s,M,k)\ge F(s,M,k),\qquad F(s,M,k)=[x^{w_0}]\frac{(1-x+x^2)^J}{(1-x)^{k+1}}.}
+\end{lemma}
+负次幂的系数取零。在目标参数上 $J=0$，引入这个辅助指数是为了使递推式两支都闭合。\par
+\begin{proof}
+先验证式 (51) 的右边。第一支的 $(w_0,J)$ 变成 $(w_0,J+1)$，第二支变成 $(w_0-1,J)$。设 $A=1-x+x^2$，由 $A+x(1-x)=1$ 得\par
+\paperformula[53]{\begin{aligned}F(s-1,M-2,k)+F(s-2,M-3,k-1)&=[x^{w_0}]\frac{A^J}{(1-x)^{k+1}}\big(A+x(1-x)\big)\\&=F(s,M,k).\end{aligned}}
+当 $w_0<0$ 时右边为零。当 $k=0,\ M\ge0,\ w_0\ge0$ 时 $w_0-2J=M+2\ge0$，故 $F=A(1)^J=1$，对应常数。若 $s=1,M=2$，商环是常数环，$w_0=0$，也得到一。\par
+剩下的初值是 $M=-1,0,1$。由 $A=(1-x)+x^2$，\par
+\paperformula[54]{F(s,M,k)=\sum_{i=0}^{\lfloor w_0/2\rfloor}\binom Ji [x^{w_0-2i}](1-x)^{s-M-2-i}.}
+当指数 $s-M-2-i$ 非负时，所求次数比多项式次数大 $s+2-i>0$，故贡献为零。余项仅为\par
+\paperformula[55]{\begin{aligned}M=-1:\quad &i=s, &F&=\binom{s+k}{s},\\ M=0:\quad &i=s-1,s, &F&=\binom{s+k-1}{s-1}+\binom{s+k-1}{s}=\binom{s+k}s,\\ M=1:\quad &i=s-2,s-1, &F&=\binom{s+k-2}{s-2}+2\binom{s+k-2}{s-1}.\end{aligned}}
+省略负下标项。前两行等于 $s$ 个自由变量中次数至多 $k$ 的单项式数。第三行只有关系 $z_0^2=0$。按 $z_0$ 的次数为零或一分类，维数为 $\binom{s+k-1}{s-1}+\binom{s+k-2}{s-1}$，由 Pascal 公式正好是第三行。至此所有初值已验证，按 $M$ 归纳，用式 (51)、(53) 得证。
+\end{proof}
+\begin{proof}[定理 3 的证明]
+取 $s=n-1,\ M=2a+b-2,\ k=a$，则 $w_0=b,\ J=0$。式 (18)、(43)、(52) 合在一起给出\par
+\paperformula[56]{\binom{n}{a}\ \ge\ \mathcal R\ \ge\ \dim Q_{\le a}\ \ge\ [x^b](1-x)^{-a-1}=\binom{n}{a}.}
+因此每个不等号都必须取等号。特别地，对匹配切口有\par
+\paperformula[57]{0=\binom{n}{a}-\mathcal R=\sum_{d=0}^{ab}\big(B_d(a,b)-r_d\big),\qquad B_d(a,b)-r_d\ge0.}
+每个求和项都等于零。由引理 2 回到任意切口，得到\par
+\paperformula[58]{\boxed{\displaystyle\operatorname{rank}\mathrm{OEM}_{N_A,L_z^A}=\min\{B_d(a,u),B_d(b,v)\}\qquad (m=3).}}
+\hfill\qedhere
+\end{proof}
+\textbf{结论}\quad 对 $1/3$ 的每一个有限尺寸分块，两个有限轨道窗口能容纳的较少那一侧有多少个分拆，就有多少个非零奇异值。不存在由系数抵消产生的额外秩亏。证明中不需要热力学极限、边缘近似或数值外推。\par
+\textbf{空组与边界}\quad 若 $a=0$，只能有 $d=0$，B 侧只需截断 $\Delta_N^m$。引理 1 取 $f=1$，得 $v\ge0$ 时秩一，否则秩零。若 $b=0$ 则对调两侧。定义 $B_d(0,t)=\mathbf1_{d=0}$ 对 $t\ge0$ 成立，仍与式 (58) 一致。两边人数均非零时，负边长、零边长和区间外的块分别由式 (3)、引理 2 与式 (18) 覆盖。\par
+\textbf{适用范围}\quad 至此已证明 $m=2,3$ 在全部切口逐块取等。下一节将对所有奇数 $m\ge3$ 证明一段极区窗口内的精确秩。一般 $m$ 仍有式 (3) 的上界。\par
+
+\papersection{OddRanks}{附录 F · 奇分母态在极区窗口中的精确秩}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{O.\arabic{equation}}
+\newcommand{\oddeq}[2]{\par\refstepcounter{equation}\label{#1}\paperformula[\theequation]{#2}}
+\subsection*{\large\color{sea}轨道窗口与支撑空间}
+在 A 的 $a$ 粒子扇区，轨道纠缠矩阵记为 $M_a$。约化密度矩阵 $\rho_{A,a}=M_aM_a^\dagger$ 的像 $\mathcal S_a$ 就是 $M_a$ 的列空间。我们将先找出这个空间本身，再说明需要多少体的相互作用才能选出它。全文的球面记号沿用至此，以下取
+\oddeq{o:range}{m=2r-1,\quad r\ge2,\quad N_\phi=m(N-1),\qquad \ell=\ell_A,\quad 2\le\ell\le N-1,\quad A=\{0,\ldots,\ell-1\}.}
+\begin{definition}
+记 $X=(x_1,\ldots,x_a)$，$S_a=\mathbb C[X]^{\mathfrak S_a}$ 为对称多项式环。$\pi_\ell$ 删去任一变量指数达到 $\ell$ 的单项式。定义
+\oddeq{o:window}{W_a=\pi_\ell(\Delta_a^m S_a),\quad W_0=\mathbb C,\quad u_a=\ell-1-r(a-1),\quad q=\lceil\ell/r\rceil,\quad \delta=u_q.}
+在归一化轨道中，单粒子单项式 $x^i$ 代表 $|i\rangle/w_i$，省去公共常数，$w_i=\sqrt{\binom{N_\phi}{i}}$。下文将 $W_a$ 按此对应看作费米子态空间的子空间。
+\end{definition}
+\begin{theorem}
+在式 \eqref{o:range} 的范围内，$\mathcal S_a=W_a$ 对所有 $0\le a\le\ell$ 成立。真空块秩一，$a>q$ 的扇区为空。对 $1\le a\le q$，按轨道指标和分块有
+\oddeq{o:rank}{\boxed{\operatorname{rank}\rho_{A,a,d}=B_d(a,u_a)=[z^d]\prod_{i=1}^a\frac{1-z^{u_a+i}}{1-z^i}},\qquad d=\sum_{\alpha=1}^a i_\alpha-m\binom a2 .}
+\end{theorem}
+\begin{proof}
+由式 (5)，对 B 侧取系数后，A 侧仍有因子 $\Delta_a^m$，其余部分对称。因此 $\mathcal S_a\subseteq W_a$。由式 (6)，在对称次数 $d$，乘 $\Delta_a^m$ 再截断的像维数为 $B_d(a,u_a)$。特别地，$a>q$ 给出 $u_a<0$，故 $W_a=0$。对 $u_a\ge0$，每元次数至多 $u_a$ 的对称多项式在此映射下与 $W_a$ 同构。确实，矩形内的 Jack 多项式以相应单项式对称函数为首项，三角展开中没有更大的首部件，故它们正好是该多项式空间的一组基。
+反转 B 侧轨道，令 $b=N-a$。对 B 侧，式 (6) 给出的每元上限为
+\oddeq{o:vb}{v_a=N_\phi-\ell-r(b-1)=ma+(r-1)(b-1)-\ell,\qquad u_a+v_a=(r-1)N .}
+当 $a=0$ 时，$v_0=(r-1)(N-1)-\ell\ge0$，故 B 侧常数乘 $\Delta_N^m$ 后截断非零。以下设 $1\le a\le q$。若 $r=2$，则 $u_a=\ell+1-2a\le b$，$v_a=N-u_a\ge a$。将 $a\times u_a$ 内各分拆转置就能放进 $b\times v_a$，于是 附录 E 的式 (58) 给出每块的等号。
+若 $r\ge3$，则 $q\le\lceil\ell/3\rceil\le\ell/2$。因 $N\ge\ell+1$，有
+\oddeq{o:ineq}{b\ge\ell+1-q>a,\qquad (r-1)(b-1)\ge2(\ell-q)\ge\ell,\qquad v_a\ge ma,\qquad mb\ge u_a .}
+令 $Y=(y_1,\ldots,y_b)$，并将分拆 $\lambda$ 以零补至 $a$ 个部件。按 A 侧的单项式对称函数 $m_\lambda$ 展开式 (5) 中的跨组因子，得到
+\oddeq{o:kernel}{\begin{aligned}G(t)&=\prod_{j=1}^b(1-y_jt),\qquad G(t)^m=\sum_{s=0}^{mb}A_st^s,\\ K(X,Y)&=\prod_{i=1}^a G(x_i)^m=\sum_{\lambda\subseteq(mb)^a}m_\lambda(X)\prod_{i=1}^a A_{\lambda_i}.\end{aligned}}
+由 \href{https://arxiv.org/pdf/2602.15175\#page=2}{Raicu、Sam、Weyman 与 Yang 的定理 1.4}，一般 $b$ 次二元型的 $m$ 次幂的系数之间，在齐次次数 $a\le b$ 没有非零多项式关系。式 \eqref{o:kernel} 中的不同 $\lambda$ 对应这些系数的不同 $a$ 次单项式。若它们在此有线性关系，将 $G$ 齐次化后，该关系先在常数项为一的图上成立，因为复数域上这样的多项式均能分解成所列因子。将 $G$ 乘任意非零常数，关系的每一项都乘同一个常数的 $ma$ 次幂。因此关系在常数项非零的稠密开集上成立，也就在全空间成立，矛盾。
+各 B 侧系数的每元次数至多 $ma\le v_a$，故乘 $\Delta_b^m$ 并截断后仍线性无关。对这些向量作对偶收缩，即可逐个取出对应的 $\pi_\ell(\Delta_a^m m_\lambda)$。因 $mb\ge u_a$，这些向量张成 $W_a$。这证明了反向包含，也逐块给出式 \eqref{o:rank}。
+\end{proof}
+
+\papersection{OddOrder}{附录 G · 轨道支撑空间的最低相互作用体数}
+\begin{definition}
+令 $V=\mathbb C^\ell$ 为 A 的单粒子空间，$d_i$ 湮灭归一化轨道 $i$ 上的粒子。对 $I=(i_1<\cdots<i_j)$，取 $d_I=d_{i_j}\cdots d_{i_1}$。定义 $p_{\min}$ 为使下式成立的最小 $p$
+\oddeq{o:ham}{H_A=\sum_{j=0}^p\sum_{|I|=|J|=j} h^{(j)}_{IJ}d_I^\dagger d_J\ge0,\qquad \ker H_A=\bigoplus_{a=0}^\ell\mathcal S_a .}
+同一组系数作用于所有粒子数。轨道范围不限，允许不同体数项共同作用。只规定核，不规定非零 Schmidt 权重。
+\end{definition}
+\begin{theorem}
+在式 \eqref{o:range} 的范围内，用式 \eqref{o:window} 的 $q,\delta$ 得
+\oddeq{o:min}{\boxed{p_{\min}=\begin{cases}r,&q\ge r,\\q+\mathbf1_{\{\delta\ge q\}},&q<r.\end{cases}}\qquad \ell\ge r(r-1)\quad\Longrightarrow\quad p_{\min}=r .}
+\end{theorem}
+\subsection*{\large\color{sea}低体数条件在更大扇区的后果}
+附录 F 已将问题化为选出 $W_a$。把 $a$ 体湮灭条件看成 $\bigwedge^a V$ 上的线性泛函。记
+\oddeq{o:ideal}{I_a=\{f\in\textstyle\bigwedge^a V^*:f(W_a)=0\},\qquad I_0=0,\qquad \mathcal P_a=I_a/(V^*\wedge I_{a-1}) .}
+\begin{lemma}
+式 \eqref{o:ideal} 的分母包含在分子中。$\mathcal P_a$ 记录所有低体数条件之外的新条件，且 $p_{\min}=\max\{a:\mathcal P_a\ne0\}$。
+\end{lemma}
+\begin{proof}
+对 $\Delta_a^m f$ 中一个变量取系数，余下仍有因子 $\Delta_{a-1}^m$，其余部分对余下变量对称。取系数与其余变量的截断可交换，故 $d_iW_a\subseteq W_{a-1}$。于是任一 $f\in I_{a-1}$ 作用于这些收缩均为零。这给出分母的包含，反复应用就包括任意更低体数的后果。
+取 $I_j$ 的一组基 $\mathcal B_j$，令 $f(d)=\sum_J f_Jd_J$，$|O|^2=O^\dagger O$。对任意 $a$ 粒子态 $\psi$，
+\oddeq{o:kerneltest}{\begin{aligned} H^{[p]}&=\sum_{j=1}^p\sum_{f\in\mathcal B_j}|f(d)|^2,\qquad \langle0|d_T f(d)|\psi\rangle=\pm f(d_T\psi),\\ \psi\in\ker H^{[p]}&\iff d_T\psi\in W_j\qquad (1\le j\le\min(p,a),\ |T|=a-j,\ \forall T).\end{aligned}}
+第一行由费米反对易关系得到。第二行用到 Slater 基的完备性和 $I_j$ 的零化空间恰是 $W_j$。若 $a>p$ 的 $\mathcal P_a$ 均为零，则 $I_a$ 由 $j\le p$ 的条件逐次外乘生成，右侧恰好要求 $\psi\in W_a$。若某个 $a>p$ 有 $\mathcal P_a\ne0$，上述外乘只张成 $I_a$ 的真子空间，其零化空间严格大于 $W_a$。
+最后检验允许混合体数的式 \eqref{o:ham}。其常数项因真空在核中而为零。固定 $i$，令 $H_i$ 为 $i$ 体项。把 $H_i$ 的所有湮灭算符作用于一个 $j$ 粒子态 $\psi$，按剩余的 $j-i$ 个轨道 $T$ 展开，有
+\oddeq{o:mixed}{H_i\psi=\sum_{|T|=j-i}\sum_{|I|=i}(-1)^{i(j-i)} d_I^\dagger |T\rangle\,\big(h^{(i)}d_T\psi\big)_I,\qquad j\ge i .}
+按 $j$ 归纳。若 $h^{(i)}W_i=0$ 对 $i<j$ 成立，则式 \eqref{o:mixed} 表明所有低体数项在 $W_j$ 上为零。高体数项也为零，故 $H_AW_j=0$ 迫使 $h^{(j)}W_j=0$。再将式 \eqref{o:kerneltest} 代入式 \eqref{o:mixed}，得 $\ker H^{[p]}\subseteq\ker H_A$。所以混合体数也无法降低上述门槛。
+\end{proof}
+\subsection*{\large\color{sea}用反序轨道写出全部条件}
+为将外乘化成多项式计算，令 $\mathcal A_a=\det[x_i^{a-j}]=(-1)^{\binom a2}\Delta_a$，$Z=\prod_i x_i$。记 $[Z^c]$ 为取每个指数都等于 $c$ 的系数。对 $P\in S_a$ 及多项式表示的态 $\Psi$，定义
+\oddeq{o:theta}{\Theta_a(P)(\Psi)=\frac1{a!}[Z^{\ell-1}]\,\mathcal A_a P\Psi,\qquad \Theta_a:S_a\longrightarrow\textstyle\bigwedge^a V^* .}
+若 $\pi_\ell(\mathcal A_a P)=\sum_D c_D\det[x_i^{D_j}]$，其中 $\ell>D_1>\cdots>D_a\ge0$，对应的算符为
+\oddeq{o:op}{\Theta_a(P)(d)=\sum_D c_D\left(\prod_{\alpha=1}^a w_{i_\alpha}\right)d_{i_a}\cdots d_{i_1},\qquad i_\alpha=\ell-1-D_\alpha .}
+确实，第二个行列式按递增指标展开时，要使所有指数相加为 $\ell-1$，只允许这组互补指标。两个排列必须相同，符号相消，恰有 $a!$ 项。乘 $w_{i_\alpha}$ 恢复从归一化系数到多项式系数的换算。各交替行列式均可被 $\mathcal A_a$ 整除，商对称，故 $\Theta_a$ 满射。
+定义基本对称函数 $e_i$、完全对称函数 $h_j$ 及 $g_j$，负下标取零，
+\oddeq{o:series}{E(t)=\prod_i(1-x_it)=\sum_{i=0}^a(-1)^ie_it^i,\qquad E(t)^{-1}=\sum_{j\ge0}h_jt^j,\qquad E(t)^{-r}=\sum_{j\ge0}g_jt^j .}
+\begin{lemma}
+令 $u=u_a$。一般的禁止条件由下列理想给出，括号表示取任意多项式倍数再相加。
+\oddeq{o:jideal}{\Theta_a^{-1}(I_a)=J_a=(g_j:j\ge0,\ j>u)\subset S_a .}
+\end{lemma}
+\begin{proof}
+先证明右侧的包含。因 $m+1=2r$，式 \eqref{o:theta} 只需对任意多项式 $f$ 验证
+\oddeq{o:bound}{\deg_t [Z^{\ell-1}]\,\Delta_a^{2r} f(X)\prod_i(1-tx_i)^{-r}\le u .}
+对一个变量，写 $p(x)=\sum_k p_k x^k$，$\theta=x\partial_x$，$C(k)=\prod_{\nu=1}^{r-1}(\ell-1-k+\nu)/(r-1)!$。二项式展开给出
+\oddeq{o:tail}{\begin{aligned}[x^{\ell-1}]p(x)(1-tx)^{-r}&=\sum_{k<\ell}C(k)p_kt^{\ell-1-k}=T(p)-R(p),\\ T(p)&=t^{\ell-1}(C(\theta)p)(1/t),\qquad R(p)=\sum_{k\ge\ell}C(k)p_kt^{\ell-1-k} .\end{aligned}}
+因 $C(\ell)=\cdots=C(\ell+r-2)=0$，$R$ 的最高幂至多为 $-r$。在每个变量上作 $T-R$ 展开。若某项含两个 $T$，则先对这两个变量各求至多 $r-1$ 阶导数，再将二者置于 $1/t$。因子 $(x_i-x_j)^{2r}$ 仍至少保留两次幂，这一项为零。其余项至多有一个 $T$，故最高幂至多为 $\max\{-ra,\ell-1-r(a-1)\}=u$。这就证明了式 \eqref{o:bound}，所有对称乘子可并入 $f$。当 $u<0$ 时，$g_0=1$ 已生成全环。
+当 $u\ge0$ 时，令 $g_\lambda=\prod_i g_{\lambda_i}$。取另一组 $a$ 个变量 $Y$。一方面按 $Y$ 的单项式展开，另一方面取对数后再展开指数，得到
+\oddeq{o:cauchy}{\prod_{i,j}(1-x_i y_j)^{-r}=\sum_{\ell(\lambda)\le a}g_\lambda(X)m_\lambda(Y)=\sum_\mu\frac{r^{\ell(\mu)}}{z_\mu}p_\mu(X)p_\mu(Y) .}
+这里 $p_j=\sum_i x_i^j$，$p_\mu=\prod_i p_{\mu_i}$，$z_\mu=\prod_j j^{n_j}n_j!$，$n_j$ 是部件 $j$ 的重数。在任一固定次数上，幂和乘积张成对称多项式空间。故最右侧在实单项式基中的系数矩阵是正权外积之和，满秩。于是长度至多 $a$ 的 $g_\lambda$ 构成一组基。模掉 $J_a$ 后只需保留 $\lambda_1\le u$，次数 $n$ 的维数至多为 $B_n(a,u)$。
+式 \eqref{o:theta} 中次数 $n$ 的 $P$ 恰与 $W_a$ 中对称次数 $d=au-n$ 的部分配对，因为 $n+d+2r\binom a2=a(\ell-1)$。由满射性和附录 F，这给出
+\oddeq{o:compare}{B_n(a,u)\ \ge\ \dim(S_a/J_a)_n\ \ge\ \dim(S_a/\Theta_a^{-1}(I_a))_n=B_{au-n}(a,u)=B_n(a,u) .}
+最后一步取矩形内的补分拆。因此包含逐次取等，得到式 \eqref{o:jideal}。
+\end{proof}
+
+\subsection*{\large\color{sea}逐次外乘与体数门槛}
+令 $B_a^{\mathrm{ker}}=\ker\Theta_a$。乘对称多项式无法把越界单项式变回窗口内的单项式，因此它是理想。
+\begin{lemma}
+取 $a\ge2$，令 $X_{\hat i}$ 表示去掉 $x_i$ 后的变量组。对非负整数 $k,p$，令
+\oddeq{o:ext}{F_{k,p}=\sum_{i=1}^a\frac{x_i^p\,g_k(X_{\hat i})}{\prod_{j\ne i}(x_i-x_j)}=\sum_{d=0}^r(-1)^d\binom rd h_{p-a+1+d}(X)\,g_{k-d}(X).}
+则全部低体数后果的原像为
+\oddeq{o:lower}{\Theta_a^{-1}(V^*\wedge I_{a-1})=B_a^{\mathrm{ker}}+\big(F_{k,p}:k\ge0,\ k>u_a+r,\ p\ge0\big).}
+\end{lemma}
+\begin{proof}
+把反序指数为 $p$ 的轨道与 $\Theta_{a-1}(g_k)$ 作外乘。在交替多项式中，先忽略轨道的非零归一化常数，沿该轨道展开得
+\oddeq{o:detexp}{\sum_{i=1}^a(-1)^{i+1}x_i^p \mathcal A_{a-1}(X_{\hat i})g_k(X_{\hat i})=\mathcal A_a(X)F_{k,p}(X).}
+截断放在最后不改变结果，$p\ge\ell$ 时像为零。为求式 \eqref{o:ext} 的第二式，用
+\oddeq{o:partial}{\begin{aligned}g_k(X_{\hat i})&=[t^k](1-x_i t)^r E(t)^{-r},\\ \sum_i\frac{1}{(1-tx_i)\prod_{j\ne i}(x_i-x_j)}&=\frac{t^{a-1}}{E(t)},\qquad \sum_i\frac{x_i^n}{\prod_{j\ne i}(x_i-x_j)}=h_{n-a+1}\quad(n\ge0).\end{aligned}}
+第二行先将两边乘以 $E(t)$。两边次数至多 $a-1$，在各 $t=1/x_i$ 相等，故多项式恒等。取 $t^n$ 系数并代回即得。
+若 $k>u_a+r=u_{a-1}$，则 $g_k$ 给出低一体的关系。把式 \eqref{o:detexp} 乘以任意对称多项式，按 $x_i$ 展开乘子，各系数仍是 $X_{\hat i}$ 的对称多项式。它们乘 $g_k$ 仍属于 $J_{a-1}$，因此式 \eqref{o:lower} 的右侧包含在左侧。反过来，任一低一体关系按式 \eqref{o:jideal} 可用 $g_k(X_{\hat i})$ 的倍数表示。将其乘子写成基本对称函数的多项式，再用
+\oddeq{o:ele}{e_j(X_{\hat i})=\sum_{d=0}^j(-x_i)^d e_{j-d}(X) .}
+于是每一项都成为全体变量的对称乘子乘以更高的 $x_i$ 幂，交替求和后正是式 \eqref{o:ext} 的倍数。不同原像之差属于 $B_a^{\mathrm{ker}}$，故等号成立。
+\end{proof}
+\begin{proof}[式 \eqref{o:min} 的证明]
+若 $a\ge r+1$，对任一 $j\ge0,\ j>u_a$，令 $p=a-1-r$，$k=j+r$。代入式 \eqref{o:ext}，因 $h_{d-r}$ 在 $d<r$ 时为零，有
+\oddeq{o:cap}{F_{j+r,a-1-r}=\sum_{d=0}^r(-1)^d\binom rd h_{d-r}\,g_{j+r-d}=(-1)^r g_j .}
+因此式 \eqref{o:jideal} 中所有生成元已在式 \eqref{o:lower} 内，$\mathcal P_a=0$。当 $u_a<0$ 时可直接取 $j=0$。
+若 $2\le a\le r$ 且 $u=u_a\ge0$，$\mathcal A_a g_{u+1}$ 每元次数至多 $a+u\le\ell-1$，所以给出一个非零条件。用反序轨道指标和分级，外乘一个轨道只会加上非负整数。故
+\oddeq{o:degree}{\begin{aligned}\deg\Theta_a(g_{u+1})&=\binom a2+u+1,\\ \min\deg(V^*\wedge I_{a-1})&\ge\binom{a-1}2+u+r+1=\binom a2+u+1+(r-a+1).\end{aligned}}
+零空间的最低次数取无穷大。第二行严格更大，所以 $\mathcal P_a\ne0$。若 $q\ge r$，令 $a=r$ 即得 $p_{\min}=r$。
+若 $q<r$，则 $W_{q+1}=0$，$I_{q+1}$ 已是整个外幂，此后无需新条件。因 $\ell\ge2$，$q+1\le\ell$。若 $\delta\ge q$，则低一体外乘的最低次数至少为 $\binom q2+\delta+1>\binom{q+1}2$，$\Theta_{q+1}(1)$ 非零且是新条件。若 $\delta<q$，则式 \eqref{o:lower} 可取 $k=q,\ p=0$。在式 \eqref{o:ext} 中 $h_{d-q}g_{q-d}$ 只有 $d=q$ 非零，故
+\oddeq{o:small}{F_{q,0}=(-1)^q\binom rq\ne0 .}
+这一常数生成全环，故 $q+1$ 体没有新条件。此时 $q\ge2$，因为 $q=1$ 将给出 $\delta=\ell-1\ge1$。将式 \eqref{o:degree} 用于 $a=q$，得到 $p_{\min}=q$。最后，$\ell=r(r-1)$ 时 $q=\delta=r-1$，再增大窗口便有 $q\ge r$。这覆盖了式 \eqref{o:min} 的全部情形。
+\end{proof}
+
+\subsection*{\large\color{sea}最高体数的新条件及角动量分辨}
+\begin{theorem}
+设 $r(r-1)\le\ell\le N-1$，令 $L=\ell-r(r-1)$，$B=r(\ell-1)-\binom r2$。模去所有低体数条件后，有 $\dim\mathcal P_r=L+1$。下列每一个 $K$ 各贡献一个独立条件，合起来构成一组基。
+\oddeq{o:top}{\begin{aligned}D_K^{(r)}&=\sum_{\substack{0\le i_1<\cdots<i_r<\ell\\\sum_\alpha i_\alpha=K}}\left(\prod_{\alpha<\beta}(i_\beta-i_\alpha)\right)\left(\prod_{\alpha=1}^r w_{i_\alpha}\right)d_{i_r}\cdots d_{i_1},\\ B-2L&\le K\le B-L,\qquad L_z^{\rm group}=rN_\phi/2-K .\end{aligned}}
+这里计数的是线性独立的新湮灭条件。将它们写入哈密顿量时仍有选基和选择系数的自由度。
+\end{theorem}
+\begin{proof}
+现在 $a=r$，$u_r=L-1$。结合式 \eqref{o:jideal}、\eqref{o:lower}，得到
+\oddeq{o:quot}{\mathcal P_r\simeq J_r\big/\big(B_r^{\mathrm{ker}}+(F_{k,p}:k\ge L+r,\ p\ge0)\big),\qquad J_r=(g_j:j\ge L).}
+\textbf{第一步，张成性。}令 $v_i=[g_{L+i}]$，$i\ge0$。在式 \eqref{o:ext} 中取 $k=L+i+r$、$p=j-1$，将求和下标 $d$ 换为 $r-d$，在商中得到
+\oddeq{o:finite}{\sum_{d=0}^r(-1)^d\binom rd h_{j-d}v_{i+d}=0\qquad(j\ge1).}
+记 $v=(v_i)_{i\ge0}$，令 $S$ 只在序列上作左移，即 $(Sv)_i=v_{i+1}$。将式 \eqref{o:finite} 乘 $t^j$ 后求和，补上 $j=0$ 的项，再将 $(1-tS)^r$ 的形式逆作用于两边，得到
+\oddeq{o:shift}{\left(\sum_{j\ge0}h_jt^j\right)(1-tS)^rv=v,\qquad h_jv_i=\binom{r+j-1}{j}v_{i+j}=h_j(\mathbf1)v_{i+j}.}
+这里 $\mathbf1=(1,\ldots,1)$。由 $E(t)\sum_j h_jt^j=1$ 可逐次解出 $e_1,\ldots,e_r$，故 $h_1,\ldots,h_r$ 生成 $S_r$。将式 \eqref{o:shift} 用于每个乘积，任意齐次 $P\in S_r$ 都满足
+\oddeq{o:ones}{P v_i=P(\mathbf1)\,v_{i+\deg P}.}
+故 $v_i$ 张成商。对恒等式 $g_{L+1}v_0=g_Lv_1$ 两边使用式 \eqref{o:ones}，代入 $g_j(\mathbf1)=[t^j](1-t)^{-r^2}$，得到
+\oddeq{o:end}{\left(\binom{r^2+L}{L+1}-\binom{r^2+L-1}L\right)v_{L+1}=0 .}
+因括号严格为正，且 $h_1v_i=r v_{i+1}$，可知 $v_i=0$ 对一切 $i>L$ 成立。
+\textbf{第二步，逐次构造检验泛函。}剩下的 $v_0,\ldots,v_L$ 次数互异，只需逐一证明非零。若 $L=0$，前面 $q=\delta=r-1$ 时的次数比较已给出新条件 $\Theta_r(1)$。以下取 $L\ge1$，固定 $L\le n\le2L$，在 $(J_r)_n$ 上构造线性泛函 $\Lambda_n$，要求
+\oddeq{o:lambda}{\Lambda_n(Pg_j)=P(\mathbf1)\qquad(j\ge L,\ P\in(S_r)_{n-j}).}
+对 $G(t)=E(t)^{-r}$ 用 $EG'+rE'G=0$，取 $t^{k-1}$ 系数，得
+\oddeq{o:recur}{\sum_{i=0}^r(-1)^i\big(k+(r-1)i\big)e_i g_{k-i}=0\qquad(k>0).}
+当 $k\ge L+r$ 时可解出 $g_k$，故 $g_L,\ldots,g_{L+r-1}$ 已生成 $J_r$。将式 \eqref{o:compare} 中的 $u$ 取为 $L-1$，用 $\operatorname{Hilb}(S_r;z)=\prod_{i=1}^r(1-z^i)^{-1}$ 减去商的级数，得
+\oddeq{o:hilb}{\operatorname{Hilb}(J_r;z)=\frac{1-\prod_{j=L}^{L+r-1}(1-z^j)}{\prod_{i=1}^r(1-z^i)} .}
+分子中两个不同次数的最小和为 $2L+1$。故 $n\le2L$ 时 $\dim(J_r)_n=\sum_{j=L}^{L+r-1}\dim(S_r)_{n-j}$，负次数维数取零。从这些乘子到 $(J_r)_n$ 的求和映射既满射又同维，故表示唯一，式 \eqref{o:lambda} 对这组生成元定义良好。对更大下标，用式 \eqref{o:recur} 归纳。因 $e_i(\mathbf1)=\binom ri$，且
+\oddeq{o:cancel}{\sum_{i=0}^r(-1)^i\binom ri\big(k+(r-1)i\big)=0\qquad(r\ge2).}
+这来自 $(1-t)^r$ 及其一阶导数在 $t=1$ 处同时为零。将 $Pg_k$ 代入递推，较小下标各项的泛函值相加即得 $P(\mathbf1)$，证明式 \eqref{o:lambda} 对全部下标成立。
+\textbf{第三步，检查低体数关系与截断核。}先看式 \eqref{o:quot} 的 $F_{k,p}$。其中每个 $g$ 下标都至少为 $L$。对使总次数为 $n$ 的齐次乘子 $P$，直接由式 \eqref{o:ext}、\eqref{o:lambda} 得
+\oddeq{o:flambda}{\Lambda_n(PF_{k,p})=(-1)^rP(\mathbf1)[t^{p+1}](1-t)^r(1-t)^{-r}=0 .}
+再看 $B_r^{\mathrm{ker}}$。令 $w=\ell-r$。Schur 多项式 $s_\lambda$ 乘 $\mathcal A_r$ 是指标为 $\lambda_j+r-j$ 的交替行列式。$\lambda_1>w$ 时整个行列式被截掉，否则各行列式均保留且相互独立。由 Jacobi--Trudi 恒等式 $s_\lambda=\det(h_{\lambda_i-i+j})$ 沿第一行展开，$\lambda_1>w$ 的各项均含 $h_d$、$d>w$。反过来 $h_d=s_{(d)}$ 本身在核中，得
+\oddeq{o:ker}{B_r^{\mathrm{ker}}=(h_d:d\ge w+1),\qquad w+1=L+(r-1)^2 .}
+只需考虑 $w+1\le d\le n\le2L$。这迫使 $L\ge(r-1)^2$，因而 $d\ge2(r-1)^2\ge r(r-1)$。取 $E^{r-1}E^{-r}=E^{-1}$ 的系数得
+\oddeq{o:kerexp}{h_d=\sum_{j=d-r(r-1)}^d A_jg_j,\qquad A_j=[t^{d-j}]E(t)^{r-1}.}
+若 $j<L$，则 $e_r^{L-j}$ 整除 $A_j$。事实上，在 $r-1$ 个因子中若只有 $s$ 个选了最高次项，则次数至多 $(r-1)^2+s$，要达到 $d-j\ge(r-1)^2+L-j$ 必须有 $s\ge L-j$。取式 \eqref{o:recur} 的 $k=j+r$，解出
+\oddeq{o:raise}{(-1)^r(j+r^2)e_r g_j=-\sum_{i=0}^{r-1}(-1)^i\big(j+r+(r-1)i\big)e_i g_{j+r-i}.}
+每步仅消耗一个 $e_r$，下标至少增加一，故能将全部下标提升到 $L$ 以上或等于 $L$。由式 \eqref{o:cancel}，每一步均保持乘子在 $\mathbf1$ 处的取值之和。初始时该和为 $\sum_j A_j(\mathbf1)=(1-1)^{r(r-1)}=0$。因此对任意相应次数的 $P$，$\Lambda_n(Ph_d)=0$。分母的两部分都被消去，而 $\Lambda_n(g_n)=1$，所以 $[g_L],\ldots,[g_{2L}]$ 逐一非零，构成一组基。
+\textbf{第四步，恢复轨道系数。}取 $D_1>\cdots>D_r\ge0$，$\sum_iD_i=\binom r2+n$。将 $\prod_i(1-x_it)^{-r}$ 逐行乘入 $\mathcal A_r$，每行用二项式展开，得
+\oddeq{o:vander}{[x_1^{D_1}\cdots x_r^{D_r}]\mathcal A_r g_n=\det_{i,j}\binom{D_i+j-1}{r-1}=\frac{\prod_{i<j}(D_i-D_j)}{\prod_{j=1}^{r-1}j!}.}
+每列都是次数至多 $r-1$ 的多项式在各点 $D_i$ 的取值。用 $1,D,\ldots,D^{r-1}$ 展开各列，行列式即为 Vandermonde 乘常数。取 $D_i=r-i$ 时矩阵上三角且对角元全为一，给出所列常数。再用式 \eqref{o:op}，$D_\alpha-D_\beta=i_\beta-i_\alpha$，$\sum i_\alpha=B-n$。令 $n=L,\ldots,2L$，吸收公共常数后即得式 \eqref{o:top}。
+\end{proof}
+\subsection*{\large\color{sea}填充五分之一的显式算符}
+\begin{corollary}
+取 $m=5$，$6\le\ell\le N-1$。定义
+\oddeq{o:pairs}{P_{K,s}=\sum_{\substack{0\le i<j<\ell\\ i+j=K}}(j-i)^s w_iw_j\,d_jd_i,\qquad s=1,3,\qquad T_K=D_K^{(3)}.}
+式 \eqref{o:ham} 的一个最低体数解为
+\oddeq{o:fifth}{\boxed{H_A^{(5)}=\sum_{K=1}^{\ell-1}\big(|P_{K,1}|^2+|P_{K,3}|^2\big)+|P_{\ell,3}-\ell^2P_{\ell,1}|^2+\sum_{K=\ell+6}^{2\ell}|T_K|^2 .}}
+\end{corollary}
+\begin{proof}
+截断前，两粒子多项式含有 $(y-x)^5$。用 $(y\partial_y-x\partial_x)^s$ 作用后令 $y=x$，$s=1,3$ 时均为零。对交替单项式 $x^iy^j-x^jy^i$，结果是 $2(j-i)^s x^{i+j}$，故逐个 $K$ 得到这两类关系。$K<\ell$ 时没有越界对，$K=\ell$ 时只有 $(0,\ell)$ 越界，权重 $(j-i)((j-i)^2-\ell^2)$ 恰消去这一项。
+对 $K=1,2$，各只有一对轨道。对 $3\le K\le\ell-1$ 至少有两个不同正差，故两种权重独立。$K=\ell$ 的组合也非零。由式 \eqref{o:rank} 在 $a=2$ 取 $u_2=\ell-4$，令 $z\to1$ 得 $\dim W_2=\binom{\ell-2}2$，所以独立条件的个数为
+\oddeq{o:count}{2+2(\ell-3)+1=2\ell-3=\binom\ell2-\binom{\ell-2}2=\dim I_2 .}
+故二体部分完整。式 \eqref{o:top} 取 $r=3$ 时 $B=3\ell-6$、$L=\ell-6$，三体新条件恰为 $\ell+6\le K\le2\ell$。式 \eqref{o:cap} 排除更高体数的新条件。结合式 \eqref{o:kerneltest}，即得所需核。
+\end{proof}
+
+
+\papersection{Checks}{附录 H · 独立复算}
+\subsection*{\large\color{sea}10\quad 独立核对的范围}
+\texttt{orbital\_check.py} 从 $\Delta_N^m$ 的系数直接构造分块并取有理秩。在两边都非空时，对 $m=2$ 检查至 $N=9$，对 $m=3$ 检查至 $N=8$，均覆盖全部切口。\texttt{quotient.py} 独立生成式 (27) 的关系，对 $2\le n\le9$ 的匹配切口逐下标和检查至 $h=\min\{a(n-1),ab+2\}$，另核对式 (52) 的递推和初值。\par
+\texttt{identity.py} 在式 (31) 左边用 Slater 系数与 Schur 行列式，右边直接按列展开式 (30)。在每个下标和上检验两边之差是否属于式 (27) 的关系空间。覆盖 $2\le n\le6$ 的全部匹配切口与 $n=7,\ a\le3$ 的匹配切口，包括高于 $ab$ 而应在商环中消失的项。\par
+以上脚本均在 \texttt{checks/oes/} 目录下。同目录的 \texttt{cauchy.py} 以有理数特化独立核对式 (26)。\par
+\texttt{fermion\_verify.py} 与 \texttt{edge\_ideal.py} 对截断多项式空间作独立有理数检验。分别对 $m=3,5,7$ 取 $\ell=2,\ldots,12$、$4,\ldots,15$、$9,\ldots,18$。逐个轨道指标和检查最高体数条件属于零化空间，并在 $a=r$ 时检验扣除低体数条件后的维数。$m=5$ 时直接使用式 \eqref{o:fifth} 的二体部分。该计算检验有限窗口中的算符关系，环境一侧不降低秩的论证见附录 F。上述证明不依赖这些计算。\par
+\papersection{Credits}{贡献与致谢}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT 参与了轨道截断、商环递推、最低体数的推导、文献检索、复算和写作。分工及核对范围见仓库的贡献与复算说明。\par
+\end{document}

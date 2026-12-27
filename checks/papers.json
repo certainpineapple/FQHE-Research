@@ -1,0 +1,106 @@
+[
+  [
+    "01-jain",
+    "I",
+    "A01 A02 A03 A04 A05 A06 A07 A08 A09 A10",
+    [
+      "完全投影 Jain 态的局域母哈密顿量",
+      "Local parent Hamiltonian for fully projected Jain states"
+    ],
+    [
+      "球面上，二至五体条件在闭壳磁通留下 ⌊(N+2)/4⌋ 个单态。再排斥一个六体方向，完全投影 Jain 态成为唯一最密零模。费米序列上，即使允许二至五体赝势有正负号、截断随 N 增长且 limsup T<sub>N</sub>/N < 1/2，仍无法单独选出它。",
+      "At the closed-shell flux on a sphere, two- through five-body constraints leave ⌊(N+2)/4⌋ singlets. Excluding one more six-body direction selects the fully projected Jain state as the unique densest zero mode. On the fermionic sequence even signed lower orders with growing cutoff limsup T<sub>N</sub>/N < 1/2 cannot isolate that state."
+    ]
+  ],
+  [
+    "02-charged",
+    "II",
+    "B01 B02 B03 B04 B05 B06 B07 F03 B08 B09 G02 G03 C01 C02",
+    [
+      "额外准空穴零模的复合费米子构型",
+      "Composite fermions in the extra quasihole zero modes"
+    ],
+    [
+      "固定 h 个球面空穴，最低分支、两层投影像和完整局域核的维数之比趋于 1 ∶ 2<sup>h</sup> ∶ 3<sup>h</sup>。要张满核，充分大时恰需允许 h 人升出前两层。环面自由单空穴也有第三支，一般形状下只升到 Λ₂ 不够。",
+      "For fixed h holes on a sphere the lowest branch, two-level projected image and full local kernel approach the dimension ratio 1 ∶ 2<sup>h</sup> ∶ 3<sup>h</sup>. Full coverage eventually requires exactly h promotions beyond the two levels. A free torus hole also has a third branch. Promotion to Λ₂ alone fails at generic shape."
+    ]
+  ],
+  [
+    "03-schur",
+    "III",
+    "F04 F06 D01 D02 D03 D04 D05 D06 D07",
+    [
+      "完全投影后的局域性与选态代价",
+      "Locality and the cost of selecting a projected space"
+    ],
+    [
+      "在球面闭壳上保留 k ≥ 3 人且 N ≥ 2(p+1)k+4，用正项精确选出粒子支撑所需的最低体数由投影前的二升至投影后的 k。静态 Schur 补能精确保留投影后的零模空间，但分离的粒子团之间仍有不消失的能量差。",
+      "Keep k ≥ 3 particles in a spherical closed shell with N ≥ 2(p+1)k+4. Full projection raises the minimum order of positive terms selecting the particle support from two to k. Static Schur elimination recovers the projected kernel but can retain an energy difference between arbitrarily distant clusters."
+    ]
+  ],
+  [
+    "04-torus",
+    "IV",
+    "G01 G04 G05 I01 I02 I03 I04",
+    [
+      "环面上的钉扎、电荷泵与交换",
+      "Torus pinning, charge transport and exchange"
+    ],
+    [
+      "在 2/5，两个异位空穴的钉扎依次留下 20、10、5 个零模。这三个空间等权取态并对扭转平均后，泵送电荷大小都是 e/5。对全钉扎还可控制固定扭转下的任意初态。交换矩阵只对指定路径求得，先在每个尺寸取绝热极限。",
+      "At 2/5, resolving the levels of two pinned holes leaves 20, 10 and 5 zero modes successively. The equal-weight, twist-averaged pump has magnitude e/5 in all three spaces. Full pins also allow control at fixed twist for arbitrary initial states. Exchange is evaluated on a specified path with the adiabatic limit taken at each size first."
+    ]
+  ],
+  [
+    "05-edge",
+    "V",
+    "H03 F07 F05",
+    [
+      "圆盘边缘与三种纠缠切割",
+      "Disk edges and three entanglement cuts"
+    ],
+    [
+      "在 Jain 点，低阶圆盘零模数等于普通态的粒子、球冠和轨道纠缠秩，要求两侧足够大且轨道切口靠近匹配位置。在 t = 2/3 并保留偶数人时，配对分支让圆盘计数增加一半，普通态的切割秩没有增加。",
+      "At the Jain coupling the low disk counts match particle, polar-cap and orbital ranks of the regular state when both sides are large and the orbital cut is suitably placed. At t = 2/3 and even retained particle number, a paired branch increases the disk count by half without increasing the regular state's ranks."
+    ]
+  ],
+  [
+    "06-pairing",
+    "VI",
+    "H01 H04 H05 H06",
+    [
+      "配对共存和体能量密度",
+      "Pairing coexistence and bulk energy density"
+    ],
+    [
+      "在 t = 2/3 且 N = 4k+2 ≥ 10 的闭壳球面，四体和七体接触分别留下配对态和普通态。局部信号在大体系中仍可区分。另加四体耦合产生基态能量尖点。六体方向的零能量密度集合由两条直线与一条二次曲线给出。",
+      "At t = 2/3 on spherical closed shells with N = 4k+2 ≥ 10, four- and seven-body contacts select the paired and regular branches respectively. Their local responses remain distinct at large size. An added four-body field gives a cusp. Two lines and a conic exhaust the directions of vanishing bulk energy density."
+    ]
+  ],
+  [
+    "07-gap",
+    "VII",
+    "J01 J02",
+    [
+      "两个六体端点的第一正能量",
+      "First positive energy at two six-body endpoints"
+    ],
+    [
+      "对固定磁长单位下的接触项，H(∞) 在球面与固定形状环面、H(0) 在固定形状环面的第一正能量至多为 C(log N)²/N。该界适用于充分大的偶数 N。物理 Jain 点与三体 Gaffnian 的能隙仍未确定。",
+      "With fixed contact strengths in magnetic units, the first positive energy is at most C(log N)²/N for H(∞) on a sphere or fixed-shape torus and H(0) on a fixed-shape torus, for all sufficiently large even N. The physical Jain point and three-body Gaffnian gaps remain open."
+    ]
+  ],
+  [
+    "08-laughlin-oes",
+    "VIII",
+    "E01 E02 E03 E04 E05",
+    [
+      "Laughlin 态的轨道纠缠计数和最低体数",
+      "Orbital counting and minimum body order for Laughlin states"
+    ],
+    [
+      "球面费米 Laughlin 态 ν = 1/(2r−1)，保留 2 ≤ ℓ ≤ N−1 个连续极区轨道，各块的秩由矩形分拆精确给出。ℓ ≥ r(r−1) 时，在所有粒子数上精确选出 Schmidt 支撑需要 r 体项。在 1/5，从六个轨道起二体条件就不够。",
+      "For spherical fermionic Laughlin states at ν = 1/(2r−1), retain 2 ≤ ℓ ≤ N−1 consecutive polar orbitals. Rectangle partitions give every block rank. At ℓ ≥ r(r−1), selecting the Schmidt support across all particle sectors requires order r. For 1/5, pair terms cease to suffice at six orbitals."
+    ]
+  ]
+]

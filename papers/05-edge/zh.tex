@@ -1,0 +1,336 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{完全投影 Jain 态的纠缠秩与圆盘边缘零模}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+
+\newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
+\newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+{\color{sea}\large FQHE Research \quad / \quad 05}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}三种切割下相同的计数及其失效边界}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+\paperhead{用一个球面态检验圆盘的计数}\par
+考察填充 $2/(2p+1)$ 的费米 Jain 态，$p$ 为正偶数。在球面闭壳态上分别切粒子、切球冠、切一串极区轨道。在固定的低角动量偏移下，切口两侧都足够大且轨道截线满足正文的位置条件时，三个矩阵块的秩恰好相同。这个数也等于同样多电子在圆盘六体母模型中的零模数。\par
+\paperhead{一个可以分开两种计数的局域形变}\par
+改变六体赝势中的一个方向，保持所有低体项不变。在 $t_*=2/3$ 处普通分支仍存在，圆盘还出现一组配对零模。对偶数个保留电子，前三阶的计数如下。\par
+\paperformula{\begin{array}{l|rrr} j &0&1&2\\\hline \text{Jain 点，圆盘及三种切割}&2&4&12\\ \text{特殊点，普通态的三种切割}&2&4&12\\ \text{特殊点，完整圆盘核}&3&6&18\end{array}}
+对偶数个保留电子，这个差别在每个固定低阶持续存在。配对分支没有增加普通态的 Schmidt 秩。两组边缘态线性独立，证明没有假定它们正交。\par
+计算的量是非零 Schmidt 值的个数。未加入边缘束缚势，故这些整数不决定边缘色散，也不决定纠缠能级间距。\par
+
+\vfill{\footnotesize\color{sea}研究稿。ChatGPT 参与推导与写作。分工、核验范围及复算材料见仓库说明。}\par
+\clearpage
+\papersection{Edge}{边缘角动量与两层占据}
+圆盘取无轨道上限的最低朗道能级（LLL）。用 $m$ 记圆盘人数，总次数是角动量。设 $\epsilon_m=\mathbf1_{m\ {\rm odd}}/4$，$D=2p+1$。取普通态的起始次数，定义偏移 $j$。\par
+\paperformula[V.1]{L_0(m)=(p-1)\binom m2+\tfrac34m(m-2)-\epsilon_m,\qquad j=L-L_0(m).}
+在两层复合费米子（CF）构型中，取 $m/2-u,m/2+u$ 人。把每组从最低轨道连续排起后，各向外挪动一组整数分拆 $\lambda_0,\lambda_1$。第一激发层的每个反全纯因子完全投影后带来一次降次。因而\par
+\paperformula[V.2]{j=u^2-u+\epsilon_m+|\lambda_0|+|\lambda_1|,\qquad u\in\mathbb Z-m/2 .}
+固定占据时，两个分拆给出熟悉的 $1,2,5,10,20,\ldots$。把各占据都算入后还要对 $u$ 求和。令 $(x)_a=\prod_{d=1}^a(1-x^d)$，用形式幂级数定义\par
+\paperformula[V.3]{\mathcal J_m(x)=\frac{\sum_{u\in\mathbb Z-m/2}x^{u^2-u+\epsilon_m}}{(x)_\infty^2},\qquad\mathcal P_m(x)=\frac{\sum_{u\in2\mathbb Z-m/2}x^{u^2-u+\epsilon_m}}{(x)_\infty^2}.}
+\subsection*{\large\color{sea}从模型读出边缘空间}
+令 $H(t)$ 为以下接触模型。去掉 $\Delta_m^{p-1}$ 后的对称商 $P$ 在三、四、五人重合时至少消失 $2,6,11$ 阶。取六人十八次首项 $f$，令 $c_0=(w+v)/2$。按第四篇相同的两对取值定义 $a,b,c$。\par
+\paperformula[V.4]{\begin{aligned}\frac{f(w,w,v,v,X,Y)}{(w-v)^6\prod_{z=X,Y}(z-w)^2(z-v)^2}&=c\prod_{z=X,Y}(z-w)(z-v)\\&\quad+(X-Y)^2[a(w-v)^2+b(X-c_0)(Y-c_0)],\\ 4(3t-2)a+(2-t)b+t^2c&=0.\end{aligned}}
+最后一行在 $t_J=3+1/p$ 选出 Jain 模型。参数 $t$ 改变的是同一相对角动量中的投影方向，$t_*=2/3$ 是参数值，与填充率无关。\par
+固定 $R\ge0$，置 $L_R=\lfloor1+\sqrt{1+4R}\rfloor$。若 $m>4R+2+5L_R$，则对有限 $t\ne0$ 及 $0\le j\le R$，\par
+\paperformula[V.5]{\dim\ker H(t)|_{L_0(m)+j}=[x^j](\mathcal J_m+\mathbf1_{t=t_*}\mathcal P_m).}
+特殊点的额外态只允许一种中性占据奇偶性。偶数 $m$ 时 $u\mapsto1-u$ 保持指数且对换奇偶，故 $\mathcal P_m=\mathcal J_m/2$。\par
+\papersection{Schmidt}{球面上的三个切割}
+球面上取 $N=2n$，$N_\phi=p(N-1)+n-2$。在下文定义的普通闭壳态中保留 $k$ 人，余下 $l=N-k$ 人。粒子切割保留全部单粒子轨道。实空间切割指定非退化极轴球冠。轨道切割保留从北极数的 $0,\ldots,h-1$。固定内部轨道指标和 $L_0(k)+j$，用 $M_j$ 表示两侧基底下的系数矩阵。\par
+\paperformula[V.6]{\operatorname{rank}\rho_{A,j}=\operatorname{rank}M_j=[x^j]\mathcal J_k(x).}
+前两种切割只需 $k,l>4R+2+5L_R$。轨道切割需 $|h-Dk/2|$ 有界且两侧充分大。比较 (V.5) 和 (V.6) 时必须使用同一个 $k$。每个固定低阶的相等关系在 Jain 点成立。在特殊点选普通态时，配对零模只出现在 (V.5)。这个差别来自选取的球面波函数，因而不能从完整边缘零模数反推它的纠缠秩。\par
+\subsection*{\large\color{sea}固定窗口中的另一种体数限制}
+固定极区的 $\ell$ 个轨道，先让球面充分大。用同一个守粒子数的算符在所有粒子数扇区精确选出 Schmidt 支撑，记最低所需体数为 $b_\ell$。在 Jain 点，附录 F05 给出\par
+\paperformula[V.7]{\liminf_{\ell\to\infty}\frac{b_\ell}{\sqrt{\ell}}\ge2.}
+即使允许不同体数间相消，也无法用固定体数同时排除所有多余方向。这里要求精确的核，秩相同本身没有保证两个空间相同。\par
+
+\clearpage
+
+\papersection{DiskBound}{附录 · 固定角动量下的零模上界}
+\subsection*{\large\color{sea}依次合并粒子和标记中心}
+对非零对称商 $P$ 取最多 $a$ 对同时重合而仍非零，剩余 $s=m-2a$ 个单点。以 $w^{[2]}$ 表示各中心重复两遍。两中心的差至少六次，中心和单点之间至少二次。再合一对必为零，单点交换对称性给二次差。各个不同的线性因子互素，故\par
+\paperformula[R.1]{P(w^{[2]},z)=\Delta(w)^6\Delta(z)^2\prod_{i,\alpha}(z_\alpha-w_i)^2 T(w;z).}
+令两中心为 $h\pm d/2$，$y_\alpha=z_\alpha-h$。因中心交换对称和五人条件，\par
+\paperformula[R.2]{T=\Big(\prod_\alpha y_\alpha\Big)U(y)+d^2T_2(y)+O(d^4).}
+事实上两对加一人已有 $6+2+2=10$ 次，尚缺一次。对两对和两个单点，(R.1) 的内部差积已有 $6+8+2=16$ 次。除去外部公因子，(V.4) 给出\par
+\paperformula[R.3]{c=0,\quad a_6=T_2(0,0,y'),\quad b_6=\prod_{\alpha\ge3} y_\alpha\,U(0,0,y'),\qquad 4(3t-2)a_6+(2-t)b_6=0.}
+这里 $a_6,b_6$ 指 (V.4) 的 $a,b$。在商 $T$ 上给每个中心放 $0,1,2$ 个单点。取非零限制中被标记中心数最多的，再使双标记中心数最多。记空、单、双标记中心和自由单点数分别为 $A,l,b,v$，$m=2A+3l+4b+v$。\par
+\markproof{引理。}标记数为 $m_i,m_j$ 的中心之间可再提出 $\min(2,m_i+m_j)$ 次差。若 $t\ne t_*$，则可提出 $m_i+m_j$ 次。一个空中心和一个双标记中心还多一次。自由点与每个未满的中心至少有一次差。\par
+\markproof{证明。}每个已放的 $y$ 等于 $\pm d/2$，给出第一条。$t\ne t_*$ 时 (R.3) 表明 $T_2$ 任意两元置零后被余下各元的积整除。合并三标记就排除了常数项，合并四标记还排除每个一次项，因为可将另一对置零。故 $d^2T_2$ 也有要求的阶数。双标记遇到空中心时，若把标记分开，已标中心数会增加，故该值为零。两种放法的二次系数满足\par
+\paperformula[R.4]{a_6-b_6/4=0,\quad 8(t-1)(a_6-b_6/4)+4t(a_6+b_6/4)=0.}
+因 $t\ne0$，同侧放法的二次系数也为零。自由点若落到未满中心会增加一个最大化指标，故有最后的差因子。\hfill$\square$\par
+\subsection*{\large\color{sea}剩余次数和维数}
+令 $\chi=1$ 表示 $t\ne t_*$，否则 $\chi=0$。逐类加总 (R.1) 和引理中的次数，减去对称商的基准次数，得到\par
+\paperformula[R.5]{\begin{aligned}&6\binom a2+2as+2\binom s2+(l+2b)(a-1)+bA+v(a-b)\\&\quad-(1-\chi)b(b-1+l)-\tfrac34m(m-2)+\epsilon_m\\&=e(l,v)+bA+\chi b(b-1+l),\qquad e(l,v)=\tfrac14(l+v)^2+(v-l)/2+\epsilon_m .\end{aligned}}
+令 $u=(l-v)/2\in\mathbb Z-m/2$，则 $e(l,v)=u^2-u+\epsilon_m+lv\ge0$。整数 $u$ 时 $u(u-1)\ge0$，半整数时 $u(u-1)\ge-1/4$。\par
+按 $(a,l+b,b)$ 从大到小在前面所有取值的共同核中依次取值。相同数据下的放置只差置换，除去已知因子后的余式对四组分别对称。每个非零态都有首个非零取值，逐层相加得生成函数上界\par
+\paperformula[R.6]{\sum_{2A+3l+4b+v=m}\frac{x^{e(l,v)+bA+\chi b(b-1+l)}}{(x)_A(x)_l(x)_b(x)_v}.}
+当 $e\le R$，有 $l+v\le L_R$。若 $\chi=1,b\ge1$，则 $A\le R$，$b(b-1)\le R$，故 $m\le2R+5L_R$。若 $\chi=0,Ab>0$，则 $A+b\le R+1$，给 $m\le4R+2+3L_R$。这两类都排除。只剩 $b=0$ 和特殊点的 $A=0$，大变量分别为 $(m-3l-v)/2$ 与 $(m-3l-v)/4$，都至少为 $R$，分母可用 $(x)_\infty$ 替代到所需阶。\par
+令 $u=(l-v)/2$、$r=\min(l,v)$。上两种整除性分别给出 (V.3) 的两个格点，$e=u^2-u+\epsilon_m+r(r+2|u|)$。对任意非负整数 $d$，按分拆左上角最大 $r$ 行、$r+d$ 列矩形分类。右边至多 $r$ 行，下面至多 $r+d$ 列，两块可独立选取，故\par
+\paperformula[R.7]{\sum_{r\ge0}\frac{x^{r(r+d)}}{(x)_r(x)_{r+d}}=\frac1{(x)_\infty}.}
+取 $d=2|u|$，(R.6) 即给 (V.5) 的上界。\par
+\papersection{DiskLift}{附录 · 普通态和配对态的显式构造}
+\subsection*{\large\color{sea}两种投影行}
+先取 $\delta=t-3=1/Q$，$Q$ 为正整数，$\gamma=(1-\delta)/2$。令 $U_f=f,\ V_g=-\gamma g'+\delta g\partial$。组成行列式的每列导数只作用于右侧。定义对称商及导数的匹配展开\par
+\paperformula[R.8]{\begin{aligned}P&=\Delta_m^{1-Q}\det[D_i(z_j)]\Delta_m^Q,\qquad D_i=U_{f_i}\ \text{or}\ V_{g_i},\\ \Delta_m^{-Q}\prod_{i\in I}(\delta\partial_i)\Delta_m^Q&=\sum_{M}\prod_{\{i,j\}\in M}\frac{\delta}{(z_i-z_j)^2}\prod_{i\in I\setminus V(M)}\sum_{j\ne i}\frac1{z_i-z_j}.\end{aligned}}
+$M$ 是 $I$ 内不相交配对，$V(M)$ 是其端点集。逐个增加导数时，若击中此前的对数导数就完成一对，否则给出新的单点和。把 (R.8) 按纯导数列与乘法列分组，各组系数有自身的 Vandermonde 因子。同组二次极点由这一因子和外部 $\Delta_m$ 消去，异组极点至多一次。故可按 $\delta$ 多项式延拓。\par
+在 $r$ 人中若有 $g$ 列为导数，下界为 $\binom r2+\binom g2+\binom{r-g}2-g$，对三至五人取最小值得 $2,6,11$。六人取十八次只容许 $g=3,4$，且每次降次都在组内。两个交替系数除去差积后只留常数。以下给出可逐项核对的内部计算。对 $I\subset[6]$、$|I|=g$，令 $\sigma_I$ 为按 $I^c,I$ 排列的符号。以 $D_I$ 记 (R.8) 右边，取\par
+\paperformula[R.9]{P_g=\Delta_6\sum_{|I|=g}\sigma_I\Delta_{I^c}\Delta_I D_I,\qquad \begin{pmatrix}a_3&b_3&c_3\\a_4&b_4&c_4\end{pmatrix}=\begin{pmatrix}t&4t&-8\\t(t-5)&-20t&-12(t-4)\end{pmatrix}.}
+可先在不同坐标上递推 $D_I=J_iD_{I-i}+\sum_{j\in I-i}\delta D_{I-i-j}/(z_i-z_j)^2$，$J_i=\sum_{j\ne i}(z_i-z_j)^{-1}$，$D_\varnothing=1$。取两对重合后用 (V.4) 的三个独立取值解系数。次数至多二，三个 $t$ 值即可核对，完整有理数计算见 \texttt{checks/edge/local.py} 中 $\rho=0$ 的项。两行都满足 (V.4)。\par
+\subsection*{\large\color{sea}把上界中没有双标记的每一项做出来}
+取 $b=0$，$a=A+l$。令 $C,B$ 为长 $a+v,a+l$ 的变量列，分别对应用 $U,V$ 的行。分别交替的输入有两组单项式行列式的乘积基。将每个乘积换成对应两组投影行再线性延拓。取长度至多 $v$ 的分拆 $\lambda$，补零，定义\par
+\paperformula[R.10]{\sum_{j\ge0}h_j(C-B)y^j=\frac{\prod_{\beta\in B}(1-\beta y)}{\prod_{\alpha\in C}(1-\alpha y)},\qquad L_\lambda=\det[h_{l+\lambda_i-i+j}(C-B)]_{i,j=1}^v .}
+负下标取零。若 $C=(w,X),B=(w,Y)$，公共变量消去。对 $j\ge l-v+1$，部分分式给出\par
+\paperformula[R.11]{h_j(X-Y)=\sum_{\alpha=1}^v\frac{x_\alpha^{j+v-l-1}\prod_{y\in Y}(x_\alpha-y)}{\prod_{\beta\ne\alpha}(x_\alpha-x_\beta)} .}
+负的 $j$ 也成立，此时分子次数至多 $v-2$，插值的最高次系数为零。故 (R.10) 的矩阵分解为\par
+\paperformula[R.12]{[x_\alpha^{\lambda_i+v-i}]_{i,\alpha}\ \operatorname{diag}\left(\frac{\prod_{y\in Y}(x_\alpha-y)}{\prod_{\beta\ne\alpha}(x_\alpha-x_\beta)}\right)\ [x_\alpha^{j-1}]_{\alpha,j}.}
+行列式等于 $s_\lambda(X)\prod_{x\in X,y\in Y}(x-y)$，其中 $s_\lambda$ 是第一块的行列式除以 $\lambda=0$ 的行列式。$v=0$ 取空行列式为一。对任意对称式 $F,G$ 取输入\par
+\paperformula[R.13]{\Phi=\Delta(C)\Delta(B)L_\lambda F(C)G(B).}
+合并一对时，$UU$ 给零，$UV$ 给两倍同点乘积，$VV$ 中同时求导和单次求导的系数分别是 $\delta-1$ 与 $2\gamma$，和为零。故每对各用一条 $U,V$ 行。在组外单点求导前，$a$ 对合并的输入为\par
+\paperformula[R.14]{\Phi((w,X),(w,Y))=\pm\Delta(w)^2\Delta(X,Y)\prod_{z\in X\cup Y}W(z)\ s_\lambda(X)F(w,X)G(w,Y),\quad W(z)=\prod_i(z-w_i).}
+这里 $\Delta(X,Y)$ 用拼接的变量列。再多一个公共坐标会使右侧为零，故排除更多对。单点中用 $V$ 的位置为 $Y$，记 $z=(X,Y)$。令 $R_0=s_\lambda(X)F(w,X)G(w,Y)$，$H(z)=\Delta(z)\prod_i W(z_i)R_0$，$J(z)=\Delta(z)^Q\prod_iW(z_i)^{2Q}$。把行系数和 Jastrow 变量拆开，除以 (R.1) 的因子，此分配给出\par
+\paperformula[R.15]{\frac{\pm 2^a}{\Delta(z)J(z)}\left.\prod_{i\in Y}(-\gamma\partial_{\xi_i}+\delta\partial_{\eta_i})\,[H(\xi)J(\eta)]\right|_{\xi=\eta=z}.}
+将 $l$ 个单点放到互异中心 $S$。各自的 $W$ 零点恰须一次导数，所以只有这 $l$ 个位置组成 $Y$ 才能存活，系数为 $(2Q\delta-\gamma)W'=(t/2)W'$。若放更多点，即使有同址标记，沿互异斜率同时靠近时，每点贡献一个 $W$ 零点，每次求导至多降低一次，故极限为零。设 $A'$ 为空中心集，除去 $\prod_{w_i\in S} W'(w_i)\prod_{x\in X}W(x)$ 后得到\par
+\paperformula[R.16]{\pm 2^a(t/2)^l s_\lambda(X)F(w,X)G(w,S),\qquad \begin{pmatrix}p_j(X)\\p_j(w,X)\\p_j(w,S)\end{pmatrix}=\begin{pmatrix}1&0&0\\1&1&1\\0&1&2\end{pmatrix}\begin{pmatrix}p_j(X)\\p_j(A')\\p_j(S)\end{pmatrix}.}
+$S$ 在 $(w,S)$ 中计算两次。Schur 多项式由交替基张满对称式，幂和 $p_j$ 生成各组对称式，矩阵行列式为一，故余式全部可得。$L_\lambda$ 的次数为 $lv+|\lambda|$，按次数取基不混合角动量。取线性关系中最大的 $a$，再取最大的 $l$，则只有当前组的独立余式留下，故各组原像合起来独立。\par
+两种行的输入数按 (V.2) 恰给 $\mathcal J_m$ 的前 $R+1$ 级，因为每组至少有 $R$ 人。故已证低阶投影的单射性。改变 $\gamma$ 给每条 $V_g$ 加入乘法行的倍数，按 $V$ 行数三角换基可逆。$t_J$ 时平面 LLL 投影把 $\bar z g$ 变为微分行和乘法行的组合，微分系数非零，故两层轨道给同一输入空间。\par
+\subsection*{\large\color{sea}特殊点的另一组态}
+保留三人条件，对任意两对另要求 $(w-v)^8\mid P(w,w,v,v,\ldots)$。对 $r=4,5,6$ 人，按最大对数 $a$ 最小化 $8\binom a2+2as+2\binom s2$，$s=r-2a$，得 $6,12,18$。对局部最低次项，按 (V.4) 除掉已知差因子后令 $w=v$，先取 $X=Y$ 再任取 $X,Y$，得 $c=b=0$，故满足 $t_*$ 的行。所有这些配对态的对称商由下式张满\par
+\paperformula[R.17]{\sum_{|C|=a}\Delta_C^6\Delta_{\bar C}^2 F(C)G(\bar C),\quad 0\le a\le m/2.}
+的确，三人必有两人同组，合一对必须跨组，合两对即给八次差。合 $a$ 对后余项为 $2^a F(w)G(w,z)$。用 $p_j(z)=p_j(w,z)-p_j(w)$ 可张满全部余项，扣去原像后最大对数严格变小。各层的次数相对 (V.1) 为 $u^2-u+\epsilon_m$，$u=2a-m/2$，两组分拆的分母为 $(x)_a(x)_{m-2a}$。到阶 $R$ 时两者均可用无穷乘积，得到 $\mathcal P_m$。\par
+配对态的最大对数至多 $(m+L_R)/4$，普通态至少 $(m-L_R)/2$，前者严格较小。故两组线性独立，达到 (V.5) 上界。此处未用正交性。\hfill$\square$\par
+
+\papersection{CutsProof}{附录 · 粒子切割和实空间切割的精确支撑}
+\textbf{目标。} 先保留全部轨道。只要外侧足够大，就能从波函数的外侧系数读出内侧每一个普通投影像。第二步才用内侧的尺寸条件把这个空间换成 (V.6) 的计数。以下取正偶数 $p$，$D=2p+1$，有限 $t\ne0$，$\delta=t-3$，$m_0(R)=4R+2+5L_R$。\par
+\subsection*{\large\color{sea}投影行与闭壳层}
+对 $m$ 人分两组 $C,B$，人数为 $a,b$，令 $\Delta_m(z)=\prod_{i<j}(z_j-z_i)$。把前节的投影行写成 $U_f=f,\ V_g=-\gamma g'+\delta g\partial_z$，允许改变 $\gamma$。为兼容球面统计性，这里在对称商上乘回 $\Delta_m^{p-1}$。先取 $\delta=1/Q$，$Q$ 为正整数。对两组各自交替的输入，按行列式基线性定义\par
+\paperformula[U.1]{\begin{aligned}
+ \Phi(C,B)&=\det[f_i(C_j)]\det[g_i(B_j)],\\
+ \mathcal D_m^{(\gamma)}(\Phi)&=\Delta_m^{p-Q}
+ \det\begin{pmatrix}
+ U_{f_1}(z_1)&\cdots&U_{f_1}(z_m)\\
+ \vdots&&\vdots\\
+ U_{f_a}(z_1)&\cdots&U_{f_a}(z_m)\\
+ V_{g_1}(z_1)&\cdots&V_{g_1}(z_m)\\
+ \vdots&&\vdots\\
+ V_{g_b}(z_1)&\cdots&V_{g_b}(z_m)
+ \end{pmatrix}\Delta_m^Q .
+\end{aligned}}
+各导数只作用于最右的差积。一般 $\delta$ 用前节的匹配展开。即把选中的导数列分成单点和互不相交的对。单点 $i$ 给 $\sum_{j\ne i}(z_i-z_j)^{-1}$，一对 $i,j$ 给 $\delta/(z_i-z_j)^2$，逐项乘上相应的 $g$ 和公共 $\Delta_m^p$ 再求和。每个系数关于 $\delta$ 为多项式，故下文在所有正整数 $Q$ 上的多项式恒等式也适用于 $\delta=0$。\par
+取 $\Phi=\Delta(C)\Delta(B)P(C,B)$，$P$ 分别对称，齐次次数为 $r$。零阶行保次数，一阶行降一次，故\par
+\paperformula[U.2]{\begin{aligned}
+ u&=b-m/2,\qquad e_m(b)=u^2-u+\epsilon_m,\\
+ p\binom m2+\binom a2+\binom b2-b+r&=L_0(m)+e_m(b)+r,\\
+ \mathcal D_{m,b}^{(\gamma)}(j)&=\operatorname{span}\{\mathcal D_m^{(\gamma)}(\Phi): r=j-e_m(b)\},\qquad
+ \mathcal D_m(j)=\sum_{b=0}^m\mathcal D_{m,b}^{(\gamma)}(j).
+\end{aligned}}
+$r<0$ 时相应空间取零。改变 $\gamma$ 只给 $V_g$ 增加 $U_{g'}$ 的倍数，新项的 $V$ 行减少，输出次数不变，逆变换同样成立。因此整个和与对 $b$ 从零起的部分和均不依赖 $\gamma$。固定 $b$ 的像可以改变。前节在 $\gamma=(1-\delta)/2$ 的投影单射性由这个三角换基传到任意 $\gamma$。\par
+球面上取 $N=2n,\ N_\phi=p(N-1)+n-2$，定义普通闭壳态\par
+\paperformula[U.3]{\gamma=\frac{N-1}{n},\qquad
+ \Psi_N(t)=\mathcal D_N^{(\gamma)}\big(\Delta(C)\Delta(B)\big),\quad
+ |C|=n-1,\quad |B|=n+1 .}
+两组指数为 $0,\ldots,n-2$ 和 $0,\ldots,n$。除末行外，所有 $V$ 行的乘法项都可用 $U$ 行消掉。末行为 $-(N-1)z^{n-1}+\delta z^n\partial_z$。当 $t=3+1/p$ 时，$Q=p$，这是完全投影的球面 Jain 行列式。在 $t=2/3$ 仍取 (U.3) 这一向量。由 (U.2) 其总次数为 $NN_\phi/2$。下文的反演公式同时核验每个轨道次数至多 $N_\phi$。\par
+\subsection*{\large\color{sea}切口两侧的展开}
+记内侧 $k$ 人为 $x$，外侧 $l=N-k$ 人为 $y$，从南极计外侧轨道 $w_a=1/y_a$。固定 (U.3) 的 $\gamma$，以下省略上标。方括号取指定总次数的齐次部分，定义\par
+\paperformula[U.4]{\begin{aligned}
+ \Xi(x,w)&=\Big(\prod_{a=1}^{l} w_a^{N_\phi}\Big)\Psi_N(t;x,1/w),\qquad
+ \Xi_j=[\deg_x=L_0(k)+j]\,\Xi,\\
+ \mathcal S_{k,j}&=\operatorname{span}\{[w^\nu]\Xi_j:\nu\in\mathbb Z_{\ge0}^{l}\}.
+\end{aligned}}
+两侧人数同奇偶，(V.1) 给 $L_0(l)-L_0(k)=(l-k)N_\phi/2$。所以 $\Xi_j$ 的外侧次数为 $L_0(l)+j$。带标号单项式系数与 Slater 基系数只差排列符号，球面轨道归一化只给非零行列因子，故 $\dim\mathcal S_{k,j}=\operatorname{rank}M_j$。\par
+\textbf{两侧展开引理。} 以 $\sigma_i,\tau_a=0,1$ 标记 $x_i,w_a$ 属于 $U,V$ 的哪组。下式取等号的块在两侧投影之前由两组各自的差积乘交叉因子 $K$ 给出，差一个非零的整体符号。\par
+\paperformula[U.5]{\Xi_j\in\sum_{b+b'\le n+1}
+ \mathcal D_{k,b}(j)\otimes\mathcal D_{l,b'}(j),\qquad
+ K(x,w)=\prod_{i=1}^k\prod_{a=1}^l(1-x_i w_a)^{p+\mathbf1_{\sigma_i=\tau_a}}.}
+\textbf{证明。} 先取 $\delta=1/Q$。从 $\Delta_N(x,y)^Q$ 各外侧变量提出 $y_a^{Q(N-1)}$，剩下 $\pm\Delta_k(x)^Q\Delta_l(w)^Q\prod_{i,a}(1-x_iw_a)^Q$。外写的 $\Delta_N^{p-Q}$ 同样处理。令 $d_Q=Q(N-1)+n-2$，直接用链式法则得\par
+\paperformula[U.6]{\begin{aligned}
+ w^{d_Q}U_{y^d}\,[y^{Q(N-1)}f(w)]&=w^{n-2-d}f(w),\\
+ w^{d_Q}V_{y^d}\,[y^{Q(N-1)}f(w)]
+ &=w^{n-1-d}[(N-1-\gamma d)f(w)-\delta w f'(w)]\\
+ &=-V_{w^{n-d}}f(w).
+\end{aligned}}
+最后一步用 $\gamma n=N-1$。特别地 $d=n$ 时表面上的负幂消失。反演一个坐标时，其余坐标取一般位置，变换后各行及交叉因子在 $w=0$ 正则，故原式逐元次数至多 $N_\phi$。每组指数在各自范围内反序。若同组有 $a_1$ 人在内、$a_2$ 人在外，先不作用导数，按此组列取矩阵，得\par
+\paperformula[U.7]{\det\!\left[\ \big(x_i^d\big)_{i=1}^{a_1}\ \big|\space
+ \big(w_j^{a-1-d}\big)_{j=1}^{a_2}\ \right]_{d=0}^{a-1}
+ =\pm \Delta_{a_1}(x)\Delta_{a_2}(w)\prod_{i,j}(1-x_i w_j).}
+这里 $a=a_1+a_2$。将后 $a_2$ 列各提出 $w_j^{a-1}$ 后就是节点为 $x_i,1/w_j$ 的普通 Vandermonde。这给出 (U.5) 的同组额外幂。\par
+为逐项跟踪导数，引入彼此交换、平方为零的记号 $\lambda_i,\mu_a$。只给 $V$ 列分配记号，$U$ 列取零。记 $\xi_i=x_i-\gamma\lambda_i,\ \omega_a=w_a-\gamma\mu_a$。逐列取下式系数就等价于作用全部 $V$ 行。\par
+\paperformula{[\lambda]\,g(z-\gamma\lambda)f(z+\delta\lambda)
+ =-\gamma g'(z)f(z)+\delta g(z)f'(z).}
+各侧内部因子保持原样。对一组跨侧坐标，定义 $A(c)=1-(\xi_i+c\lambda_i)(\omega_a+c\mu_a)$。来自 (U.7)、被求导差积和外写差积的乘积为\par
+\paperformula[U.8]{\begin{aligned}
+ &(1-\xi_i\omega_a)^{\mathbf1_{\sigma_i=\tau_a}}A(\gamma+\delta)^Q A(\gamma)^{p-Q},\\
+ &A(\gamma+\delta)^Q A(\gamma)^{p-Q}
+ =A(\gamma)^p\exp\!\left(\frac{\log A(\gamma+\delta)-\log A(\gamma)}{\delta}\right).
+\end{aligned}}
+把 $\xi,\omega$ 暂作独立变量，在原点作形式幂级数展开。负幂也有定义。对任意固定的两侧次数只需有限项。按显式记号展开时，取所有零次项得到 $K(\xi,\omega)$。这正是把 $K$ 乘入两组行系数之后，再在各侧独立做 (U.1)，包括击中 $K$ 的导数。\par
+若已从 (U.8) 取出显式 $\lambda_i$，其余因子一律令 $\lambda_i=0$，否则平方为零。于是 $\xi_i=x_i$，被求导差积也不再需要该列的导数，这就把一列 $V$ 改成 $U$。每个显式 $\mu_a$ 同理。固定两侧仍带记号的列集合，按原行列式符号对所有原分组求和。同侧两列连同记号交换时总和换号，故剩下的输入分别对现有两组交替。将它们展开为行列式基便得到 (U.1) 的像。每个修正项至少少一列 $V$，给出 $b+b'<n+1$。\par
+(U.8) 中对数之差含 $\delta$，除尽后仍含平方为零的记号，指数展开有限。故每项在固定次数下对 $\delta$ 为多项式。由 (U.1) 后的匹配展开，上述恒等式延拓到任意 $\delta$。最后按两侧次数取齐次分量，(U.2)、(U.4) 给出 (U.5)。\par
+\subsection*{\large\color{sea}从外侧读出全部内侧投影像}
+固定内侧 $b$ 且 $e_k(b)\le j\le R$。等号块对应\par
+\paperformula[U.9]{b'=n+1-b,\qquad b'-l/2=1-u,\qquad
+ e_l(b')=e_k(b),\qquad r=j-e_k(b).}
+设 $l>m_0(R)$。由 $u^2-u+\epsilon_k\le R$，$|1-u|\le(1+\sqrt{1+4R})/2$，故外侧两组人数 $b',l-b'$ 都至少为 $R$。记 $P_d(x)$ 为两个分量依次取 $U,V$ 组 $d$ 次幂和的列，$P_d(w)$ 同理。取 (U.5) 的对数得\par
+\paperformula[U.10]{K(x,w)=\exp\!\left(-\sum_{d\ge1}\frac{P_d(x)^{\mathsf T}K_p P_d(w)}{d}\right),\qquad
+ K_p=\begin{pmatrix}p+1&p\\p&p+1\end{pmatrix},\quad\det K_p=D .}
+每组外侧的前 $R$ 个幂和代数独立，因为对任意 $R$ 个变量求偏导，其 Jacobian 行列式为 $R!$ 乘 Vandermonde。取整数 $R$ 即可，非整数时取下整。故 $B_d=-K_pP_d(w)/d$ 对 $1\le d\le R$ 也相互独立。对 $\sum_{d,i}d a_{d,i}=r$，逐项展开得\par
+\paperformula[U.11]{\left[\prod_{d,i} B_{d,i}^{a_{d,i}}\right]K(x,w)
+ =\prod_{d,i}\frac{P_d(x)_i^{a_{d,i}}}{a_{d,i}!}.}
+由 Newton 恒等式，这些幂和乘积张满内侧所有分别对称的 $r$ 次式。内侧人数少只会产生关系，不影响张成。乘回两份同组差积就张满该组的输入。\par
+外侧投影在所有 $b'$ 的输入直和上单射，故可在像上先取逆，再选 (U.9) 的 $b'$，除去两份差积后取 (U.11) 的系数。这是合法的列组合。严格地说，可以先把该线性泛函延拓到无轨道上限但固定总次数的有限维空间，再限制到球面实际轨道，作用于 $\Xi_j$ 的结果不变。\par
+由 (U.5)，固定这个 $b'$ 后，内侧输出只有 $\mathcal D_{k,b}(j)$ 和 $V$ 行更少的部分。等号块已由 (U.11) 张满。按 $b$ 从小到大归纳，减掉已读出的所有更小部分，就得 $\mathcal D_{k,b}(j)\subseteq\mathcal S_{k,j}$。反向包含直接来自 (U.5)。因此不要求内侧足够大，有\par
+\paperformula[U.12]{l>m_0(R),\qquad 0\le j\le R
+ \quad\Longrightarrow\quad \boxed{\mathcal S_{k,j}=\mathcal D_k(j)}.}
+若 $k>m_0(R)$，前节的普通像单射性和 (V.2) 给出维数 $[x^j]\mathcal J_k(x)$。归一化后 $\rho_{A,j}$ 为 $M_jM_j^\dagger$ 乘非零常数，两者秩相同。改为极轴球冠实空间切割，固定两区人数。每侧方位角积分仍使不同轨道正交，各轨道的模平方在两个非空开区域上积分都为正。归一化只在 $M_j$ 左右乘可逆对角阵，区域分配还给一个非零的组合因子，故两种切割均得 (V.6)。\par
+\papersection{HardCut}{附录 · 硬轨道切割保持秩}
+\textbf{命题。} 固定 $R\ge0$、$B_0\ge0$ 和上述 $p,t$。若 $|h-Dm/2|\le B_0$ 且 $m$ 充分大，则删去含有任一指数 $\ge h$ 的全部单项式，在每个 $\mathcal D_m(j)$，$0\le j\le R$ 上仍为单射。这里的充分大须另行选择，单用 $m>m_0(R)$ 只保证前节的投影秩。\par
+\subsection*{\large\color{sea}子集的次数下界及其取等}
+\textbf{切片引理。} 在 $f\in\mathcal D_m(j)$ 中固定组外各指数，余下 $a$ 个变量总次数为 $L$。该系数多项式属于 $\mathcal D_a(L-L_0(a))$。因此对任意非零带标号系数 $[z_1^{d_1}\cdots z_m^{d_m}]f$ 都有\par
+\paperformula[U.13]{\sum_{i\in I}d_i\ge L_0(|I|)\qquad(I\subseteq\{1,\ldots,m\}),\qquad L_0(0)=0.}
+\textbf{证明。} 将 (U.1) 的列按两组变量分开，组外坐标先取互异非零值。组内变量在原点展开，保留内部差积不动。对交叉因子用 (U.8) 同一取系数规则，这次不反演外侧。具体地，跨组的 $1-x_i w_a$ 换成 $y_a-x_i$，行系数也按 $x_i-\gamma\lambda_i$ 展开。已用显式记号的内侧列改成 $U$，外侧导数只改变内侧系数。把剩下的同类列交替化，故取内侧的每个总次数都落在上述像内。任一湮灭该像的线性泛函作用后得到组外多项式，在一般位置为零，故各系数也为零。由 (U.2) 中 $e_a(b),r\ge0$ 得 (U.13)。\par
+\textbf{取等引理。} 固定 $r,j$。对充分大的 $m$，每个非零 $f\in\mathcal D_m(j)$ 都有一个非零系数，使预先指定的 $2r$ 个指数之和为 $L_0(2r)$。\par
+\textbf{证明。} 用圆盘普通像的分组基展开。取非零项中最大的同时合并对数 $a$，再取最大的单标记数 $b$。设余下 $v$ 个自由单点，故 $m=2a+b+v$。在该读数上较小的组全为零，当前组的余项独立。下面重写这一步以说明如何回到原电子指数。\par
+对第 $i$ 对写 $(w_i,w_i+\eta_i)$，取 $\prod_i\eta_i^{p-1}$ 的系数。以 $z$ 记 $b+v$ 个单点。每两个中心间从统计因子和对称商分别给 $4(p-1),6$ 次，每个中心与单点间给 $2(p-1),2$ 次，两个单点间给 $p-1,2$ 次。因此，差非零常数，此系数为\par
+\paperformula[U.14]{\Delta_a(w)^{2D}\Delta_{b+v}(z)^{p+1}
+ \prod_{i,\alpha}(z_\alpha-w_i)^{2p}\ T(w,z).}
+令 $W(z)=\prod_i(z-w_i)$。将 $b$ 个单点放到互异中心，单标记中心记作 $S$，空中心记作 $A$，未放单点记作 $X$。前节普通组的读出给出\par
+\paperformula[U.15]{\begin{aligned}
+ T(w;S,X)&=\prod_{s\in S}W'(s)\prod_{x\in X}W(x)\,\mathcal R(A,S,X),\qquad\mathcal R\ne0,\\
+ \deg\mathcal R&=j-\left[\frac{(b+v)^2}{4}+\frac{v-b}{2}+\epsilon_m\right]\le j,\quad
+ b+v\le L_R\quad(j\le R).
+\end{aligned}}
+$\mathcal R$ 在各组分别对称，$|A|=a-b$ 随 $m$ 趋于无穷。取 $r$ 个空中心并置零。只要 $|A|-r\ge j$，$\mathcal R$ 仍非零。确实，在 $A$ 上按单项式对称函数展开，出现的分拆长度至多 $j$，删去 $r$ 个变量仍给独立的函数。其余坐标一般时 (U.15) 的显式因子也非零。故尚未标记的 $T$ 在这 $r$ 个中心置零后不恒零。\par
+让这 $r$ 个中心按同一尺度趋零。在 (U.14) 中只有它们相互之间的差积必须消失，最低次数恰为 $2D\binom r2$。还原每对已取出的 $p-1$ 次，原电子在这 $2r$ 个变量有非零分量，次数为\par
+\paperformula{r(p-1)+2D\binom r2=L_0(2r).}
+反对称性允许把指定的电子置换到任意位置。这就证明取等引理。\par
+\subsection*{\large\color{sea}用最后一对测量最低次数块}
+\textbf{末对引理。} 固定 $r\ge7$，取 $f\in\mathcal D_{2r}(0)$。以 $f_{I,c,d}$ 表示前 $2r-2$ 人指数为 $I$、末两人为 $c,d$ 的带标号系数，$\sum I$ 记其分量之和。下列映射单射，输出取遍 $\sum I=L_0(2r-2)$。\par
+\paperformula[U.16]{\begin{aligned}
+ S_r&=L_0(2r)-L_0(2r-2)=D(2r-2)+p-1,\\
+ f&\longmapsto\left(\sum_{\substack{c<d\\c+d=S_r}}
+ \left[\binom d{p-1}-\binom c{p-1}\right]f_{I,c,d}\right)_I .
+\end{aligned}}
+\textbf{证明。} 末两人写成 $(w,w+\eta)$ 后取 $[\eta^{p-1}w^{D(2r-2)}]$。两个次序的系数互为相反数，恰得 (U.16)。对非零 $f$ 用 (U.14)、(U.15) 的首个非零分组。由 $2r>m_0(0)=12$ 可用普通像的基。$j=0$ 强迫 $\mathcal R$ 是非零常数且 $b+v\le2$，所以至少有一个空中心。让末对成为该空中心。在 (U.15) 中它每次出现在 $W'(s),W(x)$ 中都贡献一次，故该中心最高次 $b+v$ 的系数非零。\par
+还须确认标记前的最高次。由 (U.13) 作用于其余 $2r-2$ 人，末对指数和不超过 $S_r$。合并后中心次数至多 $D(2r-2)$。在 (U.14) 中显式因子关于这一中心的次数为 $2D(a-1)+2p(b+v)$。由\par
+\paperformula{2D(a-1)+(2p+1)(b+v)=D(2r-2),}
+$T$ 在该中心至多 $b+v$ 次。标记代入未用这个空中心，故代入后非零的最高次必来自原来非零的最高次。因此 (U.16) 在其余配对读出后仍非零，它在读出之前也非零。\par
+引入第三个指数 $H$，将 (U.16) 的方括号替换为\par
+\paperformula[U.17]{D_H(c,d)=
+ \det\begin{pmatrix}
+ 1&1&1\\
+ \binom c{p-1}&\binom d{p-1}&\binom H{p-1}\\
+ \binom c p&\binom d p&\binom H p
+ \end{pmatrix}.}
+乘 $p!/H^p$ 后只有最后一列的末元在极限中留下，极限正是 (U.16) 的权重。选取 (U.16) 的一个满列秩子式，它的极限非零。故存在 $H_*(r)$，所有 $H\ge H_*(r)$ 时带权测量仍单射。\par
+\subsection*{\large\color{sea}按越界总次数归纳}
+\textbf{命题的证明。} 对非零系数的指数表 $(d_i)$ 定义 $K=\sum_i(d_i-h+1)_+$，其中 $x_+=\max(x,0)$。若有 $s$ 人越界，即 $d_i\ge h$，对其余 $m-s$ 人用 (U.13)，得\par
+\paperformula[U.18]{\begin{aligned}
+ K&\le L_0(m)+R-L_0(m-s)-s(h-1)\\
+ &\le R+\tfrac14+s\left(\tfrac{Dm}{2}-\tfrac{p+2}{2}-h+1\right)-\tfrac D4s^2\\
+ &\le K_0=\left\lceil R+\tfrac14+\frac{(B_0-p/2)_+^2}{D}\right\rceil .
+\end{aligned}}
+第二步使用 $L_0(m)=Dm^2/4-(p+2)m/2-\epsilon_m$，最后一步在 $s\ge0$ 上最大化。上界与 $m$ 无关。令 $r_{\max}=7+K_0$。只需考虑 $7\le r\le r_{\max}$。取 $m$ 充分大，使得 $m>2r_{\max}$，取等引理可用于 $r_{\max}$ 和所有 $j\le R$，且\par
+\paperformula{h>\max_{7\le r\le r_{\max}}\{L_0(2r),\, S_r+K_0,\, H_*(r)\}.}
+设所有 $K=0$ 的系数都为零。我们按 $K=0,\ldots,K_0$ 证明，若某 $2r$ 个人指数和为 $L_0(2r)$ 且 $7+K\le r\le r_{\max}$，则该系数为零。起点已经成立。现取 $K>0$，把这 $2r$ 人放在最前面。每个指数都小于 $h$，故可从其余人中取一人，指数 $H\ge h$。固定包括 $H$ 在内的所有组外指数。切片引理保证前 $2r$ 人的系数多项式 $g\in\mathcal D_{2r}(0)$。\par
+对任意 $\sum I=L_0(2r-2)$ 固定前 $2r-2$ 人指数 $I$，其余旁观者指数记作 $J$。暂时放开 $H$，对余下的三个电子在共同中心 $z$ 取偏移次数 $0,p-1,p$。总和 $2p-1<3(p-1)+2$，故三体条件使读数为零。总指数由齐次性固定为 $S_r+H$。由二项式展开，各项给相同的 $z^{S_r+H-2p+1}$，按反对称性把三指数的六个次序合并成 (U.17)，得到\par
+\paperformula[U.19]{\sum_{\substack{c<d<H'\\c+d+H'=S_r+H}}
+ D_{H'}(c,d)\ f_{I,c,d,H',J}=0 .}
+对任一可能非零项，(U.13) 用于 $I,c,d$ 给 $c+d\ge S_r$，所以 $H'\le H$。又 $H\le h+K_0-1$，故 $S_r+H<2h$，三人至多一人越界。如果 $H'<H$，新总越界数为 $K'=K-(H-h+1)+(H'-h+1)_+<K$。此时 $I$ 已是 $2(r-1)$ 人取等子集，且 $r-1\ge7+K'$，归纳给出该项为零。\par
+只剩 $H'=H$，这时 $c+d=S_r<h$。由于 $I$ 任意，(U.19) 恰是 $g$ 的所有带权测量为零，末对引理给 $g=0$，归纳成立。最后若 $f\ne0$，取等引理在 $r=r_{\max}$ 给出某个非零系数，而其 $K\le K_0$，与刚证的结论矛盾。故删去越界单项式的映射单射。\par
+\textbf{两侧同时切割。} 内侧保留 $0,\ldots,h-1$。外侧保留原轨道 $h,\ldots,N_\phi$，反演后保留 $0,\ldots,N_\phi-h$。由 $k+l=N$，\par
+\paperformula[U.20]{N_\phi+1-h-\frac{Dl}{2}
+ =\frac{Dk}{2}-h-(p+1).}
+若 $|h-Dk/2|$ 有界，外侧的偏移也有界。由 (U.5)，$\Xi_j$ 位于 $\mathcal D_k(j)\otimes\mathcal D_l(j)$。两侧充分大时，上述两个删取映射在各自的空间上均单射，故在各自像上有线性左逆。两侧施加线性映射不能增加矩阵秩，再施加左逆又恢复原秩，故原秩保持。这就完成硬轨道切割的 (V.6)。\par
+
+\papersection{Window}{附录 F05 · 固定轨道窗中的相互作用体数}
+\textbf{问题与结论。} 取正偶数 $p$。先固定轨道窗宽 $\ell$，再令球面闭壳层 $N=2n$ 充分大。窗口包含从北极计的 $0,\ldots,\ell-1$ 号轨道，记其单粒子空间为 $A$。把 (U.3) 中其余轨道迹掉，记 $a$ 人块的支撑为 $S_a\subseteq\bigwedge^a A$。我们希望在整个窗口 Fock 空间上用同一个相互作用选出 $\bigoplus_{a=0}^{\ell}S_a$。\par
+在 Jain 点 $t=3+1/p$，令 $b_\ell$ 为使核恰等于上述支撑的守粒子数哈密顿量的最小最高体数。体数由正规序后每项的湮灭算符数决定。允许有符号的相互作用，允许系数依赖窗口和球面尺寸。对每个固定窗口，下文证明支撑的多项式表示在足够大的球面上不再改变。用归一化轨道作基时会有可逆的逐轨道缩放。证明给出的下界对每个这样的尺寸都适用。\par
+\paperformula[W.1]{\begin{aligned}
+ T_k&=(p-1)\binom{k}{2}+k(k-3),\qquad
+ L_{p,k}=T_k-L_0(k-1)+1,\\
+ 3\le k\le\ell,\quad \ell\ge L_{p,k}
+ &\quad\Longrightarrow\quad b_\ell\ge k,\qquad
+ \liminf_{\ell\to\infty}\frac{b_\ell}{\sqrt{\ell}}\ge2 .
+\end{aligned}}
+极限中每个 $\ell$ 先满足各自的球面尺寸条件。下文只用这种充分大尺寸，不指定 $N$ 与 $\ell$ 之比。先证明支撑公式，再构造通过每种删人检验却在支撑之外的态，最后处理不同体数的相消。\par
+\subsection*{\large\color{sea}固定窗口内的全部粒子数扇区}
+用 $\pi_\ell$ 表示保留次数 $0,\ldots,\ell-1$ 的单变量截取，在球面上它就是轨道正交投影。令 $\Pi_{\ell,a}=\bigwedge^a\pi_\ell$，记 $\mathcal D_a=\bigoplus_{j\ge0}\mathcal D_a(j)$ 为 (U.2) 的无轨道上限投影像，$\mathcal D_0=\mathbb C$。对任意固定有限 $t\ne0$，有\par
+\paperformula[W.2]{\boxed{S_a=\Pi_{\ell,a}\mathcal D_a\qquad(0\le a\le\ell).}}
+\textbf{证明。} 内侧保留 $a$ 人。在投影到窗口后，内侧总次数至多 $a(\ell-1)$。由 (U.2)、(U.5) 也至少为 $L_0(a)$。因此只需处理有限的阶数，例如取\par
+\paperformula{R=\max_{0\le a\le\ell}\{a(\ell-1)-L_0(a)\}.}
+把每个粒子切割块 $\Xi_j$ 两侧分别投到内外轨道，恰得轨道切割的相应系数矩阵，差非零的归一化及基底排列。对外侧 $l=N-a$ 人，反演后保留的轨道数为 $h'=N_\phi+1-\ell$。由 (U.20)，\par
+\paperformula{h'-Dl/2=Da/2-\ell-(p+1).}
+对固定 $\ell$，右边在所有 $a$ 上有界。故可同时令各 $l>m_0(R)$，并使硬轨道切割命题在全部 $\mathcal D_l(j)$ 上适用。由 (U.5) 外侧向量都在这些空间中，故只截取外侧时，内侧列空间不变。确实，截取后可在外侧像上作用线性左逆，还原原来的每一列组合。于是由 (U.12)，再截内侧得到 $\Pi_{\ell,a}\mathcal D_a(j)$，无须内侧截取单射。不同 $j$ 的外侧次数不同，部分迹后各块相加。$a=0$ 时内侧取空行列式，$\Xi_0$ 只有反演后的闭壳态。它由圆盘投影单射性非零，外侧截取仍非零。这就证明 (W.2)。\par
+对窗口中按升序排列的归一化轨道基 $e_i$，记 $e_I$ 为其有序外积。一电子湮灭 $c_i$ 在多项式表示中提取一变量的 $i$ 次系数，差一个非零归一化和约定的符号。对 $i<\ell$，提系数与截取其余变量交换。由 (U.13) 前的切片引理与 (W.2)，\par
+\paperformula[W.3]{c_iS_a\subseteq S_{a-1}\qquad(1\le a\le\ell,\ 0\le i<\ell).}
+\subsection*{\large\color{sea}窗口截取后仍在支撑之外的态}
+现在固定 Jain 点。此时 $Q=p$，在 (U.1) 中换成 $\gamma=0$ 并吸收非零系数 $\delta=1/p$，得到\par
+\paperformula{\mathcal D_a=\operatorname{span}\left\{
+ \det[f_i(z_j)+g_i(z_j)\partial_{z_j}]\,\Delta_a^p:
+ f_i,g_i\in\mathbb C[z]\right\}.}
+因为每行对两类行的和线性，这就是第三篇 F06 所用的一阶行空间去掉输出次数上限后的形式。取其中 (P.24) 的见证态，令 $X$ 为 $Y$ 在 $k$ 人中的补集。\par
+\paperformula[W.4]{\Omega_k=\Delta_k^{p-1}
+ \sum_{|Y|=2}\Delta_X^2\Delta_Y^{2(k-3)},\qquad
+ \deg\Omega_k=(p-1)\binom{k}{2}+2\binom{k-2}{2}+2(k-3)=T_k .}
+由 F06 的证明，对每个 $i$ 和 $d\ge0$ 有\par
+\paperformula[W.5]{\Omega_k\notin\mathcal D_k,\qquad [z_i^d]\Omega_k\in\mathcal D_{k-1}.}
+这里用到的是多项式本身的结论。$k=3,4$ 时三人或四人消失阶不足。$k\ge5$ 时，(P.25)、(P.26) 的两对层标记表不满足第二篇 (F.8) 的整除性。固定一人后各层却都能提升到一阶行空间。等价地，可在第三篇取足够大磁通容纳整个 $T_k$ 次块，因一次取系数不会增加其他变量的次数，输出上限对这些判断没有影响。\par
+截取可能把原本不在像中的态变成像中的态。为排除这种可能，取 $G=\Omega_k$ 或 $\mathcal D_k$ 中任一 $T_k$ 次齐次向量。前者用 (W.5)，后者用切片引理，再对余下的 $k-1$ 人用 (U.13)，得到\par
+\paperformula{[z_i^d]G\ne0\quad\Longrightarrow\quad T_k-d\ge L_0(k-1)
+ \quad\Longrightarrow\quad d\le L_{p,k}-1.}
+若 $\ell\ge L_{p,k}$，上述所有向量截取后原样保留。若 $\Omega_k\in S_k$，由 (W.2) 可取 $\mathcal D_k$ 中的原像。截取保持总次数，故取原像的 $T_k$ 次部分即可。这部分未被截掉任何项，必等于 $\Omega_k$，与 (W.5) 矛盾。结合 (W.2)、(W.3)、(W.5) 得\par
+\paperformula[W.6]{\Omega_k\in\bigwedge^k A\setminus S_k,\qquad
+ c_{i_s}\cdots c_{i_1}\Omega_k\in S_{k-s}\qquad(1\le s\le k).}
+\subsection*{\large\color{sea}不同体数之间的相消}
+证明一个更一般的陈述。允许算符 $H$ 不守粒子数，也不要求厄米性或正性。将它按正规序分块，$c_I^\dagger$ 按轨道升序产生，$c_J$ 按相反次序湮灭。用 $B_{r,a}:\bigwedge^a A\to\bigwedge^r A$ 记录恰有 $a$ 次湮灭、$r$ 次产生的系数矩阵，定义\par
+\paperformula[W.7]{H=\sum_{a,r=0}^\ell\widehat B_{r,a},\qquad
+ \widehat B_{r,a}=\sum_{\substack{|I|=r\\|J|=a}}
+ \langle e_I,B_{r,a}e_J\rangle\,c_I^\dagger c_J.}
+对 $\psi\in\bigwedge^m A$，$a>m$ 时此块为零。若 $a\le m$，用 $K$ 记录余下的 $m-a$ 个轨道。由 $c_J$ 与 $c_J^\dagger$ 互为伴随，\par
+\paperformula[W.8]{\begin{aligned}
+ \psi_K&=\sum_{|J|=a}\langle e_J\wedge e_K,\psi\rangle e_J
+        =(-1)^{a(m-a)}c_K\psi,\\
+ \widehat B_{r,a}\psi&=\sum_{|K|=m-a}(B_{r,a}\psi_K)\wedge e_K .
+\end{aligned}}
+第二式只需将 $c_J\psi$ 按 $e_K$ 展开，再把 $c_I^\dagger$ 作用在 $e_K$ 上。特别地 $m=a$ 时 $K$ 为空，算符在该扇区就是矩阵 $B_{r,a}$。\par
+假设 $H$ 在所有 $S_m$ 上为零。按 $a$ 从零起归纳，证明每个 $B_{r,a}$ 都湮灭 $S_a$。在真空上只有 $a=0$ 的块可作用，按输出人数 $r$ 分开即得起点。设所有较低 $a'$ 已知。在 $S_a$ 上，$a'>a$ 的块自动为零，$a'<a$ 的块由 (W.3) 使每个切片落在 $S_{a'}$，再由 (W.8) 和归纳假设逐块为零。剩下的 $B_{r,a}$ 分别输出到正交的 $r$ 人扇区，故逐个为零。\par
+因此只要每项湮灭数 $a<k$，(W.6) 和 (W.8) 就迫使 $H\Omega_k=0$。同一论证对任意一组共同约束逐个适用。守粒子数时只需取 $r=a$，这就证明 (W.1) 的体数下界。关键是假设同一套系数在每个人数上都湮灭支撑。若只看某一个粒子数，就不能用这个归纳排除相消。\par
+最后由 (V.1)，\par
+\paperformula{L_{p,k}=1+(p-1)(k-1)+\frac{k^2-9}{4}+\epsilon_{k-1}
+ =\frac{k^2}{4}+O_p(k).}
+对固定 $0<\eta<2$ 取 $k=\lfloor(2-\eta)\sqrt{\ell}\rfloor$。当 $\ell$ 足够大就有 $3\le k\le\ell$ 且 $L_{p,k}\le\ell$。先取下极限再令 $\eta\downarrow0$，即得 (W.1)。\hfill$\square$\par
+
+\papersection{Credits}{贡献与致谢 · Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT 参与数学构造、证明、文献核对和写作。具体分工及核验范围见 AI contributions 和 Verification。\par
+
+\end{document}

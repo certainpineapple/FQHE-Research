@@ -1,6 +1,6 @@
 # F04 · 粒子切割支撑核对 · Particle support checks
 
-[第五篇 F04](../../papers/05-holes.md#particlesupport) · [Paper V, F04](../../papers/05-holes.en.md#particlesupport) · [核验与复算 · Verification](../../VERIFICATION.md#holes)
+[第三篇 F04](../../papers/03-schur.md#particlesupport) · [Paper III, F04](../../papers/03-schur.en.md#particlesupport) · [核验与复算 · Verification](../../VERIFICATION.md#holes)
 
 在仓库根目录运行，保留断言。以下结果使用 Python 3.12.10、NumPy 1.26.4 和 SymPy 1.14.0。
 
@@ -36,7 +36,7 @@ The full support equality also uses injectivity on the traced side in (P.7). The
 
 ## 可去极点 · Removable poles
 
-[regularize.py](regularize.py) 另行检验[第二篇 (B.42)](../../papers/02-charged.md#twoholes) 的构造。它把可交换的平方零变量编码为位掩码。对 p = 1, 2, 3，取一个普通外点和一个特殊外点，检查一阶系数在相应极点处为零。再取 k 个保留粒子，其中 u 个特殊点。对下列每个 (k,u,p) 枚举全部特殊点子集，先清分母，再逐系数核对差商和次数上限。第五篇的通用证明见 (P.19)–(P.23)。
+[regularize.py](regularize.py) 另行检验[第二篇 (B.42)](../../papers/02-charged.md#twoholes) 的构造。它把可交换的平方零变量编码为位掩码。对 p = 1, 2, 3，取一个普通外点和一个特殊外点，检查一阶系数在相应极点处为零。再取 k 个保留粒子，其中 u 个特殊点。对下列每个 (k,u,p) 枚举全部特殊点子集，先清分母，再逐系数核对差商和次数上限。第三篇的通用证明见 (P.19)–(P.23)。
 
 [regularize.py](regularize.py) separately tests the construction of [Paper II, (B.42)](../../papers/02-charged.en.md#twoholes). Bit masks encode commuting square-zero variables. At p = 1, 2, 3, the exterior test checks cancellation with one ordinary and one special exterior point. For k retained particles with u special points, the code tests every subset of the special points for each triple (k,u,p) below. It clears denominators and checks the divided differences coefficient by coefficient, including individual degree caps. The general argument is in (P.19)–(P.23).
 
