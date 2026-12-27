@@ -66,6 +66,8 @@ Fix an integer p ≥ 1 and a relative angular momentum cutoff T. Use the same ro
 
 固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，对相同体数各组施加同一旋转标量。若最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。各体数共同截断时，T ≥ 15p+3 时用六体即可使目标态成为非简并本征态。低于该值时任何体数都不够。
 
+[Lean 4 · A05](lean/COVERAGE.md#a05)
+
 ### A06
 
 **[Minimum equal-kernel list](papers/01-jain.en.md#reduction)**
@@ -75,6 +77,8 @@ At every flux the pair exclusions and one multiplet each at 3p−3, 6p−2, 10p 
 **[等核模型的最少项数](papers/01-jain.md#reduction)**
 
 保留原二体排斥及三至六体在 3p−3、6p−2、10p、15p+3 各一个多重态，任意磁通等核。在同一 N<sub>φ</sub> ≥ 5p+1 同时匹配二至六粒子的核，最少需 ⌊(p−1)/2⌋+4 个正投影多重态。只要求闭壳唯一时，另见第 14 节的条件。
+
+[Lean 4 · A06](lean/COVERAGE.md#a06)
 
 ### A07
 
@@ -96,6 +100,8 @@ On every closed shell the singlets dominated by the Jain root form exactly the c
 
 任意闭壳层上，Jain 根支配的旋转单态空间恰等于 A02 的聚类核。取 p = 2 即证 Regnault、Bernevig 与 Haldane 的 2009 年计数猜想。按最多配对数构造的图多项式给出独立证明及一组显式基。
 
+[Lean 4 · A08](lean/COVERAGE.md#a08)
+
 ### A09
 
 **[Rotational averaging at fixed total degree](papers/01-jain.en.md#rotation)**
@@ -115,6 +121,8 @@ Fix even p ≥ 2 on a sphere with a common interaction on all groups of each siz
 **[增长截断下的六体最小性](papers/01-jain.md#growing)**
 
 球面正偶数 p 固定，同体数各组取相同作用。二至五体旋转标量的相对角动量截断满足 limsup T<sub>N</sub>/N < 1/2 时，即使允许正负项随尺寸变化，只要闭壳投影 Jain 态是本征态，充分大时整个低体聚类核都与它同能。
+
+[Lean 4 · A10](lean/COVERAGE.md#a10)
 
 ## II · Three-level Jain parents and their minimum interaction order · 三层 Jain 母哈密顿量与最小体数
 
@@ -202,6 +210,8 @@ From N = 2n at closure the lowest branches have dimensions C(n+d+1,2d) for d add
 
 从 N = 2n 的闭壳加 d 个磁通，最低分支维数为 C(n+d+1,2d)，1 ≤ d ≤ n+1。减 d 个磁通时为 C(n+3−d,2d)，n ≥ 3d、d ≥ 1。对每个 p 均可恢复 CF 系数。
 
+[Lean 4 · B02](lean/COVERAGE.md#b02)
+
 ### B03
 
 **[Complete single-hole kernel](papers/02-charged.en.md#singlehole)**
@@ -221,6 +231,8 @@ For N = 2n+1, N<sub>φ</sub> = (2p+1)n−2 and n ≥ 2 the local parent has triv
 **[单准粒子扇区无零模](papers/02-charged.md#singleparticle)**
 
 N = 2n+1、N<sub>φ</sub> = (2p+1)n−2、n ≥ 2 时局域母模型无零模。最低 CF 构型 (n−1,n+1,1) 投影后保留 L = (n+2)/2 的 n+3 个态。能谱排序待定。
+
+[Lean 4 · B04](lean/COVERAGE.md#b04)
 
 ### B05
 
@@ -413,6 +425,8 @@ Use pair contacts through relative degree p−1 in two degenerate physical Landa
 **[静态有效算符](papers/03-schur.md#elimination)**
 
 两条简并物理朗道能级上的两体接触项取相对总次数至 p−1 的全部系数。固定全 LLL 振幅做极小化，得到 S = A − B D⁺ B†。p = 2 取 TK 定标。
+
+[Lean 4 · D01](lean/COVERAGE.md#d01)
 
 ### D02
 
@@ -736,6 +750,8 @@ For even p ≥ 2, D = 2p+1, N = 2n ≥ 6 and N<sub>φ</sub> = Dn−p−2, the sp
 
 正偶数 p，D = 2p+1，N = 2n ≥ 6，N<sub>φ</sub> = Dn−p−2。曲线 H(t) 含无穷远点，零模维数为一，唯一例外为 t = 2/3 且 N = 4k+2 ≥ 10，此时普通态和配对态张成二维核。
 
+[Lean 4 · H01](lean/COVERAGE.md#h01)
+
 ### H04
 
 **[Four- and seven-body selection](papers/06-pairing.en.md#seven)**
@@ -800,6 +816,8 @@ For every integer m ≥ 1, one orbital cut of a spherical Laughlin state at ν =
 
 球面 Laughlin 态 ν = 1/m，m 为任意正整数。按轨道顺序切一刀，每个粒子数和角动量分块的非零奇异值个数至多为两侧分拆数的较小值。
 
+[Lean 4 · E01](lean/COVERAGE.md#e01)
+
 ### E02
 
 **[Exact counting at bosonic 1/2](papers/08-laughlin-oes.en.md#bosons)**
@@ -829,6 +847,8 @@ For spherical fermionic Laughlin states at ν = 1/m with m = 2r−1 ≥ 3, retai
 **[奇分母 Laughlin 态的极区轨道纠缠秩](papers/08-laughlin-oes.md#oddranks)**
 
 球面费米 Laughlin 态 ν = 1/m，m = 2r−1 ≥ 3，保留 2 ≤ ℓ ≤ N−1 个连续极区轨道。a 粒子块在轨道指标和 m·a(a−1)/2 + d 的秩，等于 a 行、ℓ−1−r(a−1) 列矩形内大小为 d 的分拆数。负宽度给零秩，真空块秩一。
+
+[Lean 4 · E04](lean/COVERAGE.md#e04)
 
 ### E05
 

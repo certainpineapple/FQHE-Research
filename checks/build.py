@@ -241,14 +241,24 @@ lean_results = {
  'A02': 'N = 2n ≥ 4, p ≥ 1',
  'A03': 'N = 2n ≥ 6, p ≥ 1',
  'A04': 'N = 2n ≥ 6, p, q ≥ 1',
+ 'A05': 'p ≥ 1, fixed T, sufficiently large N = 2n',
+ 'A06': 'p ≥ 1, all fluxes. Minimum for N = 2,…,6 at N<sub>φ</sub> ≥ 5p+1',
+ 'A08': 'N = 2n ≥ 4, p ≥ 1',
+ 'A10': 'even p ≥ 2, limsup T<sub>N</sub>/N &lt; 1/2',
  'B01': 'p ≥ 1, N<sub>φ</sub><sup>∗</sup> ≥ 0, N ≥ N<sub>φ</sub><sup>∗</sup>+4',
+ 'B02': 'p ≥ 1, N = 2n, n ≥ 2. +d for 1 ≤ d ≤ n+1, −d for 1 ≤ d ≤ n/3',
+ 'B04': 'p ≥ 1, N = 2n+1, n ≥ 2, N<sub>φ</sub> = (2p+1)n−2',
+ 'D01': 'p ≥ 1, N<sub>φ</sub> ≥ 1 on the sphere, TK weights at p = 2',
+ 'E01': 'm ≥ 1, A+B = m(N−1)+1',
+ 'E04': 'm = 2r−1 ≥ 3, 2 ≤ ℓ ≤ N−1',
+ 'H01': 'N = 2n ≥ 6, even p ≥ 2, t ∈ ℂ ∪ {∞}',
 }
 
 def lean_coverage():
  count, total = len(lean_results), len(results)
  intro = (f'**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **{count} of {total} results**. '
           f'本仓库列出的 **{total} 项成果**中，以下 **{count} 项**已公开完整的 Lean 证明。')
- table = ['| ID | Result | 结论 | Integer parameters · 整数参数范围 |', '|---|---|---|---|']
+ table = ['| ID | Result | 结论 | Scope · 适用范围 |', '|---|---|---|---|']
  for key, scope in lean_results.items():
   zh, en = results[key][1]
   table.append(f'| [{key}](lean/COVERAGE.md#{key.lower()}) | {en} | {zh} | {scope} |')

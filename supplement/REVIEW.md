@@ -21,9 +21,9 @@ The first internal review traced the physical claims back to their assumptions, 
 | IX | 六体配对端点的上界覆盖球面和固定形状环面。零参数端点只给出固定形状环面的界。两者都没有确定物理 Jain 点或三体 Gaffnian 的能隙。 | The pairing endpoint covers the sphere and fixed-shape tori. The zero-parameter result concerns fixed-shape tori only. The physical Jain and three-body Gaffnian gaps remain open here. |
 | X | 区分切口空间和约化态的支撑。切口空间非空时支撑仍可为零。独立湮灭条件在模去低体数条件后计数。 | Distinguished the cut Hilbert space from the support, which can vanish in a nonempty sector. Independent annihilation conditions are counted modulo those of lower order. |
 
-**本轮范围。** 双语稿按原有 76 个编号索引。20 份单篇从各自的 TeX 编译。抽取两种语言的 1,934 对行间公式，核对标签和数学内容，并回读换行及本地化文字引起的差异。这项比对不能验证推导的正确性。审查覆盖十篇，有限证书择项重算。下文所列 12,943 阶等大规模重建属于上一轮。本轮没有逐条独立重证 76 项。[Lean 覆盖](../lean/COVERAGE.md)仍为 A01–A04、B01。稿件未经外部同行评议。
+**本轮范围。** 双语稿按原有 76 个编号索引。20 份单篇从各自的 TeX 编译。抽取两种语言的 1,934 对行间公式，核对标签和数学内容，并回读换行及本地化文字引起的差异。这项比对不能验证推导的正确性。审查覆盖十篇，有限证书择项重算。下文所列 12,943 阶等大规模重建属于上一轮。本轮没有逐条独立重证 76 项。审查时 Lean 覆盖 A01–A04、B01。其后扩展到 [15 项](../lean/COVERAGE.md)。稿件未经外部同行评议。
 
-**Scope.** Both editions use the same 76 result IDs. Each of the 20 TeX sources was compiled separately. We compared 1,934 pairs of displayed formulas and inspected apparent differences in line breaking and translated text. This tests consistency across editions. Internal review covered all ten papers and repeated selected finite checks. The earlier rebuild below includes the large order-12,943 calculation. This round did not independently reprove all 76 results. Lean coverage remains A01–A04 and B01. The manuscripts have yet to undergo external peer review.
+**Scope.** Both editions use the same 76 result IDs. Each of the 20 TeX sources was compiled separately. We compared 1,934 pairs of displayed formulas and inspected apparent differences in line breaking and translated text. This tests consistency across editions. Internal review covered all ten papers and repeated selected finite checks. The earlier rebuild below includes the large order-12,943 calculation. This round did not independently reprove all 76 results. Lean coverage at the time of review comprised A01–A04 and B01. It has since expanded to [15 results](../lean/COVERAGE.md). The manuscripts have yet to undergo external peer review.
 
 ## 上一轮的 22 项技术审查 · Earlier review of the 22 additions
 

@@ -4,9 +4,9 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 [English guide](pdf/overview-en.pdf) · [中文导读](pdf/overview-zh.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · [Results by ID · 按编号查证明](RESULTS.md)
 
-**10 bilingual papers · 76 results · [Lean 4 proofs for 5 results](lean/COVERAGE.md)**
+**10 bilingual papers · 76 results · [Lean 4 proofs for 15 results](lean/COVERAGE.md)**
 
-**中英双语研究稿 10 篇 · 共 76 项结论 · [其中 5 项有完整 Lean 证明](lean/COVERAGE.md)**
+**中英双语研究稿 10 篇 · 共 76 项结论 · [其中 15 项有完整 Lean 证明](lean/COVERAGE.md)**
 
 ## Overview
 
@@ -140,14 +140,24 @@ For spherical fermionic Laughlin states at ν = 1/(2r−1), retain 2 ≤ ℓ ≤
 
 ## Lean 4
 
-**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **5 of 76 results**. 本仓库列出的 **76 项成果**中，以下 **5 项**已公开完整的 Lean 证明。
+**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **15 of 76 results**. 本仓库列出的 **76 项成果**中，以下 **15 项**已公开完整的 Lean 证明。
 
-| ID | Result | 结论 | Integer parameters · 整数参数范围 |
+| ID | Result | 结论 | Scope · 适用范围 |
 |---|---|---|---|
 | [A01](lean/COVERAGE.md#a01) | Unique densest zero mode | 唯一最密零模 | N = 2n ≥ 4, p ≥ 1 |
 | [A02](lean/COVERAGE.md#a02) | Full clustering kernel | 聚类约束的完整核 | N = 2n ≥ 4, p ≥ 1 |
 | [A03](lean/COVERAGE.md#a03) | Rank of the six-body constraint | 六体条件的秩 | N = 2n ≥ 6, p ≥ 1 |
 | [A04](lean/COVERAGE.md#a04) | Selected amplitudes | 指定构型的振幅 | N = 2n ≥ 6, p, q ≥ 1 |
+| [A05](lean/COVERAGE.md#a05) | Six-body minimality at fixed cutoff | 固定截断下六体最小性 | p ≥ 1, fixed T, sufficiently large N = 2n |
+| [A06](lean/COVERAGE.md#a06) | Minimum equal-kernel list | 等核模型的最少项数 | p ≥ 1, all fluxes. Minimum for N = 2,…,6 at N<sub>φ</sub> ≥ 5p+1 |
+| [A08](lean/COVERAGE.md#a08) | Singlets squeezed from the Jain root | Jain 根构型下的受挤压单态 | N = 2n ≥ 4, p ≥ 1 |
+| [A10](lean/COVERAGE.md#a10) | Six-body minimality for growing cutoffs | 增长截断下的六体最小性 | even p ≥ 2, limsup T<sub>N</sub>/N &lt; 1/2 |
 | [B01](lean/COVERAGE.md#b01) | Injectivity on two levels | 两层投影的单射性 | p ≥ 1, N<sub>φ</sub><sup>∗</sup> ≥ 0, N ≥ N<sub>φ</sub><sup>∗</sup>+4 |
+| [B02](lean/COVERAGE.md#b02) | Inverting the lowest CF branches | 最低 CF 分支的反演 | p ≥ 1, N = 2n, n ≥ 2. +d for 1 ≤ d ≤ n+1, −d for 1 ≤ d ≤ n/3 |
+| [B04](lean/COVERAGE.md#b04) | No single-quasiparticle zero mode | 单准粒子扇区无零模 | p ≥ 1, N = 2n+1, n ≥ 2, N<sub>φ</sub> = (2p+1)n−2 |
+| [D01](lean/COVERAGE.md#d01) | Static effective operator | 静态有效算符 | p ≥ 1, N<sub>φ</sub> ≥ 1 on the sphere, TK weights at p = 2 |
+| [E01](lean/COVERAGE.md#e01) | Finite orbital counting bound | 有限轨道计数上界 | m ≥ 1, A+B = m(N−1)+1 |
+| [E04](lean/COVERAGE.md#e04) | Polar orbital ranks at odd Laughlin denominators | 奇分母 Laughlin 态的极区轨道纠缠秩 | m = 2r−1 ≥ 3, 2 ≤ ℓ ≤ N−1 |
+| [H01](lean/COVERAGE.md#h01) | Six-body direction and spherical closed-shell degeneracy | 六体方向与球面闭壳简并 | N = 2n ≥ 6, even p ≥ 2, t ∈ ℂ ∪ {∞} |
 
 Manuscripts and proofs are research material. ChatGPT assisted with derivation and writing. [Roles and limits](AI_CONTRIBUTIONS.md) · [核验边界](VERIFICATION.md#scope-of-checks)

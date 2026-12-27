@@ -6,25 +6,31 @@
 
 [逐篇交叉审查及处理](supplement/REVIEW.md) · [双语命题和证明入口](RESULTS.md) · [构建程序](checks/build.py)
 
-本轮从二十份独立 TeX 源码编译单篇，生成两份合订本、导读和网页预览。逐篇比对双语行间公式，核对适用范围、证明入口与有限证书的作用。各篇复审项目和复算边界见审查表。内容审查与形式化覆盖分开计算。五项 Lean 覆盖不变。
+本轮从二十份独立 TeX 源码编译单篇，生成两份合订本、导读和网页预览。逐篇比对双语行间公式，核对适用范围、证明入口与有限证书的作用。各篇复审项目和复算边界见审查表。内容审查与形式化覆盖分开计算。该次稿件复审时 Lean 覆盖五项。当前范围见下文。
 
-The build starts from twenty standalone TeX sources and produces the articles, two collected volumes, guides and web previews. The cross-review compared displayed mathematics, assumptions and the role of the finite checks in each paper. The [review table](supplement/REVIEW.md) distinguishes this work from the previous matrix rebuild. Formal coverage remains at five results.
+The build starts from twenty standalone TeX sources and produces the articles, two collected volumes, guides and web previews. The cross-review compared displayed mathematics, assumptions and the role of the finite checks in each paper. The [review table](supplement/REVIEW.md) distinguishes this work from the previous matrix rebuild. Five results had Lean proofs at the time of the manuscript review. The current coverage is listed below.
 
 ## 上一轮新增 22 项的重建 · Earlier rebuild for the 22 additions
 
 [22 项新增命题的技术推导、输入与证书](supplement/README.md) · [重算范围与待查项](supplement/REVIEW.md)
 
-新增项按结论编号挂接。两层新增 B10，三层新增 21 项。原 54 项的编号和五项 Lean 证明不变。下列早期复算表只说明所列项目。该轮从源码重建了当时列为待核的有限矩阵。共用输入、独立重算与旧版日志分别列在审查表。
+新增项按结论编号挂接。两层新增 B10，三层新增 21 项。当时保留了原 54 项的编号和已有的五项 Lean 证明。下列早期复算表只说明所列项目。该轮从源码重建了当时列为待核的有限矩阵。共用输入、独立重算与旧版日志分别列在审查表。
 
-The technical index links 22 additions, including the two-level B10. The 54 existing IDs and five Lean proofs remain unchanged. The review records the source rebuild of the previously outstanding matrices, the shared calculations and the superseded historical test. The original working derivations are archived in Chinese. The revised manuscripts contain both English and Chinese accounts of the arguments and the scope of the computations.
+The technical index links 22 additions, including the two-level B10. That revision retained the 54 existing IDs and the five Lean proofs then available. The review records the source rebuild of the previously outstanding matrices, the shared calculations and the superseded historical test. The original working derivations are archived in Chinese. The revised manuscripts contain both English and Chinese accounts of the arguments and the scope of the computations.
 
-## Lean 4 · A01–A04, B01
+## Lean 4 · 15/76
 
 [逐项命题与源码 · Statements and sources](lean/COVERAGE.md) · [编译和公理检查 · Build and audit](lean/README.md)
 
-A01–A03 覆盖各自所列的全部闭壳层及正整数 p。[A04](lean/COVERAGE.md#a04) 给出 N = 2n ≥ 6、p,q ≥ 1 时式 (7) 的指定振幅。[B01](lean/COVERAGE.md#b01) 在 p ≥ 1、N<sub>φ</sub><sup>∗</sup> ≥ 0、N ≥ N<sub>φ</sub><sup>∗</sup>+4 时证明两层投影单射，奇偶粒子数均可。默认构建导入五项证明。单独运行 [Audit.lean](lean/Audit.lean) 可检查 38 个公开声明及所有导入的工程定理依赖的公理。
+[A01](lean/COVERAGE.md#a01) · [A02](lean/COVERAGE.md#a02) · [A03](lean/COVERAGE.md#a03) · [A04](lean/COVERAGE.md#a04) · [A05](lean/COVERAGE.md#a05) · [A06](lean/COVERAGE.md#a06) · [A08](lean/COVERAGE.md#a08) · [A10](lean/COVERAGE.md#a10) · [B01](lean/COVERAGE.md#b01) · [B02](lean/COVERAGE.md#b02) · [B04](lean/COVERAGE.md#b04) · [D01](lean/COVERAGE.md#d01) · [E01](lean/COVERAGE.md#e01) · [E04](lean/COVERAGE.md#e04) · [H01](lean/COVERAGE.md#h01)
 
-A01–A03 cover every closed shell in their respective ranges and every positive integer p. [A04](lean/COVERAGE.md#a04) gives the selected amplitudes of Eq. (7) for N = 2n ≥ 6 and p,q ≥ 1. [B01](lean/COVERAGE.md#b01) proves injectivity on two levels for p ≥ 1, N<sub>φ</sub><sup>∗</sup> ≥ 0 and N ≥ N<sub>φ</sub><sup>∗</sup>+4, including odd N. The default build imports all five results. Run the separate audit to check the axioms used by the 38 public declarations and all imported project theorems.
+默认构建导入上列 15 项。各项的参数范围、物理模型与声明位置见对应链接。另行运行 [Audit.lean](lean/Audit.lean) 检查 221 个公开声明及所有导入的工程定理依赖的公理。较早的复算表记录各轮复算时的覆盖范围。
+
+The default build imports the 15 results listed above. Each link gives the parameter range, physical model and source declarations. Run the separate [audit](lean/Audit.lean) to check the axiom dependencies of all 221 public declarations and every imported project theorem. The earlier verification tables describe the coverage at the time of those checks.
+
+本批使用 Lean 4.19.0 复核。沿用源码及其依赖均未变化的 480 个本地编译模块，重新编译其余模块，在只含这 15 项及其依赖的目录中运行审计。审计遍历 10,459 条工程定理，用到的公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。221 个公开声明与工程定理的计数有重叠。形式化命题与物理定义的对应见[逐项说明](lean/COVERAGE.md)。
+
+We checked this release with Lean 4.19.0. We reused 480 locally compiled modules after matching their sources and dependency fingerprints, rebuilt the remaining modules and ran the audit with only the 15 results and their dependencies present. The audit traversed 10,459 project theorems and found only `propext`, `Classical.choice` and `Quot.sound`. The public declaration count overlaps with the theorem count. The [coverage table](lean/COVERAGE.md) explains how the formal statements relate to the physical definitions.
 
 ## 核验与复算脚本 · Reproducible checks
 

@@ -32,15 +32,15 @@ Xiang-Jian Hou 提出区分最低 CF 分支、全部两层构型和局域母模�
 
 Xiang-Jian Hou called for distinguishing the lowest CF branch from the full two-level image and the local zero modes, and for testing whether the excess survives at large size. ChatGPT contributed to the pairing and marked-point arguments, angular momentum counts, particle supports, local torus constraints, projection and spanning of pinned states, as well as the bilingual text and check programs. Papers I–IV clarify the reference counts, interaction hypotheses and scope of static elimination. The searches for counterexamples and cross-checks in this revision were internal AI reviews.
 
-Xiang-Jian Hou 要求以可区分的物理后果组织正文，并逐项区分有限尺寸、热力学极限、固定路径和一般结论。ChatGPT 参与新增命题的构造、反例检查、复算、附录证明及中英文整理。此次复核收窄了环面升层和电荷输运的适用范围，区分了圆盘计数和单态纠缠秩，明确了产生能量尖点的外加耦合及闭隙上界适用的端点。复核记录属于内部检查。本次新增的结论没有列作已完成 Lean 形式化的成果。
+Xiang-Jian Hou 要求以可区分的物理后果组织正文，并逐项区分有限尺寸、热力学极限、固定路径和一般结论。ChatGPT 参与新增命题的构造、反例检查、复算、附录证明及中英文整理。此次复核收窄了环面升层和电荷输运的适用范围，区分了圆盘计数和单态纠缠秩，明确了产生能量尖点的外加耦合及闭隙上界适用的端点。复核记录属于内部检查。该轮稿件审查与后续的 Lean 形式化分开记录。
 
-Xiang-Jian Hou requested a physics-led presentation with explicit distinctions between finite sizes and bulk limits, and between specific paths and general conclusions. ChatGPT contributed constructions, counterexample searches, computational checks, proof appendices and bilingual drafting. Internal review narrowed the torus promotion and transport statements, separated disk counts from the ranks of one state, and specified the added coupling for the cusp and the endpoints for the gap bounds. No newly added claim is counted as Lean-verified.
+Xiang-Jian Hou requested a physics-led presentation with explicit distinctions between finite sizes and bulk limits, and between specific paths and general conclusions. ChatGPT contributed constructions, counterexample searches, computational checks, proof appendices and bilingual drafting. Internal review narrowed the torus promotion and transport statements, separated disk counts from the ranks of one state, and specified the added coupling for the cusp and the endpoints for the gap bounds. The subsequent Lean formalizations are recorded separately.
 
 ## Lean 4
 
-ChatGPT 参与了 [A01–A04 和 B01](lean/COVERAGE.md) 的 Lean 证明编写、整理和公理检查。物理命题与形式化定义的对应关系可按编号逐项复核。
+ChatGPT 参与了 [15 项成果](lean/COVERAGE.md)的 Lean 证明编写、整理和公理检查。在 A01–A04 和 B01 的基础上，本次加入 A05、A06、A08、A10、B02、B04、D01、E01、E04 和 H01。对照表逐项列出假设、物理对象和 Lean 声明，便于核对形式化范围。
 
-ChatGPT contributed to writing, organizing and auditing the Lean proofs of [A01–A04 and B01](lean/COVERAGE.md). The coverage table links each physical claim to its formal statements for review.
+ChatGPT contributed to writing, organizing and auditing the Lean proofs of [15 results](lean/COVERAGE.md). This release adds A05, A06, A08, A10, B02, B04, D01, E01, E04 and H01 to A01–A04 and B01. The coverage table maps the assumptions and physical objects to the corresponding Lean declarations.
 
 ## Three-level Jain results · 三层 Jain 结果
 
