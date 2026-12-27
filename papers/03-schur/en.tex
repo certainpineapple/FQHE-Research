@@ -55,12 +55,13 @@
 
 \textbf{\color{navy}D07\quad Finite thresholds}\quad We give sufficient thresholds at order five for $p\ge1$ and order four for $p\ge3$. At $2/9$ the widths exceed half the respective cluster differences from $m=130$ at order four and $253$ at order five.\par
 \endgroup
-\medskip{\color{sea}\bfseries Single-hole counts for the two parents}\par
-At $N=2n+1,\ N_{\phi}=(2p+1)n-1,\ n\ge4$, the local model of Paper I has one more multiplet than global static elimination. Its spin is $(n-3)/2$ and its dimension is $n-2$. See B01 and B03 in Paper II.
+\medskip{\color{sea}\bfseries Zero modes and long-range couplings}\par
+For one hole at $N=2n+1,\ N_\phi=(2p+1)n-1,\ n\ge4$, the lowest CF branch has $n+2$ states, the static kernel has $2n+2$, and the local kernel in Paper I has $3n$. Elimination keeps both ordinary hole branches. D03 shows that even infinitely separated groups can have a nonadditive energy. The positive energies of the original model remain undetermined.
 \par\vfill{\footnotesize Working paper for review. ChatGPT contributed to the derivations and writing.}\clearpage
 
 \setlength{\parskip}{.4em}
 \papersection{Elimination}{D01 · Contact model on two degenerate Landau levels}
+Fix the component $x$ in which all particles occupy the lowest Landau level. With $P$ the orthogonal projection onto that sector, minimize the energy form over two-level states $y$ satisfying $Py=x$. The norm of $y$ varies in this problem. This determines whether zero energy is attainable. Recovering the positive spectrum requires keeping the spectral parameter in the eigenvalue equation. The long-range nonadditivity proved below concerns this static construction. Other effective interactions require separate tests.\par
 Fix $p\in\mathbb Z_{\ge1}$ with fermionic statistics for even $p$ and bosonic statistics for odd $p$. Extending static elimination requires specifying both the unprojected parent and the metric on positive energies. We choose a family of rotationally invariant pair contacts. At $p=2$ this gives the TK interaction, using the appendix convention for its overall spherical normalization. At other $p$ the kernel is independent of the positive derivative weights. Our positive energy values use the following choice.\par
 
 \textbf{Definition.} Retain the two lowest physical Landau levels per particle at flux $N_{\phi}=2Q\in\mathbb Z_{>0}$. Multiply LLL factors by $u\bar u+v\bar v=1$ so both levels have spinor bidegree $(N_{\phi}+1,1)$. This space contains one copy each of orbital angular momenta $Q$ and $Q+1$, precisely the two levels. At each point choose a unit spinor $e$ and an orthogonal unit spinor $e^\perp$. For a pair put\par
@@ -332,7 +333,7 @@ For a $3+1$ partition the spectator may stay in the LLL, so $D_T$ is exactly the
 Sum in the labeled space before restricting to physical statistics. For $p=1,2$ every physical pair input has a zero-energy lift. Tensoring two linear lifts on disjoint pairs makes every $2+2$ term vanish on physical inputs. This proves (D.25). For $p\ge3$ formula (D.24) detects a positive excess from those very two-pair minima.\par
 
 
-\papersection{Widths}{D06 · The two limiting four-body widths}
+\papersection{Widths}{Appendix D06 · The two limiting four-body widths}
 \textbf{Result.} Fix $p\ge3$. Let $W_0,W_1$ denote the limiting connected planar four-body widths along even and odd relative degrees $m$, respectively. For the contact in (D.2) put $c_p=(p-1)!/2^{p-1}$. Then\par
 \paperformula{\begin{array}{c|c|c|c|c}
  p & W_0 & W_1 & (j,k)_0 & (j,k)_1\\\hline
@@ -376,7 +377,7 @@ Here $u_0,v_0$ are given below. At the minimum $\alpha/u_0=\beta/v_0=1-\alpha-\b
 Thus the norm squared is at most $1+4/a+4/(ab)\le7$. For $k\ge7$, $d_{jk}/c_p\le7\cdot2^7/7!=8/45$, below every normalized maximum in the last two rows. It suffices to compare $j\le k\le6$. For $p\ge11$ those matrices depend only on the degrees after dividing by $c_p$. The cases $p=11,12$ therefore suffice for the two statistics. For $3\le p\le10$ evaluate (D.43) on all pairs. The rational values and comparisons are reproducible with \texttt{checks/series\_support.py}.\par
 
 
-\papersection{Envelopes}{D07 · Finite thresholds for the width bounds}
+\papersection{Envelopes}{Appendix D07 · Finite thresholds for the width bounds}
 \textbf{Proposition.} For five particles take $p\ge1$ and put $\delta_p^{(5)}=\delta_p$. For four take $p\ge3$ and use $\delta_p^{(4)}$ of (D.24). With the weights in (D.2), rational arithmetic gives a sufficient threshold $m_s$ such that the following holds for every $m\ge m_s$. A dash marks an inapplicable bound.\par
 \paperformula[D.47]{\operatorname{width}C_{s,m}>\frac12\delta_p^{(s)},\qquad
  \begin{array}{c|rrrrrrrr}
@@ -421,7 +422,7 @@ Both errors tend to zero and $\delta_p^{(s)}>0$, so the search terminates. Equat
 
 \clearpage
 In the following appendices $p=2$. We use the TK normalization to obtain the exact fraction for the polar limit and a numerical bound at every planar $m\ge200$.\par
-\papersection{TKElimination}{Appendix D01  · 2/5 · Static elimination and the variational formula}
+\papersection{TKElimination}{Appendix D01 · 2/5 · Static elimination and the variational formula}
 Write $N_{\phi}=2Q$ and $N_{\phi}^{*}=N_{\phi}-2(N-1)$. The two electronic Landau levels have single-particle angular momenta $Q,Q+1$. The electronic lowest Landau level (LLL) projector $P$ requires every electron to occupy the lowest level, and $P_{\perp}=1-P$. For $N_{\phi}^{*}\ge0$ the composite-fermion (CF) levels $\Lambda_0,\Lambda_1$ have $N_{\phi}^{*}+1,N_{\phi}^{*}+3$ orbitals, respectively. We eliminate electronic excitations without restricting the number of CF levels occupied in the trial determinants used as diagnostics.\par
 The input $H$ is the Trugman–Kivelson (TK) contact interaction in two degenerate electronic Landau levels. We use the \href{https://arxiv.org/pdf/1702.00706\#page=13}{spherical operators of Chen, Bandyopadhyay, and Seidel, Eqs. (28)–(33)}. Throughout, we take the energies inside the brackets in Eq. (32), dropping the overall factor $1/(4\pi)$. The relative weights of the four sets of two-body channels are unchanged.\par
 In block form, let $x$ be the prescribed LLL component and $y$ the higher-level component to be determined. We impose only $\|x\|=1$.\par
@@ -449,7 +450,7 @@ For reproduction, expand the filled shell of Paper II, (B.3), in monomial determ
 Out-of-range binomial coefficients vanish. The metric weights are proportional to $[\binom{N_{\phi}}i\binom{N_{\phi}}j]^{-1}$. With spectator orbitals fixed, multiply each pair projection by $V_1^{\rm TK}$, add them with determinant signs, then take the squared norm.\par
 \textbf{Scope.} The two electronic Landau levels are degenerate in the input model. The minimization fixes the LLL amplitude while allowing the norm of the full wave function to vary. To preserve a positive eigenenergy $E$ of the original model, elimination instead gives $A-B(D-E)^{-1}B^\dagger$, which can be used directly when the inverse exists. See \href{https://arxiv.org/pdf/2105.02058\#page=5}{Dusson, Sigal, and Stamm, Eqs. (1.15)–(1.16)}. The positive spectrum discussed below is that of the static operator $S$. Adding $\omega_c N_{\rm cyc}$, with $N_{\rm cyc}$ the number of excited electrons, gives $N_{\rm cyc}\ge1$ on $P_{\perp}$. In each fixed finite block the new static complement differs from $PHP$ in norm by at most $\|B\|^2/\omega_c$. Thus the large-cyclotron-energy limit recovers $PHP$. The long-range results below concern the original degenerate model.\par
 
-\papersection{TKKernel}{Appendix D02  · 2/5 · The zero-mode space and its projected image}
+\papersection{TKKernel}{Appendix D02 · 2/5 · The zero-mode space and its projected image}
 The minimum is zero if and only if a zero-energy state of the full model has LLL component exactly $x$. Hence for every finite particle number and flux,\par
 \paperformula{
   \boxed{\ker S=P(\ker H)}.
@@ -465,7 +466,7 @@ Division by $\Delta_N^2$ leaves bidegree $(N_{\phi}^{*}+1,1)$ per particle. At $
 Requiring a single lift to a zero mode of the full TK model excludes the extra states that satisfy only the original local six-body constraints. If a trial state containing an exciton in a higher $\Lambda$ level becomes a zero mode upon projection, it must admit a representation as the projection of a two-level state. It cannot supply an independent direction.\par
 At closure $N=2n,N_{\phi}=5n-4$ we have $N_{\phi}^{*}=n-2$. The unique filled shell has nonzero projection by Paper I. With one hole $N=2n+1,N_{\phi}=5n-1$ we have $N_{\phi}^{*}=n-1$ and $2n+2$ orbitals. Both cases satisfy the injection condition $N\ge N_{\phi}^{*}+4$ of Paper II, B01, for $n\ge2$. Thus both one-hole multiplets survive. At $n=1$ the electronic space $\bigwedge^3 V_2=V_3\oplus V_1$ lacks the spin-zero lower-level hole, with $V_j$ denoting spin $j$.\par
 
-\papersection{TKSphere}{Appendix D03  · 2/5 · Nonadditivity of the energy at opposite poles of the sphere}
+\papersection{TKSphere}{Appendix D03 · 2/5 · Nonadditivity of the energy at opposite poles of the sphere}
 \textbf{Result.} Confine three electrons near the north pole and two near the south pole. Even as the sphere radius tends to infinity, changing the relative angular momentum of the southern pair changes the energy cost of a local rearrangement at the north pole. In units with LLL $V_1=1$ in the planar limit of the original model, this difference is $0.057871246922776\ldots$. The global static Schur complement thus violates energy additivity at large separations.\par
 \textbf{Scope.} We hold the number of electrons fixed at five and increase the flux at fixed magnetic length. This test directly constrains the family of operators indexed by particle number and flux. We use four normalized LLL trial states to probe locality. The quantities computed are expectation values. They cannot be interpreted as quasiparticle interactions or spectral gaps in a liquid at fixed filling $2/5$. We derive the two-pole test here. The original paper supplies only the input interaction.\par
 
@@ -556,7 +557,7 @@ Since the matrix is positive semidefinite, a nonzero determinant guarantees posi
   \boxed{\delta_\infty=\frac{54130344250743}{935358180945625} =0.057871246922776\ldots}.
 }
 
-\papersection{TKPlane}{Appendix D04  · 2/5 · A rigorous lower bound on the irreducible five-body term in the plane}
+\papersection{TKPlane}{Appendix D04 · 2/5 · A rigorous lower bound on the irreducible five-body term in the plane}
 \textbf{Result.} The bare static Schur complement cannot produce an exponentially decaying sequence of pseudopotentials. In units with $V_1=1$, after subtracting all lower-body terms, the five-body pseudopotential in the multiplicity space of every $m\ge 200$ still has a normalized direction with expectation value greater than $0.05787$ and another direction with exactly zero expectation value. No shift of the energy origin can make it decay exponentially. Here $m$ is the relative angular momentum of the entire cluster.\par
 
 \subsection*{\large\color{sea}1. Static elimination and irreducible pseudopotentials}

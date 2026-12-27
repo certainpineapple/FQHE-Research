@@ -26,6 +26,12 @@ ChatGPT contributed to the two-level rotation average in A09, the successive bou
 
 Xiang-Jian Hou raised the missing space identification between A02 and the conjecture of Regnault, Bernevig and Haldane. An earlier local review of revision 2dfbd9c already sketched both inclusions and the fermionic staircase proof. Section 21 of A08 develops and checks that argument. ChatGPT contributed to the single-group upper bound, the graph basis indexed by maximum pair count, the restriction and root coefficient calculations, the sharp subset bounds and the exact checks. The independent count is logically independent of the dimension formula in A02. The review and computations are internal.
 
+## V and VI · 多空穴、粒子切割与环面
+
+Xiang-Jian Hou 提出区分最低 CF 分支、全部两层构型和局域母模型的零模，要求检验额外零模在大体系中是否仍存在。ChatGPT 参与了球面配对与标记插值、角动量计数、粒子切割支撑、环面局域条件、投影与钉扎态张成的推导，以及双语写作和复算程序。第一至三篇相应补充了计数基准、相互作用假设和静态消元的适用范围。针对本批证明的反例检查和交叉复核由 AI 在项目内部进行。第五、六篇尚无独立同行评议或 Lean 证明。
+
+Xiang-Jian Hou called for distinguishing the lowest CF branch from the full two-level image and the local zero modes, and for testing whether the excess survives at large size. ChatGPT contributed to the pairing and marked-point arguments, angular momentum counts, particle supports, local torus constraints, projection and spanning of pinned states, as well as the bilingual text and check programs. Papers I–III clarify the reference counts, interaction hypotheses and scope of static elimination. The searches for counterexamples and cross-checks in this revision were internal AI reviews. Papers V and VI have no independent peer review or Lean certification.
+
 ## Lean 4
 
 ChatGPT 参与了 [A01、A02、A03](lean/COVERAGE.md) 的 Lean 证明编写、整理和公理检查。物理命题与形式化定义的对应关系可按编号逐项复核。

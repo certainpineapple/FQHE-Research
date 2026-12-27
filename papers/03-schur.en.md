@@ -8,13 +8,15 @@ Select a result to jump to its proof. The pages below reproduce the typeset pape
 
 The spherical flux is N<sub>φ</sub> = 2Q and the effective flux is N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1). N<sub>φ,0</sub> denotes the original closed-shell flux for 2n particles. The relative angular momentum is m.
 
+Static elimination fixes the all-LLL component while allowing the norm of the full state to vary. The long-range widths concern this prescription and the stated contacts.
+
 **[D01 · Static effective operator](#elimination)**
 
 Use pair contacts through relative degree p−1 in two degenerate physical Landau levels. Minimization at fixed LLL amplitude gives S = A − B D⁺ B†. At p = 2 we use TK normalization.
 
 **[D02 · Exact kernel after elimination](#kernel)**
 
-For N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0, ker S equals the projected two-level CF image. Its dimension is C(2N<sub>φ</sub><sup>∗</sup>+4,N) for N ≥ N<sub>φ</sub><sup>∗</sup>+4. For n ≥ 2 the closed shell is unique, the single quasihole has 2n+2 states and the single quasiparticle has no zero mode.
+For N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0, ker S equals the full projected two-level CF space, of dimension C(2N<sub>φ</sub><sup>∗</sup>+4,N) if N ≥ N<sub>φ</sub><sup>∗</sup>+4. For n ≥ 2 there is a unique closed shell, both hole branches with (n+2)+n states and no single-quasiparticle zero mode.
 
 **[D03 · Nonadditivity at infinite separation](#sphere)**
 
@@ -62,11 +64,11 @@ The bounds in (D.47) give computable sufficient thresholds for the widths to exc
 
 ![Page 6](../pages/03-schur.en/06.png)
 
+![Page 7](../pages/03-schur.en/07.png)
+
 ## Plane
 
 **D04 · Long-range connected interactions**
-
-![Page 7](../pages/03-schur.en/07.png)
 
 ![Page 8](../pages/03-schur.en/08.png)
 
@@ -90,15 +92,15 @@ The bounds in (D.47) give computable sufficient thresholds for the widths to exc
 
 ## Widths
 
-**D06 · The two limiting four-body widths**
+**Appendix D06 · The two limiting four-body widths**
 
 ![Page 14](../pages/03-schur.en/14.png)
 
+![Page 15](../pages/03-schur.en/15.png)
+
 ## Envelopes
 
-**D07 · Finite thresholds for the width bounds**
-
-![Page 15](../pages/03-schur.en/15.png)
+**Appendix D07 · Finite thresholds for the width bounds**
 
 ![Page 16](../pages/03-schur.en/16.png)
 

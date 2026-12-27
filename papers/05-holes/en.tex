@@ -1,0 +1,422 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{Quasihole counting and particle cuts for fully projected two-level Jain states}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+\begin{document}
+
+{\color{sea}\large FQHE Research \quad / \quad 05}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+{\large\color{sea}\bfseries Quasiholes on the sphere}\par\medskip
+At fixed flux the same number of holes can describe three different spaces. In the lowest composite-fermion (CF) branch all holes occupy the upper $\Lambda$ level. Allowing holes in either level gives the full two-level image after projection to the lowest Landau level. The local parent Hamiltonian of Paper I can have still more zero modes.\par
+Write $p\ge1$ for the Jastrow exponent, $h\ge0$ for the number of holes and $s\ge0$ for an integer fixing the size. With $N=2s+h+4$ and $N_\phi=p(N-1)+s+h$, the two levels have $s+h+1$ and $s+h+3$ orbitals.\par\bigskip
+\textbf{\color{navy}F03\quad Counting all zero modes}\par
+For every fixed $h$ we determine the angular momentum content of the entire local kernel above the explicit sufficient size in (F.4). As $s$ grows the dimensions of the three nested spaces approach the ratio\par
+\begin{center}\begin{tabular}{@{}ccc@{}}\toprule
+Lowest branch & Full two-level image & Local kernel\\\midrule
+$1$ & $2^h$ & $3^h$\\\bottomrule
+\end{tabular}\end{center}
+The dimensions count states including magnetic substates. For $h=2$ the limiting ratio is $1:4:9$. At $N=8$ the exact counts are $15,45,60$ (Paper II, B06). This size lies below the threshold for the general formula.\par\medskip
+\textbf{\color{navy}F04\quad A lower bound on the body order}\par
+For $1\le k\le\lfloor s/(p+1)\rfloor$, the lowest branch and the full two-level image have the same $k$-particle support. A positive interaction acting on these $k$ particles that kills the entire lowest branch must also kill the larger image. At the sizes in (F.4) it kills the full local kernel as well.\par
+For $h,s\ge1$, an exact parent of either CF space built from positive terms therefore requires a maximum body order $b$ satisfying\par
+\paperformula{\boxed{b\ge 1+\left\lfloor\frac{N-h-4}{2(p+1)}\right\rfloor}.}
+This bound allows the coefficients to vary with particle number and places no restriction on orbital range.\par
+\vfill{\footnotesize The support is taken over an entire subspace. The argument does not determine the entanglement eigenvalues, split the positive spectrum or bound a bulk gap. Paper VI fixes the positions of the holes on a torus, changing the space to be retained.}\par
+
+\clearpage
+\papersection{ManyHoles}{F03 · Counting all zero modes at fixed hole number}
+Fix a positive integer $p$. For nonnegative integers $s,h$ set
+\paperformula[F.1]{N=2s+h+4,\qquad \mu=N_\phi^*=s+h,\qquad
+ N_\phi=p(N-1)+\mu,\qquad h=2\mu+4-N.}
+The $h$ vacancies belong to the first two $\Lambda$ levels, of capacities $\mu+1,\mu+3$. Let $\mathcal C_N$ be the exactly projected image of all two-level configurations multiplied by $\Delta_N^p$, and $\mathcal C_N^{\min}$ the branch filling the first level. Use the first-order differential rows of Paper II, (B.3) and (C.1). Allow arbitrary polynomial coefficients in $\mathcal U_N$ before imposing the individual electronic degree caps, and write
+\paperformula{W_N=\mathcal U_N\cap\{\deg_{z_i}\le N_\phi\ \forall i\},\qquad
+ \mathcal C_N^{\min}\subseteq\mathcal C_N\subseteq W_N\subseteq Z_N.}
+Here $Z_N$ is the kernel of the two- through six-body parent of Paper I. The last inclusion follows from Paper II, (C.1). Write $B_t=V_{t/2}$ for binary forms of degree $t$, with $V_L$ the spin-$L$ representation of dimension $2L+1$. Set $B_t=0$ for $t<0$. Every zeroth symmetric power is one-dimensional.\par
+\textbf{Theorem.} Throughout (F.1), the spherical rotation representation and dimensions are
+\paperformula[F.2]{\boxed{W_N\simeq\bigoplus_{r=0}^h
+  \operatorname{Sym}^r B_{s-1}\otimes
+  \bigwedge^{N-r}\!\left(B_{\mu-r}\oplus B_{\mu-r+2}\right).}}
+\paperformula[F.3]{\begin{aligned}
+ \dim\mathcal C_N^{\min}&=\binom{\mu+3}{h},\qquad
+ \dim\mathcal C_N=\binom{N+h}{h},\\
+ \dim W_N&=\sum_{r=0}^h \binom{s+r-1}{r}\binom{N+h-2r}{h-r}.
+\end{aligned}}
+At $r=0$ the first factor is one and the summand may be chosen to be $\mathcal C_N$. At $s=0$ all positive-$r$ summands vanish. The label $r$ describes the decomposition below and does not determine the number of CF excitons. If $m_M$ counts weights $L_z=M$ in (F.2), the spin-$L$ multiplicity is $m_L-m_{L+1}$ for $L\ge0$.\par
+For the original six-body parent the following threshold suffices for the same complete count.\par
+\paperformula[F.4]{s\ge S(h)\ \Longrightarrow\ Z_N=W_N,\qquad
+ S(h)=\begin{cases}
+ 0,2,5 & h=0,1,2\ \text{respectively},\\
+ \max\{6h-3,\ 2h+3+\lfloor(h-1)^2/8\rfloor\} & h\ge3 .
+ \end{cases}}
+At fixed $h$, as $s\to\infty$ along (F.1),
+\paperformula[F.5]{\frac{h!}{s^h}
+ (\dim\mathcal C_N^{\min},\dim\mathcal C_N,\dim Z_N)
+ \ \longrightarrow\ (1,2^h,3^h).}
+At $h=0$ all four spaces are the same closed-shell line, including $s=0$. Below the threshold further zero modes can occur. At $h=2,s=1$, for instance, $N=8$ and (F.3) gives $45+8+1=54$, whereas (B.30) of Paper II gives $\dim Z_N=60$.\par
+\textbf{Proof strategy.} Paper II, (B.4), applies since $N\ge\mu+4$ means $s\ge0$. Counting vacancies gives both two-level dimensions. The construction of (B.44) gives a lower bound with $\binom{s}{r}$ in place of $\binom{s+r-1}{r}$. The leading terms agree, but from $r=2$ onward that bound alone cannot give the finite-sphere equality. We first characterize pair data in the affine chart, then prove that they lift at the specified flux. Finally we show that $Z_N$ adds nothing to any layer at large size.\par
+
+\subsection*{\large\color{sea}Pairs and interpolation at marked centers}
+Write $\Delta_q(z)=\prod_{i<j\le q}(z_j-z_i)$. The pair condition gives $\Psi=\Delta_N^{p-1}G$ with $G$ symmetric of individual degree at most $D=N-1+\mu$. The triple, quartet and quintet orders of $G$ are at least $2,6,11$. Write $R_aG=G(w_1,w_1,\ldots,w_a,w_a,y_1,\ldots,y_b)$, with $2a+b=N$. In the layer allowing at most $a$ pairs, impose $R_{a+1}G=0$ whenever defined. Then
+\paperformula[F.6]{\begin{aligned}
+ R_aG&=\Delta_a(w)^6\prod_{\ell=1}^b Q(y_\ell)^2\,\Delta_b(y)^2 T(w;y),
+ &Q(x)&=\prod_{i=1}^a(x-w_i),\\
+ d&=(h-b)/2=a-s-2,\qquad e=d+1,
+ &\deg_{w_i}T&\le h+b,\quad\deg_{y_\ell}T\le a+d-1 .
+\end{aligned}}
+The first two factors follow from the quartet and triple bounds. Two coincident singles would give another pair, so symmetry gives the final square. Subtracting the individual degrees gives the stated caps. The quotient $T$ is separately symmetric. For $a=0$ the remaining cap is $\mu-N+1=-s-3<0$, so that layer is empty in (F.1).\par
+For $a\ge1$ place $j$ singles at centers, allowing repetitions. Record them in an ordered list $\sigma=(i_1,\ldots,i_j)$, write $n_i$ for the multiplicity of label $i$, and let $x$ denote the $b-j$ remaining singles. Set
+\paperformula[F.7]{\begin{aligned}
+ \beta&=(p-1)/2,\qquad \gamma=2p-\beta,\qquad
+ \lambda=p-\beta,\qquad c_l=\prod_{q=0}^{l-1}(\gamma+q\lambda),\quad c_0=1,\\
+ K_\sigma(w;x)&=\frac{T(w;w_{i_1},\ldots,w_{i_j},x)}
+ {\prod_i c_{n_i}Q'(w_i)^{n_i}} .
+\end{aligned}}
+The interpolation condition requires, for every $0\le j\le b$, a polynomial $P_j(w;x;\zeta_1,\ldots,\zeta_j)$ giving $K_\sigma$ at $\zeta_l=w_{i_l}$. We can reduce each marked variable modulo $Q(\zeta_l)$ to degree below $a$. Uniqueness for distinct centers gives symmetry within each of the three groups. The substantive condition is that the remainder coefficients stay polynomial through center collisions.\par
+It suffices to work at one pair $u,v$ at a time, with $\delta=v-u$ and other centers generic. In any $q$ slots take the mixed difference of the value at $v$ minus that at $u$, leaving every other slot assigned. We require
+\paperformula[F.8]{\text{Every mixed difference of order }q\text{ is divisible by }\delta^q\quad(q\ge0).}
+Order zero means no pole at a generic collision. Necessity follows by taking differences. Conversely, write $L_i$ for the univariate Lagrange basis. At a generic $u=v$ the functions $L_u+L_v,\delta L_v$ and the other $L_i$ are regular. In each slot write $K_uL_u+K_vL_v=K_u(L_u+L_v)+(K_v-K_u)L_v$. Then (F.8) removes all poles. Center differences are the only original denominators. If every additional mark makes the data vanish, divide out one $Q$ per free point, obtaining
+\paperformula[F.9]{P_\sigma^\circ(w;x)=\frac{K_\sigma(w;x)}{\prod_\ell Q(x_\ell)},\qquad
+ \deg^{\rm hom}_{w_i}P_\sigma^\circ=h+n_i e,\qquad
+ \deg^{\rm hom}_{x_\ell}P_\sigma^\circ=d-1 .}
+At a root of a free variable the interpolating remainder vanishes on all marked combinations, so each coefficient admits the division. Homogeneous degrees are transformation weights obtained by replacing differences with spinor brackets. Each free $Q$ uses one degree at every center. A mark at $i$ adds $a+d-1$, costing $a-1$ there and one at each other center. This gives (F.9). These chart formulas hold for any $s$ under the degree caps and interpolation condition of (F.6)–(F.8).\par
+
+\subsection*{\large\color{sea}Pair-layer lemma and its affine proof}
+\textbf{Pair-layer lemma.} Drop the individual degree caps. For fixed $a\ge1$ with $R_{a+1}G=0$, the polynomials $T$ in (F.6) realized by the first-order space $\mathcal U_N$ are exactly the separately symmetric polynomials satisfying (F.7),(F.8). For the sublayer with at most $j$ marks, modulo fewer marks, (F.9) realizes every polynomial remainder separately symmetric in $w,x,\zeta$.\par
+\textbf{Pairing the rows.} Write $D_i=A_i+B_i\partial$, $U_i=A_i+\beta B_i'$. The space $\mathcal U_N$ is spanned by $\det[D_i(z_j)]\Delta_N^p$. By Paper II, (B.6), extraction of the coefficient of $(z_2-z_1)^{p-1}$ replaces two columns by $U(w),B(w)$ and contributes $2p$. Cross factors only add a multiple of the second column to the first. On the remaining $b$ columns choose $B$ on $S$ and $U$ elsewhere. Alternation of like columns factors the ordinary determinant as
+\paperformula[F.10]{\Delta_a(w)^2\prod_{\ell=1}^b Q(y_\ell)\, H_S(w;y).}
+The $H_S$ alternate under simultaneous permutations of singles and their two color labels. Divide the left side of (F.6) by its displayed factors. Even when this quotient is only rational, it satisfies the following identity. Use $l,r$ to separate row coefficients from the Jastrow factor. The derivatives do not act on the displayed $Q_i=Q(y_i)$.\par
+\paperformula[F.11]{T=\frac{(2p)^a}{\Delta_b(y)^{p+1}}\sum_{S\subseteq[b]}
+ \Big(\prod_{i\notin S}Q_i\Big)
+ \left.\left[\prod_{i\in S}
+ \big\{\gamma Q'_i+Q_i(\partial_{r_i}-\beta\partial_{l_i})\big\}\right]
+ \left(H_S(w;l)\Delta_b(r)^p\right)\right|_{l=r=y}.}
+Here $Q'_i=Q'(y_i)$. The right derivative on the cross factor $Q_i^{2p}$ gives $2p Q'_i$, and the left derivative on the $Q_i$ in (F.10) gives $-\beta Q'_i$, resulting in $\gamma Q'_i$. The other powers cancel in the paired residues of $\Psi/\Delta_N^p=G/\Delta_N$.\par
+
+\textbf{Realizing specified marks.} For fixed $j$ use in (F.11)
+\paperformula[F.12]{H_S=(2p)^{-a}\Delta_b(y)\,\Phi(w;y_{S^c};y_S)
+ \quad (|S|=j),\qquad H_S=0\quad (|S|\ne j),}
+Here $\Phi$ is symmetric in each group. To see that these data come from rows, collect all $U$ coordinates in $X$ and all $B$ coordinates in $Y$, of sizes $a+b-j,a+j$. A polynomial alternating in each group expands in products of two monomial determinants, realized by $(U,B)=(z^q,0),(0,z^q)$. Take the polynomial below with the overall sign and normalization fixed by the column order and (F.12).\par
+\paperformula[F.13]{\Delta(X)\Delta(Y)\!
+ \sum_{\substack{J\subseteq Y\\|J|=a}}
+ \Phi(J;X-J;Y\setminus J)
+ \prod_{t\in Y\setminus J}
+ \frac{\prod_{x\in X}(t-x)}{\prod_{v\in J}(t-v)} .}
+For $X-J$, express the second group of $\Phi$ in the first $b-j$ power sums and substitute $p_l(X)-p_l(J)$. Each denominator divides $\Delta(Y)$. With more than $a$ distinct common values every numerator vanishes. With exactly $a$ common values $w$, only $J=w$ survives, giving $\Delta(X)\Delta(Y)\prod_{t\in Y\setminus w,\,x\in X\setminus w}(t-x)$ times $\Phi$. Reordering columns yields precisely (F.10),(F.12). Higher pair restrictions thus vanish, and the quotient in (F.6) is polynomial.\par
+In this construction every singleton placed at a center must use $B$. Indeed (F.12) contains the full $\Delta_b$. Cancel the left and right Vandermonde factors involving the already placed coordinates. If $q$ of them are at $w_i$, the next $B$ column contributes
+\paperformula{\left.\left(\gamma Q'(z)+(p-\beta)q\,\frac{Q(z)}{z-w_i}\right)\right|_{z=w_i}
+ =(\gamma+q\lambda)Q'(w_i).}
+All regular corrections vanish with $Q(z)$. Keep the other singles generic at each step. A placed point $\zeta$ adds only $\lambda Q(z)/(z-\zeta)$ to the order-zero term in each remaining $B$ column, equivalently $\lambda(Q(z)-Q(\zeta))/(z-\zeta)$. Thus at $j$ marks $P^\circ_\sigma=\Phi(w;x;w_\sigma)$, and one more mark gives zero. For fewer marks the normalized expression also admits interpolation. Its remainder in the marked variables has denominators only in differences of free points, while slotwise Lagrange interpolation allows only differences of centers. The two kinds are coprime. Descending from the largest $j$ to zero now realizes (F.9) successively and proves sufficiency.\par
+
+\textbf{The possible obstruction at two centers.} The following calculation serves both necessity and the six-body upper bound. Assume interpolation for fewer marks. In $j\ge1$ slots fix $u=c-\delta/2,\ v=c+\delta/2$. Keep only the denominators from these two centers and set
+\paperformula[F.14]{\begin{aligned}
+ f_r&=\frac{T(w;u^{[r]},v^{[j-r]},x)}
+ {(-1)^r\delta^j c_r c_{j-r}},\qquad 0\le r\le j,\\
+ k_r(y)&=\frac{T(w;u^{[r]},v^{[j-1-r]},y,x)}
+ {(-1)^r\delta^{j-1} c_r c_{j-1-r}},\qquad 0\le r<j .
+\end{aligned}}
+Square brackets denote repetitions. Compared with (F.7) we omit the product of $R(z)=Q(z)/((z-u)(z-v))$ at the marks. At a generic $u=v$, multiplication or division by these slotwise regular units preserves (F.8). The definitions of $k_r(v),k_r(u)$ give
+\paperformula[F.15]{(\gamma+r\lambda) f_{r+1}
+ +(\gamma+(j-1-r)\lambda) f_r
+ =\frac{k_r(v)-k_r(u)}{\delta}.}
+For functions of the discrete variable $r$ on $0,\ldots,j-1$, (F.8) says that the coefficient of $r^q$ in the interpolant of degree $<j$ is divisible by $\delta^q$, by Newton differences. This holds for the right side because the differences of $k_r(y)$ are still polynomials in $y$, and the divided difference in $y$ preserves their factors. The operator on the left has leading coefficient $2\gamma+(j-1+q)\lambda>0$ on $r^q$. Solving downward in degrees $<j$ gives a particular solution $P(r)$ whose degree-$q$ coefficient still contains $\delta^q$. The homogeneous recurrence has one free parameter, so
+\paperformula[F.16]{f_r=P(r)+A\,\frac{(-1)^r}{c_r c_{j-r}},\qquad
+ A=\delta^{j-2}g(c)+O(\delta^j).}
+For the second formula take the difference of order $j-1$ in $k_r(v)=\delta(\gamma+(j-1-r)\lambda)f_r$. The left side contains $\delta^{j-1}$. The contribution of $P$ also does, since only terms of degree at least $j-2$ can survive. The alternating signs in the term with $A$ cancel the signs in the difference, giving a nonzero constant times $\delta A$. Hence $A$ has order at least $j-2$. Exchanging $u,v$ and replacing $r$ by $j-r$ gives $A(-\delta)=(-1)^j A(\delta)$ by uniqueness. This proves (F.16), where $g$ may also depend on the other parameters. If $g=0$ all differences satisfy (F.8). Conversely, the difference of order $j$ kills $P$ and is nonzero on the homogeneous solution, forcing $g=0$.\par
+
+\textbf{First-order rows exclude the obstruction.} Take exactly two centers and $b=j$, so $Q(x)=(x-u)(x-v)$. For real $u<v$ let $\langle\cdot\rangle$ denote normalized averaging over $u<y_1<\cdots<y_j<v$ with density proportional to
+\paperformula{\Delta_j(y)^{p+1}\prod_i\rho(y_i),\qquad \rho(y)=|Q(y)|^{\gamma-1}.}
+Equation (F.11) implies
+\paperformula[F.17]{\langle T\rangle=(2p)^2
+ \left\langle \prod_i Q(y_i)\,
+ \frac{\sum_S(-1-\beta)^{|S|}\partial_S H_S(w;y)}{\Delta_j(y)}\right\rangle
+ \in\delta^{2j}\mathbb C[c,\delta],\qquad \partial_S=\prod_{i\in S}\partial_{y_i}.}
+Indeed the density cancels the denominator of (F.11). Integrating each right derivative by parts cancels the order-zero term by $(\rho Q)'=\gamma\rho Q'$, leaving $-(1+\beta)Q$ times the left derivative. At the endpoints $\rho Q=0$. On a collision boundary the derivative being transferred has yet to act on its variable, and the neighbor can remove at most one difference. When $p=1$ and the neighbor has a remaining right derivative, both are unprocessed $B$ columns, so $H_S$ on the left retains a difference. All boundary terms vanish. The numerator after summation alternates, making the quotient by $\Delta_j$ polynomial. For $y_i=u+\delta t_i$ the normalized measure is independent of $u,v$, while each $Q$ supplies $\delta^2$. Divisibility thus holds as a polynomial identity.\par
+Induct on the number $j$ of marks on the colliding pair of centers, starting with no condition for $j=0$. It suffices at each step to treat exactly two centers and $j$ singles. Fix the other particles. Slices remain first-order states by C01 of Paper II. More precisely, fix exterior particles at generic distinct positions and divide by the internal $\Delta_{4+j}^{p-1}$ to obtain the symmetric quotient of a first-order state. For exterior pairs take their intrapair coefficients of order $p-1$ before this division. Pair divisibility gives precisely $G$ evaluated on those pairs times the other difference powers. One more pair inside still gives zero. By (F.6) the small-group quotient $T$ differs from the original $T$ by a factor independent of the chosen singles and the same polynomial multiplier on each of them. These factors are units at a generic $u=v$ with the selected singles there. Thus (F.8) is equivalent for the two quotients. Other marks may first be left free and specialized after proving divisibility.\par
+For two centers and $j$ singles the induction covers fewer marks. Put $T_*=T-\delta^{2j-2}g(c)$ using (F.16). Here $g(c)$ is polynomial since (F.14) divides only by powers of $\delta$ and constants, and solving for $P$ divides only by nonzero constants. The subtraction cancels the obstruction at $j$ marks. With $l<j$ marks its normalized contribution retains $\delta^{2j-2-l}$, where $2j-2-l\ge l$. Thus $T_*$ passes every interpolation condition and is realized by first-order rows by the sufficiency already proved. Apply (F.17) to $T$ and $T_*$. Their difference is independent of the singles, so $\delta^{2j}\mid\delta^{2j-2}g(c)$ and $g=0$. This completes the pair-layer lemma without any restriction on $s$.\par
+
+\subsection*{\large\color{sea}Lifting the affine layers at fixed flux}
+An affine lift may exceed the individual degree caps. We use line bundles to check that local lifts glue across charts. Identify $m$ unordered points of the sphere with the roots of a binary form of degree $m$, parametrized by $\mathbb P^m$. A symmetric expression homogeneous of degree $t$ at each root is a global section of $\mathcal O(t)$ on the coefficient space. In a chart with no roots at infinity this follows from elementary symmetric polynomials and the dimension $\binom{m+t}m$. Write $H^0$ for global sections. For a short exact sequence we use
+\paperformula[F.18]{0\to\mathscr A\to\mathscr B\to\mathscr C\to0,\qquad
+ H^1(\mathscr A)=0\ \Longrightarrow\ H^0(\mathscr B)\twoheadrightarrow H^0(\mathscr C).}
+We use the standard formulas for \href{https://stacks.math.columbia.edu/tag/01XS}{cohomology of projective space}, \href{https://stacks.math.columbia.edu/tag/0BEC}{products} and \href{https://stacks.math.columbia.edu/tag/0AVV}{affine pushforward}. For $m\ge1$, $\mathcal O(t)$ has possible cohomology only in degree zero for $t\ge0$, or degree $m$ for $t\le-m-1$. On a point $\mathbb P^0$ every line bundle has a one-dimensional space of sections.\par
+In $\mathcal O_{\mathbb P^N}(D)$ take the subsheaf defined locally by $\Delta_N^{p-1}G\in\mathcal U_N$. This affine condition gives an ideal of symmetric polynomials. Indeed symmetric multipliers are spanned by $\prod_i q(z_i)$ and can be absorbed by right composition with multiplication by $q$. For any affine polynomial first take a sufficiently large flux. Rotation closure in C01 of Paper II gives invariance under chart changes, with the extra symmetric factors from different fluxes invertible on overlaps. Thus the subsheaf is well defined and its $H^0$ restores $W_N$ after multiplication by the statistics factor. Filter by allowing at most $a$ pairs in increasing order. Within the $a$th quotient increase the permitted number $j$ of marks. The vanishing conditions are preserved by chart changes.\par
+\textbf{Fix $a\ge1$.} Let $Q$ denote the binary form of the centers and let $\pi$ forget a selected root. Define
+\paperformula[F.19]{\mathcal D=\{(Q,\zeta)\in\mathbb P^a\times\mathbb P^1:Q(\zeta)=0\},
+ \qquad \mathcal E_e=\pi_*\big(\mathcal O_{\mathbb P^1}(e)|_{\mathcal D}\big).}
+Pull the displayed line bundle back to the product before restricting. The rank-$a$ bundle $\mathcal E_e$ is represented on a finite-root chart by remainders modulo $Q$, retaining derivatives at multiple roots. By (F.9) the $(a,j)$ quotient has the cohomology of
+\paperformula[F.20]{\big(\mathcal O_{\mathbb P^a}(h)\otimes\operatorname{Sym}^j\mathcal E_e\big)
+ \boxtimes \mathcal O_{\mathbb P^{b-j}}(d-1).}
+Here $\boxtimes$ denotes tensor product after pullback from the two factors. To verify (F.20), first order the $j$ marks. Take the $j$-fold fiber product of $\mathcal D$ over $\mathbb P^a$ and multiply by $\mathbb P^{b-j}$ for the free points. The map to electronic configurations is
+\paperformula{(Q;\zeta_1,\ldots,\zeta_j;X)\longmapsto Q^2 X \prod_l l_{\zeta_l},}
+Here $l_{\zeta}$ is a linear form vanishing at $\zeta$. This map is finite because on each affine chart all roots satisfy the original monic electronic equation. Pullback of a symmetric multiplier gives exactly its action on (F.9). The pair-layer lemma gives the module isomorphism with remainders, and (F.9) gives its transition weights. Reduction by a monic polynomial in each slot makes the ordered remainder module free over the center and free-point coefficient ring. Chart identities checked at distinct roots thus extend to multiple roots. This description does not require $s\ge0$. The quotient is therefore the symmetric part in the marks of the finite pushforward of the corresponding line bundle. Taking the finite pushforward to centers and free points instead gives (F.20). Finite pushforward preserves cohomology, and averaging over marks selects a direct summand.\par
+The equation of $\mathcal D$ gives the following sequence, in which we take cohomology along the root variable.\par
+\paperformula{0\to\mathcal O(-1)\boxtimes\mathcal O(e-a)
+ \xrightarrow{\times Q}\mathcal O\boxtimes\mathcal O(e)\to\mathcal O_{\mathcal D}(e)\to0.}
+On $\mathbb P^1$, $H^0(\mathcal O(t))=B_t$ and $H^1(\mathcal O(t))=B_{-t-2}^*$. These rotation representations are self-dual. Since $e=a-s-1$, for $s\ge0$ we obtain
+\paperformula[F.21]{\begin{aligned}
+ -1\le e\le a-1:\quad &\mathcal E_e\simeq
+ B_e\otimes\mathcal O\ \oplus\ B_{s-1}\otimes\mathcal O(-1),\\
+ e\le-1:\quad &0\to\mathcal E_e\to B_{s-1}\otimes\mathcal O(-1)
+ \to B_{-e-2}\otimes\mathcal O\to0 .
+\end{aligned}}
+The short exact sequence in the first case splits since $H^1(\mathbb P^a,\mathcal O(1))=0$. Averaging over rotations gives an equivariant splitting.\par
+
+\textbf{Checking the obstruction to lifting.} If $b\le h$ then $d\ge0$. The center factor of (F.20) involves only $\mathcal O(h-r)$ with $0\le r\le j\le b\le h$, and the free-point degree is at least $-1$. Each step has vanishing higher cohomology. We next prove that the whole pair quotient for $b>h$ has zero $H^0,H^1$.\par
+The zero-pair layer is $\Delta_N^2$ times a symmetric polynomial. Conversely, after restoring the statistics factor and dividing by $\Delta_N^p$ the result alternates and expands into determinants of multiplication rows. Thus this layer corresponds to $\mathcal O_{\mathbb P^N}(-s-3)$. With one pair there are no center collisions and every $T$ lifts, giving $\mathcal O_{\mathbb P^1}(h+b)\boxtimes\mathcal O_{\mathbb P^b}(-1-s)$ directly. Both have zero $H^0,H^1$, using $b=N-2\ge2$ in the latter. Now take $a\ge2$.\par
+If $b\ge h+4$, then $e\le-1$. With at least two free points their factor has zero $H^0,H^1$. With just one, $j=b-1>h$ and (F.21) embeds the center factor into copies of $\mathcal O(h-j)$, so it has no sections. Again the product has zero $H^0,H^1$. For $j=b$ call the middle and last bundles of the second line in (F.21) $A,B$. We have
+\paperformula{0\to\operatorname{Sym}^b\mathcal E_e\to\operatorname{Sym}^b A
+ \longrightarrow\operatorname{Sym}^{b-1}A\otimes B .}
+The last map projects one factor to $B$ and sums. Its kernel follows by local splitting. After twisting by $h$ the last term has degree $h-b+1<0$, so the image has no sections. The middle term consists of copies of $\mathcal O(h-b)$ and has zero $H^0,H^1$ since $a\ge2$. The short exact sequence with the image gives the same vanishing for the first term.\par
+Finally if $b=h+2$, then $d=-1,e=0$. For $j\le b-2$ the free factor is $\mathcal O(-2)$ on a projective space of dimension at least two, with all cohomology zero. The remaining comparison is between $H^1$ at $j=b-1$ and $H^0$ at $j=b$. By (F.21) both equal
+\paperformula[F.22]{\bigoplus_{r=0}^{h}
+ \operatorname{Sym}^r B_{s-1}\otimes H^0(\mathbb P^a,\mathcal O(h-r)).}
+The first uses $H^1(\mathbb P^1,\mathcal O(-2))\simeq\mathbb C$, and the last step has zero $H^1$. It suffices to show that the entire pair quotient has no sections. The connecting map will then be an isomorphism by equal dimensions.\par
+Fix distinct finite centers. A section gives the table in (F.7) at $j=b$. By (F.22) every summand has at least one slot from $B_0\otimes\mathcal O$, hence is independent of that slot. On the other hand fix the first $b-1$ slots $\tau$. The last single has degree at most $a-2$. Interpolating at all $a$ centers gives zero coefficient at degree $a-1$, or
+\paperformula[F.23]{0=\sum_i(\gamma+\lambda n_i(\tau))K_{(\tau,i)},\qquad
+ \langle H,K\rangle_c=\sum_\sigma\Big(\prod_i c_{n_i(\sigma)}\Big)\overline{H_\sigma}K_\sigma .}
+Thus $K$ is orthogonal to all tables independent of the last slot and by symmetry to those independent of any one slot. It is itself a sum of such tables. All weights are positive, so $K=0$. Interpolating variable by variable gives $T=0$, proving the required vanishing.\par
+Applying (F.18) in increasing $a$ now lifts each pair quotient's global data at the original flux. For $b\le h$ each marked sublayer lifts as well. For $b>h$ we use vanishing only for the whole pair quotient.\par
+
+\subsection*{\large\color{sea}Recovering the spin representation}
+An invariant inner product realizes each successive quotient as a direct summand. For $b\le h$ take $r$ copies of the second term of (F.21) among the $j$ factors. Use unordered roots for the free points and coefficients for the centers, via $H^0(\mathbb P^m,\mathcal O(t))\simeq\operatorname{Sym}^m B_t\simeq\operatorname{Sym}^t B_m$ for $t\ge0$. Equation (F.20) then gives
+\paperformula[F.24]{\operatorname{Sym}^{h-r}B_a\otimes\operatorname{Sym}^r B_{s-1}
+ \otimes\operatorname{Sym}^{j-r}B_{d+1}\otimes\operatorname{Sym}^{b-j}B_{d-1},
+ \qquad 0\le r\le j\le b.}
+For $d=0$ only the term with no free points survives. Adding spins $d/2$ and $1/2$ and summing the last two factors at fixed $r$ gives
+\paperformula[F.25]{\bigoplus_{j=r}^b
+ \operatorname{Sym}^{j-r}B_{d+1}\otimes\operatorname{Sym}^{b-j}B_{d-1}
+ \simeq \operatorname{Sym}^{b-r}(B_d\otimes B_1).}
+
+\textbf{Layerwise surjectivity for a two-color exterior power.} Take arbitrary nonnegative integers $N',\mu'$ with $h'=2\mu'+4-N'\ge0$. There is no condition $N'\ge\mu'+4$. Write $f,g$ for the two components of $B_{\mu'+1}\otimes B_1$, independent polynomials of degree at most $\mu'+1$. In the $N'$th exterior power take both $f,g$ columns at each of $a$ centers and choose either color at each of $b'=N'-2a$ singles. On the kernel of all higher pair evaluations, divide each component by
+\paperformula{\Delta_a(w)^2\prod_{\ell=1}^{b'} Q(y_\ell)\,\Delta_{b'}(y).}
+Alternation in like columns supplies the first two factors. Coincident singles vanish by alternation for equal colors and by the extra pair for opposite colors. This gives the last factor. The quotient $\Phi$ is symmetric in centers and under simultaneous permutations of singles and their colors. Its caps are $2(\mu'+1)-2(a-1)-b'=h'$ at a center and $\mu'+1-a-(b'-1)=d'=(h'-b')/2$ at a single. If $d'<0$ then $b'\ge h'+2$ and the layer is empty. Contracting each color pair by a determinant and homogenizing differences as spinor brackets respect rotations.\par
+Thus the $a$th layer embeds in $\operatorname{Sym}^{h'}B_a\otimes\operatorname{Sym}^{b'}(B_{d'}\otimes B_1)$. Evaluation with zero pairs retains all components. The layer dimensions therefore sum to the input dimension, as do their upper bounds,
+\paperformula[F.26]{\sum_{2a+b'=N'}\binom{h'+a}{a}\binom{h'+1}{b'}
+ =[x^{N'}]\frac{(1+x)^{h'+1}}{(1-x^2)^{h'+1}}
+ =\binom{N'+h'}{N'}.}
+Consequently every allowed $\Phi$ is realized on its layer. Since $B_{\mu'+1}\otimes B_1\simeq B_{\mu'}\oplus B_{\mu'+2}$, we have
+\paperformula[F.27]{\bigwedge^{N'}(B_{\mu'}\oplus B_{\mu'+2})
+ \simeq\bigoplus_{\substack{2a+b'=N'\\0\le b'\le h'}}
+ \operatorname{Sym}^{h'}B_a\otimes\operatorname{Sym}^{b'}(B_{d'}\otimes B_1).}
+Surjectivity here concerns formal two-color rows. Applying it to differential rows requires a change of rows to be verified separately. Set $N'=N-r,\ \mu'=\mu-r,\ h'=h-r,\ b'=b-r$. Then $d'=d$. Summing (F.24),(F.25) over $a$ gives (F.27) with a common factor $\operatorname{Sym}^r B_{s-1}$. Summing over $r$ proves (F.2). By B01 of Paper II the subspace $\mathcal C_N$ is isomorphic to the $r=0$ representation and may be chosen for that summand. Dimensions give (F.3).\par
+
+\subsection*{\large\color{sea}Closing all marked conditions from five and six bodies}
+We finish by proving (F.4). For $h=0$ use A01 of Paper I. Put $n=s+2$ for $h=1$ and $n=s+3$ for $h=2$. The last line of (F.3) becomes $3n$ and $(9n^2-11n+8)/2$ respectively. B03 and B07 of Paper II give the same kernel dimensions for $n\ge4$ and $n\ge8$ respectively, so inclusion gives equality. Now let $h\ge3$. For a nonzero state in $Z_N$ choose the largest $a$ with $R_aG\ne0$. Equation (F.6) applies.\par
+
+\textbf{One and two marks.} First keep all other particles generic. At a collision of centers $u,v$ with a single, (F.6) has taken out ten powers, and the quintet bound requires one more. Thus (F.7) is regular for $j=1$ and the two values exchanged by swapping centers agree at collision.\par
+Write $u=c-\delta/2,v=c+\delta/2$ and take the two singles to be $c+\xi,c+\eta$. In (B.18) of Paper II, $C=0$ since an extra pair would exceed $a$. This computation uses only the leading term for six particles and the six-body functional. The other particles supply a common multiplier. The sextet has order at least eighteen and (F.6) has removed sixteen powers. Thus $T$ has no constant or linear term. By (B.21),(B.24) of Paper II its quadratic part satisfies
+\paperformula[F.28]{\begin{aligned}
+ T_{[2]}&=M(A\delta^2+B\xi\eta),\qquad
+ (12X-8)A=(X-2)B,\quad X=3+1/p,\\
+ 4A+B&=\frac{c_2}{c_1^2}(B-4A),\qquad
+ \frac{c_2}{c_1^2}=\frac{4p+2}{3p+1}.
+\end{aligned}}
+Placing both singles at the same center gives $\xi\eta=\delta^2/4$. Splitting them gives $-\delta^2/4$ and reverses the sign in the product of the $Q'$ factors. Thus $K_{uu},K_{uv},K_{vv}$ are regular and agree at $u=v$. The second difference $K_{uu}-2K_{uv}+K_{vv}$ is even in $\delta$ and contains $\delta^2$. This proves (F.8) for $j\le2$.\par
+
+\textbf{First limit the number of singles.} Temporarily allow at most two marks per center. Then any two centers carry at most four marks between them and all entries (F.7) are polynomial. To check the denominators when the two centers carry $l=3,4$ marks, write their offsets as $\xi_1,\ldots,\xi_l$. Expand $T=T_0+\delta^2T_2+O(\delta^4)$. The quintet condition gives $\prod_i\xi_i\mid T_0$. Equation (F.28) implies for every pair of slots $i,k$
+\paperformula{T_2|_{\xi_i=\xi_k=0}=\frac{X-2}{12X-8}[\xi_i\xi_k]T_0.}
+The product of the other offsets divides the right side. Varying $i,k$ rules out terms of degree below $l-2$ in $T_2$. Substitution of $\xi_i=\pm\delta/2$ makes the numerator divisible by $\delta^l$. After cancellation at each pair, (F.6),(F.7) give the following bound for any polynomial entry,
+\paperformula[F.29]{\deg_{w_i}K_\sigma\le h+b-j+n_i e.}
+To prove $d\ge-h$ consider $d=-q<0$, so $b=h+2q$. With at most two marks per center choose the largest $j$ giving a nonzero entry. If $j<b$, let $t$ centers be full. Each free variable vanishes at all $a-t$ remaining centers and has degree at most $a-q-1$. Hence $t\ge q+1$ and $j\ge2q+2$. At a full center (F.29) gives
+\paperformula{0\le h+b-j+2(1-q)\le 2h-2q.}
+If $j=b$, a marked center gives $q\le h+1$. At equality, a double mark has cap $-h$ and a single mark has cap zero. All marks must be separate and the entry independent of their centers. On merging any two such centers, (F.28) equates this value to a zero double-mark entry, a contradiction. Consequently
+\paperformula[F.30]{d\ge-h,\qquad b\le3h.}
+
+\textbf{Testing higher marks with a third center.} Remove the limit of two marks per center. Induct on $j=3,\ldots,b$, assuming all interpolation conditions for fewer marks. At a pair $u,v$ carrying fewer than $j$ marks, leave all other marks free and specialize after applying induction. Their normalization factors are units along the generic $u=v$. If all $j$ marks are at these two centers, even the possible obstruction in (F.16) contains $\delta^{j-2}$. Thus every entry is polynomial, and at a collision marks may be moved between the two centers without changing the value.\par
+Fix the first slot at $u$ and difference all the others. With $R(z)=Q(z)/((z-u)(z-v))$ as before put
+\paperformula[F.31]{\begin{aligned}
+ \mathcal B(u,v)&=\sum_{r=0}^{j-1}(-1)^r\binom{j-1}{r}
+ K_{u^{[r+1]},v^{[j-1-r]}},\\
+ \mathcal A(c)&=[\delta^{j-2}]\mathcal B(c-\delta/2,c+\delta/2)
+ =-\frac{g(c)}{R(c)^j}\sum_{r=0}^{j-1}\frac{\binom{j-1}{r}}{c_{r+1}c_{j-1-r}} .
+\end{aligned}}
+For the last identity divide (F.16) by the slotwise factors of $R$. The contribution of $P$ passes interpolation and contains $\delta^{j-1}$. The signs in the obstruction multiplied by the difference signs are all negative. Thus $\mathcal B$ has no term below degree $j-2$ in $\delta$ and $\mathcal A=0$ is equivalent to $g=0$. Add the two caps in (F.29) and subtract the $j-2$ degrees needed for coefficient extraction to obtain
+\paperformula[F.32]{\deg_c\mathcal A\le 2(h+b-j)+je-(j-2).}
+Move the first slot to a third center $w_l$. The resulting $\mathcal B_l$ is divisible by $\delta^{j-1}$ because $u,v$ carry only $j-1$ marks. This polynomial divisibility persists at $w_l=u$, where $\mathcal B_l=\mathcal B$. Substituting $w_l=c-\delta/2$ into $\mathcal B$ before taking its coefficient of $\delta^{j-2}$ gives precisely $\mathcal A|_{w_l=c}=0$, since no lower terms occur. Hence all $a-2$ distinct factors $c-w_l$ divide $\mathcal A$. The following inequality suffices to exclude the obstruction,
+\paperformula[F.33]{a-2>2(h+b-j)+je-(j-2)
+ \quad\Longleftrightarrow\quad s>4h+2-5d+j(d-2).}
+If $d\le2$, using $j=3$ bounds the right side by $6h-4$ by (F.30). If $d>2$, use $j=b=h-2d$ to bound it by
+\paperformula{2h+2+(h-1)d-2d^2\le 2h+2+\lfloor(h-1)^2/8\rfloor .}
+The integer threshold in (F.4) therefore completes the induction.\par
+
+\textbf{Subtracting layers at the same flux.} The six-body model is rotation invariant, so the tests hold in any chart placing all points at finite positions. By the pair-layer lemma, $T$ is a global section of the whole $a$th pair quotient. For $b>h$ this section must be zero. For $b\le h$, by the vanishing argument following (F.18), it lifts at the same flux to a state of $W_N$ allowing at most $a$ pairs. Subtract this state. The remainder is in $Z_N$ and the maximum pair number strictly decreases. The zero-pair layer is empty, so $Z_N\subseteq W_N$. This proves (F.4).\par
+Finally, multiplying the $r$th term of (F.3) by $h!/s^h$ gives the limit $\binom{h}{r}2^{h-r}$. Summing gives $3^h$, while the lowest branch and the full two-level image give $1$ and $2^h$ respectively. This proves (F.5) for state counts at fixed hole number. The threshold is sufficient. The count alone does not determine a gap or the ordering of energies under perturbations.\par
+
+\textbf{Finite checks.} \texttt{checks/holes/count.py} independently expands all $L_z$ weights of (F.2) and (F.24) for $s=0,\ldots,5$ and $h=0,\ldots,6$. It also compares ranks of two sets of conditions at two centers with $b=j$. One set uses all differences in (F.8). The other uses the tests with fewer than $j$ marks and the vanishing of the average in (F.17) below degree $2j$. Use even powers of $\delta$ times symmetric monomials in the offsets of the singles as a basis. For $p=1,\ 1\le j\le4$ and $p=3,\ 1\le j\le3$ the row spaces agree in every degree through $2j-1$. Relative to the tests with fewer marks they add just one condition, in degree $2j-2$. For these odd $p$ the symmetric integral on the rescaled interval can be evaluated over the entire unit cube in rational arithmetic. Supplying arguments $s,h$ prints the dimensions in (F.3) and the spin multiplicities of $W_N$. The script does not diagonalize the full six-body Hamiltonian.\par
+
+\clearpage
+\papersection{ParticleSupport}{F04 · Particle support of the lowest CF branch and a bound on body order}
+Fix $p\ge1$ and $h,s\ge0$ on the sphere of (F.1). Thus $\mu=s+h$, $N=2s+h+4$ and $N_\phi=p(N-1)+\mu$. The lowest branch fills $\Lambda_0$ before projection and leaves all $h$ holes in $\Lambda_1$. Its occupations are $(\mu+1,\mu+3-h)$. The space $\mathcal C_N^{\min}$ spans the projections of all orbital choices at these occupations. The full $\mathcal C_N$ allows holes in either level. The particle cut below retains all orbitals and holds the flux $N_\phi$ fixed as the particle number changes.\par
+\textbf{Definition.} For a nonzero $N$-particle space $S$ let $P_S$ be its orthogonal projector. Its $k$-particle support is\par
+\paperformula[P.1]{\mathcal R_k(S)=\operatorname{im}\operatorname{Tr}_{k+1,\ldots,N}
+ \frac{P_S}{\dim S}
+ =\operatorname{span}\{(1\otimes\ell)\Psi:\Psi\in S,\ \ell\in(\mathcal V^{\otimes(N-k)})^*\}.}
+Here $\mathcal V$ is the current one-particle space. In orthonormal bases of $S$ and the traced side the partial trace is a sum of positive rank-one terms from the slices, giving the second equality. The support refers to the whole branch. We make no full-rank claim for each of its pure states separately.\par
+
+\textbf{Theorem.} Put $K=\lfloor s/(p+1)\rfloor$. For $1\le k\le K$ let $\mu_k=N_\phi-p(k-1)=\mu+p(N-k)$ and let $\mathcal C_k$ be the full two-level projected image at this effective flux. Then\par
+\paperformula[P.2]{\boxed{\mathcal R_k(\mathcal C_N^{\min})=\mathcal R_k(\mathcal C_N)=\mathcal C_k .}}
+Let $H$ at this one choice of $N,N_\phi$ be a sum of terms of order at most $b$. Each $j$-body term is positive semidefinite on the $j$-particle space with the specified statistics. It acts on a subset and as the identity on the rest, with sums over subsets allowed. If $h\ge1$ and $\ker H=\mathcal C_N^{\min}$, then\par
+\paperformula[P.3]{\boxed{b\ge 1+\left\lfloor\frac{s}{p+1}\right\rfloor
+ =1+\left\lfloor\frac{N-h-4}{2(p+1)}\right\rfloor .}}
+Interactions may be chosen separately at each size with unrestricted orbital range, symmetry and relative angular momentum. We first prove (P.2) and (P.3), then count additional directions that the low-order positive terms must also annihilate.\par
+
+\subsection*{\large\color{sea}Two components and projection on the traced side}
+In affine coordinates write a one-particle wavefunction of bidegree $(N_\phi+1,1)$ as two polynomials $(u,v)$ multiplying the two conjugate spinor components. Omitting the common factor $1/(N_\phi+2)$, the lowest Landau level projection is\par
+\paperformula[P.4]{\begin{aligned}
+ \Pi(u,v)&=(N_\phi+1)u-zu'+v',\\
+ \Pi(gu,gv)&=Ag+Bg',\qquad B=v-zu,\quad A=(N_\phi+2)u+B'.
+\end{aligned}}
+The first line adds the two homogeneous spinor derivatives. Use $\mathcal A_m=\mathbb C[z]_{\le m+1}\otimes\mathbb C^2$ for the two-component row coordinates. For $j$ particles put $P_j=p(j-1)$ and $m=\mu_j=N_\phi-P_j$. By (P.4), $\mathcal A_m$ corresponds to $E_m(P_j)$ in Paper II, (B.3). The top coefficients satisfy $A_{m+1}=-P_jB_{m+2}$, with inverse $u=(A-B')/(N_\phi+2)$ and $v=B+zu$. Thus\par
+\paperformula[P.5]{\mathcal H_j=\Delta_j^p\textstyle\bigwedge^j\mathcal A_{\mu_j},
+ \qquad \Pi^{\otimes j}\mathcal H_j=\mathcal C_j,\qquad
+ \Delta_j=\prod_{i<l\le j}(z_l-z_i).}
+The exterior power antisymmetrizes coordinates and component labels together. We refer to the components as colors. Their relation to the two $\Lambda$ levels is\par
+\paperformula[P.6]{\begin{aligned}
+ D_0&=\{(f,zf):\deg f\le\mu\}\subset\mathcal A_\mu,\qquad
+ \mathcal A_\mu/D_0\simeq\Lambda_1,\\
+ \mathcal H_N^{\min}
+ &=\Delta_N^p\left[\left(\textstyle\bigwedge^{\mu+1} D_0\right)
+ \wedge\left(\textstyle\bigwedge^{\mu+3-h}\mathcal A_\mu\right)\right],
+ \qquad \mathcal C_N^{\min}=\Pi^{\otimes N}\mathcal H_N^{\min}.
+\end{aligned}}
+Here $D_0$ is $\Lambda_0$. Multiplying a lowest-level orbital $f$ by the squared norm of the unit spinor gives $(f,zf)$, equivalently $B=0$. Once $D_0$ is filled, wedging kills the $D_0$ components of the other rows, so any quotient representatives suffice. Each color has $\mu+2$ orbitals, whereas the two levels have $\mu+1$ and $\mu+3$.\par
+
+Factor $\Delta_N^p$ into the two internal factors and a cross factor. The latter adds only $p(N-k)$ degrees per retained variable and $pk$ per traced variable. After removing the respective Vandermonde powers, each side retains exterior statistics. Thus both input spaces lie in $\mathcal H_k\otimes\mathcal H_{N-k}$. The projection on the traced side is injective by Paper II, (B.4), since\par
+\paperformula[P.7]{(N-k)-\mu_{N-k}-4=s-(p+1)k\ge0 .}
+Every functional on the traced side factors through this projection by taking the inverse on its image and extending linearly. Thus $\mathcal R_k(\Pi^{\otimes N}S)=\Pi^{\otimes k}\mathcal R_k(S)$ for either input space. The retained projection may have a kernel. To prove (P.2) it remains to show\par
+\paperformula[P.8]{\mathcal R_k(\mathcal H_N^{\min})=\mathcal H_k .}
+
+\subsection*{\large\color{sea}Color sectors and triangular elimination}
+Put $L=\mu+2$. Choose any nonzero polynomial $q$ of degree at most $h$. Use the following $N$ rows in (P.6).\par
+\paperformula[P.9]{(z^j,z^{j+1})\ (0\le j\le L-2),\qquad
+ (0,1),\qquad (z^jq,0)\ (0\le j<L-h).}
+The last $L-h$ rows require at least $L-h$ first-color columns. At equality the first $L-1$ rows use only their second components and together with $(0,1)$ fill the second color. With $X,Y$ the two sets of coordinates this component is\par
+\paperformula[P.10]{\pm\Delta_N^p\,\Delta(X)\Delta(Y)\prod_{x\in X}q(x).}
+Target $a$ particles of the first color and $b=k-a$ of the second on the retained side. On the traced side evaluate at $d,e$ positions of the two colors, respectively, with\par
+\paperformula[P.11]{d=L-h-a=s+2-a\ge k+b,\qquad
+ e=L-b=s+h+2-b\ge k+a .}
+We used $s\ge(p+1)k\ge2k$. The resulting slices have first-color counts $a'\ge a$ on the retained side. Their component with $a'=a$ comes entirely from (P.10). This gives a triangular elimination in descending order $a=k,k-1,\ldots,0$. If each diagonal component spans its color sector, the sectors $a'>a$ already obtained remove every unwanted component. This argument keeps the actual $\Lambda$ occupations fixed.\par
+
+Write $x,y$ for the retained coordinates and $t_i,u_j$ for the traced ones. Set\par
+\paperformula[P.12]{f(t)=\prod_{\alpha=1}^a(t-x_\alpha),\qquad
+ g(t)=\prod_{\beta=1}^b(t-y_\beta),\qquad R=fg,\quad A=R^pf,\quad B=R^pg.}
+Divide the diagonal component by $\Delta_k^p\Delta(x)\Delta(y)$ and a scalar depending only on the traced coordinates. The remainder is\par
+\paperformula[P.13]{\prod_{\alpha=1}^a q(x_\alpha)
+ \prod_{i=1}^d A(t_i)\prod_{j=1}^e B(u_j).}
+For fixed nonzero $q$ the discarded scalar is nonzero at generic distinct positions avoiding its roots. Evaluations there span all coefficients, since a linear functional vanishing on those evaluations annihilates every coefficient of the polynomial.\par
+
+\textbf{Span of the cross factors.} Temporarily treat $f,g$ as binary forms of degrees $a,b$ with independent coefficients $f_i,g_j$ in ascending affine powers. Write $[U]$ for the coefficient span of a form $U$, and multiply spaces by taking the span of all products. Let $S_{D,E}$ be the full space of polynomials homogeneous of degrees $D,E$ in the two sets of coefficients. We claim\par
+\paperformula[P.14]{[A]^d[B]^e=S_{D,E},\qquad
+ D=p(d+e)+d,\qquad E=p(d+e)+e.}
+First, $R_i=\sum_j f_{i-j}g_j$ with out-of-range coefficients set to zero. For $0\le i_0\le\cdots\le i_b\le a$, select rows $i_j+j$ of the multiplication matrix $(f_{i-j})$. The diagonal term of this maximal minor is $\prod_j f_{i_j}$. Every other nonzero term has strictly larger sum of squared indices. Indeed, for a nonidentity permutation $\pi$,\par
+\paperformula{\sum_j(i_j+j-\pi(j))^2-\sum_j i_j^2
+ =2\sum_j i_j(j-\pi(j))+\sum_j(j-\pi(j))^2>0.}
+The first sum is nonnegative by rearrangement. The minors thus form a unitriangular change of basis from the degree-$(b+1)$ monomials in the coefficients of $f$. Multiplying the selected subsystem by its adjugate expresses each minor times $g_j$ as a combination of the $R_i$ with degree-$b$ multipliers in the coefficients of $f$. Hence\par
+\paperformula{S_{U,V}=[R]S_{U-1,V-1}\qquad(U\ge b+1,\ V\ge1).}
+Set $u=d-k\ge b$, $v=e-k\ge0$ and $T=(2p+1)k+p(u+v)$. The required bidegree is $(T+u,T+v)$. Iterating $T$ times gives\par
+\paperformula[P.15]{S_{D,E}=[R]^T[f]^u[g]^v.}
+
+Second, apply \href{https://arxiv.org/pdf/2602.15175v2\#page=2}{Raicu, Sam, Weyman and Yang, Theorem 1.4}. Take binary form degree $k$, exponent $l$ and restriction degree $m$. Over $\mathbb C$, surjectivity of restriction from degree-$m$ expressions in the coefficients of $R^l$ gives\par
+\paperformula[P.16]{[R^l]^m=[R]^{lm}\qquad(l\ge1,\ m\ge k).}
+The case $l=1$ is immediate and $k=1$ follows by binomial expansion. Identities for a generic binary form survive substitution $R=fg$. For $T'\ge p(k+1)$, use (P.16) on $p(k+1)$ factors of $[R]^{T'}$ to obtain the span of products of $k+1$ values $R(t_i)^p$, times the remaining factors. Take distinct $t_i$. Interpolating any $f_j$ from the values $f(t_i)$ combines each such value with the matching factor to give $A(t_i)$. The same argument works for $g$. Including the immediate reverse containments gives\par
+\paperformula{[R]^{T'}[f]=[R]^{T'-p}[A],\qquad [R]^{T'}[g]=[R]^{T'-p}[B].}
+Apply these identities $u+v$ times in (P.15). Before the last application, if needed, there are still $(2p+1)k+p\ge p(k+1)$ factors. Finally $[R]^{(2p+1)k}=[R^{2p+1}]^k=[AB]^k\subseteq[A]^k[B]^k$. Bidegree gives the reverse containment, proving (P.14).\par
+
+\textbf{Returning to individual degrees.} Make both forms monic. Degree-$D$ expressions in the coefficients of $f$ then give all symmetric polynomials in $x$ of individual degree at most $D$. Indeed they are polynomials of degree at most $D$ in the algebraically independent elementary symmetric functions, and the two spaces have the same dimension $\binom{D+a}a$. The same holds for $g$, with an empty color giving constants. As $q$ varies, symmetric tensor polarization makes $\prod_\alpha q(x_\alpha)$ span the symmetric polynomials of individual degree at most $h$. Splitting coefficient monomials by degree now shows that (P.13) gives precisely the monic specialization of $S_{D+h,E}$. Moreover,\par
+\paperformula[P.17]{D+h=\mu_k+2-a,\qquad E=\mu_k+2-b.}
+Restoring both same-color Vandermondes gives every separately alternating component of individual degree at most $\mu_k+1$, precisely the color sector of (P.5) after removing $\Delta_k^p$. Statistics fixes the other orderings. Descending as after (P.11) proves (P.8), and (P.7) then proves (P.2).\par
+
+\textbf{Role of termwise positivity.} If $S\subseteq\ker H$, the nonnegative expectations of the terms sum to zero, so each vanishes on $S$. If a positive $j$-body term $B$ has zero expectation on $S$, then $B^{1/2}$ annihilates every slice in (P.1), so $B\mathcal R_j(S)=0$. The converse holds too. For $j\le K$, (P.2) forces each such term annihilating $\mathcal C_N^{\min}$ to annihilate $\mathcal C_N$. Since $N-\mu-4=s\ge0$, Paper II, (B.4), gives\par
+\paperformula[P.18]{\dim\mathcal C_N^{\min}=\binom{\mu+3}h
+ <\binom{2\mu+4}h=\dim\mathcal C_N\qquad(h\ge1).}
+Selecting the lowest branch exactly therefore requires at least order $K+1$, proving (P.3). When $K=0$ a constant cannot select a nonzero proper subspace either. At fixed $h$ the ratio $\dim\mathcal C_N/\dim\mathcal C_N^{\min}$ tends to $2^h$.\par
+
+\subsection*{\large\color{sea}Full support on the retained subsystem}
+In the range of (P.2) we have the stronger statement\par
+\paperformula[P.19]{\boxed{\mathcal R_k(W_N)=\mathcal R_k(\mathcal C_N^{\min})
+ =\mathcal C_k=W_k .}}
+Paper II, C01, proves closure of the unrestricted first-order row space $\mathcal U_N$ under taking spectator coefficients. The individual degree bounds are preserved as well. Since $\mathcal C_N^{\min}\subseteq W_N$, we have $\mathcal C_k\subseteq\mathcal R_k(W_N)\subseteq W_k$. It remains to prove $W_k\subseteq\mathcal C_k$ at the present flux. The retained system has large effective flux, outside the nonnegative-$s$ counting regime of F03.\par
+
+\textbf{Degree bounds.} For $k=1$ multiplication rows suffice. For $k\ge2$ use the retained parameters\par
+\paperformula[P.20]{\begin{aligned}
+ \mu_k&=(2p+1)s+(p+1)h+4p-pk\ \ge\ (2p^2+2p+1)k+4p,\\
+ s_k&=k-\mu_k-4<0,\quad h_k=2\mu_k+4-k,\quad
+ \kappa=p(k-1)-\tfrac{p-1}{2}(\mu_k+2).
+\end{aligned}}
+We have $\kappa=k-1>0$ at $p=1$ and $\kappa<0$ by (P.20) at $p\ge2$. Hence rows $A+B\partial$ of $E_{\mu_k}(p(k-1))$ can still be written as pairs $f,g$ of individual degree at most $\mu_k+1$ via\par
+\paperformula{U=A+\tfrac{p-1}{2}B'=\kappa f,\qquad B=g-zf .}
+Indeed the top coefficients in (B.3) give $U_{\mu_k+1}=-\kappa B_{\mu_k+2}$, so for $f=U/\kappa$ the leading terms in $g=B+zf$ cancel. The reverse substitution recovers (B.3). These row coordinates are adapted to pair restriction and differ from the physical components in (P.4).\par
+
+\textbf{Lifting marked data.} Use the pair layers of F03 on a vector of $W_k$. Locally let $a$ be the largest nonzero pair count and $b=k-2a$ the number of single points. At $a=0$ the symmetric quotient $G$ vanishes at every pair coincidence and thus contains $\Delta_k^2$. The electronic polynomial is $\Delta_k^{p+1}$ times a symmetric polynomial. Removing $\Delta_k^p$ leaves an alternating polynomial of individual degree at most $\mu_k$. Its expansion into monomial determinants gives ordinary inputs.\par
+Take $a\ge1$ and set $d=(h_k-b)/2=a-s_k-2$, $e=d+1$. Then $d\ge1$ and $e\ge a-1$. In the quotient $T$ of (F.6) choose the largest $j$ for which placing $j$ single points at centers gives at least one nonzero restriction. Remove the marking factors and the free-point factor $\prod Q(x)$ as in (F.7) through (F.9) to obtain $P_\sigma^\circ$. Its degree per free point is at most $d-1$. At each fixed coefficient of the free points, the marking table has regular interpolants in every chart and homogeneous degree $h_k+n_i e$ at the $i$th center with $n_i$ marks. With the marks ordered, (F.19) and (F.20) identify this with a global section of $\mathcal E_e^{\otimes j}\otimes\mathcal O(h_k)$. Both the affine regularity argument of (F.10) through (F.17) and the coordinate change of degrees apply without $s_k\ge0$.\par
+On $\mathbb P^a$ parametrized by the coefficients of $Q$, write $B_l$ for binary forms of degree $l$, with negative indices giving zero. Since $e-a\ge-1$, we have $H^1(\mathbb P^1,\mathcal O(e-a))=0$. The sequence in the root variable for (F.19) therefore gives\par
+\paperformula[P.21]{0\longrightarrow B_{e-a}\otimes\mathcal O(-1)
+ \xrightarrow{\ \times Q\ }B_e\otimes\mathcal O
+ \longrightarrow\mathcal E_e\longrightarrow0.}
+Tensor $j$ copies of this locally split two-term resolution and twist by $\mathcal O(h_k)$. The term in degree $l$ is a sum of copies of $\mathcal O(h_k-l)$, with $0\le l\le j\le b\le h_k$. By the \href{https://stacks.math.columbia.edu/tag/01XS}{line bundle cohomology of projective space}, every term has vanishing higher cohomology. Splitting the resolution into short exact sequences sends the obstruction to lifting sections into successively higher vanishing groups. The resulting map is surjective.\par
+\paperformula[P.22]{B_e^{\otimes j}\otimes H^0(\mathbb P^a,\mathcal O(h_k))
+ \longrightarrow H^0(\mathbb P^a,\mathcal E_e^{\otimes j}\otimes\mathcal O(h_k)).}
+\textbf{Returning to bounded rows.} Symmetrize the lift on the left of (P.22) separately in marked and free points. Denote it by $\Phi$. Its individual bounds are $h_k$ at each center, $d+1$ at each mark and $d-1$ at each free point. Assign two colors to the singles as follows. For a free polynomial $U$ set $f=U/\kappa$ and $g=zf$ so $B=0$. For a marked polynomial $B$ take $f=-([z^{d+1}]B)z^d$ and $g=B+zf$. In both cases $f,g$ have degree at most $d$. Apply these linear operations variable by variable to $\Phi$, sum over all choices of the $j$ designated marked positions and divide by $(2p\kappa)^a$.\par
+The resulting data are symmetric in the centers and under simultaneous permutations of singles and colors. Their degrees fit (F.27) with $N'=k,\ \mu'=\mu_k,\ h'=h_k\ge0,\ b'=b,\ d'=d$. By layerwise surjectivity after (F.26) we may realize them by a bounded exterior input with all higher pair evaluations zero. Returning to $U,B$ contributes a factor $\kappa$ at each center. Higher pair evaluations still vanish identically, as do their derivatives in the singles. At the current pair count, with $S$ the set of singles using $B$ in (F.10), we have\par
+\paperformula{H_S=0\quad (|S|>j),\qquad
+ H_S=(2p)^{-a}\Delta_b(y)\,\Phi(w;y_{S^c};y_S)\quad (|S|=j).}
+Since each free point has $B=0$, choosing $j$ copies of $B$ picks out just the term with designated set $S$. Every smaller $|S|$ still retains $\Delta_b(y)$ and thus contributes at most $|S|$ marks by the successive evaluations in (F.11) and after (F.12). This recovers all $j$-mark values with no additional marks.\par
+Descending in $j$ to zero recovers all of $T$, including the empty marking when $b=0$. Subtract this layer and decrease $a$ down to the no-pair case. This proves (P.19).\par
+
+\textbf{Unavoidable zero modes.} If all terms of $H$ have order at most $K$ and $\mathcal C_N^{\min}\subseteq\ker H$, positivity and (P.19) give $W_N\subseteq\ker H$. By (F.3),\par
+\paperformula[P.23]{\begin{aligned}
+ \dim\ker H&\ge\sum_{r=0}^h\binom{s+r-1}{r}\binom{N+h-2r}{h-r},\\
+ \liminf_{s\to\infty}\frac{\dim\ker H}{\dim\mathcal C_N^{\min}}
+ &\ge\sum_{r=0}^h\binom hr 2^{h-r}=3^h\qquad(p,h\ \text{fixed}).
+\end{aligned}}
+The first factor at $r=0$ is one. The second line follows by comparing each leading coefficient with that of $\binom{s+h+3}h$. If $s,h\ge1$, the $r=0$ term gives the full two-level dimension and the $r=1$ term is strictly positive, so selecting $\mathcal C_N$ exactly also requires (P.3). In the range of (F.4), $Z_N=W_N$, and these positive terms must annihilate the entire six-body kernel. This constrains the model at a single particle number.\par
+
+\subsection*{\large\color{sea}Finite matrix checks}
+At $s=(p+1)k$, \texttt{checks/support/particle.py} checks the lowest color component of (P.9) directly and then tests (P.13) by total degree. The table gives the unprojected support dimensions at $a=0,\ldots,k$. The last column applies (P.4) directly to the retained exterior power of order $k$.\par
+\paperformula{\begin{array}{c|c|c|c|c|c|r}
+ p&h&N&N_\phi&k& a=0,\ldots,k & \dim\mathcal C_k\\\hline
+ 1&0&12&15&2&120,256,120&136\\
+ 1&1&13&17&2&153,324,153&171\\
+ 2&1&17&39&2&741,1521,741&780\\
+ 2&2&18&42&2&861,1764,861&903\\
+ 3&3&23&77&2&2850,5776,2850&2926\\
+ 1&1&17&23&3&1771,5819,5819,1771&2530
+\end{array}}
+Nonzero minors modulo the prime $1000003$ certify lower bounds on the integer matrix ranks. Upper bounds follow from (P.17) before projection and from division by $\Delta_2^{p-1}$ for projected pairs, giving $\binom{N_\phi-p+3}2$ for the latter. For $p=1,k=3$ the projected symmetric polynomial vanishes on the triple diagonal. At each degree from zero to $3N_\phi$ a symmetric monomial within the caps gives a nonzero diagonal power. Hence the restriction has rank $3N_\phi+1$, giving the upper bound $\binom{N_\phi+3}3-(3N_\phi+1)=2530$. All bounds match. The checks use color blocks and retained projections without diagonalizing an $N$-particle state's reduced density matrix.\par
+
+\papersection{Credits}{Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT contributed to the mathematical constructions, proofs, literature checks, and writing. See AI contributions and Verification for the division of work and scope of verification.\par
+
+\end{document}

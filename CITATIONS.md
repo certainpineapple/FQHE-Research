@@ -37,6 +37,16 @@ The papers distinguish the projected and unprojected models, an exact zero-mode 
 - [Matsumoto，式 (2.5)](https://arxiv.org/pdf/math/0608751#page=3) 给出有限变量范数所用的 Macdonald 公式。[Nazarov 与 Sklyanin](https://arxiv.org/pdf/1212.2781#page=6) 给出 Sekiguchi–Debiard 算符与特征值。Jack 多项式约定另见 Macdonald, *Symmetric Functions and Hall Polynomials*, 第二版，第六章第 10 节。
 - [Bai、Gorsky、Kivinen，引理 3.3 与推论 3.4](https://arxiv.org/pdf/1805.01593#page=7) 给出自由系数的乘法核。第四篇引理 7 通过形式坐标变换与[完备化的平坦性](https://stacks.math.columbia.edu/tag/00MB) 处理首一约束。
 
+## V　球面多空穴与粒子切割
+
+- [F03](papers/05-holes.md#manyholes) 用第一篇的局域核、第二篇的投影行和单、双空穴定理。先在逐元次数上限内计算一阶行空间，再用五体与六体条件给出它与整个局域核相等的充分尺寸。标记点的提升使用 [射影空间上同调](https://stacks.math.columbia.edu/tag/01XS)、[Künneth 公式](https://stacks.math.columbia.edu/tag/0BEC) 和[仿射直像](https://stacks.math.columbia.edu/tag/0AVV)。
+- [F04](papers/05-holes.md#particlesupport) 式 (P.16) 采用 [Raicu、Sam、Weyman、Yang 的定理 1.4](https://arxiv.org/pdf/2602.15175#page=2)。二元式次数为 k，幂次为 l，系数式次数 m ≥ k。该定理给出幂映射上的限制满射。两色分解、投影单射的使用及正项的体数下界在本文推导。此处粒子切割保留全部轨道，与第四篇的轨道切割不同。
+
+## VI　环面零模与空穴钉扎
+
+- 环面复合费米子态与直接投影的背景见 [Pu、Wu、Jain](https://arxiv.org/pdf/1708.08816#page=10)，模协变性见 [Fremling](https://arxiv.org/pdf/1810.10391)。本文对整个乘积作最低朗道能级正交投影，固定电子边界扭转。改变内部扭转分配时，它们的总和保持不变。
+- [G01](papers/06-torus.md#torus) 单独证明最密磁通下局域核的上界与投影态张成。[G04](papers/06-torus.md#pinning) 分别计算固定位置的核及所有位置的线性张成。这里的计数不确定空穴电荷、交换相位或能隙。
+
 ## English source notes
 
 - **I.** [Chen and Yang](https://arxiv.org/pdf/2006.15814#page=7) tabulate the fermionic 2/5 vanishing orders. A01 further selects a direction within the first allowed six-body channel. [Sreejith et al.](https://arxiv.org/pdf/1809.06325#page=2) studied a four-body combination at bosonic 2/3.
@@ -51,3 +61,7 @@ The papers distinguish the projected and unprojected models, an exact zero-mode 
 
 - **IV.** [Hermanns et al.](https://arxiv.org/pdf/1009.4199#page=2) proposed the finite-size orbital count. The restricted comparison of [Chandran et al.](https://arxiv.org/pdf/1102.2218#page=9) and the particle-cut result of [Gangl et al.](https://arxiv.org/pdf/2507.06220v3#page=14) concern different rank statements. Paper IV bounds the orbital blocks at every Laughlin exponent and proves saturation for 2 and 3.
 - **Mathematical inputs for IV.** [Matsumoto](https://arxiv.org/pdf/math/0608751#page=3) gives the finite norm formula and [Nazarov and Sklyanin](https://arxiv.org/pdf/1212.2781#page=6) the eigenoperators. Lemma 7 transfers the free-coefficient annihilator of [Bai, Gorsky and Kivinen](https://arxiv.org/pdf/1805.01593#page=7) to a monic polynomial using formal coordinates and [flat completion](https://stacks.math.columbia.edu/tag/00MB).
+
+- **[V · F03](papers/05-holes.en.md#manyholes).** The proof uses the local parent of I and the projected rows and one- and two-hole theorems of II. Imposing a degree cap on the unrestricted row space gives a space whose equality with the local kernel needs a separate size bound. Lifting marked values uses [projective space cohomology](https://stacks.math.columbia.edu/tag/01XS), the [Künneth formula](https://stacks.math.columbia.edu/tag/0BEC) and [affine pushforward](https://stacks.math.columbia.edu/tag/0AVV).
+- **[V · F04](papers/05-holes.en.md#particlesupport).** Equation (P.16) uses [Raicu, Sam, Weyman and Yang, Theorem 1.4](https://arxiv.org/pdf/2602.15175#page=2) for powers of binary forms of degree k. The coefficient restriction is surjective in degree m ≥ k. The paper combines this input with two-component determinants and injectivity on the traced side to bound the body order of positive interactions. A particle cut retains every orbital, unlike the orbital cut in IV.
+- **VI.** [Pu, Wu and Jain](https://arxiv.org/pdf/1708.08816#page=10) give the background for torus CF states and direct projection. [Fremling](https://arxiv.org/pdf/1810.10391) studies modular covariance. Paper VI projects the full product orthogonally, keeping the electronic twists fixed. [G01](papers/06-torus.en.md#torus) proves an upper bound and spanning at the densest flux. [G04](papers/06-torus.en.md#pinning) counts the fixed-position kernel and the span obtained by varying positions. These results alone do not establish the hole charge, exchange phase or a spectral gap.

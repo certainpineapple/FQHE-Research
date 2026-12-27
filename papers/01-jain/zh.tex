@@ -68,7 +68,7 @@
 \textbf{\color{navy}A06\quad 等核模型的最少项数}\quad 在同一磁通 $N_{\phi}\ge5p+1$ 同时保持二至六粒子的全部核，最少需要 $\lfloor(p-1)/2\rfloor+4$ 个正投影多重态。\par
 \textbf{\color{navy}A07\quad 局域接触算符}\quad 任意 $p$ 的接触导数逐项还原精简模型，三至六体阶数为 $3p-3,6p-2,10p,15p+3$。\par
 \textbf{\color{navy}A08\quad 受挤压单态计数}\quad Jain 根支配的单态空间恰为 A02 的聚类核。$p=2$ 给出 Regnault、Bernevig 与 Haldane 的计数猜想。另给一组显式图多项式基。\par
-\textbf{\color{navy}A09\quad 固定总次数的旋转平均}\quad $n\ge3$ 时，一种六体检验在闭壳磁通上与完整模型等核。加 $h\ge0$ 个磁通量子后，$n\ge4+5h$ 仍足够。\par
+\textbf{\color{navy}A09\quad 附录中的旋转平均}\quad $n\ge3$ 时闭壳上等核。一个检验可排斥多个多重态，正磁通增量的适用范围见第 27 节。\par
 \endgroup
 \medskip{\color{sea}\bfseries 相互作用}\par
 所有耦合均为正。对每个子集排斥低于以下阈值的完整通道，再在六体 $m=15p+3$ 处排斥由 $\ell_p$ 的对偶向量生成的一个多重态。
@@ -78,7 +78,7 @@
 \par\vfill{\footnotesize 研究稿，供复核。ChatGPT 参与推导与写作。}\clearpage
 
 \setlength{\parskip}{.4em}
-在球面上，非负有效磁通的两层完全投影 Jain 态是唯一最密零模。二至五体的重合约束留下一个维数随粒子数增长的空间。六体首个允许通道内部的一条线性关系恰好选出目标态。\par
+我们在球面最低朗道能级内构造两层 Jain 序列的母哈密顿量。闭壳上恰好留下一个指定的完全投影态，降低磁通则没有零模。这一选态结论没有给出热力学能隙。增加磁通时，同一组接触条件会保留额外的零模，第二篇给出单、双空穴的完整计数。\par
 对于每个正整数 $p$ 和每个闭壳层 $N=2n\ge4$，填充 $\nu=2/(2p+1)$ 时，低体数约束留下 $\lfloor(N+2)/4\rfloor$ 个旋转单态。当 $N\ge6$ 时，在六体 $m=15p+3$ 处排斥一个多重态就能唯一选出投影态。式 (12)、(16)、(22)、(24) 给出相互作用。固定有限赝势截断后，即使允许不同体数的项相消，最高五体的相互作用在充分大的闭壳层上也无法解除这组简并，见 A05。\par
 
 \papersection{Geometry}{A03 · 参数曲线与系数坐标}
@@ -1342,7 +1342,7 @@ $\prod_t(W-u_t)^{a-1}\prod_{j=1}^{l-a}(W-y_j)^2$。
 于是全核均为单态。再用 \eqref{sq:allorders} 及两个端点的轨道限制，就得到 $\mathcal K_{N,p}\subseteq\mathcal S_{N,p}$，全程无须知道两个空间的维数。
 
 \clearpage
-\papersection{Rotation}{A09 · 固定总次数的旋转平均}
+\papersection{Rotation}{附录 A09 · 固定总次数的旋转平均}
 \subsection*{\large\color{sea}26\quad 一次局域检验包含的角动量通道}
 A06 按独立的角动量多重态计数。若先在极点提取一组单项式系数，再把检验绕球面平均，所得的一个正算符可以同时排斥许多多重态。以下构造只用六粒子检验，在闭壳磁通上重现式 (24) 的核，并确定它在增加磁通后仍然有效的一个范围。
 在实际磁通 $N_{\phi}$ 上，组内 $k$ 粒子的总轨道角动量记为 $J$，磁量子数记为 $M$。令 $m$ 为相对角动量，$t$ 为极点处的总次数。每个单粒子单项式 $z^a$ 的磁量子数为 $N_{\phi}/2-a$，故

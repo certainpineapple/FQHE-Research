@@ -46,13 +46,13 @@ $p\in\mathbb Z_{\ge1}$, $\nu=2/(2p+1)$. Closed shells have $N=2n\ge4$, $N_{\phi,
 
 \textbf{\color{navy}B02\quad Inverting the lowest CF branches}\quad Starting with $2n$ particles, the lowest branch has dimension $\binom{n+d+1}{2d}$ for $d$ added flux quanta with $1 \le  d \le  n+1$, and $\binom{n+3-d}{2d}$ for $d$ removed with $n \ge  3d$ and $d \ge  1$. The electronic state determines all CF amplitudes in either branch.\par
 
-\textbf{\color{navy}B03\quad Complete single-hole kernel}\quad At $N=2n+1,\ N_{\phi}=N_{\phi,0}+p+1,\ n\ge4$, the $3n$ zero modes have spins $(n+1)/2,(n-1)/2,(n-3)/2$ from two ordinary holes and a hole with a collective exciton.\par
+\textbf{\color{navy}B03\quad Three one-hole branches}\quad At $N=2n+1,\ N_{\phi}=N_{\phi,0}+p+1,\ n\ge4$, the upper-level hole, lower-level hole and hole with a collective exciton contribute $n+2,n,n-2$ states, totaling $3n$ zero modes.\par
 
 \textbf{\color{navy}B04\quad No single-quasiparticle zero mode}\quad At $N=2n+1,\ N_{\phi}=N_{\phi,0}+p,\ n\ge2$ the parent of Paper I has no zero modes. All $n+3$ states with occupations $(n-1,n+1,1)$ survive projection. This does not order the energy levels.\par
 
 \textbf{\color{navy}B05\quad Two extra exciton branches}\quad At $N=2n\ge8,\ N_{\phi}=N_{\phi,0}+1$ a coherent promotion gives $4n-8$ extra zero modes at $L=n-2,n-3$ modulo the two-level image.\par
 
-\textbf{\color{navy}B06\quad Exact counts at small sizes}\quad The $N=7$ single hole has ten zero modes. With two holes at $N=8$, the 60 zero modes contain 45 ordinary states and $2V_2\oplus V_1\oplus2V_0$ beyond them.\par
+\textbf{\color{navy}B06\quad Small shells}\quad At $N=7$ there are ten one-hole zero modes. For two holes at $N=8$ the lowest CF branch, full two-level image and local kernel have dimensions $15,45,60$.\par
 
 \textbf{\color{navy}B07\quad Complete two-hole count}\quad At $N=2n$ with one added flux, the kernel dimensions are $11,28,60,100,144,189$ for $n=2,\ldots,7$ and $(9n^2-11n+8)/2$ for $n\ge8$. We give all spin multiplicities.\par
 
@@ -302,7 +302,7 @@ Now consider the entire sector. If a zero mode exists, rotation invariance gives
  =\frac{(2n+1)((2p+1)n-2)}2+\frac n2>\frac{N\,N_{\phi}}2.}
 This contradicts the highest-weight degree $N\,N_{\phi}/2-L$. The argument excludes zero modes for $n\ge2$ also at all smaller fluxes. It gives no ordering of positive energies.\par
 
-\papersection{SmallShells}{B06 · Exact counts at small sizes}
+\papersection{SmallShells}{Appendix B06 · Exact counts at small sizes}
 \textbf{Proposition.} The lower size restriction in B03 matters. For every positive integer $p$ the local parent has $6,10,12$ single-hole zero modes at $N=5,7,9$, respectively. Adding one flux to the eight-particle closure gives $60$ two-hole zero modes, including a $45$-dimensional two-level image. The remaining rotation representation is exactly\par
 \paperformula[B.28]{\ker H_{8,7p+3}/\mathcal C_{8,3}
  \simeq 2V_2\oplus V_1\oplus2V_0 .}
@@ -340,12 +340,22 @@ Subtracting multiplicities gives (B.28). This count of $60$ states applies at fi
 
 \newpage
 \papersection{TwoHoles}{B07 · Complete count at one extra flux}
+Adding one flux quantum increases the two $\Lambda$-level capacities from $(n-1,n+1)$ to $(n,n+2)$. At fixed particle number $2n$ there are two holes. The lowest occupation by the CF cyclotron energy before projection is $(n,n)$. Allowing holes in either level adds $(n-1,n+1)$ and $(n-2,n+2)$. By B02 and B01 the three sets remain independent after projection for $n\ge3$. Thus
+\begin{center}\begin{tabular}{@{}ccc@{}}\toprule
+CF occupation & Holes in $(\Lambda_0,\Lambda_1)$ & Dimension \\\midrule
+$(n,n)$ & $(0,2)$ & $\binom{n+2}{2}$ \\
+$(n-1,n+1)$ & $(1,1)$ & $n(n+2)$ \\
+$(n-2,n+2)$ & $(2,0)$ & $\binom n2$ \\\midrule
+\multicolumn{2}{c}{Full projected two-level space} & $\binom{2n+2}2$ \\\bottomrule
+\end{tabular}\end{center}
+At $N=8$ these occupations contribute $15,24,6$ states. The $15$ extra zero modes in B06 are counted relative to all $45$ two-level states. Relative to the lowest branch the excess is $60-15=45$. Counting the full kernel also gives the size dependence of this excess.\par
 \textbf{Theorem.} Set $N=2n\ge4,\ N_{\phi}^{*}=n-1,\ N_{\phi}=p(2n-1)+n-1$. Let $Z$ be the kernel of the local parent of Paper I at this flux. For every positive integer $p$,\par
 \paperformula[B.32]{\boxed{\dim Z=
  \begin{cases}
  11,28,60,100,144,189 & (n=2,3,4,5,6,7\ \text{respectively}),\\
  (9n^2-11n+8)/2 &(n\ge8).
  \end{cases}}}
+The leading terms are $n^2/2,2n^2,9n^2/2$, respectively. The dimension ratio therefore tends to $1:4:9$. All states in the local kernel have exactly the same energy. The occupation ordering before projection gives no splitting within it.\par
 For $n\ge4$ we can specify every spin. Below $\operatorname{Sym}^a$ denotes the symmetric tensor power.\par
 \paperformula[B.33]{\begin{aligned}
  Z&\simeq\mathcal A_n\oplus\mathcal E_n,\\
@@ -553,7 +563,7 @@ Here $C_{ij}$ are coefficients of (B.60) with the same tail root, setting absent
  14&1&35407&22&16&6
  \end{array}}
 The program \texttt{checks/series\_jack.py} reads the integer data in \texttt{checks/series\_data}. It reconstructs the vectors, checks every equation of (B.59) and verifies a nonsingular diagonal minor on selected rows. It computes $v$ using (B.62). For each tail it concatenates the values of $C_{00},C_{01},C_{10},C_{11}$ on the $u$ vectors into one row. It retains a row basis over $\mathbb Q$ before taking the same $p$-dependent linear combination of the four blocks in every row. Their images still span all six-body equations. Entries are polynomial in $p$, so all minors of size $v+1$ vanish identically. At least $u-v$ highest weights remain at every positive integer $p$.\par
-Using $\operatorname{Sym}^a V_1=V_a\oplus V_{a-2}\oplus\cdots$, the multiplicities in $\mathcal A_n$ for these rows are $5,3,3,2,6,5$. Subtracting them from the last column leaves $2,1,3,1,1,1$, saturating every outstanding bound. Together with (B.30), (B.36) and (B.41) this proves (B.32) and (B.33). For general hole number we retain only the lower bound (B.44).\par
+Using $\operatorname{Sym}^a V_1=V_a\oplus V_{a-2}\oplus\cdots$, the multiplicities in $\mathcal A_n$ for these rows are $5,3,3,2,6,5$. Subtracting them from the last column leaves $2,1,3,1,1,1$, saturating every outstanding bound. Together with (B.30), (B.36) and (B.41) this proves (B.32) and (B.33). For arbitrary hole number (B.44) supplies a lower bound under the broader assumptions of C01. Paper V gives an exact count for the particular parent of Paper I above a sufficient size.\par
 
 \subsection*{\large\color{sea}Comparison with the ordinary two-level image}
 \textbf{Corollary.} Write $\mathcal C=\mathcal C_{2n,n-1}$. For $n\ge4$ put $W_*=V_{(n-4)/2}$. Then\par
@@ -594,7 +604,7 @@ A finite set of generic evaluations on a basis of inputs distinguishes all entri
 Thus $h_{k,m}(N_{\phi})|_{W_{k,m}}=0$, and rotation invariance extends this to every descendant. The terms of this body order separately kill the closed shell. Remove them and descend to two bodies. So far we have used only sufficiently large closed-shell fluxes. A nonzero algebraic function has a minimal polynomial with nonzero constant coefficient after clearing denominators. It cannot vanish at infinitely many fluxes $p(2n-1)+n-2$. Apply this entry by entry and use the slice argument of (C.1) to obtain (C.8). The construction of (B.44) lies on the left and gives the same lower bound for this eigenspace. The constructions in (B.16) and (B.57) give at least $3n$ and $(9n^2-11n+8)/2$ degenerate states for one and two holes. Their common energy need not be minimal.\par
 \par\medskip
 These appendices specialize to fermions at $p=2$. The six-body calculation provides a check of (B.19). The following sections retain the case-specific notation and numbering.\par
-\papersection{CaseTwoInversion}{Appendix B02  · 2/5 · The lowest CF branches upon adding or removing flux}
+\papersection{CaseTwoInversion}{Appendix B02 · 2/5 · The lowest CF branches upon adding or removing flux}
 We work on the sphere with fully polarized electrons and nonnegative effective flux, projecting the entire product orthogonally onto the lowest Landau level. Take $N=2n\ge4$ at closed-shell flux $N_{\phi,0}=5n-4$. Adding one flux quantum gives effective flux $n-1$ and $n,n+2$ orbitals in the first two levels, respectively. All two-level configurations give $\binom{2n+2}{2}$ candidates. Filling the lowest level and leaving both holes in the second gives $\binom{n+2}{2}$ candidates. For $n\ge3$, removing one flux quantum gives $n-2,n,n+2$ orbitals in the first three levels and lowest-cyclotron-energy occupation $(n-2,n,2)$.\par
 \textbf{Result 1. Constraints on local zero modes.} Suppose the fixed positive local terms defined below have the Jain state as a zero mode for every sufficiently large closed shell. Adding one flux quantum must then retain all two-level CF states. For every $n\ge4$, at least two additional angular momentum multiplets survive. Writing $V_L$ for the spin-$L$ representation, their direct sum is\par
 \paperformula[1]{
@@ -694,7 +704,7 @@ By Eq. (8) the lowest configurations give precisely $\det B_a(w_j)/\Delta_n(w)$ 
 The first and second summands need not be orthogonal. The kernel includes directions obtained by subtracting the lowest branch from other two-level configurations, as well as extra directions outside the two levels. Pairing the electrons directly gives the quotient coordinates. To invert, multiply the result by $\Delta_n$, expand in alternating monomials to recover the wedge coefficients of second-level orbitals, and project again with the normalization chosen in Eq. (8). No prior diagonalization of the zero-mode space is needed.\par
 Applying the same idea to Eq. (9) also gives a linear inverse for the alternating evaluation coefficients of the third level. For arbitrary electronic input one can first project the merged polynomial onto the image on the right of that formula, then invert. The resulting idempotent generally depends on all electrons. It need not have fixed body order or be orthogonal in the physical inner product.\par
 
-\papersection{CaseTwoInjection}{Appendix B01  · 2/5 · Injectivity on all two-level states}
+\papersection{CaseTwoInjection}{Appendix B01 · 2/5 · Injectivity on all two-level states}
 
 \subsection*{\large\color{sea}5 Two-level projection for arbitrary particle number}
 We will need an odd number of spectators. Here we give the two-level injectivity argument without a parity assumption. Let $s$ be the electron number, with $N_{\phi}^{*}\ge0$, $a=N_{\phi}^{*}+2$, and $d_{\rm J}(s)=2(s-1)$.\par
@@ -728,7 +738,7 @@ Then set $x=y=z$ and divide by $\Delta_q(z)^3$. The derivatives also act on $B_i
 Take the residue in the first variable at a fixed pole $w_i$. Only $B_1 R|_{x_1=w_i}$ remains. The action on the remaining variables has the same form because the Vandermonde and Jastrow cross factors add $3/[2(t-w_i)]$ to $U(t)$, preserving all existing poles. By injectivity in one fewer variable this contraction vanishes at every marked point. Its degree in the first variable is at most $r+1$, hence $B_1R\equiv0$. Now fix the first variable at a generic value. The remaining $\kappa f_1R$ also vanishes by induction. The two contractions are pointwise linearly independent, so $R=0$. This argument also works with a single unpaired electron.\par
 Working back to $G_0=0$ proves Eq. (12). For $s=N=2n$ and $N_{\phi}^{*}=n-2+d$ the condition becomes precisely $n\ge d+2$. Thus the full two-level space $C_d=\mathcal P_N(\bigwedge^N E_{N_{\phi}^{*}}(d_{\rm J}(N)))$ has dimension $\binom{N+2d}{2d}$.\par
 
-\papersection{CaseTwoSupport}{Appendix C01  · 2/5 · Local support of closed shells and a lower bound on extra zero modes}
+\papersection{CaseTwoSupport}{Appendix C01 · 2/5 · Local support of closed shells and a lower bound on extra zero modes}
 
 \subsection*{\large\color{sea}6 One sufficiently large closed shell contains all local rows of fixed degree}
 This is the key step from the closed-shell conditions to arbitrary flux. Fix $k,t$. In a closed shell of $N_{\rm cl}=2r$ particles, fix the orbitals of the $N_{\rm cl}-k$ external electrons and retain the part of homogeneous degree $t$ in the $k$ internal variables. Write $S_{k,t}(N_{\rm cl})$ for the span as the external orbitals vary.\par
@@ -830,7 +840,7 @@ We map only the independent highest-weight vectors into the quotient, then compl
 For $d=1$ we have $N_{\phi}^{*}=n-1$ and $\dim K=N$. The space $\bigwedge^{N-1}K$ is dual to $K$ and likewise contains one copy each of $V_{(n-2)/2}$ and $V_{n/2}$. Adding the weight difference $(n-4)/2$ gives exactly Eq. (1).\par
 \href{https://arxiv.org/abs/1910.07725}{Bandyopadhyay et al.} study unprojected multilevel Jain parent models. Our results concern the fully projected single-component problem. \href{https://arxiv.org/abs/0908.0747}{Tőke and Jain} discuss the effects of perturbations on the quasihole band in another model. We use none of their spectral conclusions.\par
 
-\papersection{CaseTwoSingleHole}{Appendix B03  · 2/5 · Exact classification of a single quasihole}
+\papersection{CaseTwoSingleHole}{Appendix B03 · 2/5 · Exact classification of a single quasihole}
 Consider fully polarized fermions on the sphere at nonnegative effective flux. We use the six-body parent model for the two-level Jain state. Write $N_{\phi}$ for the electronic flux and $N_{\phi}^{*}=N_{\phi}-2(N-1)$ for the effective CF flux. Number the levels from $\Lambda_0$. The first two levels have $N_{\phi}^{*}+1,N_{\phi}^{*}+3$ orbitals, respectively. For nonnegative effective flux their net number of vacancies is\par
 \paperformula[1]{
   \boxed{N_{\rm h}=2N_{\phi}^{*}+4-N=2N_{\phi}+8-5N.}
@@ -963,7 +973,7 @@ Take $r=2n+1$ in the degree bound above and restore $\Delta_r$. Every nonzero ho
 \paperformula{\deg\Psi\ge n(2n+1)+3n^2-1=5n^2+n-1.}
 A nonzero rotation-invariant kernel contains a highest weight of degree $N\,N_{\phi}/2-L\le N\,N_{\phi}/2$. This gives $L\le(n+1)/2$ at $N_{\phi}=5n-1$. At $N_{\phi}\le5n-2$ one has $N\,N_{\phi}/2\le5n^2+n/2-1$, a contradiction. This exclusion uses only the complete lower channels at orders three through five.\par
 
-\papersection{CaseTwoSingleParticle}{Appendix B04  · 2/5 · Projection of a single quasiparticle and exclusion of zero modes}
+\papersection{CaseTwoSingleParticle}{Appendix B04 · 2/5 · Projection of a single quasiparticle and exclusion of zero modes}
 A closed shell has $2n\ge4$ electrons and flux $5n-4$. The single-quasiparticle and single-hole sectors both have odd electron number, with parameters respectively\par
 \paperformula[1]{
   \begin{array}{c|c|c|c} &N&N_{\phi}&N_{\phi}^{*}=N_{\phi}-2(N-1)\\
@@ -997,7 +1007,7 @@ The total degree estimate in Appendix B03 holds for every $n\ge2$, independently
   \ker H_{2n+1,5n-2}=0.
 }
 
-\papersection{CaseTwoExcitons}{Appendix B05  · 2/5 · Exciton construction of the two extra multiplets}
+\papersection{CaseTwoExcitons}{Appendix B05 · 2/5 · Exciton construction of the two extra multiplets}
 On the sphere take $N=2n\ge8$ and electronic flux $N_{\phi}=5n-3$, one quantum above the fermionic $2/5$ closed shell. The effective flux is $N_{\phi}^{*}=N_{\phi}-2(N-1)=n-1$. Number the three $\Lambda$ levels from zero, with respective degeneracies $n,n+2,n+4$.\par
 Starting with two holes in the lowest two $\Lambda$ levels, promote one CF from the second level to the third. This gives three holes and one higher-level CF. Summing the promotion over eligible orbitals with the relative coefficients below gives a state satisfying all the original local constraints. Both extra multiplets established in Support arise this way. We identify extra directions by taking the quotient by the full two-level projected image.\par
 \par{\centering\fit{\begin{tabular}{lll}\toprule
@@ -1060,7 +1070,7 @@ Finally choose two chains in $K$ adapted to the raising operator. The first is $
 }
 In $K$ remove the last row of each chain in turn to obtain two auxiliary single-hole highest weights. Removing $U'_{N_{\phi}^{*}+1}$ and inserting $e_{N_{\phi}^{*}}$ gives determinant $A$ up to an overall sign. After removing $e_{N_{\phi}^{*}-1}$ and inserting $e_{N_{\phi}^{*}}$, only the correction in row $U'_{N_{\phi}^{*}}=U_{N_{\phi}^{*}}-\eta e_{N_{\phi}^{*}-1}$ survives elimination by occupied rows. Expansion in the prescribed row order yields Eq. (2). The weight shift from Support gives $n-2$ and $n-3$.\par
 
-\papersection{CaseTwoLocality}{Appendix C02  · 2/5 · Fixed local rules allowing cancellations between signs}
+\papersection{CaseTwoLocality}{Appendix C02 · 2/5 · Fixed local rules allowing cancellations between signs}
 \textbf{Result.} Consider rotation-invariant local interactions with fixed bounds on body order and relative angular momentum, using the same algebraic elimination rule for small clusters on different spheres. If every sufficiently large closed-shell projected Jain state is an exact eigenstate, then all two-level CF hole states and a family of extra states must be degenerate. Negative local terms, cancellations between different body orders, and an overall shift of the energy origin all leave this obstruction intact. We use the local slice theorem of this paper. Below we state the necessary results and give a new reduction proof.\par
 
 \subsection*{\large\color{sea}1 Class of Hamiltonians}

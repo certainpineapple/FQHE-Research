@@ -10,6 +10,8 @@ The spherical flux is N<sub>φ</sub> = 2Q and the effective flux is N<sub>φ</su
 
 Fix p ≥ 1 and start at N = 2n, N<sub>φ,0</sub> = p(2n−1)+n−2. C(a,b) denotes a binomial coefficient.
 
+Putting all holes in the upper level minimizes the CF cyclotron energy before projection. At N = 8 with one added flux, the nested spaces of the lowest branch, both levels, and the local kernel have dimensions 15, 45 and 60. [General fixed-h counts](05-holes.en.md#manyholes)
+
 **[B01 · Injectivity on two levels](#injection)**
 
 At fixed p ≥ 1, effective flux N<sub>φ</sub><sup>∗</sup> ≥ 0 and N ≥ N<sub>φ</sub><sup>∗</sup>+4, multiplication by Δᵖ followed by exact projection is injective on the full two-level CF space for either parity of N.
@@ -20,7 +22,7 @@ From N = 2n at closure the lowest branches have dimensions C(n+d+1,2d) for d add
 
 **[B03 · Complete single-hole kernel](#singlehole)**
 
-At N = 2n+1, N<sub>φ</sub> = (2p+1)n−1 and n ≥ 4 the local parent has exactly 3n zero modes. The two ordinary CF hole branches and the hole with a collective exciton have L = (n+1)/2, (n−1)/2, (n−3)/2, respectively.
+For N = 2n+1, N<sub>φ</sub> = (2p+1)n−1 and n ≥ 4 the local kernel has 3n states. The upper-level hole, lower-level hole and hole dressed by a collective exciton contribute one angular momentum multiplet each, with n+2, n and n−2 states.
 
 **[B04 · No single-quasiparticle zero mode](#singleparticle)**
 
@@ -32,11 +34,11 @@ At N = 2n ≥ 8, N<sub>φ</sub> = p(2n−1)+n−1, coherent promotion from the s
 
 **[B06 · Exact counts at small sizes](#smallshells)**
 
-For every p the N = 7 single hole has ten zero modes. The N = 8 two-hole sector has 60 zero modes, including 45 ordinary states and 2V₂ ⊕ V₁ ⊕ 2V₀ beyond them.
+For every p the N = 7 single hole has ten zero modes. Of the 60 states at N = 8 with two holes, the two-level occupations give 15+24+6 = 45, starting with 15 in the lowest branch. The remaining 15 form 2V₂ ⊕ V₁ ⊕ 2V₀.
 
 **[B07 · Complete two-hole count](#twoholes)**
 
-At N = 2n with one added flux the counts are 11, 28, 60, 100, 144, 189 for n = 2,…,7 and (9n²−11n+8)/2 for n ≥ 8. Equations (B.30), (B.33) give every spin multiplicity.
+With one added flux at N = 2n, the kernel has 11, 28, 60, 100, 144, 189 states for n = 2,…,7. For n ≥ 8 the lowest branch, two-level image and local kernel have dimensions C(n+2,2), C(2n+2,2), (9n²−11n+8)/2. See (B.30), (B.33) for spin multiplicities.
 
 **[C01 · Many-hole bound for positive terms](#support)**
 
@@ -96,7 +98,7 @@ Assume rotation invariance and fixed body and relative angular momentum cutoffs.
 
 ## SmallShells
 
-**B06 · Exact counts at small sizes**
+**Appendix B06 · Exact counts at small sizes**
 
 ![Page 11](../pages/02-charged.en/11.png)
 
@@ -130,11 +132,11 @@ Assume rotation invariance and fixed body and relative angular momentum cutoffs.
 
 ![Page 21](../pages/02-charged.en/21.png)
 
+![Page 22](../pages/02-charged.en/22.png)
+
 ## Locality
 
 **C02 · Degeneracy across fluxes**
-
-![Page 22](../pages/02-charged.en/22.png)
 
 ![Page 23](../pages/02-charged.en/23.png)
 
@@ -194,13 +196,13 @@ Assume rotation invariance and fixed body and relative angular momentum cutoffs.
 
 ![Page 39](../pages/02-charged.en/39.png)
 
-## CaseTwoSingleParticle
-
-**Appendix B04 · 2/5 · Projection of a single quasiparticle and exclusion of zero modes**
-
 ![Page 40](../pages/02-charged.en/40.png)
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
+
+## CaseTwoSingleParticle
+
+**Appendix B04 · 2/5 · Projection of a single quasiparticle and exclusion of zero modes**
 
 ![Page 41](../pages/02-charged.en/41.png)
 
@@ -216,11 +218,11 @@ Assume rotation invariance and fixed body and relative angular momentum cutoffs.
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)
 
+![Page 45](../pages/02-charged.en/45.png)
+
 ## CaseTwoLocality
 
 **Appendix C02 · 2/5 · Fixed local rules allowing cancellations between signs**
-
-![Page 45](../pages/02-charged.en/45.png)
 
 ![Page 46](../pages/02-charged.en/46.png)
 
@@ -233,5 +235,7 @@ Assume rotation invariance and fixed body and relative angular momentum cutoffs.
 ![Page 49](../pages/02-charged.en/49.png)
 
 ![Page 50](../pages/02-charged.en/50.png)
+
+![Page 51](../pages/02-charged.en/51.png)
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex)

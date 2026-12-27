@@ -1,0 +1,423 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{完全投影两层 Jain 态的多空穴计数与粒子切割}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+\begin{document}
+
+{\color{sea}\large FQHE Research \quad / \quad 05}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+{\large\color{sea}\bfseries 球面上的自由空穴}\par\medskip
+给定磁通和空穴数，可以依次比较三个空间。按投影前的复合费米子（CF）回旋能排序，最低分支只在上层 $\Lambda$ 能级挖洞。允许两层任意挖洞再完全投影到最低朗道能级，得到整个两层像。第一篇局域母哈密顿量的核还可能包含两层像以外的态。\par
+取 Jastrow 指数 $p\ge1$、空穴数 $h\ge0$，用非负整数 $s$ 标记尺寸。粒子数 $N=2s+h+4$，磁通 $N_\phi=p(N-1)+s+h$。两层分别有 $s+h+1$ 和 $s+h+3$ 个轨道。\par\bigskip
+\textbf{\color{navy}F03\quad 局域母模型的全部零模}\par
+固定任意 $h$，达到式 (F.4) 给出的充分尺寸后，可以算出整个局域核的维数及各角动量的重数。随 $s$ 增大，三个空间的维数之比趋于\par
+\begin{center}\begin{tabular}{@{}ccc@{}}\toprule
+最低分支 & 整个两层像 & 局域核\\\midrule
+$1$ & $2^h$ & $3^h$\\\bottomrule
+\end{tabular}\end{center}
+维数包括各角动量多重态中的所有磁量子数。双空穴的极限比为 $1:4:9$。第二篇 B06 给出的 $N=8$ 双空穴计数为 $15,45,60$。这个尺寸低于一般公式的充分阈值。\par\medskip
+\textbf{\color{navy}F04\quad 精确选出最低分支需要的体数}\par
+在 $1\le k\le\lfloor s/(p+1)\rfloor$ 范围内，最低分支与整个两层像的 $k$ 粒子支撑相同。因此，若一个 $k$ 体正项湮灭整个最低分支，就必定也湮灭整个两层像。达到式 (F.4) 的尺寸时，它甚至会湮灭第一篇局域母模型的全部零模。\par
+设 $h,s\ge1$。要用若干半正定项之和恰好选出最低分支或整个两层像，所需的最高体数 $b$ 满足\par
+\paperformula{\boxed{b\ge 1+\left\lfloor\frac{N-h-4}{2(p+1)}\right\rfloor}.}
+这一限制允许按粒子数更换系数，也允许任意轨道作用范围。\par
+\vfill{\footnotesize 这里比较整个子空间的粒子切割支撑。定理没有确定约化密度矩阵的非零本征值、正能谱排序或体能隙。第六篇在环面上指定空穴位置，要求保留的空间也随之改变。}\par
+
+\clearpage
+\papersection{ManyHoles}{F03 · 固定空穴数的完整零模计数}
+固定正整数 $p$。取非负整数 $s,h$，令
+\paperformula[F.1]{N=2s+h+4,\qquad \mu=N_\phi^*=s+h,\qquad
+ N_\phi=p(N-1)+\mu,\qquad h=2\mu+4-N.}
+$h$ 计前两条 $\Lambda$ 能级的空位。两层容量为 $\mu+1,\mu+3$。记 $\mathcal C_N$ 为所有两层构型乘 $\Delta_N^p$ 后的完全投影像，$\mathcal C_N^{\min}$ 为其中填满第一层的分支。沿用第二篇 (B.3)、(C.1) 的一阶微分行空间 $\mathcal U_N$，先允许任意多项式系数，再限制电子多项式的逐元次数，记
+\paperformula{W_N=\mathcal U_N\cap\{\deg_{z_i}\le N_\phi\ \forall i\},\qquad
+ \mathcal C_N^{\min}\subseteq\mathcal C_N\subseteq W_N\subseteq Z_N.}
+$Z_N$ 为第一篇二至六体母模型的核。末一包含由第二篇 (C.1) 得到。写 $B_t=V_{t/2}$ 表示 $t$ 次二元齐次式，$V_L$ 为自旋 $L$ 的 $2L+1$ 维表示。约定 $t<0$ 时 $B_t=0$，任何空间的零次对称幂为一维。\par
+\textbf{定理。} 对 (F.1) 的全部参数，球面旋转表示和维数为
+\paperformula[F.2]{\boxed{W_N\simeq\bigoplus_{r=0}^h
+  \operatorname{Sym}^r B_{s-1}\otimes
+  \bigwedge^{N-r}\!\left(B_{\mu-r}\oplus B_{\mu-r+2}\right).}}
+\paperformula[F.3]{\begin{aligned}
+ \dim\mathcal C_N^{\min}&=\binom{\mu+3}{h},\qquad
+ \dim\mathcal C_N=\binom{N+h}{h},\\
+ \dim W_N&=\sum_{r=0}^h \binom{s+r-1}{r}\binom{N+h-2r}{h-r}.
+\end{aligned}}
+$r=0$ 的第一因子取一，这个直和项可选为 $\mathcal C_N$。当 $s=0$，所有 $r>0$ 项均为零。$r$ 记录下文的分解，单凭它无法判定 CF 激子数。若 $m_M$ 为 (F.2) 中 $L_z=M$ 的重数，则自旋 $L\ge0$ 的重数为 $m_L-m_{L+1}$。\par
+对原六体模型，以下阈值足以得到同样的完整计数。\par
+\paperformula[F.4]{s\ge S(h)\ \Longrightarrow\ Z_N=W_N,\qquad
+ S(h)=\begin{cases}
+ 0,2,5 & h=0,1,2\ \text{依次},\\
+ \max\{6h-3,\ 2h+3+\lfloor(h-1)^2/8\rfloor\} & h\ge3 .
+ \end{cases}}
+固定 $h$，沿 (F.1) 令 $s\to\infty$，有
+\paperformula[F.5]{\frac{h!}{s^h}
+ (\dim\mathcal C_N^{\min},\dim\mathcal C_N,\dim Z_N)
+ \ \longrightarrow\ (1,2^h,3^h).}
+$h=0$ 时四个空间均为同一条闭壳线，含 $s=0$。阈值以下允许有额外零模。例如 $h=2,s=1$ 给 $N=8$，(F.3) 为 $45+8+1=54$，而第二篇 (B.30) 给 $\dim Z_N=60$。\par
+\textbf{证明路线。} 第二篇 (B.4) 的条件 $N\ge\mu+4$ 即 $s\ge0$，故两层像的两项维数可直接数空位。式 (B.44) 的构造已给出以 $\binom{s}{r}$ 代替 $\binom{s+r-1}{r}$ 的下界。二者首项相同，但从 $r=2$ 起不足以推出有限球面的等式。我们先在仿射坐标中刻画 $W_N$ 的配对数据，再检查能否在给定磁通下同时实现这些数据。最后证明充分大的 $Z_N$ 不再增加任何一层。\par
+
+\subsection*{\large\color{sea}配对与标记插值}
+写 $\Delta_q(z)=\prod_{i<j\le q}(z_j-z_i)$。由二体条件，$\Psi=\Delta_N^{p-1}G$，其中 $G$ 对称，每元次数至多 $D=N-1+\mu$。三、四、五点重合时 $G$ 的消失阶至少为 $2,6,11$。记 $R_aG=G(w_1,w_1,\ldots,w_a,w_a,y_1,\ldots,y_b)$，$2a+b=N$。在只许至多 $a$ 对的层中，即 $R_{a+1}G=0$（若有此限制），有
+\paperformula[F.6]{\begin{aligned}
+ R_aG&=\Delta_a(w)^6\prod_{\ell=1}^b Q(y_\ell)^2\,\Delta_b(y)^2 T(w;y),
+ &Q(x)&=\prod_{i=1}^a(x-w_i),\\
+ d&=(h-b)/2=a-s-2,\qquad e=d+1,
+ &\deg_{w_i}T&\le h+b,\quad\deg_{y_\ell}T\le a+d-1 .
+\end{aligned}}
+四点与三点条件给前两类因子。若两个单点重合，便多出一对，故对称性给最后的平方。逐元扣除各因子给出次数界。$T$ 分别对称。$a=0$ 时剩余次数为 $\mu-N+1=-s-3<0$，故该层在 (F.1) 中为空。\par
+对 $a\ge1$，把 $j$ 个单点放在中心，允许重复。用有序表 $\sigma=(i_1,\ldots,i_j)$ 记录位置，$n_i$ 为标签 $i$ 的出现次数，$x$ 为另外 $b-j$ 个单点。设
+\paperformula[F.7]{\begin{aligned}
+ \beta&=(p-1)/2,\qquad \gamma=2p-\beta,\qquad
+ \lambda=p-\beta,\qquad c_l=\prod_{q=0}^{l-1}(\gamma+q\lambda),\quad c_0=1,\\
+ K_\sigma(w;x)&=\frac{T(w;w_{i_1},\ldots,w_{i_j},x)}
+ {\prod_i c_{n_i}Q'(w_i)^{n_i}} .
+\end{aligned}}
+称一层满足插值条件，若每个 $0\le j\le b$ 的 $K$ 都是某个多项式 $P_j(w;x;\zeta_1,\ldots,\zeta_j)$ 在 $\zeta_l=w_{i_l}$ 的值。可要求每个 $\zeta_l$ 次数小于 $a$，即分别取模 $Q(\zeta_l)$ 的余式。中心互异时唯一性给三组变量各自的对称性。关键是余式系数须在中心相碰时仍为多项式。\par
+检查此条件只需逐对考察 $u,v$ 两中心，令 $\delta=v-u$。先把其余中心当作一般参数。在任意 $q$ 个格逐格作取 $v$ 减取 $u$ 的混合差，其余格任意指定。须有
+\paperformula[F.8]{\text{每个 }q\text{ 重差均被 }\delta^q\text{ 整除}\quad(q\ge0).}
+$q=0$ 要求一般碰撞处无极点。必要性来自逐元作差。反之，记单变量 Lagrange 基为 $L_i$。在一般的 $u=v$ 处，$L_u+L_v,\delta L_v$ 和其余 $L_i$ 均正则。逐格把 $K_uL_u+K_vL_v$ 写成 $K_u(L_u+L_v)+(K_v-K_u)L_v$，即见 (F.8) 消去所有极点。原分母只有中心差，逐对消去后就是多项式。若多放一格时数据已全为零，则自由点还可各除去一份 $Q$，得到
+\paperformula[F.9]{P_\sigma^\circ(w;x)=\frac{K_\sigma(w;x)}{\prod_\ell Q(x_\ell)},\qquad
+ \deg^{\rm hom}_{w_i}P_\sigma^\circ=h+n_i e,\qquad
+ \deg^{\rm hom}_{x_\ell}P_\sigma^\circ=d-1 .}
+自由点取任一根时，插值余式在所有标记组合上为零，故其各系数也可整除。齐次次数表示把差写成旋量行列式时的变换次数。每个自由 $Q$ 消耗各中心一次。标记在 $i$ 时增加 $a+d-1$，又消耗该中心 $a-1$ 和别的中心各一次，故得 (F.9)。这些换卡公式在任意 $s$ 下成立，只需 (F.6) 的次数界与插值条件。\par
+
+\subsection*{\large\color{sea}配对层引理及其仿射证明}
+\textbf{配对层引理。} 暂不设逐元上限。固定 $a\ge1$，在 $R_{a+1}G=0$ 的条件下，一阶行空间 $\mathcal U_N$ 能给出的 (F.6) 中的 $T$，恰为满足 (F.7)、(F.8) 的分别对称多项式。对最大标记数为 $j$ 的子层，模去更少标记的部分，(F.9) 恰可取所有关于 $w,x,\zeta$ 分别对称的多项式余式。\par
+\textbf{一阶行的配对。} 写 $D_i=A_i+B_i\partial$，$U_i=A_i+\beta B_i'$。$\mathcal U_N$ 由 $\det[D_i(z_j)]\Delta_N^p$ 张成。对一对坐标取 $(z_2-z_1)^{p-1}$ 的系数，按第二篇 (B.6)，两列变为 $U(w),B(w)$，乘 $2p$。交叉因子只会给第一列加上第二列的倍数。其余 $b$ 列中，$S$ 内选 $B$，外选 $U$。由同类列的交替性，所得普通行列式可写成
+\paperformula[F.10]{\Delta_a(w)^2\prod_{\ell=1}^b Q(y_\ell)\, H_S(w;y).}
+$H_S$ 在单点及其两色标签同时置换下交替。把 (F.6) 左边除以已知因子，即使商只是有理式，也有以下恒等式。用 $l,r$ 两组变量区分行系数和 Jastrow 因子，导数不作用于外写的 $Q_i=Q(y_i)$。\par
+\paperformula[F.11]{T=\frac{(2p)^a}{\Delta_b(y)^{p+1}}\sum_{S\subseteq[b]}
+ \Big(\prod_{i\notin S}Q_i\Big)
+ \left.\left[\prod_{i\in S}
+ \big\{\gamma Q'_i+Q_i(\partial_{r_i}-\beta\partial_{l_i})\big\}\right]
+ \left(H_S(w;l)\Delta_b(r)^p\right)\right|_{l=r=y}.}
+这里 $Q'_i=Q'(y_i)$。右导数作用在跨对乘子 $Q_i^{2p}$ 上给 $2p Q'_i$，左导数作用于 (F.10) 的 $Q_i$ 给 $-\beta Q'_i$，相加就是 $\gamma Q'_i$。其余幂次由 $\Psi/\Delta_N^p=G/\Delta_N$ 中的配对留数直接约去。\par
+
+\textbf{实现给定的标记。} 固定 $j$，在 (F.11) 中用
+\paperformula[F.12]{H_S=(2p)^{-a}\Delta_b(y)\,\Phi(w;y_{S^c};y_S)
+ \quad (|S|=j),\qquad H_S=0\quad (|S|\ne j),}
+其中 $\Phi$ 对每组变量分别对称。先说明这确实来自一阶行。把全部 $U$ 坐标组成 $X$，全部 $B$ 坐标组成 $Y$，大小为 $a+b-j,a+j$。在两组内分别交替的多项式可展开为两组单项式行列式之积，分别用 $(U,B)=(z^q,0),(0,z^q)$ 即可实现。取以下多项式，整体符号与归一化由列序和 (F.12) 固定。\par
+\paperformula[F.13]{\Delta(X)\Delta(Y)\!
+ \sum_{\substack{J\subseteq Y\\|J|=a}}
+ \Phi(J;X-J;Y\setminus J)
+ \prod_{t\in Y\setminus J}
+ \frac{\prod_{x\in X}(t-x)}{\prod_{v\in J}(t-v)} .}
+$X-J$ 的含义是把第二组对称式用前 $b-j$ 个幂和表示，再逐项代入 $p_l(X)-p_l(J)$。每项分母都整除 $\Delta(Y)$。当两组共有超过 $a$ 个互异值时，每项分子均为零。当恰有 $a$ 个共有值 $w$ 时，只有 $J=w$ 留下，得到 $\Delta(X)\Delta(Y)\prod_{t\in Y\setminus w,\,x\in X\setminus w}(t-x)$ 乘 $\Phi$。按列序重排恰为 (F.10)、(F.12)。故更多配对为零，(F.6) 的商是多项式。\par
+在这个构造中，每次放置一个单点到中心都必须选 $B$。确实，(F.12) 含完整 $\Delta_b$。约去已放坐标的两份差积后，若其中有 $q$ 个已在 $w_i$，下一个 $B$ 列给
+\paperformula{\left.\left(\gamma Q'(z)+(p-\beta)q\,\frac{Q(z)}{z-w_i}\right)\right|_{z=w_i}
+ =(\gamma+q\lambda)Q'(w_i).}
+其余正则项随 $Q(z)$ 消失。逐次操作时，其他自由点保持一般位置，已放点 $\zeta$ 只给余下 $B$ 列的零阶项加上 $\lambda Q(z)/(z-\zeta)$，可写为 $\lambda(Q(z)-Q(\zeta))/(z-\zeta)$。因此对 $j$ 格有 $P^\circ_\sigma=\Phi(w;x;w_\sigma)$，多放一格为零。对较少格，归一化后也可插值，因为余式表达中的分母只剩自由点之间的差，逐格插值的分母又只可能是中心差。两类分母互素。由最大 $j$ 递减到零，依次实现 (F.9)，证明了引理的充分性。\par
+
+\textbf{两个中心上可能缺少的条件。} 以下计算同时用于引理的必要性和六体上界。设较少标记均已满足插值条件。在 $j\ge1$ 个格上固定两个中心 $u=c-\delta/2,\ v=c+\delta/2$。只计这两个中心带来的分母，令
+\paperformula[F.14]{\begin{aligned}
+ f_r&=\frac{T(w;u^{[r]},v^{[j-r]},x)}
+ {(-1)^r\delta^j c_r c_{j-r}},\qquad 0\le r\le j,\\
+ k_r(y)&=\frac{T(w;u^{[r]},v^{[j-1-r]},y,x)}
+ {(-1)^r\delta^{j-1} c_r c_{j-1-r}},\qquad 0\le r<j .
+\end{aligned}}
+方括号表示重复。与 (F.7) 相比省去了 $R(z)=Q(z)/((z-u)(z-v))$ 在各标记上的乘积。在一般的 $u=v$ 处，乘除这些因子保持 (F.8)，因为它们逐格正则可逆。由 $k_r(v),k_r(u)$ 的定义，
+\paperformula[F.15]{(\gamma+r\lambda) f_{r+1}
+ +(\gamma+(j-1-r)\lambda) f_r
+ =\frac{k_r(v)-k_r(u)}{\delta}.}
+对 $r=0,\ldots,j-1$ 上的离散函数，(F.8) 等价于其次数 $<j$ 的插值多项式中 $r^q$ 的系数含 $\delta^q$，这是 Newton 差分公式。它适用于右边，因为 $k_r(y)$ 的各差分仍是 $y$ 的多项式，取 $y=v,u$ 的差再除以 $\delta$ 不损失原有因子。左边算子在 $r^q$ 上的首系数为 $2\gamma+(j-1+q)\lambda>0$。在次数 $<j$ 的多项式空间中逐次解得特解 $P(r)$，其 $q$ 次系数仍含 $\delta^q$。递推的齐次解只有一维，故
+\paperformula[F.16]{f_r=P(r)+A\,\frac{(-1)^r}{c_r c_{j-r}},\qquad
+ A=\delta^{j-2}g(c)+O(\delta^j).}
+证明第二式时，对 $k_r(v)=\delta(\gamma+(j-1-r)\lambda)f_r$ 取 $j-1$ 重差。左边含 $\delta^{j-1}$，右边 $P$ 的贡献也含此因子，因为只有次数至少 $j-2$ 的项可能留下。乘 $A$ 的交替符号与差分的符号相消，得到非零常数乘 $\delta A$。故 $A$ 至少有 $j-2$ 阶。交换 $u,v$ 并把 $r$ 换成 $j-r$，由分解唯一性，$A(-\delta)=(-1)^j A(\delta)$。这给 (F.16)，其中 $g$ 也依赖其余参数。$g=0$ 时 $f_r$ 满足全部差分条件。反之，$j$ 重差消去 $P$，齐次项的 $j$ 重差不为零，故必须 $g=0$。\par
+
+\textbf{一阶行排除这一障碍。} 先取恰好两个中心、$b=j$，此时 $Q(x)=(x-u)(x-v)$。对 $u<v$，在 $u<y_1<\cdots<y_j<v$ 上取归一化平均 $\langle\cdot\rangle$，密度正比于
+\paperformula{\Delta_j(y)^{p+1}\prod_i\rho(y_i),\qquad \rho(y)=|Q(y)|^{\gamma-1}.}
+由 (F.11) 得
+\paperformula[F.17]{\langle T\rangle=(2p)^2
+ \left\langle \prod_i Q(y_i)\,
+ \frac{\sum_S(-1-\beta)^{|S|}\partial_S H_S(w;y)}{\Delta_j(y)}\right\rangle
+ \in\delta^{2j}\mathbb C[c,\delta],\qquad \partial_S=\prod_{i\in S}\partial_{y_i}.}
+事实上密度消掉 (F.11) 的分母。将每个右导数分部积分到左边，$(\rho Q)'=\gamma\rho Q'$ 抵消零阶项，留下 $-(1+\beta)Q$ 乘左导数。端点处 $\rho Q=0$。在单点相遇的边界，正待移走的右导数尚未作用于其变量，另一变量至多损失一次差。当 $p=1$ 且另一变量仍有右导数时，二者均为未处理的 $B$ 列，左边的 $H_S$ 仍含一次差。故无边界项。分子求和后交替，除以 $\Delta_j$ 仍为多项式。置 $y_i=u+\delta t_i$，归一化后的测度与 $u,v$ 无关，而每个 $Q$ 给 $\delta^2$。因此整除性是多项式恒等式。\par
+现在按相碰两中心上的标记总数 $j$ 归纳，$j=0$ 无条件。先解释为何只需证明恰有两个中心、$j$ 个单点的情形。固定其他粒子，切片仍为一阶行，见第二篇 C01。对称商中组外的差幂可在小组重合处作为可逆公因子处理。更确切地，先将组外粒子固定在互异的一般位置，除去组内 $\Delta_{4+j}^{p-1}$ 得到一阶行的对称商。若需先令外部成对，可改为取每个外部对的 $p-1$ 次差系数。二体整除性使所得结果正好是令外部成对后的 $G$ 乘以其余差幂。小组内再多成一对仍给零。由 (F.6)，小组的 $T$ 与原来的 $T$ 相差一个不依赖所选单点的因子及每个单点乘同一多项式的因子。它们均在一般的 $u=v$、所选单点位于该处时可逆。故 (F.8) 在两者间等价。其他标记可先作为自由点，证明整除后再代入。\par
+在两个中心、$j$ 个单点的情形，较少标记已由归纳处理。令 $T_*=T-\delta^{2j-2}g(c)$，这里 $g$ 来自 (F.16)。此时 $g(c)$ 是多项式，因为 (F.14) 的分母除常数外只有 $\delta$ 的幂，求 $P$ 仅需除以非零常数。所减项在 $j$ 格的表中恰消去障碍。在 $l<j$ 格时它归一化后仍含 $\delta^{2j-2-l}$，而 $2j-2-l\ge l$。故 $T_*$ 通过全部插值条件，按已经证明的充分性可由一阶行实现。对 $T$ 与 $T_*$ 分别用 (F.17)，其差与单点无关，故 $\delta^{2j}\mid\delta^{2j-2}g(c)$，即 $g=0$。这完成配对层引理。此论证对 $s$ 无限制。\par
+
+\subsection*{\large\color{sea}从仿射层回到固定磁通}
+一个仿射提升可能超过逐元次数上限。为检查不同坐标卡上的提升能否拼在一起，以下使用射影空间的线丛。把 $m$ 个无序球面点看成一个二元 $m$ 次式的根，其参数空间为 $\mathbb P^m$。每个根上各有 $t$ 次的对称齐次式对应系数空间上线丛 $\mathcal O(t)$ 的全局截面。这也可在没有无穷远根的卡中通过基本对称多项式和维数 $\binom{m+t}m$ 看出。记 $H^0$ 为全局截面。短正合列中有
+\paperformula[F.18]{0\to\mathscr A\to\mathscr B\to\mathscr C\to0,\qquad
+ H^1(\mathscr A)=0\ \Longrightarrow\ H^0(\mathscr B)\twoheadrightarrow H^0(\mathscr C).}
+用到的标准结果为 \href{https://stacks.math.columbia.edu/tag/01XS}{射影空间上同调}、\href{https://stacks.math.columbia.edu/tag/0BEC}{乘积公式}和\href{https://stacks.math.columbia.edu/tag/0AVV}{仿射直像}。对 $m\ge1$，$\mathcal O(t)$ 只可能在 $t\ge0$ 有零次上同调，或在 $t\le-m-1$ 有第 $m$ 次上同调。点 $\mathbb P^0$ 上的线丛一律给一维截面。\par
+在 $\mathcal O_{\mathbb P^N}(D)$ 内取局部满足 $\Delta_N^{p-1}G\in\mathcal U_N$ 的子层。仿射条件构成对称多项式理想，因为对称乘子由 $\prod_i q(z_i)$ 张成，可将各行右复合乘法 $q$。对任意仿射式先取足够大的电子磁通，第二篇 C01 的旋转封闭性保证换卡后仍在理想中。不同磁通带来的额外对称乘子在交集上是单位。故子层定义相容，$H^0$ 乘回统计因子正是 $W_N$。按至多 $a$ 对递增取子层，在第 $a$ 个商中再按至多 $j$ 个标记递增。各层的零条件在换卡时都保持。\par
+\textbf{固定 $a\ge1$。} 设 $Q$ 表示 $a$ 个中心的二元式，$\pi$ 忘掉所选的一个根。定义
+\paperformula[F.19]{\mathcal D=\{(Q,\zeta)\in\mathbb P^a\times\mathbb P^1:Q(\zeta)=0\},
+ \qquad \mathcal E_e=\pi_*\big(\mathcal O_{\mathbb P^1}(e)|_{\mathcal D}\big).}
+右端线丛先拉回乘积。$\mathcal E_e$ 为秩 $a$ 的向量丛，在有限根的卡上用模 $Q$ 的余式表示，重根处保留导数数据。由 (F.9)，第 $(a,j)$ 个商的上同调等于以下乘积上向量丛的上同调，
+\paperformula[F.20]{\big(\mathcal O_{\mathbb P^a}(h)\otimes\operatorname{Sym}^j\mathcal E_e\big)
+ \boxtimes \mathcal O_{\mathbb P^{b-j}}(d-1).}
+这里 $\boxtimes$ 表示两因子拉回乘积后取张量积。为说明 (F.20)，先给 $j$ 个标记排序，取 $\mathcal D$ 在 $\mathbb P^a$ 上的 $j$ 重纤维积，再乘代表自由点的 $\mathbb P^{b-j}$。它到电子坐标的映射为
+\paperformula{(Q;\zeta_1,\ldots,\zeta_j;X)\longmapsto Q^2 X \prod_l l_{\zeta_l},}
+其中 $l_{\zeta}$ 是以 $\zeta$ 为根的一次式。此映射有限，因为每张仿射卡上所有根都满足原来电子组的首一方程。电子对称乘子经此映射拉回，正是它在 (F.9) 上的作用。配对层引理给出余式模的同构，(F.9) 给出其换卡权重。逐格对首一式取余使有序余式模在中心和自由点系数环上自由，故在互异根处核对的换卡关系也在重根处成立。到这里尚未使用 $s\ge0$。因此该商是相应线丛的有限直像取标记对称部分。改向中心和自由点作有限直像，就得到 (F.20)。有限直像保持上同调，对称部分是平均投影给出的直和因子。\par
+由 $\mathcal D$ 的方程，在根变量上对下列序列取上同调，
+\paperformula{0\to\mathcal O(-1)\boxtimes\mathcal O(e-a)
+ \xrightarrow{\times Q}\mathcal O\boxtimes\mathcal O(e)\to\mathcal O_{\mathcal D}(e)\to0.}
+在 $\mathbb P^1$ 上，$H^0(\mathcal O(t))=B_t$，$H^1(\mathcal O(t))=B_{-t-2}^*$。这些旋转表示自对偶。因 $e=a-s-1$，在 $s\ge0$ 时得到
+\paperformula[F.21]{\begin{aligned}
+ -1\le e\le a-1:\quad &\mathcal E_e\simeq
+ B_e\otimes\mathcal O\ \oplus\ B_{s-1}\otimes\mathcal O(-1),\\
+ e\le-1:\quad &0\to\mathcal E_e\to B_{s-1}\otimes\mathcal O(-1)
+ \to B_{-e-2}\otimes\mathcal O\to0 .
+\end{aligned}}
+第一行的短正合列由 $H^1(\mathbb P^a,\mathcal O(1))=0$ 分裂，再对旋转群平均可取等变分裂。\par
+
+\textbf{检查提升障碍。} 当 $b\le h$ 时 $d\ge0$，(F.20) 的中心部分只含 $\mathcal O(h-r)$，$0\le r\le j\le b\le h$，自由点部分次数至少为 $-1$。故每步均无正次上同调。下面证明 $b>h$ 时整个配对商的 $H^0,H^1$ 均为零。\par
+零对层为 $\Delta_N^2$ 乘对称式。反向实现时，乘回统计因子并除去 $\Delta_N^p$，余式交替，展开为纯乘法行的行列式即可。因此这一层对应 $\mathcal O_{\mathbb P^N}(-s-3)$。一对层不涉及中心碰撞，全部 $T$ 都可提升，故直接用 $\mathcal O_{\mathbb P^1}(h+b)\boxtimes\mathcal O_{\mathbb P^b}(-1-s)$。两者的 $H^0,H^1$ 均为零，后一式用 $b=N-2\ge2$。以下设 $a\ge2$。\par
+若 $b\ge h+4$，则 $e\le-1$。自由点数至少二时，自由点因子已无 $H^0,H^1$。恰有一个自由点时 $j=b-1>h$，中心因子由 (F.21) 嵌入若干份 $\mathcal O(h-j)$，故无截面，乘积仍无 $H^0,H^1$。若 $j=b$，记 (F.21) 第二行的中、末丛为 $A,B$。有
+\paperformula{0\to\operatorname{Sym}^b\mathcal E_e\to\operatorname{Sym}^b A
+ \longrightarrow\operatorname{Sym}^{b-1}A\otimes B .}
+末箭头把一份投到 $B$ 后相加，局部分裂即可看出其核。扭转 $h$ 后末项次数 $h-b+1<0$，其像无截面。中项为若干份 $\mathcal O(h-b)$，$a\ge2$，故无 $H^0,H^1$。对像取短正合列，首项也无 $H^0,H^1$。\par
+最后 $b=h+2$ 时 $d=-1,e=0$。$j\le b-2$ 的自由因子为维数至少二的射影空间上的 $\mathcal O(-2)$，全部上同调为零。其余两步只需比较 $j=b-1$ 的 $H^1$ 与 $j=b$ 的 $H^0$。由 (F.21) 展开，这两者各为
+\paperformula[F.22]{\bigoplus_{r=0}^{h}
+ \operatorname{Sym}^r B_{s-1}\otimes H^0(\mathbb P^a,\mathcal O(h-r)).}
+前者使用 $H^1(\mathbb P^1,\mathcal O(-2))\simeq\mathbb C$，后者的 $H^1$ 为零。只须证明整个配对商的 $H^0$ 为零，连接映射便因等维而为同构。\par
+固定互异有限中心。一个截面给出 (F.7) 中 $j=b$ 的表。由 (F.22)，每项至少有一个格来自 $B_0\otimes\mathcal O$，即这个格不影响函数值。另一方面，固定前 $b-1$ 格 $\tau$，最后一个单点次数至多 $a-2$。在全部 $a$ 个中心插值，$a-1$ 次系数为零，即
+\paperformula[F.23]{0=\sum_i(\gamma+\lambda n_i(\tau))K_{(\tau,i)},\qquad
+ \langle H,K\rangle_c=\sum_\sigma\Big(\prod_i c_{n_i(\sigma)}\Big)\overline{H_\sigma}K_\sigma .}
+故 $K$ 正交于所有不依赖最后一格的表，由对称性可换成任一格。$K$ 自身是这些表的和，而各权重严格正，故 $K=0$。逐变量插值得 $T=0$。这证明了所需消失。\par
+至此，按 $a$ 递增应用 (F.18) 即可在原磁通提升每一层的全局数据。当 $b\le h$ 时，每个标记子层也能逐步提升。这里仅对 $b>h$ 的整个配对商使用消失性。\par
+
+\subsection*{\large\color{sea}从逐层表示恢复自旋}
+取旋转不变内积，就能将各步的商写成直和因子。对 $b\le h$，在 (F.21) 的 $j$ 个因子中选 $r$ 个第二项。把无序根的表达式和系数表达式分别用于自由点和中心，即用 $H^0(\mathbb P^m,\mathcal O(t))\simeq\operatorname{Sym}^m B_t\simeq\operatorname{Sym}^t B_m$（$t\ge0$），由 (F.20) 得
+\paperformula[F.24]{\operatorname{Sym}^{h-r}B_a\otimes\operatorname{Sym}^r B_{s-1}
+ \otimes\operatorname{Sym}^{j-r}B_{d+1}\otimes\operatorname{Sym}^{b-j}B_{d-1},
+ \qquad 0\le r\le j\le b.}
+$d=0$ 时，只有无自由点的项保留。由自旋 $d/2$ 与 $1/2$ 的合成，固定 $r$ 对末两项求和得
+\paperformula[F.25]{\bigoplus_{j=r}^b
+ \operatorname{Sym}^{j-r}B_{d+1}\otimes\operatorname{Sym}^{b-j}B_{d-1}
+ \simeq \operatorname{Sym}^{b-r}(B_d\otimes B_1).}
+
+\textbf{两色外幂的逐层满射。} 暂取任意非负整数 $N',\mu'$，要求 $h'=2\mu'+4-N'\ge0$，不要求 $N'\ge\mu'+4$。将 $B_{\mu'+1}\otimes B_1$ 的两个颜色分量记为 $f,g$，各为次数至多 $\mu'+1$ 的独立多项式。对其 $N'$ 次外幂，在 $a$ 个中心各取 $f,g$ 两列，其余 $b'=N'-2a$ 个单点各选一色。取所有更高配对读出为零的部分，逐分量除去
+\paperformula{\Delta_a(w)^2\prod_{\ell=1}^{b'} Q(y_\ell)\,\Delta_{b'}(y).}
+同色列交替给前两类因子。单点相遇时，同色由交替性为零，异色由多成一对为零，故有最后一个因子。余式 $\Phi$ 对中心对称，对单点及颜色同时置换也对称。逐元扣除次数，中心上限 $2(\mu'+1)-2(a-1)-b'=h'$，单点上限 $\mu'+1-a-(b'-1)=d'=(h'-b')/2$。若 $d'<0$，有 $b'\ge h'+2$，该层为空。中心颜色取行列式，坐标差齐次化为旋量行列式，都与旋转相容。\par
+因此第 $a$ 层嵌入 $\operatorname{Sym}^{h'}B_a\otimes\operatorname{Sym}^{b'}(B_{d'}\otimes B_1)$。零对读出保留所有分量，故各层维数之和正是输入维数。各层上界之和也等于此数，
+\paperformula[F.26]{\sum_{2a+b'=N'}\binom{h'+a}{a}\binom{h'+1}{b'}
+ =[x^{N'}]\frac{(1+x)^{h'+1}}{(1-x^2)^{h'+1}}
+ =\binom{N'+h'}{N'}.}
+故每个允许的 $\Phi$ 都能逐层实现。利用 $B_{\mu'+1}\otimes B_1\simeq B_{\mu'}\oplus B_{\mu'+2}$ 有
+\paperformula[F.27]{\bigwedge^{N'}(B_{\mu'}\oplus B_{\mu'+2})
+ \simeq\bigoplus_{\substack{2a+b'=N'\\0\le b'\le h'}}
+ \operatorname{Sym}^{h'}B_a\otimes\operatorname{Sym}^{b'}(B_{d'}\otimes B_1).}
+这里的满射是形式两色行的结论。联系微分行时还须验证行变换。取 $N'=N-r,\ \mu'=\mu-r,\ h'=h-r,\ b'=b-r$，则 $d'=d$。由 (F.24)、(F.25) 对所有 $a$ 求和，得到 (F.27) 乘公共因子 $\operatorname{Sym}^r B_{s-1}$。再对 $r$ 求和即得 (F.2)。由第二篇 B01，$\mathcal C_N$ 与 $r=0$ 的表示同构，可取它为这一项。取维数得 (F.3)。\par
+
+\subsection*{\large\color{sea}由五、六体条件封闭全部标记}
+最后证明 (F.4)。$h=0$ 用第一篇 A01。$h=1$ 置 $n=s+2$，$h=2$ 置 $n=s+3$，(F.3) 的最后一行分别为 $3n$ 和 $(9n^2-11n+8)/2$。第二篇 B03、B07 分别在 $n\ge4$ 和 $n\ge8$ 给出相同的核维数，结合包含即得结论。以下取 $h\ge3$，从 $Z_N$ 的任一非零态开始，取使 $R_aG\ne0$ 的最大 $a$，于是 (F.6) 成立。\par
+
+\textbf{一个和两个标记。} 先在一般位置固定其他粒子。两中心 $u,v$ 与一个单点重合时，(F.6) 已提出十次，五体条件还要求一次。因此 $j=1$ 时 (F.7) 正则，且交换中心得到的两值在碰撞处相同。\par
+令 $u=c-\delta/2,v=c+\delta/2$，两个单点为 $c+\xi,c+\eta$。第二篇 (B.18) 中 $C=0$，因为再成一对将超过 $a$。该处只用六个粒子的首阶和六体泛函，其余粒子给公共乘子。六点至少十八次，(F.6) 已提出十六次，故 $T$ 无常数及一次项。由第二篇 (B.21)、(B.24)，其二次项和系数满足
+\paperformula[F.28]{\begin{aligned}
+ T_{[2]}&=M(A\delta^2+B\xi\eta),\qquad
+ (12X-8)A=(X-2)B,\quad X=3+1/p,\\
+ 4A+B&=\frac{c_2}{c_1^2}(B-4A),\qquad
+ \frac{c_2}{c_1^2}=\frac{4p+2}{3p+1}.
+\end{aligned}}
+两点同放时 $\xi\eta=\delta^2/4$，分放时为 $-\delta^2/4$，$Q'$ 乘积也变号。故 $K_{uu},K_{uv},K_{vv}$ 正则且在 $u=v$ 处相等。二重差 $K_{uu}-2K_{uv}+K_{vv}$ 是 $\delta$ 的偶函数，必含 $\delta^2$。这就证明了 $j\le2$ 的 (F.8)。\par
+
+\textbf{先限制单点数。} 暂限每个中心至多两个标记。任意两中心合计至多四个，(F.7) 此时全为多项式。为核对分母，设这两个中心共带 $l=3,4$ 个标记，偏移为 $\xi_1,\ldots,\xi_l$。写 $T=T_0+\delta^2T_2+O(\delta^4)$，五体条件给 $\prod_i\xi_i\mid T_0$。由 (F.28)，对任意两格 $i,k$ 有
+\paperformula{T_2|_{\xi_i=\xi_k=0}=\frac{X-2}{12X-8}[\xi_i\xi_k]T_0.}
+右边含其余偏移的乘积。遍历 $i,k$，排除了 $T_2$ 中次数低于 $l-2$ 的项。故代 $\xi_i=\pm\delta/2$ 后分子含 $\delta^l$。逐对消去全部分母后，(F.6)、(F.7) 给每个多项式表项以下上限，
+\paperformula[F.29]{\deg_{w_i}K_\sigma\le h+b-j+n_i e.}
+要证 $d\ge-h$，只需看 $d=-q<0$，于是 $b=h+2q$。在每中心至多两个标记下，取使表项非零的最大 $j$。若 $j<b$，设有 $t$ 个中心已满。每个自由点在其余 $a-t$ 个中心都给零，次数至多 $a-q-1$，故 $t\ge q+1$，$j\ge2q+2$。在一个已满中心用 (F.29) 得
+\paperformula{0\le h+b-j+2(1-q)\le 2h-2q.}
+若 $j=b$，有标记的中心给 $q\le h+1$。等号时，双标记次数上限为 $-h$，单标记中心为零次，故所有标记必须分离且表项与这些中心无关。但任意两个合并时，由 (F.28) 其值等于双标记表项的零值，矛盾。因此
+\paperformula[F.30]{d\ge-h,\qquad b\le3h.}
+
+\textbf{用第三个中心检测更高标记。} 现取消每中心两个标记的限制。按 $j=3,\ldots,b$ 归纳，设较少标记满足全部插值条件。选择任意两中心 $u,v$，若二者合计标记少于 $j$，先把其余标记留作自由点，使用归纳结论后再代入。此时相对于 $u=v$，其他标记的归一化因子均为单位。若 $j$ 个标记全在这两处，由 (F.16)，可能的障碍也至少含 $\delta^{j-2}$。故所有表项都已是多项式，且在任意两中心相遇时可在二者间任意移动标记而不改其值。\par
+固定第一格在 $u$，对其余各格取差。仍用 $R(z)=Q(z)/((z-u)(z-v))$，令
+\paperformula[F.31]{\begin{aligned}
+ \mathcal B(u,v)&=\sum_{r=0}^{j-1}(-1)^r\binom{j-1}{r}
+ K_{u^{[r+1]},v^{[j-1-r]}},\\
+ \mathcal A(c)&=[\delta^{j-2}]\mathcal B(c-\delta/2,c+\delta/2)
+ =-\frac{g(c)}{R(c)^j}\sum_{r=0}^{j-1}\frac{\binom{j-1}{r}}{c_{r+1}c_{j-1-r}} .
+\end{aligned}}
+为得末式，将 (F.16) 逐格除回 $R$。$P$ 的贡献满足插值条件，故含 $\delta^{j-1}$。障碍项的符号与差分符号相乘全为负。因此 $\mathcal B$ 在 $j-2$ 次以下全为零，$\mathcal A=0$ 恰好排除 $g$。由 (F.29)，两中心的次数上限相加，再扣去取系数用掉的 $j-2$ 次，得到
+\paperformula[F.32]{\deg_c\mathcal A\le 2(h+b-j)+je-(j-2).}
+把第一格移到另一个中心 $w_l$，所得 $\mathcal B_l$ 被 $\delta^{j-1}$ 整除，因为 $u,v$ 上只有 $j-1$ 个标记。这一多项式整除在 $w_l=u$ 时仍成立，而此时 $\mathcal B_l=\mathcal B$。在 $\mathcal B$ 中先代 $w_l=c-\delta/2$ 再取 $\delta^{j-2}$ 的系数，因没有更低次项，恰得 $\mathcal A|_{w_l=c}=0$。故所有 $a-2$ 个不同的因子 $c-w_l$ 都整除 $\mathcal A$。于是下列不等式足以排除障碍，
+\paperformula[F.33]{a-2>2(h+b-j)+je-(j-2)
+ \quad\Longleftrightarrow\quad s>4h+2-5d+j(d-2).}
+若 $d\le2$，取 $j=3$，右侧由 (F.30) 至多为 $6h-4$。若 $d>2$，取 $j=b=h-2d$，右侧至多为
+\paperformula{2h+2+(h-1)d-2d^2\le 2h+2+\lfloor(h-1)^2/8\rfloor .}
+所以 (F.4) 的整数阈值足以完成归纳。\par
+
+\textbf{在同一磁通下逐层扣除。} 六体模型旋转不变，以上检验在任一把所有点移到有限处的卡上都成立。由配对层引理，$T$ 是整个第 $a$ 个配对商的全局截面。若 $b>h$，这样的截面只能为零。若 $b\le h$，由 (F.18) 后的消失性证明，它可在原磁通下提升为 $W_N$ 中至多含 $a$ 对的态。扣去此态，余下的仍在 $Z_N$ 中，最多能取的对数严格减小。零对层为空，故 $Z_N\subseteq W_N$。这就证明了 (F.4)。\par
+最后，(F.3) 中第 $r$ 项乘 $h!/s^h$ 后趋于 $\binom{h}{r}2^{h-r}$。对 $r$ 求和得 $3^h$，最低分支和全部两层像分别给 $1$ 与 $2^h$，即 (F.5)。这些是固定空穴数下的态数比。阈值只给充分条件，计数本身不判定能隙或加入微扰后的能级次序。\par
+
+\textbf{有限核对。} \texttt{checks/holes/count.py} 分别从 (F.2)、(F.24) 展开 $s=0,\ldots,5$、$h=0,\ldots,6$ 的全部 $L_z$ 权重并逐项比较。它还在两个中心、$b=j$ 时比较两组条件的矩阵秩。一组取 (F.8) 全部差分，另一组保留少于 $j$ 格的检验，再加 (F.17) 的平均在 $2j$ 次以下为零。用 $\delta$ 的偶次幂乘单点偏移的对称单项式作基。在 $p=1,\ 1\le j\le4$ 和 $p=3,\ 1\le j\le3$ 时，逐次计算至 $2j-1$ 次，两组行空间相同。相对少于 $j$ 格的检验，仅在 $2j-2$ 次多一条条件。这里 $p$ 为奇数，归一化区间上的对称积分可在整个单位立方体上用有理数求值。附加参数 $s,h$ 可输出 (F.3) 的维数及 $W_N$ 的各自旋重数。脚本未对原六体哈密顿量作全空间对角化。\par
+
+\clearpage
+\setlength{\parskip}{.13em}\setlength{\smallskipamount}{2pt}
+\papersection{ParticleSupport}{F04 · 最低 CF 分支的粒子支撑与体数下界}
+在 (F.1) 的球面上，固定 $p\ge1$ 和 $h,s\ge0$。令 $\mu=s+h$，$N=2s+h+4$，$N_\phi=p(N-1)+\mu$。最低分支要求投影前填满 $\Lambda_0$，只在 $\Lambda_1$ 留 $h$ 个空位，占据数为 $(\mu+1,\mu+3-h)$。$\mathcal C_N^{\min}$ 包括这一占据下所有轨道选择的投影及其线性组合。$\mathcal C_N$ 则允许空位分布在两层。以下粒子切割保留所有轨道，粒子数变化时磁通 $N_\phi$ 不变。\par
+\textbf{定义。} 对非零 $N$ 粒子子空间 $S$，记 $P_S$ 为正交投影。其 $k$ 粒子支撑为\par
+\paperformula[P.1]{\mathcal R_k(S)=\operatorname{im}\operatorname{Tr}_{k+1,\ldots,N}
+ \frac{P_S}{\dim S}
+ =\operatorname{span}\{(1\otimes\ell)\Psi:\Psi\in S,\ \ell\in(\mathcal V^{\otimes(N-k)})^*\}.}
+其中 $\mathcal V$ 是当前单粒子空间。在 $S$ 及外侧各取正交基，偏迹就是各切片的秩一正算符之和，故两种定义相同。我们关心整个分支的支撑，未对其中每个纯态分别作满秩断言。\par
+
+\textbf{定理。} 令 $K=\lfloor s/(p+1)\rfloor$。对 $1\le k\le K$，记 $\mu_k=N_\phi-p(k-1)=\mu+p(N-k)$，$\mathcal C_k$ 是该有效磁通下的全两层投影像。则\par
+\paperformula[P.2]{\boxed{\mathcal R_k(\mathcal C_N^{\min})=\mathcal R_k(\mathcal C_N)=\mathcal C_k .}}
+设 $H$ 在这一个 $N,N_\phi$ 上由至多 $b$ 体的项组成。每个 $j$ 体项在 $j$ 粒子的相应统计空间上正半定，作用于选定子集，在其余粒子上取恒等，可对各子集求和。若 $h\ge1$ 且要求 $\ker H=\mathcal C_N^{\min}$，则\par
+\paperformula[P.3]{\boxed{b\ge 1+\left\lfloor\frac{s}{p+1}\right\rfloor
+ =1+\left\lfloor\frac{N-h-4}{2(p+1)}\right\rfloor .}}
+允许逐尺寸选择相互作用，不限制轨道范围、旋转对称性或相对角动量截断。下面先证 (P.2)、(P.3)，再计算低体正项必然保留的额外零模数。\par
+
+\subsection*{\large\color{sea}两分量表示与被迹掉一侧的投影}
+在仿射坐标下，把单粒子双次数 $(N_\phi+1,1)$ 的波函数写成两份多项式 $(u,v)$，分别乘两个共轭旋量分量。去掉公因子 $1/(N_\phi+2)$，最低朗道能级投影为\par
+\paperformula[P.4]{\begin{aligned}
+ \Pi(u,v)&=(N_\phi+1)u-zu'+v',\\
+ \Pi(gu,gv)&=Ag+Bg',\qquad B=v-zu,\quad A=(N_\phi+2)u+B'.
+\end{aligned}}
+第一式是对两个齐次旋量分量分别求导相加。用 $\mathcal A_m=\mathbb C[z]_{\le m+1}\otimes\mathbb C^2$ 记行的两分量坐标。取 $j$ 个粒子，$P_j=p(j-1)$，$m=\mu_j=N_\phi-P_j$。由 (P.4)，$\mathcal A_m$ 对应第二篇 (B.3) 的 $E_m(P_j)$。最高次满足 $A_{m+1}=-P_jB_{m+2}$，反变换为 $u=(A-B')/(N_\phi+2)$、$v=B+zu$。因此\par
+\paperformula[P.5]{\mathcal H_j=\Delta_j^p\textstyle\bigwedge^j\mathcal A_{\mu_j},
+ \qquad \Pi^{\otimes j}\mathcal H_j=\mathcal C_j,\qquad
+ \Delta_j=\prod_{i<l\le j}(z_l-z_i).}
+外幂对坐标及其分量标签同时反对称。以下把这两个分量简称为两色。它们和两条 $\Lambda$ 能级的关系是\par
+\paperformula[P.6]{\begin{aligned}
+ D_0&=\{(f,zf):\deg f\le\mu\}\subset\mathcal A_\mu,\qquad
+ \mathcal A_\mu/D_0\simeq\Lambda_1,\\
+ \mathcal H_N^{\min}
+ &=\Delta_N^p\left[\left(\textstyle\bigwedge^{\mu+1} D_0\right)
+ \wedge\left(\textstyle\bigwedge^{\mu+3-h}\mathcal A_\mu\right)\right],
+ \qquad \mathcal C_N^{\min}=\Pi^{\otimes N}\mathcal H_N^{\min}.
+\end{aligned}}
+这里 $D_0$ 就是 $\Lambda_0$。乘单位旋量的模方把最低层轨道 $f$ 写成 $(f,zf)$，也可由 $B=0$ 看出。填满 $D_0$ 后，其他各行在 $D_0$ 中的分量外乘为零，故可取任意商代表。各色均有 $\mu+2$ 个轨道，与两层的 $\mu+1,\mu+3$ 个轨道需加区别。\par
+
+将 $\Delta_N^p$ 分为内侧、外侧和交叉三部分。交叉部分对每个内侧变量只增加 $p(N-k)$ 次，对每个外侧变量只增加 $pk$ 次。分别除去各自的 Vandermonde 幂后，两边都保留外幂统计性。因此两种输入均在 $\mathcal H_k\otimes\mathcal H_{N-k}$ 内。由第二篇 (B.4)，外侧投影单射，因为\par
+\paperformula[P.7]{(N-k)-\mu_{N-k}-4=s-(p+1)k\ge0 .}
+外侧任一线性泛函都可先在投影像上用逆映射定义，再延拓到全空间。故 $\mathcal R_k(\Pi^{\otimes N}S)=\Pi^{\otimes k}\mathcal R_k(S)$ 对上述两个输入成立。内侧投影可以有核。要证 (P.2)，只须证明\par
+\paperformula[P.8]{\mathcal R_k(\mathcal H_N^{\min})=\mathcal H_k .}
+
+\subsection*{\large\color{sea}两色分解与逐块消元}
+令 $L=\mu+2$。固定任意非零多项式 $q$，$\deg q\le h$。在 (P.6) 选以下 $N$ 行\par
+\paperformula[P.9]{(z^j,z^{j+1})\ (0\le j\le L-2),\qquad
+ (0,1),\qquad (z^jq,0)\ (0\le j<L-h).}
+最后 $L-h$ 行只能放在第一色的列上。因此第一色至少有 $L-h$ 人。恰好达到这个数时，前 $L-1$ 行全用第二分量，连同 $(0,1)$ 正好占满第二色。用 $X,Y$ 表示两色坐标，这一分量为\par
+\paperformula[P.10]{\pm\Delta_N^p\,\Delta(X)\Delta(Y)\prod_{x\in X}q(x).}
+固定内侧 $a$ 个第一色、$b=k-a$ 个第二色。在外侧分别取 $d,e$ 个两色坐标的函数值，其中\par
+\paperformula[P.11]{d=L-h-a=s+2-a\ge k+b,\qquad
+ e=L-b=s+h+2-b\ge k+a .}
+用了 $s\ge(p+1)k\ge2k$。如此得到的切片在内侧只有第一色人数 $a'\ge a$ 的分量。其 $a'=a$ 分量完全由 (P.10) 给出。这保证了按 $a=k,k-1,\ldots,0$ 下降的消元顺序。只要每个对角分量张满相应的颜色子空间，便能用已得到的 $a'>a$ 分量消掉其余项。因此无须把独立的颜色选择误当成真实的 $\Lambda$ 层占据。\par
+
+记内侧坐标为 $x,y$，外侧为 $t_i,u_j$。定义\par
+\paperformula[P.12]{f(t)=\prod_{\alpha=1}^a(t-x_\alpha),\qquad
+ g(t)=\prod_{\beta=1}^b(t-y_\beta),\qquad R=fg,\quad A=R^pf,\quad B=R^pg.}
+在对角分量中除去 $\Delta_k^p\Delta(x)\Delta(y)$ 和只含外部坐标的标量，得到\par
+\paperformula[P.13]{\prod_{\alpha=1}^a q(x_\alpha)
+ \prod_{i=1}^d A(t_i)\prod_{j=1}^e B(u_j).}
+固定非零 $q$ 时，外部标量在互异且避开 $q$ 零点的一般位置非零。只用这个稠密集上的取值就能张满全部系数，因为一个线性泛函若在这些取值上为零，便在多项式的每个系数上为零。\par
+
+\textbf{交叉因子的张成。} 暂把 $f,g$ 看作具有独立系数的 $a,b$ 次二元齐次式，在仿射图中按升幂记系数为 $f_i,g_j$。用 $[U]$ 记二元式 $U$ 的系数的线性张成，空间相乘指所有乘积的张成。令 $S_{D,E}$ 是关于两组系数分别齐次 $D,E$ 次的全部多项式。我们证明\par
+\paperformula[P.14]{[A]^d[B]^e=S_{D,E},\qquad
+ D=p(d+e)+d,\qquad E=p(d+e)+e.}
+第一步，乘法 $R=fg$ 的系数满足 $R_i=\sum_j f_{i-j}g_j$，越界取零。对 $0\le i_0\le\cdots\le i_b\le a$，在乘法矩阵 $(f_{i-j})$ 中取行 $i_j+j$。这个最大子式的对角项为 $\prod_j f_{i_j}$。其他非零项的下标平方和严格更大，因为非恒等排列 $\pi$ 满足\par
+\paperformula{\sum_j(i_j+j-\pi(j))^2-\sum_j i_j^2
+ =2\sum_j i_j(j-\pi(j))+\sum_j(j-\pi(j))^2>0.}
+第一项由重排不等式非负。于是子式与 $f$ 的 $b+1$ 次单项式之间的变换是单位三角的。选出方阵再左乘伴随矩阵，可将子式乘任一 $g_j$ 写成 $R_i$ 的线性组合，乘子是 $f$ 系数的 $b$ 次式。因而\par
+\paperformula{S_{U,V}=[R]S_{U-1,V-1}\qquad(U\ge b+1,\ V\ge1).}
+设 $u=d-k\ge b,\ v=e-k\ge0,\ T=(2p+1)k+p(u+v)$。两边双次数为 $(T+u,T+v)$。连续提出 $T$ 次，得到\par
+\paperformula[P.15]{S_{D,E}=[R]^T[f]^u[g]^v.}
+
+第二步，用 \href{https://arxiv.org/pdf/2602.15175v2\#page=2}{Raicu、Sam、Weyman 与 Yang，定理 1.4}。其中取二元式次数为 $k$，幂次为 $l$，限制映射的次数为 $m$。在复数域上，将 $R^l$ 的系数的 $m$ 次式限制到 $R$ 的系数上，满射性给出\par
+\paperformula[P.16]{[R^l]^m=[R]^{lm}\qquad(l\ge1,\ m\ge k).}
+$l=1$ 是恒等式，$k=1$ 由二项展开直接得到。通用二元式的恒等式在代入 $R=fg$ 后仍成立。对 $T'\ge p(k+1)$，把 $[R]^{T'}$ 中的 $p(k+1)$ 份按 (P.16) 写成 $k+1$ 个 $R(t_i)^p$ 的乘积的张成。可取互异的 $t_i$。任一 $f_j$ 都可用这些点上的 $f(t_i)$ 插值恢复，与对应因子合并即得 $A(t_i)$。同理处理 $g$。连同显然的反向包含，\par
+\paperformula{[R]^{T'}[f]=[R]^{T'-p}[A],\qquad [R]^{T'}[g]=[R]^{T'-p}[B].}
+在 (P.15) 合并 $u+v$ 次，若需要最后一次，则此时还剩 $(2p+1)k+p\ge p(k+1)$ 份。最后 $[R]^{(2p+1)k}=[R^{2p+1}]^k=[AB]^k\subseteq[A]^k[B]^k$。反向按双次数即得，证毕 (P.14)。\par
+
+\textbf{返回单变量次数。} 把 $f,g$ 取首一。$f$ 的齐次 $D$ 次系数式给出 $x$ 的每元次数至多 $D$ 的全部对称式。确实，首一化后是基本对称多项式的至多 $D$ 次式，它们代数独立，两边维数同为 $\binom{D+a}a$。$g$ 同理，空颜色取常数一。让 $q$ 变化，$\prod_\alpha q(x_\alpha)$ 由对称张量极化张满每元至多 $h$ 次的对称式。按双次数拆开单项式，可知 (P.13) 恰给出 $S_{D+h,E}$ 的首一化。又\par
+\paperformula[P.17]{D+h=\mu_k+2-a,\qquad E=\mu_k+2-b.}
+乘回两份同色 Vandermonde 后，各色分别反对称且逐元次数至多 $\mu_k+1$，这正是 (P.5) 除去 $\Delta_k^p$ 后的对应颜色分量。其他排列由交换性决定。按 (P.11) 后的顺序下降，得到 (P.8)，再用 (P.7) 即证 (P.2)。\par
+
+\textbf{逐项正性的用途。} 若 $S\subseteq\ker H$，各项期望非负且相加为零，故每项在 $S$ 上的期望均为零。若一个 $j$ 体正项 $B$ 对 $S$ 上的态期望为零，则 $B^{1/2}$ 湮灭 (P.1) 中的每个切片，故 $B\mathcal R_j(S)=0$。反向也成立。当 $j\le K$ 时，(P.2) 迫使每个湮灭 $\mathcal C_N^{\min}$ 的正项也湮灭 $\mathcal C_N$。因 $N-\mu-4=s\ge0$，第二篇 (B.4) 给出\par
+\paperformula[P.18]{\dim\mathcal C_N^{\min}=\binom{\mu+3}h
+ <\binom{2\mu+4}h=\dim\mathcal C_N\qquad(h\ge1).}
+所以精确选出最低分支至少需要 $K+1$ 体，得到 (P.3)。若 $K=0$，常数项也无法选出非零真子空间。固定 $h$ 时两维数之比 $\dim\mathcal C_N/\dim\mathcal C_N^{\min}$ 趋于 $2^h$。\par
+
+\subsection*{\large\color{sea}小子系统上的完整支撑}
+沿用 (P.2) 的范围。下面将结论加强为\par
+\paperformula[P.19]{\boxed{\mathcal R_k(W_N)=\mathcal R_k(\mathcal C_N^{\min})
+ =\mathcal C_k=W_k .}}
+第二篇 C01 已证无次数上限的一阶行空间 $\mathcal U_N$ 对取旁观系数封闭，逐元次数上限也保留。因此 $\mathcal C_N^{\min}\subseteq W_N$ 给出 $\mathcal C_k\subseteq\mathcal R_k(W_N)\subseteq W_k$。只需在当前磁通上证明 $W_k\subseteq\mathcal C_k$。这一步的保留侧处在很大的有效磁通，不能直接代入 F03 的非负 $s$ 计数式。\par
+
+\textbf{次数范围。} $k=1$ 时乘法行已经足够。取 $k\ge2$。定义保留侧的参数\par
+\paperformula[P.20]{\begin{aligned}
+ \mu_k&=(2p+1)s+(p+1)h+4p-pk\ \ge\ (2p^2+2p+1)k+4p,\\
+ s_k&=k-\mu_k-4<0,\quad h_k=2\mu_k+4-k,\quad
+ \kappa=p(k-1)-\tfrac{p-1}{2}(\mu_k+2).
+\end{aligned}}
+$p=1$ 时 $\kappa=k-1>0$，$p\ge2$ 时 (P.20) 给 $\kappa<0$。这样仍可将 $E_{\mu_k}(p(k-1))$ 的行 $A+B\partial$ 改写为一对次数至多 $\mu_k+1$ 的多项式 $f,g$，使\par
+\paperformula{U=A+\tfrac{p-1}{2}B'=\kappa f,\qquad B=g-zf .}
+由 (B.3) 的最高次关系，$U_{\mu_k+1}=-\kappa B_{\mu_k+2}$，所以 $f=U/\kappa$ 时 $g=B+zf$ 的最高次抵消。反向代入也给出 (B.3)。这是为配对读出选择的行坐标，和 (P.4) 的物理分量坐标不同。\par
+
+\textbf{提升标记数据。} 现按 F03 的配对层处理 $W_k$ 中的态。局部用 $a$ 记最多非零的配对数，$b=k-2a$ 为单点数。若 $a=0$，对称商 $G$ 在任意二点相等时为零，故含 $\Delta_k^2$。电子多项式为 $\Delta_k^{p+1}$ 乘对称式。除去 $\Delta_k^p$ 后是每元至多 $\mu_k$ 次的交替式，展开为单项式行列式即得普通输入。\par
+取 $a\ge1$，令 $d=(h_k-b)/2=a-s_k-2,\ e=d+1$。此时 $d\ge1$ 且 $e\ge a-1$。在 (F.6) 的商 $T$ 上，取最大的 $j$ 使得将 $j$ 个单点放到中心后，至少有一组选择给非零值。按 (F.7) 至 (F.9) 去掉标记因子及自由点的 $\prod Q(x)$，得到 $P_\sigma^\circ$。该表对每个自由点的次数至多为 $d-1$。固定自由点的系数，标记表在各坐标卡上有正则插值，在第 $i$ 个中心的齐次次数为 $h_k+n_i e$，其中 $n_i$ 为落在该中心的标记数。由 (F.19)、(F.20)，对标记保留顺序时，它给出 $\mathcal E_e^{\otimes j}\otimes\mathcal O(h_k)$ 的全局截面。这里用到的正则性由 (F.10) 至 (F.17) 的仿射论证给出，连同换卡次数均不要求 $s_k\ge0$。\par
+在由 $Q$ 的系数参数化的 $\mathbb P^a$ 上，$B_l$ 表示 $l$ 次二元式，负下标取零。用 (F.19) 的根变量正合列，因 $e-a\ge-1$，有 $H^1(\mathbb P^1,\mathcal O(e-a))=0$，故\par
+\paperformula[P.21]{0\longrightarrow B_{e-a}\otimes\mathcal O(-1)
+ \xrightarrow{\ \times Q\ }B_e\otimes\mathcal O
+ \longrightarrow\mathcal E_e\longrightarrow0.}
+将这组局部分裂的两项解消取 $j$ 份张量积并扭以 $\mathcal O(h_k)$。第 $l$ 项是若干份 $\mathcal O(h_k-l)$，其中 $0\le l\le j\le b\le h_k$。由\href{https://stacks.math.columbia.edu/tag/01XS}{射影空间的线丛上同调公式}，每项的高次上同调均为零。把正合解消逐段拆成短正合列，截面提升的障碍逐次进入更高次数的零群。因此下式满射\par
+\paperformula[P.22]{B_e^{\otimes j}\otimes H^0(\mathbb P^a,\mathcal O(h_k))
+ \longrightarrow H^0(\mathbb P^a,\mathcal E_e^{\otimes j}\otimes\mathcal O(h_k)).}
+\textbf{返回有界行。} 对 (P.22) 左边的提升，在标记和自由点内分别对称化，记为 $\Phi$。它在每个中心、标记、自由点的次数依次至多为 $h_k,d+1,d-1$。现将单点写成两色。对自由点的任一多项式 $U$ 取 $f=U/\kappa,\ g=zf$，使 $B=0$。对标记的任一多项式 $B$ 取 $f=-([z^{d+1}]B)z^d,\ g=B+zf$。两种取法的 $f,g$ 均至多 $d$ 次。将此操作逐个变量线性作用于 $\Phi$，对 $j$ 个指定标记位置的所有选择求和，再除以 $(2p\kappa)^a$。\par
+这给出中心对称、单点和颜色同时置换对称的数据，次数正好在 (F.27) 的范围内，取 $N'=k,\ \mu'=\mu_k,\ h'=h_k\ge0,\ b'=b,\ d'=d$。由 (F.26) 后的逐层满射，可取有界外幂实现它，且更多对的两色读出为零。换回 $U,B$ 后，每个中心的两列贡献因子 $\kappa$。更多对的读出依然恒为零，对其单点求导也为零。在当前配对数上，按 (F.10) 记 $S$ 为使用 $B$ 的单点集合，则\par
+\paperformula{H_S=0\quad (|S|>j),\qquad
+ H_S=(2p)^{-a}\Delta_b(y)\,\Phi(w;y_{S^c};y_S)\quad (|S|=j).}
+因为自由点的 $B=0$，取 $j$ 个 $B$ 时只有指定标记集合恰为 $S$ 的一项留下。所有较小的 $|S|$ 仍带完整的 $\Delta_b(y)$，由 (F.11)、(F.12) 后的逐格代入，它们至多贡献 $|S|$ 个标记。因此恢复了全部 $j$ 标记值，且无更多标记。\par
+从 $j$ 下降到零便恢复整个 $T$，包括 $b=0$ 时的空标记。扣去该层再降低 $a$，直至零对层。这证明 (P.19)。\par
+
+\textbf{必然保留的零模。} 若 $H$ 的每项至多 $K$ 体且 $\mathcal C_N^{\min}\subseteq\ker H$，则 (P.19) 和正性给出 $W_N\subseteq\ker H$。由 (F.3)，\par
+\paperformula[P.23]{\begin{aligned}
+ \dim\ker H&\ge\sum_{r=0}^h\binom{s+r-1}{r}\binom{N+h-2r}{h-r},\\
+ \liminf_{s\to\infty}\frac{\dim\ker H}{\dim\mathcal C_N^{\min}}
+ &\ge\sum_{r=0}^h\binom hr 2^{h-r}=3^h\qquad(p,h\ \text{固定}).
+\end{aligned}}
+$r=0$ 的首因子取一。第二行将每一项的最高次系数与 $\binom{s+h+3}h$ 比较即可。若 $s,h\ge1$，$r=0$ 项已给全两层像的维数，而 $r=1$ 项严格为正，故精确选出 $\mathcal C_N$ 也需要 (P.3)。在 (F.4) 的范围内 $Z_N=W_N$，此时同一批正项还必须湮灭整个六体核。这里比较的是单个粒子数上的核，未要求其他粒子数也由同一套算符实现。\par
+
+\subsection*{\large\color{sea}有限矩阵核对}
+\texttt{checks/support/particle.py} 在 $s=(p+1)k$ 处直接检验 (P.9) 的最低颜色分量，再按总次数分块检验 (P.13)。下表依次列 $a=0,\ldots,k$ 的投影前支撑维数。末列由 (P.4) 直接投影保留侧的 $k$ 行外积得到。\par
+\paperformula{\begin{array}{c|c|c|c|c|c|r}
+ p&h&N&N_\phi&k& a=0,\ldots,k & \dim\mathcal C_k\\\hline
+ 1&0&12&15&2&120,256,120&136\\
+ 1&1&13&17&2&153,324,153&171\\
+ 2&1&17&39&2&741,1521,741&780\\
+ 2&2&18&42&2&861,1764,861&903\\
+ 3&3&23&77&2&2850,5776,2850&2926\\
+ 1&1&17&23&3&1771,5819,5819,1771&2530
+\end{array}}
+整数矩阵模素数 $1000003$ 的非零子式给出秩的下界。投影前以 (P.17) 的对称式空间为上界。对投影后的两粒子，除去 $\Delta_2^{p-1}$ 给出上界 $\binom{N_\phi-p+3}2$。最后一行 $p=1,k=3$，投影后的对称式在三点全重合时为零。对 $0$ 至 $3N_\phi$ 的每个总次数，均有符合逐元上限的对称单项式在全对角上给出非零幂，故限制的秩为 $3N_\phi+1$。上界为 $\binom{N_\phi+3}3-(3N_\phi+1)=2530$。表内上下界相等。计算仅涉及分块和保留侧投影，未对完整 $N$ 粒子投影态的约化密度矩阵作对角化。\par
+
+\papersection{Credits}{贡献与致谢 · Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT 参与数学构造、证明、文献核对和写作。具体分工及核验范围见 AI contributions 和 Verification。\par
+
+\end{document}

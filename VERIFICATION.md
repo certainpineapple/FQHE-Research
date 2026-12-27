@@ -12,7 +12,7 @@ A01, A02 and A03 cover every closed shell in their respective ranges and every p
 
 ## 核验与复算脚本 · Reproducible checks
 
-以下 26 个复算脚本使用 Python 3.12，符号计算使用 SymPy 1.14.0。B06、B07 的部分有限维秩论证使用下列精确证书。其余有限算例用于核对推导中的具体步骤。
+以下 30 个复算脚本使用 Python 3.12，符号计算使用 SymPy 1.14.0，粒子支撑的整数矩阵核对还用 NumPy 1.26.4。B06、B07 的部分有限维秩论证使用下列精确证书。其余有限算例用于核对推导中的具体步骤。
 
 | 文件 | 核对内容 |
 |---|---|
@@ -42,11 +42,15 @@ A01, A02 and A03 cover every closed shell in their respective ranges and every p
 | [cauchy.py](checks/oes/cauchy.py) | IV 式 (26)，有限 Cauchy 行列式的有理数特化 |
 | [identity.py](checks/oes/identity.py) | IV 式 (31)，逐系数检查商环中的算符恒等式 |
 | [quotient.py](checks/oes/quotient.py) | IV，过滤空间维数、递推和初值 |
+| [count.py](checks/holes/count.py) | V，旋转表示、两个中心上的插值与积分、充分尺寸 |
+| [particle.py](checks/support/particle.py) | V，两色行列式、切片张成的有限矩阵秩及保留侧的二、三粒子投影 |
+| [regularize.py](checks/support/regularize.py) | V，独立核对可去极点构造中的抵消与系数 |
+| [verify.py](checks/torus/verify.py) | VI，环面次数型与局域系数核对 |
 
 从仓库根目录依次运行，保留 Python 断言。Run from the repository root with assertions enabled.
 
 ```sh
-python -m pip install sympy==1.14.0
+python -m pip install sympy==1.14.0 numpy==1.26.4
 python -B checks/six_symbolic.py
 python -B checks/verify_jain_cusp.py
 python -B checks/minimality.py
@@ -73,6 +77,10 @@ python -B checks/oes/orbital_check.py
 python -B checks/oes/cauchy.py
 python -B checks/oes/identity.py
 python -B checks/oes/quotient.py
+python -B checks/holes/count.py
+python -B checks/support/particle.py
+python -B checks/support/regularize.py
+python -B checks/torus/verify.py
 ```
 
 III 的 p = 2 两种方法都得到 54130344250743 / 935358180945625。大角动量结论使用正文的单调包络估计，CSV 中逐行列出的值仅供复算。
@@ -90,7 +98,11 @@ III 的 p = 2 两种方法都得到 54130344250743 / 935358180945625。大角动
 | L, L<sub>z</sub> | 整个体系的总轨道角动量及其 z 分量 | Total orbital angular momentum of the system and its z component |
 | J, M, m | LLL 内 k 粒子组的总轨道角动量、磁量子数和相对角动量 m = kQ−J | Group angular momentum, magnetic quantum number and relative angular momentum m = kQ−J |
 | a, m<sub>z</sub> | 轨道单项式 z<sup>a</sup> 的单粒子磁量子数为 Q−a | Orbital exponent and its magnetic quantum number Q−a |
-| Δ, Δ<sub>N</sub> | Vandermonde 因子，p 是前三篇的 Jastrow 幂次 | Vandermonde factor. In I–III, p is the Jastrow exponent. |
+| Δ, Δ<sub>N</sub> | Vandermonde 因子，p 是各篇 Jain 序列的 Jastrow 幂次 | Vandermonde factor. In the Jain papers p is the Jastrow exponent. |
+
+第五篇以 μ 表示球面有效磁通，h 是空穴数。第一篇 A09 的 h 表示增加的磁通数，闭壳固定粒子数时每个新增磁通产生两个空穴。第六篇在环面上用 m = N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−pN 表示每层的轨道数，D = 2p+1。
+
+Paper V uses μ for the effective flux on the sphere and h for the hole number. In A09, h counts added flux units. Each adds two holes at fixed closed-shell particle number. In VI, m = N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−pN is the degeneracy of each level on the torus and D = 2p+1.
 
 第一、二篇用 d<sub>J</sub>(s) = p(s−1) 记 s 粒子的 Jastrow 因子对单个坐标贡献的次数，s = N 时简记 d<sub>J</sub>。第三篇在物理朗道能级之间分块，P 是全体粒子投到 LLL 的正交投影，P<sub>⊥</sub> = 1−P。第四篇独立使用 Laughlin 惯例，m 是填充 1/m 中的幂次。接触表以 N_phi 为磁通列名，沿用原文件名以保持已有链接有效。
 
@@ -327,13 +339,56 @@ The independent table check covers 6505 Slater inputs at N<sub>φ</sub> = 6, 11,
 
 这些测试不对所有 m 断言等号。解析证明覆盖的切割以轨道 0 开始，单次分成两侧。The equality proof covers m = 2 and 3 for every finite size, with a single cut in the ordered orbitals. It gives no entanglement energies.
 
+## Holes
+
+[F03 中文](papers/05-holes.md#manyholes) · [F03 English](papers/05-holes.en.md#manyholes) · [F04 中文](papers/05-holes.md#particlesupport) · [F04 English](papers/05-holes.en.md#particlesupport)
+
+球面取 p ≥ 1，s,h 为非负整数，N = 2s+h+4，μ = s+h。表中前三列态数依次为只在上层挖洞的投影像、两层任意挖洞的投影像、先取任意多项式系数的一阶行再限制电子逐元次数 的空间 W。最后一列 Z 才是第一篇二至六体条件的完整核。
+
+Take integer p ≥ 1 on the sphere, s,h ≥ 0, N = 2s+h+4 and μ = s+h. The first two counts refer to holes in the upper level alone and in either level. W is the space of unrestricted first-order rows after imposing the degree cap on the output. Z is the full kernel of the local parent in I.
+
+| h | s | N | Lowest · 最低 | Both · 两层 | W | Z | Complete count · 完整计数 |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | 2 | 9 | 6 | 10 | 12 | 12 | B03 |
+| 2 | 1 | 8 | 15 | 45 | 54 | 60 | B06, B07 |
+| 2 | 5 | 16 | 45 | 153 | 248 | 248 | B07 |
+| 3 | 15 | 37 | 1330 | 9880 | 25425 | 25425 | F03 |
+
+式 (F.3) 在以上整个参数范围内给出 W 的维数。式 (F.4) 在 s ≥ S(h) 时证明 W = Z。S(0)、S(1)、S(2) 分别为 0、2、5。h ≥ 3 时可取 S(h) = max{6h−3, 2h+3+⌊(h−1)²/8⌋}。这个阈值只给充分条件。八电子双空穴低于阈值，W 在两层像外给 9 个方向，Z 在 W 外另有 6 个。后一差额由两个维数相减得到。
+
+Equation (F.3) counts W throughout this range. By (F.4), W = Z if s ≥ S(h), with S(0), S(1), S(2) equal to 0, 2 and 5. For h ≥ 3 a sufficient value is S(h) = max{6h−3, 2h+3+⌊(h−1)²/8⌋}. At eight particles and two holes, W contributes nine states beyond the two-level image and Z contributes six more beyond W. This follows by subtraction. The threshold alone does not decide equality at smaller sizes.
+
+```sh
+python -B checks/holes/count.py 1 2
+python -B checks/holes/count.py 15 3
+```
+
+- [count.py](checks/holes/count.py) 无参数时逐个核对 42 组 (s,h) 的旋转权重、两个中心上的插值与积分、以及到 h = 100 的阈值不等式。加参数 s h 时输出 W 的角动量分解，并检查是否适用式 (F.4)。这些计算不对整个 N 粒子哈密顿量作数值对角化。
+- [particle.py](checks/support/particle.py) 以整数矩阵模素数的非零子式核对两色分块的秩，并单独计算保留侧投影。F04 使用整个子空间的约化支撑。支撑相同允许非零本征值不同，也没有要求子空间中每个纯态都具有同一支撑。
+- [脚本说明](checks/support/README.md) 与 [regularize.py](checks/support/regularize.py) 独立检验第二篇可去极点构造的消去关系和次数界。F04 的有限体数界只要求逐项半正定，允许逐尺寸选系数。C01 与 C02 则从闭壳出发，另有跨磁通的假设。
+- Without arguments, [count.py](checks/holes/count.py) compares full rotation weights for 42 choices of (s,h), checks two-center interpolation and integration, and tests the threshold inequalities through h = 100. With arguments s h it prints spin multiplicities for W and reports whether (F.4) applies. These are algebraic checks, with no diagonalization of the full N-particle Hamiltonian.
+- [particle.py](checks/support/particle.py) certifies ranks of finite two-component blocks by modular minors and checks projection on the retained side separately. Equal supports of subspaces leave their nonzero reduced eigenvalues undetermined. Individual pure states can have smaller support.
+- The [check notes](checks/support/README.md) and [regularize.py](checks/support/regularize.py) test cancellations and degree caps in the removable-pole construction of II. F04 allows size-dependent positive terms. C01 and C02 start from closed shells and impose separate conditions across fluxes.
+
+## Torus
+
+[G01 中文](papers/06-torus.md#torus) · [G01 English](papers/06-torus.en.md#torus) · [G04 中文](papers/06-torus.md#pinning) · [G04 English](papers/06-torus.en.md#pinning)
+
+固定电子扭转，取偶数 p ≥ 2、D = 2p+1、b ≥ 3 及 h ≥ 0。环面每层轨道数 m = b+h，粒子数 N = 2b+h，磁通 N<sub>φ</sub> = pN+m。固定位置时核维数为 D。将位置任意改变再取线性张成，所得维数等于 (N<sub>φ</sub>/m) C(m,h)。例如 p = 2、b = 3、h = 2 时，N = 8、m = 5、N<sub>φ</sub> = 21，两种计数分别为 5 和 42。42 是去掉钉扎后的维数下界。
+
+Fix electronic twists and take even p ≥ 2, D = 2p+1, b ≥ 3 and h ≥ 0. Each level has m = b+h orbitals, N = 2b+h and N<sub>φ</sub> = pN+m. A prescribed set of pins leaves D states. The linear span as positions vary has dimension (N<sub>φ</sub>/m) C(m,h). At p = 2, b = 3 and h = 2 the system has N = 8, m = 5 and N<sub>φ</sub> = 21. The two dimensions are 5 and 42. The latter is a lower bound for the unpinned kernel.
+
+[verify.py](checks/torus/verify.py) 用有理数检查 90 项局域投影等式及电子系数，比较 24,406 组次数型与降磁通方向。它还以 p = 2, 4, 6，b = 3, 4, 5，h = 0,…,4 比较配对递推和闭式。h > 0 时再独立枚举 Fourier 指标的置换轨道。一般性的上、下界以及电子态的非零性见第六篇证明。
+
+[verify.py](checks/torus/verify.py) checks 90 local projection identities and electronic coefficients over the rationals, with 24,406 tests of degree forms and directions at lower flux. For p = 2, 4, 6, b = 3, 4, 5 and h = 0,…,4 it compares the paired recursion with the closed form. It also enumerates Fourier orbits for h > 0. The general bounds and nonvanishing of the projected states are proved in VI.
+
 ## Reading and building · 阅读与编译
 
 [English guide](pdf/overview-en.pdf) · [中文导读](pdf/overview-zh.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [中文合订本](pdf/FQHE-zh.pdf)
 
-Both editions include all proofs. In a collected PDF, click a result on the opening four pages to reach its proof. The left running header returns to that paper’s index. The printed page numbers follow each individual paper. The guide contains only the four result pages.
+Both editions include all proofs. In a collected PDF, click a result on the opening six pages to reach its proof. The left running header returns to that paper’s index. The printed page numbers follow each individual paper. The guide contains only the six result pages.
 
-两种语言均含完整证明。合订本前四页列出结论，点击编号或同一行的标题跳到相应证明，点击正文页左上角返回该篇索引。页脚沿用单篇页码。独立导读只收四页结果。
+两种语言均含完整证明。合订本前六页列出结论，点击编号或同一行的标题跳到相应证明，点击正文页左上角返回该篇索引。页脚沿用单篇页码。独立导读只收六页结果。
 
 | Paper | English LaTeX | 中文 LaTeX |
 |---|---|---|
@@ -341,10 +396,12 @@ Both editions include all proofs. In a collected PDF, click a result on the open
 | II | [Charged sectors](papers/02-charged/en.tex) | [带电扇区](papers/02-charged/zh.tex) |
 | III | [Schur complement](papers/03-schur/en.tex) | [静态消元](papers/03-schur/zh.tex) |
 | IV | [Laughlin OES](papers/04-laughlin-oes/en.tex) | [轨道纠缠谱](papers/04-laughlin-oes/zh.tex) |
+| V | [Quasiholes and particle cuts](papers/05-holes/en.tex) | [多空穴与粒子切割](papers/05-holes/zh.tex) |
+| VI | [Torus and pins](papers/06-torus/en.tex) | [环面与钉扎](papers/06-torus/zh.tex) |
 
-Each file contains a complete paper, including the preamble and the opening result page. With XeLaTeX, ctex, amsmath, amsthm, mathrsfs and Chinese fonts installed, run `xelatex en.tex` or `xelatex zh.tex` twice in the paper directory to build one edition with bookmarks. The [initial Markdown drafts](source/) of I–III are historical snapshots. Edit the TeX sources above.
+Each file contains a complete paper, including the preamble and the opening result page. With XeLaTeX, ctex, amsmath, amsthm, mathtools, mathrsfs and Chinese fonts installed, run `xelatex en.tex` or `xelatex zh.tex` in the paper directory at least twice. Repeat until the cross-references stabilize. The [initial Markdown drafts](source/) of I–III are historical snapshots. Edit the TeX sources above.
 
-每个文件都含完整的导言区、首页结论和正文。安装 XeLaTeX、ctex、amsmath、amsthm、mathrsfs 和中文字体后，在单篇目录中连续运行两次 `xelatex zh.tex` 或 `xelatex en.tex`，即可得到带书签的对应版本。前三篇的[原 Markdown 稿](source/)仅作存档，当前版本以 TeX 为准。
+每个文件都含完整的导言区、首页结论和正文。安装 XeLaTeX、ctex、amsmath、amsthm、mathtools、mathrsfs 和中文字体后，在单篇目录中运行 `xelatex zh.tex` 或 `xelatex en.tex`，至少编译两遍，直至交叉引用稳定。前三篇的[原 Markdown 稿](source/)仅作存档，当前版本以 TeX 为准。
 
 The [build script](checks/build.py) adds clickable result links, remaps the equation links in the collected volumes, renders the online pages and records build details in `logs/`. Run it at the repository root. A full build also regenerates both guides, both collected volumes and the README.
 
@@ -370,6 +427,6 @@ When revising a result, update both TeX files and the [online result index](chec
 
 ## Scope of checks
 
-Run the 26 Python checks above with assertions enabled. Some finite rank arguments in B06 and B07 use the exact certificates listed under [Series](#series). For I the scripts check the symbolic six-body normal, selected identities of the parameter curve and the local generators in A05, the reduced directions and the contact operators. [A08](#a08) compares two constructions of the squeezed singlets, checks their relation to the full kernel and tests the explicit graph basis. For II they also check the degree-18 coefficients, the spin counts and rational row constructions. For III they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and check the long-range bounds and the two four-body limits. For IV the checks compare orbital ranks, determinants and quotient-ring relations. The CSV for III samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
+Run the 30 Python checks above with assertions enabled. Some finite rank arguments in B06 and B07 use the exact certificates listed under [Series](#series). For I the scripts check the symbolic six-body normal, selected identities of the parameter curve and the local generators in A05, the reduced directions and the contact operators. [A08](#a08) compares two constructions of the squeezed singlets, checks their relation to the full kernel and tests the explicit graph basis. For II they also check the degree-18 coefficients, the spin counts and rational row constructions. For III they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and check the long-range bounds and the two four-body limits. For IV the checks compare orbital ranks, determinants and quotient-ring relations. For V and VI see [Holes](#holes) and [Torus](#torus) for the exact scope of the tests. The CSV for III samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
 
 [A09](#rotation) checks the capped determinant columns and the six-particle counterexample. The scripts check selected algebraic identities and exact arithmetic. The general dimension bound, cross-flux argument, injectivity and asymptotic estimates require review of the proofs. The collection has no whole-paper formal verification.

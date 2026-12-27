@@ -23,8 +23,8 @@ A08|Squeezing|Jain 根构型下的受挤压单态|Singlets squeezed from the Jai
 任意闭壳层上，Jain 根支配的旋转单态空间恰等于 A02 的聚类核。取 p = 2 即证 Regnault、Bernevig 与 Haldane 的 2009 年计数猜想。按最多配对数构造的图多项式给出独立证明及一组显式基。
 On every closed shell the singlets dominated by the Jain root form exactly the clustering kernel of A02. At p = 2 this proves the 2009 counting conjecture of Regnault, Bernevig and Haldane. Graph polynomials indexed by the maximum number of pairs give an independent proof and an explicit basis.
 A09|Rotation|固定总次数的旋转平均|Rotational averaging at fixed total degree
-闭壳 N = 2n，n ≥ 3 时，固定次数 15p+3 的六体检验旋转平均后与 A01 等核。n = 2 改用四体次数 6p。增加 h ≥ 0 个磁通后，n ≥ 4+5h 是六体等核的充分条件。p = 2、n = 3、h = 1 时两核维数为 36 和 28。
-At closure N = 2n, n ≥ 3, the rotational average of one six-body test at degree 15p+3 has the kernel of A01. For n = 2 use four bodies at degree 6p. With h ≥ 0 extra flux units, n ≥ 4+5h suffices for the six-body test. At p = 2, n = 3, h = 1 the dimensions are 36 and 28, respectively.
+固定总次数的检验收集该次数的全部系数，可排斥多个多重态。闭壳 N = 2n、n ≥ 3 时，六体次数 15p+3 的旋转平均与 A01 等核。n = 2 用四体次数 6p。多加 h 个磁通时，n ≥ 4+5h 足够。p = 2、n = 3、h = 1 时两核维数为 36 和 28。
+One test collects all coefficients at the chosen degree and can penalize many multiplets. At closure N = 2n, n ≥ 3, the rotational average at six-body degree 15p+3 has the kernel of A01. Use four bodies at degree 6p for n = 2. With h extra flux units, n ≥ 4+5h suffices. At p = 2, n = 3, h = 1 the dimensions are 36 and 28.
 B01|Injection|两层投影的单射性|Injectivity on two levels
 固定 p ≥ 1。有效磁通 N<sub>φ</sub><sup>∗</sup> ≥ 0、N ≥ N<sub>φ</sub><sup>∗</sup>+4 时，两层 CF 态乘 Δᵖ 再完全投影的映射单射。奇偶粒子数均适用。
 At fixed p ≥ 1, effective flux N<sub>φ</sub><sup>∗</sup> ≥ 0 and N ≥ N<sub>φ</sub><sup>∗</sup>+4, multiplication by Δᵖ followed by exact projection is injective on the full two-level CF space for either parity of N.
@@ -32,8 +32,8 @@ B02|Inversion|最低 CF 分支的反演|Inverting the lowest CF branches
 从 N = 2n 的闭壳加 d 个磁通，最低分支维数为 C(n+d+1,2d)，1 ≤ d ≤ n+1。减 d 个磁通时为 C(n+3−d,2d)，n ≥ 3d、d ≥ 1。对每个 p 均可恢复 CF 系数。
 From N = 2n at closure the lowest branches have dimensions C(n+d+1,2d) for d added flux units with 1 ≤ d ≤ n+1 and C(n+3−d,2d) for d removed with n ≥ 3d, d ≥ 1. CF amplitudes can be recovered for every p.
 B03|SingleHole|单准空穴的全部零模|Complete single-hole kernel
-N = 2n+1、N<sub>φ</sub> = (2p+1)n−1、n ≥ 4 时，局域母模型恰有 3n 个零模。两条普通洞支与带集体激子的空穴分别给 L = (n+1)/2、(n−1)/2、(n−3)/2。
-At N = 2n+1, N<sub>φ</sub> = (2p+1)n−1 and n ≥ 4 the local parent has exactly 3n zero modes. The two ordinary CF hole branches and the hole with a collective exciton have L = (n+1)/2, (n−1)/2, (n−3)/2, respectively.
+N = 2n+1、N<sub>φ</sub> = (2p+1)n−1、n ≥ 4 时，局域核恰有 3n 个态。上层空穴、下层空穴、带集体激子的空穴依次给 n+2、n、n−2 个态，各为一个角动量多重态。
+For N = 2n+1, N<sub>φ</sub> = (2p+1)n−1 and n ≥ 4 the local kernel has 3n states. The upper-level hole, lower-level hole and hole dressed by a collective exciton contribute one angular momentum multiplet each, with n+2, n and n−2 states.
 B04|SingleParticle|单准粒子扇区无零模|No single-quasiparticle zero mode
 N = 2n+1、N<sub>φ</sub> = (2p+1)n−2、n ≥ 2 时局域母模型无零模。最低 CF 构型 (n−1,n+1,1) 投影后保留 L = (n+2)/2 的 n+3 个态。能谱排序待定。
 For N = 2n+1, N<sub>φ</sub> = (2p+1)n−2 and n ≥ 2 the local parent has trivial kernel. The lowest CF occupation (n−1,n+1,1) retains all n+3 states at L = (n+2)/2. This gives no energy ordering.
@@ -41,11 +41,11 @@ B05|Excitons|两条额外激子支|Two extra exciton branches
 N = 2n ≥ 8、N<sub>φ</sub> = p(2n−1)+n−1 时，从第二层向第三层做相干提升，在完整两层 CF 像之外得到 L = n−2 和 n−3 两支零模，共 4n−8 个独立方向。
 At N = 2n ≥ 8, N<sub>φ</sub> = p(2n−1)+n−1, coherent promotion from the second to the third CF level gives two extra zero-mode multiplets, L = n−2 and n−3, of total dimension 4n−8 modulo the full two-level image.
 B06|SmallShells|小尺寸的逐自旋计数|Exact counts at small sizes
-对每个 p，N = 7 的单空穴有 10 个零模。N = 8 的双空穴有 60 个零模，两层像占 45 个，其余 15 个为 2V₂ ⊕ V₁ ⊕ 2V₀。
-For every p the N = 7 single hole has ten zero modes. The N = 8 two-hole sector has 60 zero modes, including 45 ordinary states and 2V₂ ⊕ V₁ ⊕ 2V₀ beyond them.
+对每个 p，N = 7 的单空穴有 10 个零模。N = 8 的双空穴有 60 个零模，其中两层构型给 15+24+6 = 45 个，最低分支占前 15 个。两层像外另有 2V₂ ⊕ V₁ ⊕ 2V₀。
+For every p the N = 7 single hole has ten zero modes. Of the 60 states at N = 8 with two holes, the two-level occupations give 15+24+6 = 45, starting with 15 in the lowest branch. The remaining 15 form 2V₂ ⊕ V₁ ⊕ 2V₀.
 B07|TwoHoles|双空穴的完整计数|Complete two-hole count
-N = 2n 闭壳加一磁通，n = 2,…,7 时零模数依次为 11、28、60、100、144、189。n ≥ 8 时恰为 (9n²−11n+8)/2。式 (B.30)、(B.33) 给出各自旋重数。
-At N = 2n with one added flux the counts are 11, 28, 60, 100, 144, 189 for n = 2,…,7 and (9n²−11n+8)/2 for n ≥ 8. Equations (B.30), (B.33) give every spin multiplicity.
+N = 2n 闭壳加一个磁通，n = 2,…,7 时零模数依次为 11、28、60、100、144、189。n ≥ 8 时最低分支、两层像、局域核的维数为 C(n+2,2)、C(2n+2,2)、(9n²−11n+8)/2。式 (B.30)、(B.33) 给出各自旋重数。
+With one added flux at N = 2n, the kernel has 11, 28, 60, 100, 144, 189 states for n = 2,…,7. For n ≥ 8 the lowest branch, two-level image and local kernel have dimensions C(n+2,2), C(2n+2,2), (9n²−11n+8)/2. See (B.30), (B.33) for spin multiplicities.
 C01|Support|局域正项的多空穴下界|Many-hole bound for positive terms
 取与磁通无关的最高权线性条件。若相应正项逐项湮灭所有充分大的闭壳，则 n ≥ 4 时双空穴至少有 (9n²−11n+8)/2 个零模。固定空穴数 Nₕ，零模与两层投影像的维数比下极限至少为 (3/2)<sup>Nₕ</sup>。见 (B.44)、(B.57)。
 Use flux-independent linear conditions on highest weights. If each positive term kills all sufficiently large closed shells, two holes have at least (9n²−11n+8)/2 zero modes for n ≥ 4. At fixed hole number Nₕ the dimension ratio to the two-level image has limit inferior at least (3/2)<sup>Nₕ</sup>. See (B.44), (B.57).
@@ -56,8 +56,8 @@ D01|Elimination|静态有效算符|Static effective operator
 两条简并物理朗道能级上的两体接触项取相对总次数至 p−1 的全部系数。固定全 LLL 振幅做极小化，得到 S = A − B D⁺ B†。p = 2 取 TK 定标。
 Use pair contacts through relative degree p−1 in two degenerate physical Landau levels. Minimization at fixed LLL amplitude gives S = A − B D⁺ B†. At p = 2 we use TK normalization.
 D02|Kernel|消元后的精确零模|Exact kernel after elimination
-有效磁通 N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0 时，ker S 恰为两层 CF 投影像。N ≥ N<sub>φ</sub><sup>∗</sup>+4 时维数为 C(2N<sub>φ</sub><sup>∗</sup>+4,N)。n ≥ 2 时闭壳唯一，单准空穴恰有 2n+2 态，单准粒子无零模。
-For N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0, ker S equals the projected two-level CF image. Its dimension is C(2N<sub>φ</sub><sup>∗</sup>+4,N) for N ≥ N<sub>φ</sub><sup>∗</sup>+4. For n ≥ 2 the closed shell is unique, the single quasihole has 2n+2 states and the single quasiparticle has no zero mode.
+有效磁通 N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0 时，ker S 是整个两层 CF 投影像。N ≥ N<sub>φ</sub><sup>∗</sup>+4 时维数为 C(2N<sub>φ</sub><sup>∗</sup>+4,N)。n ≥ 2 时闭壳唯一，单空穴保留两支共 (n+2)+n 个态，单准粒子无零模。
+For N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0, ker S equals the full projected two-level CF space, of dimension C(2N<sub>φ</sub><sup>∗</sup>+4,N) if N ≥ N<sub>φ</sub><sup>∗</sup>+4. For n ≥ 2 there is a unique closed shell, both hole branches with (n+2)+n states and no single-quasiparticle zero mode.
 D03|Sphere|无限远仍有能量差|Nonadditivity at infinite separation
 固定五个粒子，按平面极限下二体赝势 V<sub>p−1</sub> = 1 定标，球面两极的混合能量差趋于 δₚ > 0。p = 2 的精确值为 54130344250743 / 935358180945625。此极限不测量热力学能隙。
 At fixed particle number five, normalizing the planar pair pseudopotential V<sub>p−1</sub> to one, the mixed energy difference at opposite poles tends to δₚ > 0. At p = 2 it is 54130344250743 / 935358180945625. This is not a bulk gap.
@@ -82,3 +82,15 @@ Every block attains the bound at every finite size and single orbital cut. Trans
 E03|Fermions|费米 1/3 的等号|Exact counting at fermionic 1/3
 任意有限尺寸的每个单次轨道切割都逐块达到上界。两矩形互为转置时，商环递推给出总秩 C(a+b,a)，结合逐块上界即得结论。
 Every block attains the bound for any finite size and single orbital cut. For transposed rectangles a quotient-ring recursion forces total rank C(a+b,a), saturating every block separately.
+F03|ManyHoles|固定任意空穴数的完整计数|Exact counting at any fixed number of holes
+球面上 N = 2s+h+4，N<sub>φ</sub><sup>∗</sup> = s+h，h 为空穴数。s ≥ S(h) 时，最低分支、两层像、局域核的维数为 C(s+h+3,h)、C(N+h,h)、∑<sub>r=0</sub><sup>h</sup> C(s+r−1,r) C(N+h−2r,h−r)。r = 0 时第一因子取 1。固定 h，三者之比趋于 1 ∶ 2<sup>h</sup> ∶ 3<sup>h</sup>。正文给出角动量分解和充分阈值 S(h)。
+On the sphere set N = 2s+h+4, N<sub>φ</sub><sup>∗</sup> = s+h for h holes. For s ≥ S(h) the lowest branch, two-level image and local kernel have dimensions C(s+h+3,h), C(N+h,h) and ∑<sub>r=0</sub><sup>h</sup> C(s+r−1,r) C(N+h−2r,h−r). The first factor is 1 at r = 0. Their ratio tends to 1 ∶ 2<sup>h</sup> ∶ 3<sup>h</sup> at fixed h. The proof gives spin multiplicities and a sufficient S(h).
+F04|ParticleSupport|选出最低分支所需的体数|Body order required to select the lowest branch
+取 F03 的 s,h ≥ 1。k ≤ ⌊s/(p+1)⌋ 时，最低分支与两层像的 k 粒子支撑相同。s ≥ S(h) 时整个局域核也有相同支撑。要用半正定项之和恰好选出最低分支或两层像，最高体数至少为 1+⌊s/(p+1)⌋。允许系数随尺寸变化，轨道范围任意。
+With s,h ≥ 1 as in F03, the lowest branch and the full two-level image have the same k-particle support for k ≤ ⌊s/(p+1)⌋. For s ≥ S(h) the entire local kernel shares this support. A sum of positive terms selecting either CF space as its kernel needs body order at least 1+⌊s/(p+1)⌋, even with size-dependent coefficients and arbitrary orbital range.
+G01|Torus|环面上的最密零模|Densest zero modes on a torus
+偶数 p ≥ 2，D = 2p+1，N = 2n ≥ 6。对任意平直环面和电子边界扭转，N<sub>φ</sub> = Dn 时完全投影 Jain 态的磁平移张成局域核，维数恰为 D。更低磁通无零模。
+For even p ≥ 2 let D = 2p+1 and N = 2n ≥ 6. On every flat torus with arbitrary electronic boundary twists, the magnetic translates of a fully projected Jain state span the D-dimensional local kernel at N<sub>φ</sub> = Dn. There are no zero modes below this flux.
+G04|Pinning|上层空穴的局域钉扎|Local pins for upper-level holes
+取 G01 的 p、D，N = 2b+h，m = b+h，N<sub>φ</sub> = pN+m，b ≥ 3。指定 h 个上层空穴的位置，允许重合并按重数施加条件。加上二、三体钉扎后核维数恰为 D。所有位置的解张成 (N<sub>φ</sub>/m) C(m,h) 维空间。撤去钉扎后的整个核未由此确定。
+With p,D as in G01 take N = 2b+h, m = b+h, N<sub>φ</sub> = pN+m and b ≥ 3. Two- and three-body pins at h prescribed upper-level holes, with multiplicities for collisions, leave exactly D zero modes. Their span over all positions has dimension (N<sub>φ</sub>/m) C(m,h). This count leaves the full unpinned kernel open for h > 0.

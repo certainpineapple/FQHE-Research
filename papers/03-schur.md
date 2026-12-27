@@ -8,13 +8,15 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 球面磁通为 N<sub>φ</sub> = 2Q，有效磁通为 N<sub>φ</sub><sup>∗</sup> = 2Q<sup>∗</sup> = N<sub>φ</sub>−p(N−1)。N<sub>φ,0</sub> 表示原来 2n 粒子的闭壳磁通。m 表示相对角动量。
 
+静态消元固定全体粒子的最低朗道能级分量，完整态的范数可变。长程谱宽结论适用于这一消元和指定的接触项。
+
 **[D01 · 静态有效算符](#elimination)**
 
 两条简并物理朗道能级上的两体接触项取相对总次数至 p−1 的全部系数。固定全 LLL 振幅做极小化，得到 S = A − B D⁺ B†。p = 2 取 TK 定标。
 
 **[D02 · 消元后的精确零模](#kernel)**
 
-有效磁通 N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0 时，ker S 恰为两层 CF 投影像。N ≥ N<sub>φ</sub><sup>∗</sup>+4 时维数为 C(2N<sub>φ</sub><sup>∗</sup>+4,N)。n ≥ 2 时闭壳唯一，单准空穴恰有 2n+2 态，单准粒子无零模。
+有效磁通 N<sub>φ</sub><sup>∗</sup> = N<sub>φ</sub>−p(N−1) ≥ 0 时，ker S 是整个两层 CF 投影像。N ≥ N<sub>φ</sub><sup>∗</sup>+4 时维数为 C(2N<sub>φ</sub><sup>∗</sup>+4,N)。n ≥ 2 时闭壳唯一，单空穴保留两支共 (n+2)+n 个态，单准粒子无零模。
 
 **[D03 · 无限远仍有能量差](#sphere)**
 
@@ -60,11 +62,11 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 5 页](../pages/03-schur/05.png)
 
+![第 6 页](../pages/03-schur/06.png)
+
 ## Plane
 
 **D04 · 不可约高体项的长程尾部**
-
-![第 6 页](../pages/03-schur/06.png)
 
 ![第 7 页](../pages/03-schur/07.png)
 
@@ -80,11 +82,11 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 10 页](../pages/03-schur/10.png)
 
+![第 11 页](../pages/03-schur/11.png)
+
 ## Widths
 
-**D06 · 四体谱宽的两个极限**
-
-![第 11 页](../pages/03-schur/11.png)
+**附录 D06 · 四体谱宽的两个极限**
 
 ![第 12 页](../pages/03-schur/12.png)
 
@@ -92,7 +94,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ## Envelopes
 
-**D07 · 谱宽正下界的有限起点**
+**附录 D07 · 谱宽正下界的有限起点**
 
 ![第 13 页](../pages/03-schur/13.png)
 
@@ -108,23 +110,23 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 **附录 D02 · 2/5 · 零模空间与投影像**
 
-## TKSphere
-
-**附录 D03 · 2/5 · 球面两极的能量不可加性**
-
 ![第 16 页](../pages/03-schur/16.png)
 
 [Overview](../README.md) · [English](03-schur.en.md) · [PDF](../pdf/03-schur.pdf) · [LaTeX](03-schur/zh.tex)
+
+## TKSphere
+
+**附录 D03 · 2/5 · 球面两极的能量不可加性**
 
 ![第 17 页](../pages/03-schur/17.png)
 
 ![第 18 页](../pages/03-schur/18.png)
 
+![第 19 页](../pages/03-schur/19.png)
+
 ## TKPlane
 
 **附录 D04 · 2/5 · 平面不可约五体项的严格下界**
-
-![第 19 页](../pages/03-schur/19.png)
 
 ![第 20 页](../pages/03-schur/20.png)
 

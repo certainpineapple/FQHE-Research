@@ -10,6 +10,8 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 固定 p ≥ 1，从 N = 2n、N<sub>φ,0</sub> = p(2n−1)+n−2 的闭壳出发。C(a,b) 表示二项式系数。
 
+上层挖洞给出投影前回旋能最低的分支。N = 8 闭壳加一磁通后，最低分支、全部两层像、局域核依次有 15、45、60 个态。三者逐层包含。[固定 h 的一般计数](05-holes.md#manyholes)
+
 **[B01 · 两层投影的单射性](#injection)**
 
 固定 p ≥ 1。有效磁通 N<sub>φ</sub><sup>∗</sup> ≥ 0、N ≥ N<sub>φ</sub><sup>∗</sup>+4 时，两层 CF 态乘 Δᵖ 再完全投影的映射单射。奇偶粒子数均适用。
@@ -20,7 +22,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 **[B03 · 单准空穴的全部零模](#singlehole)**
 
-N = 2n+1、N<sub>φ</sub> = (2p+1)n−1、n ≥ 4 时，局域母模型恰有 3n 个零模。两条普通洞支与带集体激子的空穴分别给 L = (n+1)/2、(n−1)/2、(n−3)/2。
+N = 2n+1、N<sub>φ</sub> = (2p+1)n−1、n ≥ 4 时，局域核恰有 3n 个态。上层空穴、下层空穴、带集体激子的空穴依次给 n+2、n、n−2 个态，各为一个角动量多重态。
 
 **[B04 · 单准粒子扇区无零模](#singleparticle)**
 
@@ -32,11 +34,11 @@ N = 2n ≥ 8、N<sub>φ</sub> = p(2n−1)+n−1 时，从第二层向第三层�
 
 **[B06 · 小尺寸的逐自旋计数](#smallshells)**
 
-对每个 p，N = 7 的单空穴有 10 个零模。N = 8 的双空穴有 60 个零模，两层像占 45 个，其余 15 个为 2V₂ ⊕ V₁ ⊕ 2V₀。
+对每个 p，N = 7 的单空穴有 10 个零模。N = 8 的双空穴有 60 个零模，其中两层构型给 15+24+6 = 45 个，最低分支占前 15 个。两层像外另有 2V₂ ⊕ V₁ ⊕ 2V₀。
 
 **[B07 · 双空穴的完整计数](#twoholes)**
 
-N = 2n 闭壳加一磁通，n = 2,…,7 时零模数依次为 11、28、60、100、144、189。n ≥ 8 时恰为 (9n²−11n+8)/2。式 (B.30)、(B.33) 给出各自旋重数。
+N = 2n 闭壳加一个磁通，n = 2,…,7 时零模数依次为 11、28、60、100、144、189。n ≥ 8 时最低分支、两层像、局域核的维数为 C(n+2,2)、C(2n+2,2)、(9n²−11n+8)/2。式 (B.30)、(B.33) 给出各自旋重数。
 
 **[C01 · 局域正项的多空穴下界](#support)**
 
@@ -92,7 +94,7 @@ N = 2n 闭壳加一磁通，n = 2,…,7 时零模数依次为 11、28、60、100
 
 ## SmallShells
 
-**B06 · 小尺寸的逐自旋计数**
+**附录 B06 · 小尺寸的逐自旋计数**
 
 ![第 9 页](../pages/02-charged/09.png)
 
@@ -120,17 +122,17 @@ N = 2n 闭壳加一磁通，n = 2,…,7 时零模数依次为 11、28、60、100
 
 ![第 17 页](../pages/02-charged/17.png)
 
+![第 18 页](../pages/02-charged/18.png)
+
 ## Locality
 
 **C02 · 跨磁通的同能空间**
 
-![第 18 页](../pages/02-charged/18.png)
+![第 19 页](../pages/02-charged/19.png)
 
 ## CaseTwoInversion
 
 **附录 B02 · 2/5 · 加减磁通后的最低 CF 分支**
-
-![第 19 页](../pages/02-charged/19.png)
 
 ![第 20 页](../pages/02-charged/20.png)
 
@@ -140,29 +142,29 @@ N = 2n 闭壳加一磁通，n = 2,…,7 时零模数依次为 11、28、60、100
 
 ![第 22 页](../pages/02-charged/22.png)
 
+![第 23 页](../pages/02-charged/23.png)
+
 ## CaseTwoInjection
 
 **附录 B01 · 2/5 · 全部两层态的单射性**
-
-![第 23 页](../pages/02-charged/23.png)
-
-## CaseTwoSupport
-
-**附录 C01 · 2/5 · 闭壳局部支撑与额外零模下界**
 
 ![第 24 页](../pages/02-charged/24.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
 
+## CaseTwoSupport
+
+**附录 C01 · 2/5 · 闭壳局部支撑与额外零模下界**
+
 ![第 25 页](../pages/02-charged/25.png)
 
 ![第 26 页](../pages/02-charged/26.png)
 
+![第 27 页](../pages/02-charged/27.png)
+
 ## CaseTwoSingleHole
 
 **附录 B03 · 2/5 · 单准空穴的精确分类**
-
-![第 27 页](../pages/02-charged/27.png)
 
 ![第 28 页](../pages/02-charged/28.png)
 
@@ -174,13 +176,13 @@ N = 2n 闭壳加一磁通，n = 2,…,7 时零模数依次为 11、28、60、100
 
 ![第 31 页](../pages/02-charged/31.png)
 
-## CaseTwoSingleParticle
-
-**附录 B04 · 2/5 · 单准粒子投影和零模排除**
-
 ![第 32 页](../pages/02-charged/32.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
+
+## CaseTwoSingleParticle
+
+**附录 B04 · 2/5 · 单准粒子投影和零模排除**
 
 ![第 33 页](../pages/02-charged/33.png)
 
@@ -192,13 +194,13 @@ N = 2n 闭壳加一磁通，n = 2,…,7 时零模数依次为 11、28、60、100
 
 ![第 35 页](../pages/02-charged/35.png)
 
-## CaseTwoLocality
-
-**附录 C02 · 2/5 · 允许正负抵消的固定局域规则**
-
 ![第 36 页](../pages/02-charged/36.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex)
+
+## CaseTwoLocality
+
+**附录 C02 · 2/5 · 允许正负抵消的固定局域规则**
 
 ![第 37 页](../pages/02-charged/37.png)
 

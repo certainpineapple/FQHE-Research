@@ -42,7 +42,7 @@ On every closed shell the singlets dominated by the Jain root form exactly the c
 
 **[A09 · Rotational averaging at fixed total degree](#rotation)**
 
-At closure N = 2n, n ≥ 3, the rotational average of one six-body test at degree 15p+3 has the kernel of A01. For n = 2 use four bodies at degree 6p. With h ≥ 0 extra flux units, n ≥ 4+5h suffices for the six-body test. At p = 2, n = 3, h = 1 the dimensions are 36 and 28, respectively.
+One test collects all coefficients at the chosen degree and can penalize many multiplets. At closure N = 2n, n ≥ 3, the rotational average at six-body degree 15p+3 has the kernel of A01. Use four bodies at degree 6p for n = 2. With h extra flux units, n ≥ 4+5h suffices. At p = 2, n = 3, h = 1 the dimensions are 36 and 28.
 
 **Six-body condition**  Exclude every channel below the two- through five-body thresholds (p−1, 3p−1, 6p, 10p+1), respectively. At six-body m = 15p+3 exclude a single multiplet. The labeled coefficients in the condition below are defined in Eq. (16).
 
@@ -206,7 +206,7 @@ The single averaged operator in [A09](#rotation) can exclude many multiplets. [C
 
 ## Rotation
 
-**A09 · Rotational averaging at fixed total degree**
+**Appendix A09 · Rotational averaging at fixed total degree**
 
 ![Page 48](../pages/01-jain.en/48.png)
 
