@@ -1,0 +1,49 @@
+gen 9 35 1 fresh 1 seconds 0.01
+gen 9 36 8 fresh 8 seconds 0.01
+gen 9 37 18 fresh 17 seconds 0.03
+gen 9 38 49 fresh 40 seconds 0.12
+gen 9 39 92 fresh 65 seconds 0.35
+gen 9 40 135 fresh 60 seconds 1.0
+gen 9 41 182 fresh 23 seconds 2.43
+gen 9 42 250 fresh 2 seconds 4.81
+converted 10 35 1 seconds 9.94
+converted 10 36 8 seconds 16.21
+converted 10 37 17 seconds 23.75
+converted 10 38 40 seconds 32.11
+converted 10 39 65 seconds 44.17
+converted 10 40 60 seconds 57.56
+converted 10 41 23 seconds 72.09
+converted 10 42 2 seconds 90.01
+module 10 35 rank 1 6615 new 1 from seeds 1 pairs 0 0 U 0 seconds 90.01
+module 10 36 rank 9 7657 new 9 from seeds 9 pairs 0 0 U 0 seconds 90.03
+module 10 37 rank 27 8824 new 26 from seeds 26 pairs 0 0 U 0 seconds 90.17
+module 10 38 rank 76 10156 new 66 from seeds 66 pairs 0 0 U 0 seconds 90.6
+module 10 39 rank 168 11648 new 131 from seeds 131 pairs 0 0 U 0 seconds 92.88
+module 10 40 rank 303 13338 new 191 from seeds 191 pairs 0 0 U 0 seconds 97.82
+module 10 41 rank 485 15224 new 216 from seeds 214 pairs 2 2 U 0 seconds 106.84
+module 10 42 rank 735 17354 new 269 from seeds 216 pairs 53 80 U 0 seconds 128.27
+module 10 43 rank 1050 19720 new 281 from seeds 216 pairs 71 191 U 0 seconds 151.08
+module 10 44 rank 1459 22380 new 315 from seeds 216 pairs 120 393 U 0 seconds 192.28
+module 10 45 rank 1964 25331 new 314 from seeds 215 pairs 118 645 U 0 seconds 232.76
+module 10 46 rank 2592 28629 new 347 from seeds 207 pairs 162 1072 U 3 seconds 276.93
+k 10 46 U 3 L 2163 last 121 first 47 seconds 279.47
+module 10 47 rank 3350 32278 new 345 from seeds 190 pairs 174 1610 U 9 seconds 320.89
+k 10 47 U 12 L 2499 last 122 first 48 seconds 323.65
+module 10 48 rank 4276 36347 new 376 from seeds 150 pairs 259 2385 U 45 seconds 368.56
+k 10 48 U 54 L 2833 last 130 first 49 seconds 375.19
+module 10 49 rank 5369 40831 new 381 from seeds 85 pairs 335 3315 U 88 seconds 420.94
+k 10 49 U 130 L 3138 last 131 first 50 seconds 427.32
+module 10 50 rank 6678 45812 new 372 from seeds 25 pairs 378 4421 U 169 seconds 490.99
+k 10 50 U 242 L 3398 last 132 first 51 seconds 492.47
+module 10 51 rank 8210 51294 new 312 from seeds 2 pairs 342 5678 U 247 seconds 576.92
+k 10 51 U 347 L 3605 last 124 first 52 seconds 579.53
+module 10 52 rank 10012 57358 new 199 from seeds 0 pairs 218 7175 U 376 seconds 651.61
+k 10 52 U 421 L 3730 last 116 first 53 seconds 654.11
+module 10 53 rank 12097 64015 new 63 from seeds 0 pairs 64 8792 U 500 seconds 673.09
+k 10 53 U 435 L 3779 last 108 first 54 seconds 674.37
+module 10 54 rank 14527 71362 new 14 from seeds 0 pairs 14 11022 U 690 seconds 679.91
+k 10 54 U 436 L 3792 last 98 first 55 seconds 680.94
+module 10 55 rank 17307 79403 new 1 from seeds 0 pairs 1 13291 U 877 seconds 681.78
+k 10 55 U 436 L 3793 last 0 first None seconds 683.05
+U complete 10 55 436 3793
+U numerator [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3, -9, -42, -76, -112, -105, -74, 1, 90, 189, 275, 337, 362, 308, 188, -14, -232, -457, -602, -675, -625, -489, -242, 53, 358, 599, 740, 766, 653, 450, 169, -106, -363, -517, -579, -525, -408, -229, -39, 136, 252, 295, 275, 201, 120, 34, -26, -81, -102, -100, -68, -28, 10, 31, 24, 11]

@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Index](../RESULTS.md)
 
-多空穴计数已并入第二篇，粒子支撑定理已并入第三篇。
+多空穴计数见[第三篇](02-charged.md#manyholes)，粒子支撑定理见[第四篇](03-schur.md#particlesupport)。
 
 ## ManyHoles
 

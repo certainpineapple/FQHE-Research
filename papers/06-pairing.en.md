@@ -6,7 +6,9 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 At t = 2/3 on spherical closed shells with N = 4k+2 ≥ 10, four- and seven-body contacts select the paired and regular branches respectively. Their local responses remain distinct at large size. An added four-body field gives a cusp. Two lines and a conic exhaust the directions of vanishing bulk energy density.
 
-[H01](#interpolation) · [H04](#seven) · [H05](#limit) · [H06](#locus)
+[Review scope · 审查范围](../supplement/REVIEW.md)
+
+Proofs　[H01](#interpolation) · [H04](#seven) · [H05](#limit) · [H06](#locus)
 
 <details><summary>Statements, scope and proof links</summary>
 
@@ -44,23 +46,19 @@ For even p ≥ 2 at filling 2/(2p+1), fix a nonzero six-body direction (x,y,z) a
 
 ![Page 3](../pages/06-pairing.en/03.png)
 
-## Interpolation
-
-**Appendix · H01 · Regular and paired states on the sphere**
-
 ![Page 4](../pages/06-pairing.en/04.png)
 
 [Overview](../README.md) · [中文](06-pairing.md) · [PDF](../pdf/06-pairing.en.pdf) · [LaTeX](06-pairing/en.tex) · [Index](../RESULTS.md)
+
+## Interpolation
+
+**Appendix · H01 · Regular and paired states on the sphere**
 
 ![Page 5](../pages/06-pairing.en/05.png)
 
 ![Page 6](../pages/06-pairing.en/06.png)
 
 ![Page 7](../pages/06-pairing.en/07.png)
-
-## Seven
-
-**Appendix · H04 · Four- and seven-body selection of the two branches**
 
 ![Page 8](../pages/06-pairing.en/08.png)
 
@@ -70,11 +68,11 @@ For even p ≥ 2 at filling 2/(2p+1), fix a nonzero six-body direction (x,y,z) a
 
 ![Page 10](../pages/06-pairing.en/10.png)
 
+## Seven
+
+**Appendix · H04 · Four- and seven-body selection of the two branches**
+
 ![Page 11](../pages/06-pairing.en/11.png)
-
-## Locus
-
-**Appendix · Six-body directions and the leading twelve-electron term**
 
 ![Page 12](../pages/06-pairing.en/12.png)
 
@@ -83,6 +81,10 @@ For even p ≥ 2 at filling 2/(2p+1), fix a nonzero six-body direction (x,y,z) a
 ![Page 13](../pages/06-pairing.en/13.png)
 
 ![Page 14](../pages/06-pairing.en/14.png)
+
+## Locus
+
+**Appendix · Six-body directions and the leading twelve-electron term**
 
 ![Page 15](../pages/06-pairing.en/15.png)
 
@@ -94,10 +96,6 @@ For even p ≥ 2 at filling 2/(2p+1), fix a nonzero six-body direction (x,y,z) a
 
 ![Page 18](../pages/06-pairing.en/18.png)
 
-## Energy
-
-**Appendix · From local degree to bulk energy**
-
 ![Page 19](../pages/06-pairing.en/19.png)
 
 ![Page 20](../pages/06-pairing.en/20.png)
@@ -106,13 +104,13 @@ For even p ≥ 2 at filling 2/(2p+1), fix a nonzero six-body direction (x,y,z) a
 
 ![Page 21](../pages/06-pairing.en/21.png)
 
+## Energy
+
+**Appendix · From local degree to bulk energy**
+
 ![Page 22](../pages/06-pairing.en/22.png)
 
 ![Page 23](../pages/06-pairing.en/23.png)
-
-## Limit
-
-**Appendix · Fixed filling and the cusp**
 
 ![Page 24](../pages/06-pairing.en/24.png)
 
@@ -122,6 +120,18 @@ For even p ≥ 2 at filling 2/(2p+1), fix a nonzero six-body direction (x,y,z) a
 
 ![Page 26](../pages/06-pairing.en/26.png)
 
+## Limit
+
+**Appendix · Fixed filling and the cusp**
+
 ![Page 27](../pages/06-pairing.en/27.png)
+
+![Page 28](../pages/06-pairing.en/28.png)
+
+[Overview](../README.md) · [中文](06-pairing.md) · [PDF](../pdf/06-pairing.en.pdf) · [LaTeX](06-pairing/en.tex) · [Index](../RESULTS.md)
+
+![Page 29](../pages/06-pairing.en/29.png)
+
+![Page 30](../pages/06-pairing.en/30.png)
 
 [Overview](../README.md) · [中文](06-pairing.md) · [PDF](../pdf/06-pairing.en.pdf) · [LaTeX](06-pairing/en.tex) · [Index](../RESULTS.md)

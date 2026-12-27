@@ -6,7 +6,9 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 球面费米 Laughlin 态 ν = 1/(2r−1)，保留 2 ≤ ℓ ≤ N−1 个连续极区轨道，各块的秩由矩形分拆精确给出。ℓ ≥ r(r−1) 时，在所有粒子数上精确选出 Schmidt 支撑需要 r 体项。在 1/5，从六个轨道起二体条件就不够。
 
-[E01](#bound) · [E02](#bosons) · [E03](#fermions) · [E04](#oddranks) · [E05](#oddorder)
+[Review scope · 审查范围](../supplement/REVIEW.md)
+
+证明入口　[E01](#bound) · [E02](#bosons) · [E03](#fermions) · [E04](#oddranks) · [E05](#oddorder)
 
 <details><summary>精确命题、适用范围与证明入口</summary>
 
@@ -58,31 +60,31 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 **附录 B · 玻色二分之一的精确计数**
 
+![第 6 页](../pages/08-laughlin-oes/06.png)
+
 ## Fermions
 
 **附录 C · 费米三分之一的切口归约**
 
-![第 6 页](../pages/08-laughlin-oes/06.png)
-
 ![第 7 页](../pages/08-laughlin-oes/07.png)
-
-## Quotient
-
-**附录 D · 商环与 Jack 再生核**
 
 ![第 8 页](../pages/08-laughlin-oes/08.png)
 
 [Overview](../README.md) · [English](08-laughlin-oes.en.md) · [PDF](../pdf/08-laughlin-oes.pdf) · [LaTeX](08-laughlin-oes/zh.tex) · [Index](../RESULTS.md)
 
+## Quotient
+
+**附录 D · 商环与 Jack 再生核**
+
 ![第 9 页](../pages/08-laughlin-oes/09.png)
 
 ![第 10 页](../pages/08-laughlin-oes/10.png)
 
+![第 11 页](../pages/08-laughlin-oes/11.png)
+
 ## Rank
 
 **附录 E · 费米三分之一的总秩与分块秩**
-
-![第 11 页](../pages/08-laughlin-oes/11.png)
 
 ![第 12 页](../pages/08-laughlin-oes/12.png)
 
@@ -90,17 +92,17 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 13 页](../pages/08-laughlin-oes/13.png)
 
+![第 14 页](../pages/08-laughlin-oes/14.png)
+
 ## OddRanks
 
 **附录 F · 奇分母态在极区窗口中的精确秩**
 
-![第 14 页](../pages/08-laughlin-oes/14.png)
+![第 15 页](../pages/08-laughlin-oes/15.png)
 
 ## OddOrder
 
 **附录 G · 轨道支撑空间的最低相互作用体数**
-
-![第 15 页](../pages/08-laughlin-oes/15.png)
 
 ![第 16 页](../pages/08-laughlin-oes/16.png)
 
@@ -116,10 +118,14 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 [Overview](../README.md) · [English](08-laughlin-oes.en.md) · [PDF](../pdf/08-laughlin-oes.pdf) · [LaTeX](08-laughlin-oes/zh.tex) · [Index](../RESULTS.md)
 
+![第 21 页](../pages/08-laughlin-oes/21.png)
+
 ## Checks
 
 **附录 H · 独立复算**
 
-![第 21 页](../pages/08-laughlin-oes/21.png)
+![第 22 页](../pages/08-laughlin-oes/22.png)
+
+![第 23 页](../pages/08-laughlin-oes/23.png)
 
 [Overview](../README.md) · [English](08-laughlin-oes.en.md) · [PDF](../pdf/08-laughlin-oes.pdf) · [LaTeX](08-laughlin-oes/zh.tex) · [Index](../RESULTS.md)

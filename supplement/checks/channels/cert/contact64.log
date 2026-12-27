@@ -1,0 +1,44 @@
+terms 23600
+norm bits 5050 raw identity OK
+level 0 terms 23600 norm ratio 1
+level 1 terms 25134 norm ratio 40
+level 2 terms 26715 norm ratio 780
+level 3 terms 28256 norm ratio 9880
+level 4 terms 29828 norm ratio 91390
+level 5 terms 31337 norm ratio 658008
+level 6 terms 32857 norm ratio 3838380
+level 7 terms 34291 norm ratio 18643560
+level 8 terms 35716 norm ratio 76904685
+level 9 terms 37031 norm ratio 273438880
+level 10 terms 38318 norm ratio 847660528
+level 11 terms 39472 norm ratio 2311801440
+level 12 terms 40579 norm ratio 5586853480
+level 13 terms 41534 norm ratio 12033222880
+level 14 terms 42425 norm ratio 23206929840
+level 15 terms 43147 norm ratio 40225345056
+level 16 terms 43792 norm ratio 62852101650
+level 17 terms 44255 norm ratio 88732378800
+level 18 terms 44632 norm ratio 113380261800
+level 19 terms 44819 norm ratio 131282408400
+level 20 terms 44916 norm ratio 137846528820
+level 21 terms 44819 norm ratio 131282408400
+level 22 terms 44632 norm ratio 113380261800
+level 23 terms 44255 norm ratio 88732378800
+level 24 terms 43792 norm ratio 62852101650
+level 25 terms 43147 norm ratio 40225345056
+level 26 terms 42425 norm ratio 23206929840
+level 27 terms 41534 norm ratio 12033222880
+level 28 terms 40579 norm ratio 5586853480
+level 29 terms 39472 norm ratio 2311801440
+level 30 terms 38318 norm ratio 847660528
+level 31 terms 37031 norm ratio 273438880
+level 32 terms 35716 norm ratio 76904685
+level 33 terms 34291 norm ratio 18643560
+level 34 terms 32857 norm ratio 3838380
+level 35 terms 31337 norm ratio 658008
+level 36 terms 29828 norm ratio 91390
+level 37 terms 28256 norm ratio 9880
+level 38 terms 26715 norm ratio 780
+level 39 terms 25134 norm ratio 40
+level 40 terms 23600 norm ratio 1
+PASS: all 41 levels, both adjoint ladders and the normalized contact projector

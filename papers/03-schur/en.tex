@@ -5,7 +5,7 @@
 \geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
 \definecolor{sea}{HTML}{00675F}
 \definecolor{navy}{HTML}{19334E}
-\newcommand{\papertitle}{The cost of locality in selecting projected quasiholes}
+\newcommand{\papertitle}{The locality cost of exact Landau-level projection}
 \hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -36,41 +36,213 @@
 \newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
 \newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \begin{document}
-{\color{sea}\large FQHE Research \quad / \quad 03}\par\bigskip
+{\color{sea}\large FQHE Research \quad / \quad IV}\par\bigskip
 {\LARGE\bfseries\color{navy}\papertitle}\par
-{\large\color{sea}Few-particle support and static Landau-level elimination}\par\medskip
+{\large\color{sea}Few-body supports, static elimination and cluster spectra}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
-\paperhead{Recovering the two-level space}\par
-Starting with the same closed shell on a sphere, the local parent and static elimination give different answers once holes are present. At $2/5$, for one hole with $N=2n+1$, $N_\phi=5n-1$, $n\ge4$, the local model retains $3n$ zero modes, static elimination retains $2n+2$, and the lowest CF branch contains only $n+2$ states.\par
-\paperhead{Body order}\par
-Write $p$ for the Jastrow exponent, $h\ge1$ for the hole number and $N=2s+h+4$. For $s\ge1$ a sum of positive terms selecting exactly either the projected two-level space or the branch with holes only in the upper level needs maximum body order\par
-\paperformula{\boxed{b\ \ge\ 1+\left\lfloor\frac{s}{p+1}\right\rfloor .}}
-The relevant reduced density matrices have the same few-particle support. A positive term annihilating the desired space must also annihilate extra directions. The bound allows arbitrary orbital range.\par
-\paperhead{Spatial separation}\par
-The static Schur complement retains precisely the projections of both levels. Two distant clusters still have a nonzero mixed energy difference. At $2/5$ the first connected term with persistent spectral width is a five-body interaction.\par
-
-\vfill{\footnotesize\color{sea}Research manuscript. ChatGPT assisted with derivations and writing. Scope and verification are recorded in the repository.}\par
+\paperhead{From hole selection to effective interactions}
+A hole in the highest occupied composite-fermion (CF) level spans an entire angular-momentum multiplet. To give every state in it zero energy, each positive electronic term must annihilate all its few-particle amplitudes. At $3/7$ with $N=3m-1$, the span contains the corresponding supports of three further branches for each $k\le\lfloor(N-8)/6\rfloor$. Exact frustration-free selection therefore requires interactions involving a number of electrons proportional to system size.\par
+\paperhead{Two tests of locality}
+For the entire ordinary CF space one can fix the electronic lowest Landau level (LLL) component and minimize over higher levels. This gives a static Schur complement. At fixed particle number separate the clusters and subtract every proper subcluster contribution. The table gives the first order at which the residual spectral width persists.\par
+\paperformula{\begin{array}{c|cc}\nu&2/5&3/7\\\hline k_{\rm first}&5&6\end{array}}
+In the second test $N$ grows along the $3/7$ closed shells. In units of the pair projector, the best fixed-order approximation on the whole electronic LLL has norm error $\Theta(N)$. The error on a low-energy band could be smaller.\par
+\vfill{\footnotesize\color{sea}Research manuscript. ChatGPT assisted with derivations and writing. The technical supplement indexes derivations and certificates by result ID.}\par
 \clearpage
 \papersection{Selection}{Selecting quasiholes after projection}
-For the positive sequence $\nu=2/(2p+1)$ take $p\ge1$ and sphere flux $N_\phi^*=N_\phi-p(N-1)=s+h$. In the notation of II, $\mathcal C_N^{\min}$ puts all holes in the upper level, $\mathcal C_N$ redistributes them over both levels and $Z_N$ is the local kernel. Each is a subspace of the electronic lowest Landau level (LLL).\par
-\subsection*{\large\color{sea}What a local zero-energy test can distinguish}
+Take $p\ge1$ on the positive two-level sequence with $N=2s+h+4$ and $N_\phi^*=N_\phi-p(N-1)=s+h$ for nonnegative integers $s,h$. The two capacities are $s+h+1,s+h+3$, leaving $h$ vacancies. Write $\mathcal C_N^{\min}$ for the projected image with all holes in the top occupied level, $\mathcal C_N$ for the image with unrestricted redistribution, and $Z_N$ for the full local six-body kernel.\par
+\paperhead{Few-particle tests with positive terms}
 Trace the normalized projector onto $S$ down to $k$ particles and write $\mathcal R_k(S)$ for its range. Equal ranges constrain zero-energy selection even when matrix elements differ. If $V\ge0$ has zero expectation throughout $S$, expand the exterior particles in an orthonormal basis. Each interior coefficient $\psi_\alpha$ satisfies $V^{1/2}\psi_\alpha=0$ because the sum of squared norms vanishes.\par
-\paperformula[III.1]{\mathcal R_k(\mathcal C_N^{\min})=\mathcal R_k(\mathcal C_N)=\mathcal R_k(Z_N),\qquad k\le\left\lfloor s/(p+1)\right\rfloor,\quad s\ge S(h).}
-See (F.4) in II for $S(h)$. The first equality only requires $s\ge1$. Even below the threshold the proof of F04 constructs a strictly larger space $W_N$ sharing the support of the two-level image. At fixed $h$ and large size no bounded-order positive terms can retain an entire desired branch while excluding the remaining zero modes.\par
-C01 and C02 in II impose a common interaction across fluxes preserving the closed shells. C02 allows cancellations but fixes body order and cutoff and uses a common algebraic branch in flux for each matrix element. It bounds the multiplicity at the same energy. Pinning individual holes changes the target space, so the full-branch obstruction does not apply.\par
+\paperformula[IV.1]{\mathcal R_k(\mathcal C_N^{\min})=\mathcal R_k(\mathcal C_N)=\mathcal R_k(Z_N),\qquad k\le\left\lfloor s/(p+1)\right\rfloor,\quad s\ge S(h).}
+Here $S(0),S(1),S(2)$ are $0,2,5$ respectively, and $S(h)=\max(6h-3,2h+3+\lfloor(h-1)^2/8\rfloor)$ for $h\ge3$. The first two supports already coincide for $s\ge1$ with the same bound on $k$. At fixed $h\ge1$, positive terms of fixed order annihilating the whole target branch eventually retain all other zero modes.\par
+More precisely, for $s,h\ge1$ a sum of positive terms with exact kernel $\mathcal C_N^{\min}$ or $\mathcal C_N$ must have order at least $1+\lfloor s/(p+1)\rfloor$. The appendix supplies competing states for these two bounds. The hypothesis $s\ge S(h)$ enters the equality involving the entire $Z_N$ in (IV.1).\par
+C01 and C02 in III impose a common interaction across fluxes preserving the closed shells. C02 allows cancellations but fixes body order and cutoff and uses a common algebraic branch in flux for each matrix element. It bounds the multiplicity at the same energy. Pinning individual holes changes the target space, so the full-branch obstruction does not apply.\par
 \subsection*{\large\color{sea}The same closed shell before and after projection}
 Let $\widetilde J$ denote the unprojected two-level state and $J$ its full projection. Take $h=0$ and retain $k\ge3$ particles with all orbitals. Let $b(S)$ be the minimum possible maximum body order of a positive-term parent selecting the $k$-particle space $S$ exactly. F06 gives\par
-\paperformula[III.2]{N\ge 2(p+1)k+4\quad\Longrightarrow\quad b(\mathcal R_k(\widetilde J))=2,\qquad b(\mathcal R_k(J))=k .}
+\paperformula[IV.2]{N\ge 2(p+1)k+4\quad\Longrightarrow\quad b(\mathcal R_k(\widetilde J))=2,\qquad b(\mathcal R_k(J))=k .}
 Pair tests suffice before projection. After projection a state outside the desired space passes every test on one fewer particle. This concerns all directions carrying nonzero weight after the cut. The original $N$-particle pure state can be selected by the six-body model of I.\par
 \papersection{Distance}{Persistent interactions after static elimination}
 Take the positive pair contacts of D01 in two degenerate physical Landau levels. Write $x$ for the component with every particle in the LLL and $y$ for its orthogonal complement. Holding $x$ fixed and varying $y$ gives\par
-\paperformula[III.3]{\min_y\left\langle\binom{x}{y},\begin{pmatrix}A&B\\B^\dagger&D\end{pmatrix}\binom{x}{y}\right\rangle=\langle x,(A-BD^+B^\dagger)x\rangle.}
+\paperformula[IV.3]{\min_y\left\langle\binom{x}{y},\begin{pmatrix}A&B\\B^\dagger&D\end{pmatrix}\binom{x}{y}\right\rangle=\langle x,(A-BD^+B^\dagger)x\rangle.}
 The minimum is zero precisely when $x$ extends to an original zero mode. Here $D^+$ is the Moore--Penrose inverse. The full norm is free. This recovers $\mathcal C_N$ and does not determine the original positive spectrum.\par
 To test spatial range, keep the particle number fixed, place clusters at opposite poles and increase the radius. Additivity would make the difference after subtracting isolated cluster energies tend to zero. The five-particle test D03 yields a positive limit. After recursively subtracting lower orders, D04--D05 give the first persistent spectral width in the planar limit.\par
-\paperformula[III.4]{k_{\rm first}=\begin{cases}5,&p=1,2,\\4,&p\ge3.\end{cases}}
+\paperformula[IV.4]{k_{\rm first}=\begin{cases}5,&p=1,2,\\4,&p\ge3.\end{cases}}
 The body-order bound covers a class of positive-term models. The range calculation is specific to these contacts and this static elimination. Neither result rules out a low-energy CF band with internal splittings for a different interaction.\par
 
 \clearpage
+
+\papersection{SelectionThree}{Three spaces for one hole at three levels}
+Take $N=3m-1, N_\phi=7m-7, m\ge4$. Effective flux $m-3$ gives capacities $m-2,m,m+2$. The ordinary image $\mathcal C$ allows a missing orbital in any level and $\mathcal C_{\rm top}$ only in the highest. Write $Z$ for the ten-body kernel of L01 in Paper III. The three dimensions $m+2,3m,4m-2$ correspond to lowest cyclotron energy, static elimination and local contact constraints. The extra $m-2$ dimensions carry the same spin as the hole in the lowest level.\par
+\papersection{SelectionCost}{M01 · Body order for termwise selection}
+Define $p_{\rm ff}(X)=\min\{k:X=\ker\sum_{|I|\le k}h_I,\ h_I\ge0\}$ with each term acting only on $I$. Let $P_X$ be the orthogonal projector and $R_s(X)=\operatorname{im}\operatorname{Tr}_{N-s}P_X$. The common support lemma in Appendix M01 gives\par
+\paperformula[M01.1]{m\ge 2k+3,\qquad 1\le s\le k\qquad\Longrightarrow\qquad R_s(\mathcal C_{\rm top})=R_s(\mathcal C)=R_s(Z).}
+{\par\medskip\bfseries\color{sea}Proof · From supports to order\par\smallskip}
+Let the local matrix $h_I$ be positive before embedding. Suppose the sum annihilates $\mathcal C_{\rm top}$. Nonnegative expectations vanish separately on every state, hence\par
+\paperformula[M01.2]{0=\operatorname{Tr}\left[h_I\operatorname{Tr}_{N-s}P_{\mathcal C_{\rm top}}\right]=\left\|\sqrt{h_I}\sqrt{\operatorname{Tr}_{N-s}P_{\mathcal C_{\rm top}}}\right\|_{\rm HS}^2 .}
+Thus $\sqrt{h_I}$ kills the first support and hence the last. Every term vanishes on $Z$. Set $k=\lfloor(m-3)/2\rfloor$ and use $N=3m-1$. A single $N$-body complement projector gives the upper bound.\par
+\paperformula[M01.3]{1+\lfloor(N-8)/6\rfloor\le p_{\rm ff}(\mathcal C_{\rm top})\le N .}
+Rotation symmetry is unnecessary. Positivity only after summation permits cancellations and no longer implies (M01.2).\par
+\papersection{Static}{M02 · Pair projectors in three electronic levels}
+Write $\mathcal P_{a,b}$ for polynomials of bidegree $(a,b)$ in the spinor and its conjugate, zero for a negative degree. The three electronic levels form $\mathcal P_{N_\phi+2,2}$. On each pair use the unit projector whose kernel consists of multiples of $[ij]^2=(u_i v_j-v_i u_j)^2$. Denote the sum by $H$, the projector with all electrons in the LLL by $P$ and its complement by $Q$.\par
+\paperformula[M02.1]{H=\begin{pmatrix}A&B\\B^\dagger&D\end{pmatrix}_{P,Q},\qquad S=A-BD^+B^\dagger,\quad f=N_\phi^*=N_\phi-2(N-1).}
+Positivity gives $\ker D\subset\ker B$ since $(0,y)$ has zero quadratic form for $y\in\ker D$ and is therefore killed by $H$. Completing the square with the Moore--Penrose inverse gives\par
+\paperformula[M02.2]{\langle(x,y),H(x,y)\rangle=\langle x,Sx\rangle+\left\|D^{1/2}(y+D^+B^\dagger x)\right\|^2.}
+Minimization gives $\ker S=P\ker H$. The distinct pair factors are coprime. Factoring $J_N^2=\prod_{i<j}[ij]^2$ removes $2(N-1)$ holomorphic powers per particle. Thus\par
+\paperformula[M02.3]{\ker S=P\left[J_N^2\bigwedge^N\mathcal P_{f+2,2}\right],\quad \begin{array}{c|ccc}N_\phi&7n-6&7n-5&7n-4\\\hline\dim\ker S\ (N=3n,\ n\ge3)&0&1&\binom{3n+3}3\end{array}}
+The usual interpretation as three effective $\Lambda$ levels requires $N_\phi^*\ge0$. At $N_\phi^*=-1$ only the dimension of the bihomogeneous polynomial space is used.\par
+The capacities before projection are $3n-3,3n,3n+3$. Even when the first column has effective flux $-1$ at $n=3$, bidegree $(1,2)$ gives only six states. Lemmas M02a and M02b exclude losses of rank under projection in the other columns.\par
+\papersection{Persistent}{M03 · Cluster test for the six-body term}
+On the plane put $C_I=\sum_{J\subseteq I}(-1)^{|I|-|J|}S_J$, extending by identities. Its width is the difference of extreme eigenvalues at center-of-mass ground degree and relative degree $M$. A quartet and a pair yield the first persistent block at three levels. At order six the width tends to $\delta$ as $M\to\infty$.\par
+\paperformula[M03.1]{\delta=e_{4+2}-2e_4+e_4=e_{4+2}-e_4\simeq0.006956899 .}
+Here $e_4$ is the minimum for an isolated compact quartet. For $e_{4+2}$ the two clusters share a single LLL constraint. Deleting either pair member subtracts $e_4$ and deleting both adds it back. Width vanishes for five particles and has positive lower limit for every fixed $s\ge6$. Appendix M03 derives the residual cost from joint minimization.\par
+\papersection{Approximation}{M04 · Operator norm on the full electronic LLL}
+Let $\mathcal B_{\le k}$ include all operators through order $k$ and constants. At $N_\phi=7n-5$, $N=3n$ exact representation requires order $\Theta(N)$. For fixed $k\ge2$ put $R=A-S\ge0$. Then\par
+\paperformula[M04.1]{\inf_{T\in\mathcal B_{\le k}}\|S-T\|=\tfrac12\|R\|+o(N),\qquad \|R\|=\Theta(N).}
+\papersection{ThreeRanks}{Appendix · Ranks of three-level projection}
+\paperhead{Lemma M02a · Spherical rows and a full shell}
+Put $b=N_\phi^*+3$, $h=3b-N$. Wedge $N$ of the $3b$ orbitals, multiply by $\Delta_N^2$ and project the full product, with $\Delta_N=\prod_{i<j}(z_j-z_i)$. Remove $u^{N_\phi}$ in the chart $z=v/u$. The orbital $u^{b-1-a}v^a\bar u^{2-r}\bar v^r$ has shift $d=a-r$, $0\le a<b,\ 0\le r\le2$. Projection replaces the two conjugate spinors by the corresponding derivatives since normalized spherical integration gives $\|u^A v^B\|^2=A!B!/(A+B+1)!$. Up to a common nonzero factor,\par
+\paperformula[M02.4]{\begin{aligned} z^j&\longmapsto w_r(x)z^x,\qquad x=j+d,\\ (w_0,w_1,w_2)&=((N_\phi-x+1)(N_\phi-x+2),(x+1)(N_\phi-x+1),(x+1)(x+2)).\end{aligned}}
+Coefficients outside the physical range vanish. At a full shift replace the three rows by $A_{d,r}=z^{d+r}\partial^r$. Evaluation at $x=-1,-2,0$ checks independence. At negative shifts keep $d+r\ge0$ only. Both bases kill the forbidden inputs.\par
+Order the selected rows by shift and let $s_t$ be the sum of the first $t$. Expanding the determinant and both Vandermondes gives\par
+\paperformula[M02.5]{\sum_{i\le t}x_i=\sum_{i\le t}(\sigma_i+\pi_i+d_{\rho(i)})\ \ge\ 2\binom t2+s_t,\qquad\{\sigma_i\}=\{\pi_i\}=\{0,\ldots,N-1\}.}
+Equality minimizes all three sums separately. Enforcing it at successive cuts assigns a consecutive interval of powers to each block in both Vandermondes. For a full shell with $b\ge4$ use blocks $6,3,\ldots,3,6$ with $b-4$ triples. For the first six $A$ rows ordered by $(d,r)$ the coefficient at $(0,1,2,5,8,10)$ is $407952$. Pole reversal gives the last block. Within a triple of equal shifts use weights $1,z\partial,(z\partial)^2$. Taking the two exponent lists in the same increasing order gives sums spaced by two, with determinant $2\cdot4\cdot2=16$. The product is nonzero. At $b=3$ use (M02.4) directly at $(0,1,2,5,8,11,14,15,16)$, giving absolute coefficient $16723648428182784$. To recover either integer remove one entry from each of the three lists in (M02.5), multiply the weight by the three deletion signs and recurse on the remaining lists, starting with one for empty lists.\par
+\paperhead{Lemma M02b · Injectivity after adding one flux quantum}
+Now $b=n+1$, $h=3$. Among exterior columns with nonzero input coefficients choose the lexicographically smallest tuple $(s_t)_t$ at the cuts. Extract the equality degrees of (M02.5). The first cut removes all larger first entries, and successive cuts leave only this tuple. Retain all signed assignments when a cut divides a tied shift. Wedging the pieces back multiplies each original column by the number of assignments, so splitting is injective. It remains to prove injectivity on each block.\par
+Define $\mathcal N(q,D)$ using the first $D$ rows $A$, $\mathcal I(q,D)$ using $D/3$ full shifts from zero, and $\mathcal G(q,D)$ using the physical rows at $b=D/3,N=q$. In each map choose any $q$ rows acting on $\Delta_q^2$. After $t$ particles the block uses only rows $t+1$ through $t+q+3$ of the original list since only three are missing. These envelopes end between entire shift groups. The first and reflected last blocks use $\mathcal N$. In the middle remove the common power of each variable. Shifting input powers by $2t$ merely changes the quadratic weight basis.\par
+\paperformula[M02.6]{\begin{array}{c|ccc}N& q_1&\text{interior}&q_{\rm last}\\\hline18+9j&9&9\times j&9\\21+9j&12&9\times j&9\\24+9j&12&9\times j&12\end{array}\qquad \begin{array}{c|ccccc}&\mathcal N(9,12)&\mathcal N(12,15)&\mathcal I(9,12)&\mathcal G(9,12)&\mathcal G(12,15)\\\hline \operatorname{rank}_{65521}&220&455&220&220&455\end{array}}
+All entries on the right are full column ranks. To reproduce them separate total shifts and enumerate distinct evaluation points modulo $65521$ until full rank. Expand $\prod_{i<j}(z_j-z_i+t_j-t_i)^2\bmod (t_i^3)_i$, multiplying by $2!$ at each exponent two to form the derivative table. Express the physical weights in falling factorials using $j=0,1,2$. For each column select an unused row successively for each particle, include its deletion sign and coefficient and contract with the derivative table. Each tuple of points gives one matrix row. A full minor survives in characteristic zero. The two $\mathcal G$ blocks cover $N=9,12$.\par
+It remains to cover $N=15$. Degree $26$ on the first six forces all first six rows. By the coefficient $407952$ and the last block $\mathcal N(9,12)$, the three-hole form dual to any kernel vector annihilates all triples with shifts $d\ge1$. Equivariance extends this to all rotations. With $v_{a,r}$ the orbital above (M02.4), iterate by the Leibniz rule on the third exterior power,\par
+\paperformula[M02.7]{L_+v_{a,r}=a v_{a-1,r}-(2-r)v_{a,r+1},\qquad \binom{12}3=220\ \longrightarrow\ 816=\binom{18}3 .}
+Drop out-of-range terms. Adjoin the new columns within each total shift and retain a basis modulo the same prime until the rank stabilizes. Thus the three-hole form vanishes. This proves the final column of (M02.3).\par
+\papersection{CommonSlices}{Appendix · Common three-level support in M01}
+\paperhead{Lemma M01a · Differential rows at finite flux}
+Fix the retained particle number $k$ and put $\Phi=N_\phi,\ \nu=\Phi-2(k-1)$. Use determinants of rows (M02.4) or $A_{d,r}$ acting on $\Delta_k^2$. Write $\mathscr D_k$ for the image allowing polynomial coefficients and derivatives through order two. A physical row maps one-variable polynomials of degree at most $2(k-1)$ to degree at most $\Phi$. With $a_i$ rows of order $i$ filter lexicographically by $\tau=(a_1+2a_2,a_1)$. If $\Phi\ge6(k-1)$, then through every grade,\par
+\paperformula[M01.4]{\mathscr D_{k,\le\tau}\cap\bigwedge^k H_\Phi=\mathcal C_{k,\le\tau},\qquad \bigotimes_{i=0}^2\bigwedge^{a_i}H_{\nu+2i}\twoheadrightarrow \mathcal C_{k,\le\tau}/\mathcal C_{k,<\tau},\quad H_j=\mathbb C[z]_{\le j}.}
+The first right-hand side uses physical rows only. A row of shift $d$ has form $z^dP(E)$, $E=z\partial_z$, with a root at every forbidden input power. Each distinct root lowers the dimension of weights of degree at most $i$ by one. Homogeneous derivatives with $r=0,\ldots,i$ give the triangular basis $j_{\underline r}(2(k-1)-j)_{\underline{i-r}}$ evaluated at $j=0,\ldots,i$. Retaining allowed powers gives leading derivative coefficient degrees $d+i=0,\ldots,\nu+2i$. This proves the surjection and shows that chart changes mix in only lower grades. For one particle use multiplication.\par
+For the intersection use induction on particle number. Commute the generators of translation and spherical lowering through each row onto the bare squared Vandermonde. It is a singlet and the resulting commutators preserve the order bound. Thus pole reversal reduces to total degree $t\le k\Phi/2$. Choose a homogeneous formal preimage, sort shifts and write $P_c$ for the sum of the largest $c$. Put\par
+\paperformula[M01.5]{h_0=\Phi-6(k-1),\quad B_c=ch_0+4ck-2c(c+1),\quad u=\max_{0\le c\le k}(P_c-B_c),\quad b=\min\{c:P_c-B_c=u\}.}
+Treat the sum of columns of largest $(u,-b)$. If $u=0$, each shift is at most $B_1=\nu$, hence legal. Otherwise $P_k-B_k=t-k\Phi+3k(k-1)\le0$ gives $0<b<k$. Put $a=k-b$. Comparing neighbors yields $d_a\le h_0+4(a-1)$ and $d_{a+1}>h_0+4a$. Replace high rows by $\widehat B=z^{d-4a}P(E+2a)$, keeping low rows. Apply each group to its own squared Vandermonde and call the sum $H(x,z)$. Extract total degree $B_b+u+k(k-1)-a(a-1)$ on the last $b$ particles. Only these columns survive with both powers on the high side of each cross edge, giving $\prod z_j^{6a}H$. The two degree caps are $\Phi-6b,\Phi-6a$. Apply induction to the second side. In each grade extend a basis of the intersection before completing the ambient basis on each side, so total grade does not rise.\par
+Put $Q_c=\prod_{ij}(z_j-x_i)$. The signed shuffle of $Q_c^6H$ is physical. Replace the internal squared Vandermondes by the full one divided by $Q_c^2$. At most two derivatives per end hit each edge, so the denominator clears with the required homogeneous degrees. Even when $H=0$, expand $Q_c^6(\prod A_i\prod\widehat B_j)\circ Q_c^{-2}$ on the original formal rows. Each edge supplies $x^l z^r(z-x)^{4-l-r}$ where $l,r$ derivatives hit that edge. Pure high terms restore the original columns. Other terms transfer at most four units per edge from high to low. Selecting $b-r'$ old high and $l'$ low rows gives sum at most\par
+\paperformula[M01.6]{P_{b-r'}+P_{b+l'}-P_b+4r'l'\le B_{b-r'+l'}+u.}
+This is strict for $r'>0$ by first attainment at $b$. Selecting precisely the old high rows also loses strictly under any positive transfer. All remaining terms therefore have smaller grade in (M01.5). Fixed total degree and the lower shift bound $-2$ give termination.\par
+\paperhead{Lemma M01b · Full rank of the three-color multipliers}
+Take independent binary forms $f_i$ of degrees $a_i$, $\sum a_i=k$, and write $R_0=\prod_i f_i$. In this lemma $[f]$ denotes the span of coefficients, equivalently of evaluations. Products of spaces denote spans of products.\par
+\paperformula[M01.7]{\prod_i[R_0^{12}/f_i]^{a_i}=\prod_i[f_i]^{12k-a_i}.}
+In the proof put $p_0=12,q=p_0 k,D=q-1$. We first prove full rank of the labeled coefficient matrix below on the space with individual cap $D$.\par
+\paperformula[M01.8]{K(x,y)=\prod_{i,j}(1-x_i y_j)^{p_0-\mathbf1_{i=j}},\qquad T_i=\partial_i+\kappa\sum_{j\ne i}\frac{1-s_{ij}}{x_i-x_j}.}
+Here $s_{ij}$ interchanges variables. Divided differences preserve the cap. Applying the rows to $x_j f$ gives $[T_i,x_j]=-\kappa s_{ij}$ for $i\ne j$ and $[T_i,x_i]=1+\kappa\sum_{j\ne i}s_{ij}$. Thus $[T_i,T_j]$ commutes with all variables and kills constants. The pairing $\langle f,g\rangle=(f(T)g)(0)$ is symmetric by induction moving $x_i$ across as $T_i$, since the commutators are symmetric in $i,j$ and permutations can be moved to the opposite side. At $\kappa=-p_0$ bringing the exchanged diagonal factors to a common denominator gives\par
+\paperformula[M01.9]{T_i^x K=\left(y_i^2\partial_{y_i}-D y_i+\kappa\sum_{j\ne i}\frac{y_i y_j}{y_i-y_j}(1-s_{ij}^y)\right)K .}
+Thus the column space contains $X=\prod x_i^D$ and every $f(T)X$. To count them put $Q_i=\prod_j(1-tx_j)^{-\kappa}/(1-tx_i)$ and $g_i=\partial_\kappa[t^q]Q_i|_{\kappa=-p_0}$. The product rule gives $T_jQ_i=0$ for $j\ne i$ and $T_iQ_i=t(1+k\kappa+t\partial_t)Q_i$. Since $[t^q]Q_i$ vanishes at this parameter, differentiation and repeated lowering give\par
+\paperformula[M01.10]{\langle g_i,h\rangle=(-1)^{q-1}k(q-1)![x_i^q]h,\quad (g_i(T)h(T)X)(0)=0 .}
+For the common roots set $P(z)=\prod(z-x_j)^{p_0}$ and $L(B)=\sum_j\int_0^{x_j}B(z)\,dz$. Expanding the logarithm gives $g_i=L(P/(z-x_i))$. If all vanish, expand $0=L((z^nP)')$ for $n\ge1$. Dividing $z^n-x_i^n$ by $z-x_i$ and inducting gives $(n+q)L(z^{n-1}P)=0$. For a nonzero root $c$, Hermite interpolation at the distinct roots and zero gives $B(c)=1$, all other values zero and $P\mid B'$. Then $L(B')$ counts occurrences of $c$, a contradiction.\par
+By the standard homogeneous complete-intersection duality theorem, $k$ forms of degree $q$ in $k$ variables with only the origin as common zero give Hilbert series $(1+\cdots+t^{q-1})^k$ and perfect pairing in complementary degrees into the top. By (M01.10) the functional $f\mapsto(f(T)X)(0)$ descends to this quotient. It takes value $(kD)!$ on $(\sum x_i)^{kD}$. If $f(T)X=0$ then all multiples pair to zero, forcing $f$ into the ideal. Rank is at least $q^k$, hence full.\par
+Simultaneous within-color permutations leave $K$ invariant, so the restriction to alternating components is nondegenerate. Alternating the diagonal denominators and using $\det((1-x_i y_j)^{-1})=\Delta(x)\Delta(y)/\prod(1-x_i y_j)$ removes the two Vandermondes per color. The remaining product is $\prod_{i}\prod_{y\in Y_i} R_0(y)^{12}/f_i(y)$ with $f_i(t)=\prod_{x\in X_i}(1-xt)$. Each variable has cap $q-a_i$. Change to elementary symmetric functions and homogenize in the constant coefficients to obtain (M01.7).\par
+\paperhead{Proof of M01 · Recovering the slices from a top-level hole}
+We state the physical input from L01 in Paper III explicitly. We use only the description by second-order polynomial rows on $\Delta_N^2$ for all four multiplets. Three are ordinary images. The fourth allows formal rows outside the orbital cap but its electronic output is physical. Extracting exterior coefficients only multiplies internal rows by cross factors or their derivatives. Hence all slices lie on the left of (M01.4). We prove the stronger inclusion for any global state in this unrestricted row image with physical final powers.\par
+Suppose $\lambda$ kills all top-hole $k$-particle slices but is nonzero in (M01.4). Choose its first nonzero grade $\tau(a)$. Extend it to the unrestricted image killing all lower grades, possible by the intersection in (M01.4). Choose a linear hole factor $Q_2$ and set $Q_0=Q_1=1$. Fill $G=(m-2,m,m+1)$ with leading coefficients $Q_i H_{G_i-1}$. These rows lift to real levels because the three spins of the order quotients are distinct and occur once each. For color assignments $\rho$, sets $Z_i$ of like color and stable sorting sign $\epsilon_\rho$, the leading grade is\par
+\paperformula[M01.11]{\sum_\rho\epsilon_\rho\partial^\rho\left[\Delta_N^2\prod_i\Delta(Z_i)\prod_{z\in Z_i}Q_i(z)\right],\qquad \partial^\rho=\prod_j\partial_j^{\rho(j)} .}
+Write $X_i$ for the retained coordinates of color $i$ and $f_i(w)=\prod_{x\in X_i}(w-x)$. Each exterior particle of color $i$ contributes the cross multiplier $R_0^2 f_i$. Read local powers at distinct exterior centers as follows. Color digits count orders zero, one and two. Compute the four nontrivial entries by the permutation sum in (M02.5), now with rows $\partial^r\circ z^{d+r}$ and weight $(x+1)\cdots(x+r)$ at output power $x$.\par
+For the small groups in the table order rows by color $r=0,1,2$, then by increasing $d+r$ within a color. This fixes the determinant signs.\par
+\paperformula[M01.12]{\begin{array}{c|ccccc}g&100&111&121&112&122\\\hline\alpha&0&012&0126&0125&01258\\\text{coefficient}&1&132&-684&3240&22392\end{array}}
+For the eight-particle group $134$ use lexicographic $(d,r)$ order within each column. The six rows with $d\le0$ have shift sum $-4$ and further shifts cost at least one each. Repeated rows give zero, so the required total $-2$ forces all six rows. The choices are\par
+\paperformula[M01.12a]{\begin{gathered}B=((-2,2),(-1,1),(-1,2),(0,0),(0,1),(0,2)),\\ B_{ab}=(B,(1,a),(1,b)),\qquad ab=01,02,12.\end{gathered}}
+Use the three exponent tuples below as rows of the coefficient matrix with columns $B_{01},B_{02},B_{12}$. Summing (M02.5) with the weights above gives\par
+\paperformula[M01.12b]{\begin{gathered}\begin{array}{c|rrr}(0,1,2,5,8,10,13,15)&29652&1918&24427\\(0,1,2,5,8,11,12,15)&4299&46828&38567\\(0,1,2,5,8,11,13,14)&42138&46147&32812\end{array}\pmod{65521},\\ \det\equiv41824\pmod{65521}.\end{gathered}}
+This is invertible over the rationals. The third column is the required $134$.\par
+A left inverse picks the $134$ column with consecutive lowest powers of each color. It removes both other columns including contributions from Taylor expansion of cross factors. For smaller groups the internal minimum $|g|(|g|-1)+\sum_i\binom{g_i}2-\sum i g_i$ requires at least the indicated exterior grade. The requirements add to $\tau(G-a)$. Lower interior grades already vanish under $\lambda$, so equality must hold on both sides. The selected initial columns use only constant terms of the remaining factors.\par
+Take $a_0,a_1,a_2$ copies of $122,\ (112,100),\ (121,100)$ respectively. First divide out intercenter differences and the values of $Q_i$ at distinct centers. Only in the resulting polynomial identity set the two centers in each parenthesis equal. The three multipliers are $R_0^{12}/f_i$. By (M01.7) they span $P(b)=\prod_i[f_i]^{b_i},\ b_i=12k-a_i$, using $2k-a_i$ particles of each color. One $134$ and $m-2k-3$ triples $111$ remain.\par
+For a remaining group put $n_i=2|g|+g_i,\ p_*=\max n_i,\ l=11k-(\max n_i-\min n_i)$. Complete the powers at its center with $p_*-n_i$ copies of $f_i$ from $P(b)$. When $e_i\ge k+1-a_i$ one has $P(e)=[R_0]P(e-\mathbf1)$. Indeed take $k+1$ distinct points. For each color repeatedly interpolate at $a_i+1$ as yet unused points. At most $a_i$ points are missed, so the three colors share a point. Extract $l$ such factors to get\par
+\paperformula[M01.13]{P(b)[\prod_i f_i^{n_i}]\supseteq P(b+n-(l+p_*)\mathbf1)[R_0]^l[R_0^{p_*}]=P(b+n).}
+Equality uses $l\ge(p_*-1)\lfloor k/2\rfloor$. A functional killing $[R_0]^l[R_0^{p_*}]$ produces a symmetric polynomial on $l+p_*$ independent evaluations vanishing when any $p_*$ points merge. If nonzero, successively merge maximal groups of sizes $q_1\ge\cdots\ge q_c$, each at most $p_*-1$. When one more variable approaches a maximal group the constant vanishes. By symmetry its linear term is a share of the common translation derivative of the zero restriction and also vanishes. The last group thus requires $2(c-1)q_c$ difference powers but has degree at most $kq_c$. Hence $c\le1+\lfloor k/2\rfloor$, contradicting the total. This proves equality. Reverse containment follows by expansion.\par
+Iterating (M01.13) gives exponent $2(N-k)+G_i-a_i$ per color. Restoring like-color differences and $Q_i$ spans the input of (M01.4) with only a common linear factor required at order two. Vary its zero among $k+1$ evaluations included in a dual basis. Each $a_2$-fold wedge uses at most $k$ basis vectors, missing some point where all its factors vanish. This covers the quotient, contradicting the first nonzero grade of $\lambda$. Replace $k$ by any $s\le k$ for (M01.1).\par
+\papersection{ThreeClusters}{Appendix · Cluster limits for M03}
+\paperhead{Planar projectors and the four-particle input}
+Use single-particle measure $e^{-|z|^2}d^2z/\pi$. Represent states by polynomials in guiding-center and cyclotron creators $x=z-\partial_{\bar z},y=\bar z-\partial_z$ on the vacuum. The squared norm of $x^a y^b$ is $a!b!$, with $b\le2$ and physical degree $a-b$. Fix total physical degree and put the guiding center of mass in its vacuum. Write $l_{ij}=(x_i-x_j)/\sqrt2$.\par
+\paperformula[M03.2]{\ker h_{ij}=L_{ij}^2\mathcal M,\quad L_{ij}=x_i-x_j+\partial_{y_i}-\partial_{y_j},\quad \mathcal M=\mathbb C[x]\otimes\operatorname{span}\{y^\lambda:0\le\lambda_i\le2\}.}
+This is multiplication by the physical difference squared. At most four cyclotron derivatives can hit the pair, so relative guiding occupation at least six already supplies a double zero. Thus $h_{ij}$ acts only on occupations zero to five. At physical degree one the linear holomorphic coefficient of the normalized pure relative cyclotron orbital with occupation $a$ is $(-1)^a\sqrt{a+1}$. The binomial expansion truncated at two per particle gives the penalty vector and its LLL weight\par
+\paperformula[M03.3]{u_{rs}=\sqrt w(-1)^r\sqrt{(r+s+1)2^{-r-s}\binom{r+s}r},\quad 0\le r,s\le2,\qquad w^{-1}=1+2+3+3+15/8=87/8 .}
+The unit LLL relative linear state $b_1$ lifts to $(1-h_{12})b_1/(1-w)$ at zero energy. For three particles $\bar\Delta_3\Delta_3^2/132$ lifts $\Delta_3$ since $\Delta_3(\partial)\Delta_3^2=132\Delta_3$. Multiplication by symmetric guiding polynomials commutes with $P$ and preserves (M03.2). Thus $S_2=S_3=0$.\par
+The full degree-six four-particle block $H_A$ is positive definite. Dividing a zero mode by the squared Vandermonde would require four distinct orbital degrees summing to $-6$, below the minimum $-2-1-1+0$. The only LLL state here is $a=\Delta_4/\|\Delta_4\|$. Put $p_j=\sum_i(x_i-\sum_l x_l/4)^j$. Every other relative sector is generated by multiplying $\Delta_4$ by nonconstant monomials in $p_2,p_3,p_4$. The following finite check lifts all three generators.\par
+\paperformula[M03.4]{\begin{array}{c|ccc}\text{degree}&8&9&10\\\hline \operatorname{rank}&1&1&2\end{array}\quad S_4=e_4|a\rangle\langle a|\otimes 1_{\rm cm},\qquad G(z)=\langle a,(H_A+z)^{-1}a\rangle .}
+Enumerate four distinct $A_{d,r}$ with $d+r\ge0$ and total shift equal to the degree minus twelve. Generate columns by (M02.5), subtract the mean from each $x_i$ and eliminate in the monomial basis. To reconstruct $H_A$ use pair wedges of $p_{j\ell}=(\bar z-\partial_z)^\ell z^j$. Set $z_1=t,z_2=t+u$ with independent antiholomorphic variables. Collect all monomial coefficients of $u^0,u^1$ and retain independent rows $L$. Use the diagonal product of orbital factorials as metric $G_0$ and embed each pair with exterior signs.\par
+\paperformula[M03.5]{h=G_0^{-1}L^\dagger(LG_0^{-1}L^\dagger)^{-1}L,\quad e_4=G(0)^{-1},\quad e_{4+2}=\big[(1-w)G(0)+wG(1)\big]^{-1}.}
+For positive definite $K$ the constrained stationary equation $KY=P\lambda$ gives $PY=PK^{-1}P\lambda$. Thus the effective operator is the inverse of the compressed inverse. For $K=H_A\otimes1+1\otimes h$ sum over the two energy components of $b_1$. Since $G(1)<G(0)$, (M03.1) is strictly positive.\par
+\paperhead{Lemma · Large relative degree and minimization within clusters}
+For a partition $\pi$ of the labels delete pairs across clusters, minimize the remaining sum jointly and apply the same inclusion-exclusion, giving $C^\pi$. Work first in the labeled $s$-particle space. For a unit vector $v$ in the center-of-mass complement $\mathbb C^{s-1}$, let $E_v$ project onto guiding occupation at least $(1-\alpha)M$ along it. Group equal $v_i$ into one cluster. For sufficiently small $\alpha>0$,\par
+\paperformula[M03.6]{\|(C_s-C^\pi)E_v\|\le C e^{-cM}.}
+Here $\alpha,c,C$ may depend on $v$ and are independent of $M$ once chosen.\par
+\markproof{1.}
+At remaining internal degree $d$ a minimizing lift costs at most $K^{d+1}$ times the input norm. For any minimizer $Y_*$, $\sum_e\|h_eY_*\|^2\le |E|\|PY_*\|^2$, where $E$ denotes retained edges. Solve the following equations over the guiding polynomial ring. Every solution has the same penalized components.\par
+\paperformula[M03.7]{\begin{pmatrix}P&0&\cdots&0\\1&-L_1^2&&0\\\vdots&&\ddots&\\1&0&&-L_{|E|}^2\end{pmatrix}\begin{pmatrix}Y\\U_1\\\vdots\\U_{|E|}\end{pmatrix}=\begin{pmatrix}PY_*\\h_1Y_*\\\vdots\\h_{|E|}Y_*\end{pmatrix}.}
+Order monomials lexicographically, breaking ties by component. Each component has finitely many divisibility-minimal leading monomials of the image since any infinite sequence admits a coordinatewise nondecreasing subsequence. Fix homogeneous lifts for these monomials. Large radix weights and component offsets realize the finitely many strict decreases in the substitution table. Each path starts at weight $O(d+1)$ and drops by at least one per step, so its length is $O(d+1)$. The sum of absolute coefficients of all children in each replacement grows by at most a fixed factor $B\ge1$. The total at depth $j$ thus grows by at most $B^j$. Cyclotron degree is bounded and $|\nu|!/q^{|\nu|}\le\nu!\le|\nu|!$ in $q$ guiding variables. Total powers differ by only a constant, so restoring physical norms still costs at most exponentially.\par
+\markproof{2.}
+For a cross edge put $r=\|\operatorname{proj}_{l_e^\perp}v\|<1$. In the symmetric tensor of degree $D\in[M,M+2s]$ at most $a=\lfloor\alpha M\rfloor+2s$ slots in $E_v$ differ from $v$, and at most five slots of $h_e$ lie along $l_e$. Summing over the exceptional slots gives\par
+\paperformula[M03.8]{\|h_e E_v\|\le \sum_{i\le a}\binom Di\sum_{j\le5}\binom Dj\, r^{D-a-5}.}
+Retained edges commute with intercluster occupations, so lift separately with $d\le\alpha M$. The exponential rate of the binomial sum tends to zero with $\alpha$, allowing absorption of $K^{d+1}$. Deleting edges gives the lower bound on the minimum and inserting the lift gives an exponentially close upper bound. Apply $0\le T^2\le\|T\|T$ to each positive difference $T$ of the two Schur complements, then sum to obtain (M03.6).\par
+\markproof{3.}
+Now restrict to states antisymmetric within each cluster. The clusters decouple after deletion, and $S_2=S_3=0$ applies on these intracluster spaces. Permutations inside a cluster fix $v$, so $E_v$ preserves this restriction.\par
+Singletons cancel in pairs of subsets. Clusters of size at most three admit tensor products of zero lifts. Thus every proper partition of five gives zero. For six only $4+2$ remains. An incomplete four-cluster or an input in $\ker S_4$ costs zero. A pair at degree above one cancels. The sole nonzero value is therefore $\delta$. A unit eigenvector of $C_s$ overlaps some $u^{\otimes M}$ by at least $\binom{M+s-2}M^{-1/2}$ because the projector averaged with unitarily invariant probability on the complex unit sphere commutes with all unitaries, hence is a trace-one scalar on the irreducible $\mathrm{Sym}^M(\mathbb C^{s-1})$. Near $v$ the binomial tail gives $\|(1-E_v)u^{\otimes M}\|\le e^{-cM}$. A finite cover yields an $E_v$ retaining inverse polynomial norm. It preserves intracluster antisymmetry and commutes with $C^\pi$. Applying the adjoint of (M03.6) to the eigenvalue equation gives the spectral upper bound.\par
+Explicitly, if $C_s\psi=\lambda\psi$ and $\|\psi\|=1$, then\par
+\paperformula[M03.8a]{\operatorname{dist}(\lambda,\operatorname{spec} C^\pi)\|E_v\psi\|\le\|(C^\pi-\lambda)E_v\psi\|=\|E_v(C^\pi-C_s)\psi\|\le Ce^{-cM}.}
+Take the smallest positive decay rate of the finite cover and divide by the inverse-polynomial lower bound. The error remains exponentially small.\par
+Conversely, at fixed internal degree $l$ add $M-l$ quanta in the intercluster mode $v$ and antisymmetrize. The two-cluster cases below have unequal sizes. With more clusters choose distinct absolute values on distinct clusters. Different assignments then have direction overlap strictly below one, so the same counting as in (M03.8) makes cross overlaps exponentially small. Thus every sufficiently large $M$ realizes the cluster expectation up to exponential error. A zero direction is $\Delta_s^3$ times centered power sums of degrees two and three filling out the degree.\par
+\paperhead{Cancellation at higher orders}
+Let $X_A$ be the spectral distribution of $H_A$ in $a$, each linear pair adding an independent $B\sim{\rm Bernoulli}(w)$. For a positive sum of cluster energies $X$ set $g_X(u)=\mathbb E(X+u)^{-1},\,e_X=1/g_X(0),\,d_X=g_{X+B}(0)$. At order eight use $4+2+2$. Solving the three systems $H_A+j$, $j=0,1,2$ in (M03.5) gives the check\par
+\paperformula[M03.9]{0.00687836<\frac{e_{X_A+B_1+B_2}-2e_{X_A+B_1}+e_{X_A}}w<0.00687837 .}
+Add a triple of relative degree $t$. Antisymmetrize and normalize a linear pair with spectator degree $t-1$ to obtain $b_t$. The sum of relative-one pair projections has rank one here, with eigenvalue $a_t$. For each spectator $i$ use cyclic order $(i,j,k)$ and axes $(e_j-e_k)/\sqrt2,(2e_i-e_j-e_k)/\sqrt6$ to construct $R_i$. Its columns consist of orthonormal penalty vectors at degree $d$ with spectator cyclotron occupation $\lambda$ and second-axis guiding occupation $t+\lambda-d$. Put $R=\sum_iR_i/\sqrt3$, $G=R^\dagger R$. On fermions all $R_i^\dagger$ agree so $H_3=RR^\dagger$. Only column $p=(\lambda,d)=(0,1)$ projects onto the LLL, giving $\sqrt{wa_t}\,b_t$. Compressing the inverse and subtracting the pair and singleton terms yields\par
+\paperformula[M03.10]{\begin{aligned}h_X(u)&=-\mathbb E\!\left[\frac1{X(X+u)}\right],\quad g_X(RR^\dagger)=g_X(0)I+R h_X(G)R^\dagger,\\ F_X(t)&=\big[g_X(0)+wa_t h_X(G)_{pp}\big]^{-1}-e_X-a_t(e_{X+B}-e_X).\end{aligned}}
+To exclude cancellation of a unique largest support point use the rotation between the two frames with cosine $c=-1/2$ and sine $s_0=\sqrt3/2$. Match cyclotron occupations $\lambda,\lambda',r$ and set $D=t+\lambda+\lambda'+r,\ k=d+\lambda'+r,\ k'=d'+\lambda+r$. The monomial overlap is\par
+\paperformula[M03.11]{\sqrt{\frac{k!(D-k)!}{k'!(D-k')!}}\,[z^k](cz-s_0)^{k'}(s_0z+c)^{D-k'} .}
+Put $\xi=c^t$. The two cross terms agree by pair exchange. Thus $G=I+\xi K(t)$ and $a_t=1+\xi O(t)$. Diagonal similarity removes the ratios of $\sqrt{(t+\lambda-d)!}$, making (M03.10) rational in $t,\xi$. Taking all $z^k$ from the second factor gives leading term $t^{(k+k')/2}(-1)^{k'}s_0^{k+k'}c^{D-t-k-k'}/\sqrt{k!k'!}$ after division by $\xi$. Since $r\le2,\lambda+d\le3$ and only $q=(2,1)$ saturates the latter, (M03.3) with $u_{02},u_{22}\ne0$ gives\par
+\paperformula[M03.12]{t^{-5}K\to C|q\rangle\langle q|,\quad t^{-4}Kp\to B_0q,\quad t^{-3}K_{pp}\to A_0,\qquad B_0 C\ne0 .}
+If a combination vanishes for infinitely many $t$, clear denominators. The lowest power of $\xi$ with nonzero polynomial coefficient dominates all higher powers exponentially, so the relation must be an identity. Substitute $\xi=z/t^5$. Using $(uI+D')^{-1}=u^{-1}I-u^{-2}D'+u^{-2}D'(uI+D')^{-1}D'$ at $u=1+X,D'=\xi K$ gives\par
+\paperformula[M03.13]{\lim t^2 F_X(t,z/t^5)=-\frac{w}{d_X^2}\,\mathbb E\left[\frac{A_0 z-|B_0|^2z^2/(1+X+Cz)}{X(1+X)^2}\right].}
+Take the limit first in a neighborhood of $z=0$ avoiding all denominator zeros. Equality of rational functions then permits comparison of poles.\par
+The largest support point $x_*$ contributes an uncancelled pole at $-(1+x_*)/C$. For $7+2r$ particles take the quartet, the triple and $r$ pairs. For $10+2r$ add a degree-three triple of energy distribution $Y$. Equations (M03.3) and (M03.11) at $t=3$ give $a_3=9/4,\ G_{pp}=1+33w/32$, hence $\mathbb E(Y^2-Y)=33/1682>0$, so its maximum exceeds one. Write $X_j=X_A+\sum_{i\le j}B_i$. The empty and two singleton choices of each pair have net weight $-1$. Choosing a pair from the extra triple supplies total linear weight $9/4$. The two alternating sums are respectively\par
+\paperformula[M03.14]{\sum_{j=0}^r(-1)^{r-j}\binom rj \begin{cases} F_{X_j}(t),&s=7+2r,\\ F_{X_j+Y}(t)-\tfrac94 F_{X_j+B}(t)+\tfrac54 F_{X_j}(t),&s=10+2r.\end{cases}}
+In each case the first term at $j=r$ alone carries the farthest pole. Fix a sufficiently large $t$ to obtain a nonzero cluster expectation and compare with the zero direction. This proves the claim.\par
+\papersection{GlobalProof}{Appendix · Two norm tests for M04}
+Exact representation and the size of the best error require different probes. The first uses an occupation dependence that no polynomial of low enough degree reproduces. The second moves an extremizer of $R$ at fixed particle number. Below write $\Phi=N_\phi$, $M_z$ for the total magnetic quantum number, $W=BB^\dagger$ and $H$ for the sum of pair projectors in (M02.1).\par
+\paperhead{Lemma M04a · Two energy scales}
+\paperformula[M04.3]{c\Phi I\le A\le C\Phi I,\quad \|W\|\le C\Phi,\quad H|_{M_z\ge\delta N\Phi}\ge c_\delta\Phi I\quad(\delta>0).}
+Along $\mathbf n$ label the $r$th lowering in level $\ell=0,1,2$ by $d=r-\ell$. Sum the orbital weights $(L-r)_+$ over particles to form $U_L$, and set $q_L=L(L+1)/2$. Keep pair blocks with $d_i+d_j\le D_0=(L+2)(3L+3)$ to form $H_{D_0}$. Only finitely many orbitals $d\le D_0+2$ enter. For fixed $L$ the polar orbitals converge to planar ones. Indeed scale the affine coordinate to $z/\sqrt\Phi$. Each fixed-degree normalized integral reduces to $\Phi^a(\Phi-a)!/\Phi!\to1$ and pair divisibility by a double difference is unchanged.\par
+In a nonzero Slater coefficient of a limiting zero mode take the $j$ particles with $d<L$. Fix spectator occupations and the total $d'$ of this group. Each internal pair has degree at most $d'+2(j-2)\le D_0$, so this component lies in the full local kernel. Divide by the squared Vandermonde and fill the $j$ lowest distinct orbitals, whose degrees start $-2,-1,-1,0,0,0,\ldots$. This gives $d'\ge7j^2/6-3j-1$ and $U_L\le jL-d'\le3(L+3)^2/14+1$. Within the LLL antisymmetry raises double to triple zeros, giving $U_L\le(L+3/2)^2/6$. Taking $\alpha$ strictly above the respective bound divided by $q_L$, finite-dimensional compactness gives\par
+\paperformula[M04.4]{U_L(\mathbf n)\le\alpha q_L I+C_LH_{D_0}(\mathbf n).}
+Otherwise counterexamples with $C_L,\Phi\to\infty$ have a convergent subsequence violating the strict margin in the limiting kernel. Average uniformly for the LLL. Each orbital projector averages to $I/(\Phi+1)$, and only $O_L(1)$ weights remain per penalized spin of at least $\Phi-1$. Hence $N/(\Phi+1)\le\alpha+C_L A/\Phi$. Choose $1/3<\alpha<3/7$. For three levels weight by $(1+\cos\theta)/2$. Taking traces against $I,J_z$ gives the scalar and vector parts on spin $j$,\par
+\paperformula[M04.5]{\int \frac{1+\cos\theta}{2}|j,j-r\rangle_{\mathbf n}\langle j,j-r|\,\frac{d\Omega}{4\pi}=\frac{I+(j-r)J_z/[j(j+1)]}{2(2j+1)}.}
+Summing yields $C'_L H\ge N/2+M_z/\Phi-\alpha\Phi/2-O_L(N/\Phi)$. Choose $\alpha$ sufficiently close to $3/7$ for the high-weight bound.\par
+Finally each penalized pair projector is the rotational average of its highest-weight projector times $2J+1$. Only a bounded number of steps from the top enter. Hence $H$ is a finite sum of integrals of quartic fermion terms with prefactor $O(\Phi)$, giving its norm bound. Let $H_+$ excite at least one particle out of the LLL. Then $W=P[H_+^\dagger,H_+]P$. Uncontracted terms in the commutator cancel by even parity. A contraction contains the orbital overlap between two directions. Only boundedly many spinor flips occur at fixed lowering indices, so the binomial expansion bounds it by $C(1+\Phi u)^C e^{-c\Phi u}$, $u=\sin^2(\theta/2)$. Integration over one direction costs $O(\Phi^{-1})$, cancelling one area factor.\par
+\paperhead{Lemma M04b · A fixed-number grid and a rational function}
+Put $K=\lfloor N/8\rfloor$. Pair neighboring intervals among sixteen consecutive intervals of $K$ orbitals starting at the north pole. In each pair fill $n',K-n'$ orbitals uniformly in the respective intervals, independently between intervals, then fill the next $N-8K$ orbitals. Write $\rho$ for this mixture and $x=2n'/K-1$ for $0\le n'\le K$. Pair $j$ has $K$ particles with indices at most $2jK-1$. The sum of orbital indices is at most $\sum_{j=1}^8 K(2jK-1)+O(N)=72K^2+O(N)$, so $M_z\ge\delta N\Phi$ for some $\delta>0$. Every operator of order at most $k\le K$ has a grid average polynomial of degree at most $k$ since the probability of filling $j$ specified orbitals in an interval is a ratio of falling factorials.\par
+Replace interval fillings by independent Bernoulli occupations of probabilities $p_i$ with expectation $\omega$, and put $\mu=\omega(H)$. Use $\rho(X)$ for a trace expectation. For $Y_i\in\{I,P,Q\}$,\par
+\paperformula[M04.6]{|\rho(Y_0(H-\mu)Y_1\cdots(H-\mu)Y_s)|\le(C\sqrt{s\Phi})^s,\quad 2s\le K,\qquad \rho(W)=\omega(W)+O(1).}
+\markproof{1.}
+First use two auxiliary fermion vacua with $c_i=\sqrt{1-p_i}\,d_i+\sqrt{p_i}\,\widetilde d_i^\dagger$. The anticommutation relations persist and vacuum averaging gives independent occupations. Upper levels have probability zero, so the $Y_i$ preserve auxiliary number. Normal ordering centered $H$ gives terms $T_{ab}$ with $a$ creators, $b$ annihilators and $a+b=2,4$. Denote all auxiliary modes by $d_\lambda$. Uniform orbital averaging bounds the norm of $f\mapsto\int u(\mathbf n)f(\mathbf n)d\mathbf n$ by $O(\Phi^{-1/2})$ for normalized area measure, for any rotated orbital $u$ or fixed contraction thereof. A commutator removes one creator, leaving bounded factors. Thus\par
+\paperformula[M04.7]{\sum_\lambda\|[d_\lambda,T_{ab}]\psi\|^2\le C\Phi\|\psi\|^2,\qquad aT_{ab}=\sum_\lambda d_\lambda^\dagger[d_\lambda,T_{ab}].}
+For input number at most $r$ the output has at most $r+4$ particles. Cauchy--Schwarz gives $C\sqrt{(r+4)\Phi}$, using the adjoint when $a=0$. Iterate from the vacuum for the independent bound.\par
+\markproof{2.}
+Introduce a formal probability $z$ in each interval containing $n_a$ particles and put $p=n_a/K$. Diagonal Slater elements give total degree at most $2s$ for the $s$ factors. Insertions of $P,Q$ only test intermediate upper-level occupation. Apply interval by interval\par
+\paperformula[M04.8]{\mathcal T z^j=(n_a)_{\underline j}/(K)_{\underline j},\qquad |\mathcal T(z-p)^j|\le(ej/K)^{j/2}.}
+For the second bound center the binary list to obtain $u_i$. Estimate $\binom Kj^{-1}[t^j]\prod_i(1+tu_i)$ at $|t|=\sqrt{j/K}$ using $\sum_i u_i=0$ and $\prod|1+tu_i|\le e^{K|t|^2/2}$. First center at the variable mean on the real cube. Extend the resulting polynomial to $|z|\le2$ by equally spaced interpolation in each coordinate. Degree $d$ costs at most $C^d$ since denominator $j$ is $d^{-d}j!(d-j)!$ in absolute value. In a probability polydisk of radius $\sqrt{s/\Phi}$ the mean changes by $O(\sqrt{s\Phi})$. Expand over subsets to recenter at $\mu$. Cauchy coefficient bounds followed by (M04.8) now cost only a constant to the relevant power, proving the first estimate. For $W$ of fixed degree and norm $O(\Phi)$ the first centered moment vanishes and the rest cost $O(1/K)$, proving the second.\par
+Set $U=\mu/\Phi$ and $V_j=\Phi^{-j-1}\rho(B(D-\mu)^jB^\dagger)$ of degrees at most $2,2j+4$. Since the off-diagonal block is $P(H-\mu)Q$, (M04.6) gives $|V_j|\le C^{j+1}((j+2)/\Phi)^{j/2}$. On the grid $U\ge c$ by the lower bound on $A$ and the $O(1)$ sampling correction for pairs. At high magnetic weight $D^{-1}\le(c_\delta\Phi)^{-1}$. The even remainder of the finite geometric expansion is positive. For positive even $J$ with $2(J+2)\le K$,\par
+\paperformula[M04.9]{R_J=\sum_{j<J}\frac{(-1)^jV_j}{U^{j+1}},\quad 0\le\rho(R)-R_J=\rho\left[B\frac{(D-\mu)^J}{\mu^J}D^{-1}B^\dagger\right]\le C(C\sqrt{J/\Phi})^J .}
+\paperhead{Pauli blocking of one promotion and a residue}
+Split the output of the pair projector $h$ by the number of particles promoted, writing $T_i$ for the blocks $i=1,2$. Only relative degree one, with projector $V$, contributes on input. Write $P_0hP_0=w_\Phi V,\ T_i^\dagger T_i=v_{i,\Phi}V$. Then $v_{1,\Phi}+v_{2,\Phi}=w_\Phi(1-w_\Phi)$. Keeping precisely one nonzero cyclotron index in (M03.3) gives $w_\Phi\to w,\ v_{1,\Phi}\to v_1=7w^2/2$. Label LLL orbitals $i,j,k$ and higher orbitals $\alpha,\beta$. Grouping the squared norm by final Slater determinants and adding amplitudes for the same single vacancy first gives\par
+\paperformula[M04.10]{\begin{aligned}\mu&=w_\Phi\sum_{i<j}p_i p_j V_{ij,ij},\\ \omega(W)&=\sum_{i<j}p_i p_j\left(\sum_{\alpha<\beta}|(T_2)_{\alpha\beta,ij}|^2+\sum_{\alpha,k}(1-p_k)|(T_1)_{\alpha k,ij}|^2\right)+\sum_{\alpha,i}p_i\left|\sum_jp_j(T_1)_{\alpha j,ij}\right|^2.\end{aligned}}
+The constant-occupation part of the last term vanishes because the partial trace intertwines inequivalent spins. For a rotationally invariant positive contraction $\Pi$ on $J\ge\Phi-1$, one has $\sum_j\Pi_{ij,ij}=O(1)$ and $\sum_j(d_i-d_j)^2\Pi_{ij,ij}=O(\Phi)$. The first follows by tracing each level, the second from $(\mathbf J_1-\mathbf J_2)^2=O(\Phi)$ and the spin-one selection rule. At distance $r$ from an interval boundary the crossing weight is at most $C\min(1,\Phi/r^2)$. Input and output pairs have the same midpoint. Summing on both sides gives $O(\sqrt\Phi)$. For the coherent term subtract $p_i$ and apply Cauchy--Schwarz with the bounded partial trace of $T_1T_1^\dagger$ for the same error. Thus in the ordered sum replace $p_j,p_k$ by $p_i$. Using $\sum_j V_{ij,ij}=2(2\Phi-1)/(\Phi+1)$ and the interval fillings gives\par
+\paperformula[M04.11]{U\to u(z)=\tfrac37w(1+z^2),\quad V_0\to v(z)=\tfrac37\big[w(1-w)(1+z^2)-\tfrac12v_1(1+3z^2)\big].}
+These two polynomials have bounded degree, so grid convergence extends uniformly to compact complex sets. On $\Gamma:|z-i|=1/4$ one has $|U|\ge c$. Interpolation from $d+1$ grid nodes spaced at least $c'/d$ costs $C^d$ by the denominator estimate following (M04.8). For $J\le\eta\Phi$ with small $\eta$, the bound on $R_J-V_0/U$ there is $\sum_{1\le j<J}C^{j+1}((j+2)/\Phi)^{j/2}=O(\Phi^{-1/2})$, separating one square root and summing a geometric series.\par
+If an exact representation $T$ through order $k$ exists, take $k\ge2$. Then $P_k=\rho(A-T)$ agrees with $\rho(R)$ on the grid. Take the smallest even $J\ge k$. The polynomial $U^J(P_k-R_J)$ has degree at most $3J$. For $3J\le K$ apply (M04.9), interpolate again and divide by $U^J$ to obtain\par
+\paperformula[M04.12]{\left|\frac1{2\pi i}\oint_\Gamma(R_J-P_k)\,dz\right|\le C(C\sqrt{J/\Phi})^J,\qquad \frac1{2\pi i}\oint_\Gamma R_J\,dz\longrightarrow \frac{v(i)}{u'(i)}=\frac{28}{174i}.}
+The polynomial integrates to zero. Choose $\eta$ so small that the bound for $2\le J\le\eta\Phi$ is less than half the limiting modulus, a contradiction. The full $N$-body representation gives the upper bound.\par
+\paperhead{Best fixed-order error}
+By (M02.3) and (M04.3) the expectation of $R$ on a zero mode is at least $c\Phi$, and $0\le R\le A$. In high magnetic sectors $\|R\|\le\|W\|/(c_\delta\Phi)=O_\delta(1)$. Put $r=\|R\|/\Phi,\ b=\|S-T\|/\Phi$. The trial $T=A-\|R\|I/2$ gives $b\le r/2$. We prove the converse to leading order.\par
+In a top eigenspace of $R$ choose $\Psi$ with $|M_z|\le1/2$ by rotation symmetry. Write $G_1=\Phi+1$. Each determinant with occupied orbitals $d_1<\cdots<d_N$ has $\sum_i(d_i-i+1)=N(G_1-N)/2-M_z\sim6G_1^2/49$ inversions against empty northern orbitals. Split the orbitals into $L$ equal intervals and independently color them uniformly with $a$ colors. Discarding within-interval inversions loses at most $G_1^2/(2L)+O_L(G_1)$. The remaining count $Z_j$ of color $j$ satisfies\par
+\paperformula[M04.13]{\mathbb E Z_j\ge G_1^2/(20a^2),\quad\operatorname{Var}Z_j\le C G_1^4/L,\quad\Pr\{\min_j Z_j<G_1^2/(40a^2)\}\le Ca^5/L.}
+Only $O(L^3)$ pairs sharing an interval contribute to the variance, each $O(G_1^4/L^4)$. Chebyshev and a union bound give the last estimate. Choose $L$ so it is below $\epsilon$. On color $j$ measure configuration $I$ and refill the northernmost $|I|$ orbitals of that color. This number-preserving channel $\mathcal E_j$ acts only there. Output diagonals depend only on input diagonals and each rearrangement gains at least $Z_j$. Put\par
+\paperformula[M04.14]{\rho(t)=\mathbb E_{\rm color}\prod_{j=1}^a[(1-t){\rm id}+t\mathcal E_j](|\Psi\rangle\langle\Psi|),\qquad P(t)=\operatorname{Tr}\rho(t)(A-T)/\Phi .}
+Each normal-ordered monomial touches at most $\max(2k,4)$ orbitals. Adjoint channels on all other colors fix it. Thus $P(t)$ has this same degree bound. No rearrangement occurs with probability $(1-t)^a$. Apart from the exceptional colorings every other outcome lands in a high-weight sector. Therefore\par
+\paperformula[M04.2]{r\le b+|P(0)|,\qquad |P(t)|\le b+(1-t)^a r+C\epsilon+C_a/\Phi .}
+It suffices to consider bounded $b$. Interpolation at one more node than the degree gives $|P'|\le C_k$ since $\|P\|_\infty\le b+r$. Consequently $r-2b\le C_k t+C(1-t)^a+C\epsilon+C_a/\Phi$. Fix small $t$, large $a$, small $\epsilon$ and the corresponding $L$ in this order, then send $\Phi\to\infty$. This proves (M04.1).\par
 \papersection{Elimination}{Appendix · D01 · Contact model on two degenerate Landau levels}
 Fix the component $x$ in which all particles occupy the lowest Landau level. With $P$ the orthogonal projection onto that sector, minimize the energy form over two-level states $y$ satisfying $Py=x$. The norm of $y$ varies in this problem. This determines whether zero energy is attainable. Recovering the positive spectrum requires keeping the spectral parameter in the eigenvalue equation. The long-range nonadditivity proved below concerns this static construction. Other effective interactions require separate tests.\par
 Fix $p\in\mathbb Z_{\ge1}$ with fermionic statistics for even $p$ and bosonic statistics for odd $p$. Extending static elimination requires specifying both the unprojected parent and the metric on positive energies. We choose a family of rotationally invariant pair contacts. At $p=2$ this gives the TK interaction, using the appendix convention for its overall spherical normalization. At other $p$ the kernel is independent of the positive derivative weights. Our positive energy values use the following choice.\par
@@ -118,7 +290,7 @@ The minimum-norm minimizing lift is $y=x-D^+B^\dagger x$. There is no normalizat
  \ker S&=P(\ker H)=\mathcal C_{N,N_{\phi}^{*}},\qquad
  N\ge N_{\phi}^{*}+4\quad\Longrightarrow\quad \dim\ker S=\binom{2N_{\phi}^{*}+4}{N}.
 \end{aligned}}
-Here $\Lambda_0(N_{\phi}^{*}),\Lambda_1(N_{\phi}^{*})$ are the lowest two levels at effective flux $N_{\phi}^{*}$, of dimensions $N_{\phi}^{*}+1,N_{\phi}^{*}+3$. The full two-level projected CF image $\mathcal C_{N,N_{\phi}^{*}}$ is defined in Paper II, (B.3), with row-space parameter $p(N-1)$.\par
+Here $\Lambda_0(N_{\phi}^{*}),\Lambda_1(N_{\phi}^{*})$ are the lowest two levels at effective flux $N_{\phi}^{*}$, of dimensions $N_{\phi}^{*}+1,N_{\phi}^{*}+3$. The full two-level projected CF image $\mathcal C_{N,N_{\phi}^{*}}$ is defined in (B.3), with row-space parameter $p(N-1)$.\par
 
 \textbf{Proof.} The nonnegative integrand in (D.1) is continuous. Zero energy forces every listed coefficient to vanish everywhere. Statistics also excludes total degree $p$, so the order of vanishing along the diagonal is at least $p+1$. Changes of frame, multiplication by a smooth nonvanishing factor, and changes of transverse coordinates preserve this condition. The lowest nonzero transverse term keeps its degree under the invertible linear part.\par
 In an affine chart expand in $t=z_i-z_j$ at fixed holomorphic center $(z_i+z_j)/2$. Write $\eta_i,\eta_j$ for the independent antiholomorphic coordinates. Polynomial identities on all physical points extend to independent variables since $z=x+iy,\bar z=x-iy$ is an invertible complex linear change. The numerator $\Psi$ has degree at most one in each $\eta$, so statistics gives\par
@@ -128,7 +300,30 @@ In an affine chart expand in $t=z_i-z_j$ at fixed holomorphic center $(z_i+z_j)/
  \operatorname{span}\{\eta_i-\eta_j\},&(-1)^j\ne(-1)^{p+1}.
  \end{cases}}
 Coefficients may depend on the center and spectators. Take $j<p$. The first line vanishes identically at $\eta_i=\eta_j$, forcing all three coefficients to vanish. The second line requires $j\le p-2$, so its linear relative term is forbidden as well. Each pair contributes a holomorphic factor $t^p$. After homogenization the pair determinants are pairwise nonassociate irreducibles, so we can divide by their product $\Delta_N^p$. The quotient has bidegree $(N_{\phi}^{*}+1,1)$ per particle and is antisymmetric. Conversely, any such quotient supplies at least one extra order of vanishing. The same divisibility holds on the plane.\par
-The minimum in (D.3) vanishes precisely when a zero-energy lift exists. Thus $\ker S=P(\ker H)$ holds at every flux. The usual two-level CF interpretation of the quotient requires $N_{\phi}^{*}\ge0$, where injectivity in (B.4) of Paper II gives the dimension in (D.4). At $N_{\phi}^{*}=-1$ only bidegree $(0,1)$ remains per particle, so the antisymmetric quotient vanishes for $N>2$. At $N_{\phi}^{*}\le-2$ the holomorphic degree is negative and the quotient space is zero.\par
+\paperhead{Spherical projection and the space of rows}
+To obtain the rank in (D.4), set $z=v/u$ and remove $u^{N_\phi}$ for each electron. Write $d_{\rm J}=p(N-1)$, $\partial=\partial_z$ and $\Delta_N=\prod_{i<j}(z_j-z_i)$ for the Vandermonde in this chart. Suppress a common nonzero factor on each projected row.\par
+\paperformula[B.3]{\begin{aligned}
+ E_{N_{\phi}^{*}}(d_{\rm J})&=\{A+B\partial:\ \deg A\le N_{\phi}^{*}+1,\ \deg B\le N_{\phi}^{*}+2,\ A_{N_{\phi}^{*}+1}=-d_{\rm J} B_{N_{\phi}^{*}+2}\},\\
+ \mathcal P_N(D_1\wedge\cdots\wedge D_N)&=\det[D_a(z_i)]\,\Delta_N^p,\qquad
+ \mathcal C_{N,N_{\phi}^{*}}=\mathcal P_N(\textstyle\bigwedge^N E_{N_{\phi}^{*}}(d_{\rm J})).
+\end{aligned}}
+\paperhead{Lemma B01 · Independence of the two-level image}
+In (B.3) set $\mu=N_\phi^*$ and use subscripts $j$ for coefficients of degree $j$. Multiply lower-level orbitals by $u\bar u+v\bar v=1$ to make the antiholomorphic degree one. Spherical integration replaces $\bar u,\bar v$ by $\partial_u,\partial_v$ divided by the common factor $N_\phi+2$. For holomorphic coefficients $a(z),b(z)$ of degree at most $\mu+1$ in the two slots, the chain rule gives\par
+\paperformula{\binom A B=\begin{pmatrix}N_\phi+1-z\partial &\partial\\ -z&1\end{pmatrix}\binom a b,\qquad A-B'=(N_\phi+2)a.}
+This implies the boundary relation in (B.3). Conversely $a=(A-B')/(N_\phi+2)$ and $b=B+za$ have the required degrees. The derivative in each determinant column acts only on its own variable.\par
+\paperformula[B.4]{N\ge N_{\phi}^{*}+4\quad\Longrightarrow\quad
+ \mathcal P_N|_{\bigwedge^N E_{N_{\phi}^{*}}(d_{\rm J})}\ \text{is injective},\qquad
+ \dim\mathcal C_{N,N_{\phi}^{*}}=\binom{2N_{\phi}^{*}+4}{N}.}
+\markproof{Proof.}If $N>2\mu+4$ the domain vanishes. Otherwise take $a_0=\mu+2$, $c=(p-1)/2$ and $\kappa=d_{\rm J}-ca_0>0$. Change the row coordinates to\par
+\paperformula{\binom fg=\begin{pmatrix}1/\kappa& c\partial/\kappa\\ z/\kappa&1+zc\partial/\kappa\end{pmatrix}\binom A B,\qquad B=g-zf,\qquad A=\kappa f-cB'.}
+Both components have degree below $a_0$. Set $z_1=w,z_2=w+\delta$ and extract $\delta^{p-1}$. One derivative gives $2pA\wedge B$, two give $-p(p-1)B\wedge B'$, and the cross terms have repeated columns. Their sum is $2p\kappa f(w)\wedge g(w)$. Suppose the projected wedge is zero. Contract at $b$ distinct pair centres. The remaining $q=N-2b$ slots lie in the common evaluation kernel. Divide each slot by $W(z)=\prod_{i=1}^b(z-w_i)$ and call the tensor $G_b$.\par
+Descend from $b=\lfloor N/2\rfloor$. For $q=0$ the scalar is zero. At $q\ge2$ the next contraction kills unlike components on the diagonal, and antisymmetry kills like ones. For $q=1$ the difference product is empty. Thus\par
+\paperformula{G_b=\Delta_q T,\quad\deg_i T\le r=a_0-N+b,\quad b\ge r+2,\quad U(z)=(2p-c)W'(z)/W(z).}
+If $r<0$ the step is complete. Otherwise let $F_i=(1,0),B_i=(-x_i,1)$ act on slot $i$. Separate the row variables $x$ and Jastrow variables $y$. Up to a common factor the electronic projection is\par
+\paperformula{\left.\frac{\prod_i\big[\kappa F_i+(-c\partial_{x_i}+\partial_{y_i}+U(x_i))B_i\big]\left(\Delta_q(x)T(x)\Delta_q(y)^p\right)}{\Delta_q(z)^{p+1}}\right|_{x=y=z}=0 .}
+The cross factor contributes $2pW'/W$ and extracting $W$ subtracts $cW'/W$. Induct on $q$ for this map, allowing $U$ to have positive residues at at least $r+2$ poles. Taking the first-variable residue at $w_i$ adds $(p-c)/(t-w_i)$ to each remaining $U(t)$, preserving positivity. Induction gives $B_1T=0$ at all $w_i$. Its degree in that variable is at most $r+1$, hence it vanishes identically. Fix the first variable generically and apply induction to get $F_1T=0$ as well. Independence of these contractions gives $G_b=0$. Descending to $b=0$ proves the claim.\par
+\paperhead{Dimensions after elimination}
+The minimum in (D.3) vanishes precisely when a zero-energy lift exists. Thus $\ker S=P(\ker H)$ holds at every flux. The usual two-level CF interpretation of the quotient requires $N_{\phi}^{*}\ge0$, where injectivity in (B.4) gives the dimension in (D.4). At $N_{\phi}^{*}=-1$ only bidegree $(0,1)$ remains per particle, so the antisymmetric quotient vanishes for $N>2$. At $N_{\phi}^{*}\le-2$ the holomorphic degree is negative and the quotient space is zero.\par
 
 \paperformula[D.6]{\begin{array}{c|c|c|c}
  N&N_{\phi}^{*}&N_{\phi}&\dim\ker S\\\hline
@@ -137,7 +332,7 @@ The minimum in (D.3) vanishes precisely when a zero-energy lift exists. Thus $\k
  2n+1&n-2&(2p+1)n-2&0\\
  2n&n-2+d&p(2n-1)+n-2+d&\binom{2n+2d}{2d}
  \end{array}}
-The first three rows give the closed shell, one hole and one quasiparticle at $n\ge2$. Removing an orbital from the lower or upper level gives hole spins $(n-1)/2$ and $(n+1)/2$, respectively. In the quasiparticle row $N>2N_{\phi}^{*}+4$, so the exterior power vanishes. The last row requires $1\le d\le n-2$. Compare (D.4) with Eqs. (B.16), (B.30) and (B.64) through (B.66) of Paper II. Relative to the local parent of Paper I the one-hole kernel has $0,2$ fewer states at $n=2,3$, respectively, and lacks a single $V_{(n-3)/2}$ at $n\ge4$. The two-hole kernels agree at $n=2,3$, using (B.66) separately for $n=2$. Thereafter their dimensions differ by exactly\par
+The first three rows give the closed shell, one hole and one quasiparticle at $n\ge2$. Removing an orbital from the lower or upper level gives hole spins $(n-1)/2$ and $(n+1)/2$, respectively. In the quasiparticle row $N>2N_{\phi}^{*}+4$, so the exterior power vanishes. The last row requires $1\le d\le n-2$. Compare (D.4) with Eqs. (B.16), (B.30) and (B.64) through (B.66) of Paper III. Relative to the local parent of Paper I the one-hole kernel has $0,2$ fewer states at $n=2,3$, respectively, and lacks a single $V_{(n-3)/2}$ at $n\ge4$. The two-hole kernels agree at $n=2,3$, using (B.66) separately for $n=2$. Thereafter their dimensions differ by exactly\par
 \paperformula{\dim\ker H_{\rm local}-\dim\ker S=
  \begin{cases}
  15,\ 34,\ 53,\ 69 & (n=4,5,6,7),\\
@@ -206,18 +401,18 @@ For the reverse bound embed each lift isometrically with the correct statistics.
 
 \papersection{Plane}{Appendix · D04 · Long-range connected interactions}
 In the plane let $H_I$ retain only interactions internal to the subset $I$. Apply (D.3) to the whole sum to obtain $S_I$. To add operators on different subsets, first work with labeled particles, extending each pair contact by zero on the opposite exchange symmetry. Both $H_I$ and $P$ commute with the statistics projector within $I$ and with the LLL projector outside $I$. A physical input lies in both ranges, so projecting any lift back into them preserves the input and cannot increase its energy. Decomposing in an orthonormal spectator basis now gives precisely the expectation of the effective operator on $I$ tensored with the spectator identity.\par
-Use inclusion-exclusion to define the connected term and restrict to the overall physical statistics after summation. Let $C_{s,m}$ denote the $s$-body block at zero COM guiding occupation and relative degree $m$. Width is the largest minus the smallest eigenvalue.\par
+Use inclusion-exclusion to define the connected term and restrict to the overall physical statistics after summation. Let $C_{s,M}$ denote the $s$-body block at zero COM guiding occupation and relative degree $M$. Width is the largest minus the smallest eigenvalue.\par
 \paperformula[D.14]{C_s=\sum_{I\subseteq\{1,\ldots,s\}}(-1)^{s-|I|} S_I,\qquad S_\varnothing=S_1=0.}
 \textbf{Theorem.} For the contacts in (D.2),\par
 \paperformula[D.15]{\begin{aligned}
- \liminf_{m\to\infty}\operatorname{width}C_{5,m}&\ge\delta_p>0&& (p\ge1),\\
- \liminf_{m\to\infty}\operatorname{width}C_{4,m}&\ge\delta_p^{(4)}>0&& (p\ge3).
+ \liminf_{M\to\infty}\operatorname{width}C_{5,M}&\ge\delta_p>0&& (p\ge1),\\
+ \liminf_{M\to\infty}\operatorname{width}C_{4,M}&\ge\delta_p^{(4)}>0&& (p\ge3).
 \end{aligned}}
-The first constant is (D.13). The second uses the same formula with the triple replaced by a pair of degree $p-3$. Explicitly, for any $\epsilon>0$ the width exceeds the corresponding constant minus $\epsilon$ at every sufficiently large integer $m$, covering both parities. After subtracting any block-dependent scalar the norm remains at least half the width.\par
+The first constant is (D.13). The second uses the same formula with the triple replaced by a pair of degree $p-3$. Explicitly, for any $\epsilon>0$ the width exceeds the corresponding constant minus $\epsilon$ at every sufficiently large integer $M$, covering both parities. After subtracting any block-dependent scalar the norm remains at least half the width.\par
 
 \textbf{1. Internal clusters.} Keep $l=p-1$. For five particles use $a,b$ from (D.7) of degrees $3l,l$. For four take $a\propto\Delta_2^{l-2}$ and the same $b$. Dividing a full pair zero mode by $\Delta_2^p$ leaves two distinct orbitals of degree sum at least $-1+0$, so a zero mode needs degree at least $p-1$. Thus $H_A>0$ and (D.10) again gives a strict difference. For $p=3,4$, $\delta_p^{(4)}$ is approximately $0.0455077302,0.0250544462$, respectively.\par
 
-Given a partition $\alpha=(A,B)$ let $d$ be the sum of internal degrees ($4(p-1)$ for five particles, $2(p-2)$ for four), $n=m-d$, and $b_i^\dagger$ the guiding-center creation operator. Define\par
+Given a partition $\alpha=(A,B)$ let $d$ be the sum of internal degrees ($4(p-1)$ for five particles, $2(p-2)$ for four), $n=M-d$, and $b_i^\dagger$ the guiding-center creation operator. Define\par
 \paperformula[D.16]{v_\alpha=\sqrt{\frac{|A||B|}{s}}\left(\frac{\mathbf1_A}{|A|}-\frac{\mathbf1_B}{|B|}\right),\qquad
  x_\alpha=\frac{(v_\alpha\cdot b^\dagger)^n}{\sqrt{n!}}(a_A\otimes b_B).}
 The unit vector $v_\alpha$ is orthogonal to the total center of mass and to all internal relative modes. Use ten partitions for five particles. For four use three unordered partitions and replace $a_A b_B$ within each by\par
@@ -234,7 +429,7 @@ The first two lines follow from the definitions of the joint and single-cluster 
 For four particles use (D.17) on each ordered assignment. The assignments have different internal degrees preserved by the within-group operator and $P$, so their cross term vanishes and their energies average. For each assignment the alternating sum over all supersets of $A$ is zero. Only the full set adds the difference $e_{AB}-e_A$. Thus\par
 \paperformula[D.18]{\sum_I(-1)^{s-|I|}e_{I,\alpha}=e_{AB}-e_A>0 .}
 
-\textbf{3. Controlling all possible lifts.} At fixed physical degree $m$ let $\Pi_\alpha$ select exactly $n$ guiding quanta in mode $v_\alpha$. Total guiding occupation is at most $m+s$, leaving at most $D=d+s$ quanta in the other modes. Put\par
+\textbf{3. Controlling all possible lifts.} At fixed physical degree $M$ let $\Pi_\alpha$ select exactly $n$ guiding quanta in mode $v_\alpha$. Total guiding occupation is at most $M+s$, leaving at most $D=d+s$ quanta in the other modes. Put\par
 \paperformula{\rho=\max_{\alpha\ne\beta}|v_\alpha\cdot v_\beta|<1,\qquad
  \sigma=\frac{s}{2|A||B|},\qquad L=p+2 .}
 At relative guiding number $q$ the two cyclotron excitations can reduce the relative order only to $q-2$ or higher. Thus (D.2) vanishes at $q>L$. We use a slightly generous cutoff $L$. Removing the COM guiding oscillator leaves a finite-dimensional active block, so the pair operator is bounded. Write $\Omega_p$ for its norm. For a cross pair the squared overlap of its relative unit vector with $v_\alpha$ is $\sigma$. Let $R_{ij}$ project to relative guiding numbers $\le L$. Rotating the two modes gives\par
@@ -255,7 +450,7 @@ Pairs within a group commute with the corresponding $\Pi_\alpha$. Apply the Gram
 The first inequality bounds every lift from below. Since $0\le S_I^\alpha\le\binom s2\Omega_p$, the error from substituting the second equation is independent of the unknown lift norm. For the reverse bound, sum the minimum-norm within-group lifts of $x_\alpha$ with coefficients $\chi(\alpha)/\sqrt g$. These are uniformly bounded because at fixed $v_\alpha$ occupation the other modes have at most $D$ quanta and the internal matrices are independent of $n$. Off-diagonal terms of internal pairs are controlled by $\eta_n$ and cross pairs by $\sqrt{\tau_n}$. Dividing both bounds by $\|X\|^2$ gives\par
 \paperformula[D.21]{\langle x,S_I x\rangle=\frac1g\sum_\alpha e_{I,\alpha}
  +O_p(\eta_n+\sqrt{\tau_n}).}
-Equations (D.14),(D.18) now give $\langle x,C_{s,m}x\rangle\to e_{AB}-e_A>0$. In the same block multiply $\Delta_s^{p+1}$ by a nonzero symmetric translation-invariant homogeneous polynomial of the remaining degree. Products of centered power sums of degrees two and three realize all sufficiently large remainders. Each positive semidefinite $S_I$ has zero expectation on this state, hence annihilates it. This gives a null direction of $C_{s,m}$. This proves (D.15). The numerical threshold $m\ge200$ in the appendix is specific to $p=2$.\par
+Equations (D.14),(D.18) now give $\langle x,C_{s,M}x\rangle\to e_{AB}-e_A>0$. In the same block multiply $\Delta_s^{p+1}$ by a nonzero symmetric translation-invariant homogeneous polynomial of the remaining degree. Products of centered power sums of degrees two and three realize all sufficiently large remainders. Each positive semidefinite $S_I$ has zero expectation on this state, hence annihilates it. This gives a null direction of $C_{s,M}$. This proves (D.15). The numerical threshold $M\ge200$ in the appendix is specific to $p=2$.\par
 
 \subsection*{\large\color{sea}A three-dimensional formula for the four-body bound}
 For $p\ge3$ let $j=p-3,\ a=j+1,\ b=j+2$. Use the two-particle block at physical degree $j$ and zero guiding-center COM occupation. Set $\zeta=(z_2-z_1)/\sqrt2$, $Z=(z_1+z_2)/\sqrt2$, and $c_u^\dagger=\bar u-\partial_u$ for cyclotron creation. An orthonormal basis is\par
@@ -279,38 +474,38 @@ Since $0<g(\mu_p)\le1/\mu_p$, $g(0)\sim p^2/2$ and $\mu_p\sim p^2/4$, the lower-
 \papersection{Threshold}{Appendix · D05 · First body order with persistent spectral width}
 \textbf{Theorem.} Use (D.2) and (D.14). For fixed $p$ put $r=p+3$. Then\par
 \paperformula[D.25]{\begin{aligned}
- C_{2,m}&=0 &&(m\ge p-1),\\
- C_{3,m}&=0 &&(m\ge 3r-1),\\
- \|C_{4,m}\|&=O_p(e^{-c m})&&(p=1,2)
+ C_{2,M}&=0 &&(M\ge p-1),\\
+ C_{3,M}&=0 &&(M\ge 3r-1),\\
+ \|C_{4,M}\|&=O_p(e^{-c M})&&(p=1,2)
  \end{aligned}\qquad(c>0).}
 Together with (D.15), the first order whose spectral width fails to tend to zero is five at $p=1,2$ and four at $p\ge3$. The pair statement applies to allowed statistics. The three-body cutoff is sufficient. The order here refers to the static effective operator. Paper I, A05 concerns exact ground-state selection.\par
 \textbf{Proof.} The pair lift after (D.6) gives the first claim. Work in the labeled space of D04 before restricting to the required statistics. For a set $E$ of pairs, $S[E]$ denotes simultaneous elimination for the contact sum $\sum_{e\in E}h_e$. Write $S[e]$ for one pair.\par
-\textbf{Pair data.} Fix $s$ particles, physical degree $m$ and zero guiding-center COM excitation. For each cyclotron word $\lambda\in\{0,1\}^s$ the guiding-center polynomial has $s-1$ relative variables and degree $d=m+\sum_i\lambda_i$. Denote the guiding variables by $x_i$ with $\sum_i x_i=0$. For $e=ij$ set $l_e=(x_j-x_i)/\sqrt2$. Let $R_e$ project orthogonally onto occupation less than $r$ in this mode.\par
+\textbf{Pair data.} Fix $s$ particles, physical degree $M$ and zero guiding-center COM excitation. For each cyclotron word $\lambda\in\{0,1\}^s$ the guiding-center polynomial has $s-1$ relative variables and degree $d=M+\sum_i\lambda_i$. Denote the guiding variables by $x_i$ with $\sum_i x_i=0$. For $e=ij$ set $l_e=(x_j-x_i)/\sqrt2$. Let $R_e$ project orthogonally onto occupation less than $r$ in this mode.\par
 \paperformula[D.26]{h_e=R_e h_e R_e,\qquad [P,R_e]=0,\qquad
  R_e f=R_e g\ \Longleftrightarrow\ f-g\in(l_e^r).}
 The first identity is the degree bound before (D.19). The last follows by taking $l_e$ as the first orthonormal mode. This congruence applies to guiding-center polynomials. The physical wavefunctions also contain antiholomorphic factors.\par
 With three particles the polynomials are binary forms at fixed $\lambda$. The three $l_e$ are pairwise nonproportional. The kernel of $f\mapsto(R_e f)_e$ is the degree-$d$ part of $\big(\prod_e l_e^r\big)$, giving rank\par
 \paperformula[D.27]{d+1-\max(d-3r+1,0)=3r=\sum_e\dim\operatorname{im}R_e
  \qquad(d\ge3r-1).}
-Fix an all-LLL input $x$ and for each pair take a minimizing lift $x+q_e$ with $Pq_e=0$. At $m\ge3r-1$ every nonzero cyclotron word has $d\ge3r-1$. Surjectivity in (D.27) therefore gives a single $q\in\operatorname{im}P_{\perp}$ with $R_e q=R_e q_e$ for all three pairs at once. By (D.26), $x+q$ attains each pair minimum. Conversely every joint lift costs at least the sum of the separate minima. Hence $S_3=\sum_e S[e]$ and $C_{3,m}=0$.\par
+Fix an all-LLL input $x$ and for each pair take a minimizing lift $x+q_e$ with $Pq_e=0$. At $M\ge3r-1$ every nonzero cyclotron word has $d\ge3r-1$. Surjectivity in (D.27) therefore gives a single $q\in\operatorname{im}P_{\perp}$ with $R_e q=R_e q_e$ for all three pairs at once. By (D.26), $x+q$ attains each pair minimum. Conversely every joint lift costs at least the sum of the separate minima. Hence $S_3=\sum_e S[e]$ and $C_{3,M}=0$.\par
 
 
-\textbf{Four-particle compatibility.} Take the four $3+1$ and three unordered $2+2$ partitions $T$. Write $E_T$ for pairs internal to their groups, with $g_T=|E_T|$ equal to $3,2$, respectively. Let $n_T$ be the occupation of the unit vector $v_T$ in (D.16). On the $m$ block set\par
-\paperformula[D.28]{B=3r-2,\qquad \Pi_T=\mathbf1_{\{n_T\ge m-B\}},
+\textbf{Four-particle compatibility.} Take the four $3+1$ and three unordered $2+2$ partitions $T$. Write $E_T$ for pairs internal to their groups, with $g_T=|E_T|$ equal to $3,2$, respectively. Let $n_T$ be the occupation of the unit vector $v_T$ in (D.16). On the $M$ block set\par
+\paperformula[D.28]{B=3r-2,\qquad \Pi_T=\mathbf1_{\{n_T\ge M-B\}},
  \qquad [\Pi_T,R_e]=[\Pi_T,h_e]=[\Pi_T,P]=0\quad(e\in E_T).}
 Internal relative modes are orthogonal to the separation mode, giving these commutators. If six data vectors $y_e\in\operatorname{im}R_e$ come from a common vector, each $T$ satisfies\par
 \paperformula[D.29]{\exists Y_T\in\operatorname{im}\Pi_T:\quad
  R_e Y_T=\Pi_T y_e\quad(e\in E_T).}
-We show sufficiency at large $m$. Fix a cyclotron word and $n_T$. The other two modes give binary forms of degree $j=d-n_T$. By the divisibility argument of (D.27), the data dimension and simultaneous rank are $g_T\min(j+1,r)$ and $\min(j+1,g_T r)$. There is no constraint at $j\ge g_T r-1$. If $j\le g_T r-2$, then $n_T=d-j\ge m-(3r-2)$, placing all constrained degrees inside $\Pi_T$. The codimension for one partition is therefore\par
+We show sufficiency at large $M$. Fix a cyclotron word and $n_T$. The other two modes give binary forms of degree $j=d-n_T$. By the divisibility argument of (D.27), the data dimension and simultaneous rank are $g_T\min(j+1,r)$ and $\min(j+1,g_T r)$. There is no constraint at $j\ge g_T r-1$. If $j\le g_T r-2$, then $n_T=d-j\ge M-(3r-2)$, placing all constrained degrees inside $\Pi_T$. The codimension for one partition is therefore\par
 \paperformula[D.30]{\sum_{j\ge0}\big[g_T\min(j+1,r)-\min(j+1,g_T r)\big]=\binom{g_T}2r^2 .}
 To prove independence across partitions put $D=B+4,\ \rho=\max_{T\ne U}|v_T\cdot v_U|=1/\sqrt3$. Represent degree $d$ by symmetric tensors of length $d$. Split each factor orthogonally as $\mathbb C v_T\oplus v_T^\perp$. Since $d-n_T\le D$, the range of $\Pi_T$ lies in the sum of the components with at most $D$ slots in $v_T^\perp$. For fixed exceptional slots on both sides at least $d-2D$ contractions supply $v_T\cdot v_U$. Hence\par
 \paperformula[D.31]{\|\Pi_T\Pi_U\|\le
  \left(\sum_{a=0}^D\binom da\right)^2\rho^{d-2D}
- \le\epsilon_m,\qquad \epsilon_m=O_p(e^{-c m}),\quad T\ne U.}
-Take $\epsilon_m$ to be the maximum bound over $m\le d\le m+4$. For fixed $e$ let $U_e$ sum the vectors from $\operatorname{im}R_e\Pi_T$ for the three partitions with $e\in E_T$. The diagonal Gram blocks are identities and the off-diagonal blocks have norm at most $\epsilon_m$. Thus\par
-\paperformula[D.32]{(1-2\epsilon_m)I\le U_e^\dagger U_e\le(1+2\epsilon_m)I,\qquad
+ \le\epsilon_M,\qquad \epsilon_M=O_p(e^{-c M}),\quad T\ne U.}
+Take $\epsilon_M$ to be the maximum bound over $M\le d\le M+4$. For fixed $e$ let $U_e$ sum the vectors from $\operatorname{im}R_e\Pi_T$ for the three partitions with $e\in E_T$. The diagonal Gram blocks are identities and the off-diagonal blocks have norm at most $\epsilon_M$. Thus\par
+\paperformula[D.32]{(1-2\epsilon_M)I\le U_e^\dagger U_e\le(1+2\epsilon_M)I,\qquad
  U_e^\dagger y_e=(\Pi_T y_e)_{T:e\in E_T}.}
-Choose $m$ large enough that $2\epsilon_m<1$ and $m\ge6r$. Then $U_e^\dagger$ is onto. Taking the direct sum over the six pairs and regrouping the output by $T$ allows independent prescription of each partition's local data. Thus the codimension imposed by (D.29) on the original data space is the sum of the seven codimensions (D.30). On the other hand the full data map has kernel the multiples of $\prod_e l_e^r$. Writing $b(d)=\binom{d+2}2$ for ternary forms and taking $d\ge6r$, its image in the six data spaces has codimension\par
+Choose $M$ large enough that $2\epsilon_M<1$ and $M\ge6r$. Then $U_e^\dagger$ is onto. Taking the direct sum over the six pairs and regrouping the output by $T$ allows independent prescription of each partition's local data. Thus the codimension imposed by (D.29) on the original data space is the sum of the seven codimensions (D.30). On the other hand the full data map has kernel the multiples of $\prod_e l_e^r$. Writing $b(d)=\binom{d+2}2$ for ternary forms and taking $d\ge6r$, its image in the six data spaces has codimension\par
 \paperformula[D.33]{6[b(d)-b(d-r)]-[b(d)-b(d-6r)]=15r^2
  =4\binom32r^2+3\binom22r^2 .}
 This equals the sum in (D.30). The necessary conditions cut out precisely the dimension of the image, proving sufficiency of (D.29). The argument works on each cyclotron word, hence on the $P_{\perp}$ components alone.\par
@@ -326,26 +521,26 @@ For LLL input $x$, choose a minimizing $y_e^0\in\operatorname{im}R_e$ with $P y_
 Complete the same square on $\Pi_T$. The vector $\Pi_T y_e^0$ still minimizes its pair term for the projected input. Taking $Y_T=\Pi_TY$ and applying (D.32) gives\par
 \paperformula[D.36]{\sum_T\langle x,D_T x\rangle
  \le\sum_e\sum_{T:e\in E_T}\|\Pi_T\sqrt{h_e}\,z_e\|^2
- \le(1+2\epsilon_m)\sum_e\langle z_e,h_e z_e\rangle.}
+ \le(1+2\epsilon_M)\sum_e\langle z_e,h_e z_e\rangle.}
 Conversely choose a minimizing $Y_T\in\operatorname{im}\Pi_T$ for each group with $P Y_T=\Pi_T x$. Set\par
 \paperformula[D.37]{t_{eT}=R_eY_T-\Pi_T y_e^0,\qquad
  z_e=U_e(U_e^\dagger U_e)^{-1}(t_{eT})_{T:e\in E_T}.}
 Commutation with $P$ gives $Pz_e=0$, and the $T$ component of $U_e^\dagger z_e$ gives $\Pi_T z_e=t_{eT}$. Thus $\Pi_T(y_e^0+z_e)=R_eY_T$, verifying (D.29). Assemble only the $P_{\perp}$ components and add back $x$ to get a common lift $Y$ with $R_eY=y_e^0+z_e$. Since $\sqrt{h_e}$ commutes with $R_e$ and the corresponding $\Pi_T$, the right inverse in (D.37) intertwines the componentwise action of $\sqrt{h_e}$. Its squared norm is bounded by (D.32), giving\par
 \paperformula[D.38]{\sum_e\langle z_e,h_e z_e\rangle
- \le\frac{\sum_{T}\sum_{e\in E_T}\|\sqrt{h_e}\,t_{eT}\|^2}{1-2\epsilon_m}
- =\frac{\sum_T\langle x,D_T x\rangle}{1-2\epsilon_m}.}
+ \le\frac{\sum_{T}\sum_{e\in E_T}\|\sqrt{h_e}\,t_{eT}\|^2}{1-2\epsilon_M}
+ =\frac{\sum_T\langle x,D_T x\rangle}{1-2\epsilon_M}.}
 Minimizing (D.35) and using (D.36) and (D.38) gives an operator inequality on the labeled space,\par
-\paperformula{\frac{\sum_TD_T}{1+2\epsilon_m}\ \le\
- S_4-\sum_eS[e]\ \le\ \frac{\sum_TD_T}{1-2\epsilon_m}.}
+\paperformula{\frac{\sum_TD_T}{1+2\epsilon_M}\ \le\
+ S_4-\sum_eS[e]\ \le\ \frac{\sum_TD_T}{1-2\epsilon_M}.}
 Here $S_4$ uses all six pairs together. Neither estimate needs a bound on the unknown lift. Since $0\le D_T\le g_T\Omega_p I$ and the number of partitions is fixed, this proves\par
-\paperformula[D.39]{\left\|S_4-\sum_eS[e]-\sum_T D_T\right\|=O_p(\epsilon_m).}
+\paperformula[D.39]{\left\|S_4-\sum_eS[e]-\sum_T D_T\right\|=O_p(\epsilon_M).}
 For a $3+1$ partition the spectator may stay in the LLL, so $D_T$ is exactly the connected triple term. Each pair belongs to two triples, so $\sum_{T:\,3+1}D_T=\sum_{|I|=3}S_I-2\sum_e S[e]$. Combining this with (D.14) gives\par
-\paperformula[D.40]{\left\|C_{4,m}-\sum_{T:\,2+2}D_T\big|_m\right\|=O_p(\epsilon_m).}
+\paperformula[D.40]{\left\|C_{4,M}-\sum_{T:\,2+2}D_T\big|_M\right\|=O_p(\epsilon_M).}
 Sum in the labeled space before restricting to physical statistics. For $p=1,2$ every physical pair input has a zero-energy lift. Tensoring two linear lifts on disjoint pairs makes every $2+2$ term vanish on physical inputs. This proves (D.25). For $p\ge3$ formula (D.24) detects a positive excess from those very two-pair minima.\par
 
 
 \papersection{Widths}{Appendix · D06 · The two limiting four-body widths}
-\textbf{Result.} Fix $p\ge3$. Let $W_0,W_1$ denote the limiting connected planar four-body widths along even and odd relative degrees $m$, respectively. For the contact in (D.2) put $c_p=(p-1)!/2^{p-1}$. Then\par
+\textbf{Result.} Fix $p\ge3$. Let $W_0,W_1$ denote the limiting connected planar four-body widths along even and odd relative degrees $M$, respectively. For the contact in (D.2) put $c_p=(p-1)!/2^{p-1}$. Then\par
 \paperformula{\begin{array}{c|c|c|c|c}
  p & W_0 & W_1 & (j,k)_0 & (j,k)_1\\\hline
  3&460/2527&2917/64099&(0,0)&(0,2)\\
@@ -358,25 +553,25 @@ Sum in the labeled space before restricting to physical statistics. For $p=1,2$ 
 The last columns give maximizing internal pair degrees. At fermionic $2/9$, $W_0\simeq0.49922646$ and $W_1\simeq0.02505445$. The choice $(p-3,p-1)$ in (D.24) generally supplies only a lower bound. We now compute all candidates.\par
 \textbf{One pair.} In a $2+2$ partition each pair conserves internal physical degree and guiding-center COM. Write $j$ for its degree. Above $p-1$ its bare LLL input has zero energy, so its product with a minimizing lift on the other pair attains the sum of the two separate minima. There is no excess. It suffices to take\par
 \paperformula[D.41]{j\in\mathcal J_p=\{0\le j\le p-1:\ j\equiv p-1\pmod 2\},
- \qquad a=j+1,\quad b=j+2,\quad M_j=\operatorname{diag}(1,a,4ab).}
-Scale the columns of (D.22) by $1,\sqrt a,2\sqrt{ab}$, giving metric $M_j$. Apply the coefficient extraction in (D.23) to general $j$. Keep the second and third rows when $j+2\le p-1$. When $j+4\le p-1$, also keep $\xi^{j+2}\bar\xi^2$ with row $(0,0,2/\sqrt{ab})$ before scaling. With $u=(1,-a,ab)^{\mathsf T},v=(0,2,-4b)^{\mathsf T},E_{33}=\operatorname{diag}(0,0,1)$ the quadratic form is\par
+ \qquad a=j+1,\quad b=j+2,\quad \mathsf G_j=\operatorname{diag}(1,a,4ab).}
+Scale the columns of (D.22) by $1,\sqrt a,2\sqrt{ab}$, giving metric $\mathsf G_j$. Apply the coefficient extraction in (D.23) to general $j$. Keep the second and third rows when $j+2\le p-1$. When $j+4\le p-1$, also keep $\xi^{j+2}\bar\xi^2$ with row $(0,0,2/\sqrt{ab})$ before scaling. With $u=(1,-a,ab)^{\mathsf T},v=(0,2,-4b)^{\mathsf T},E_{33}=\operatorname{diag}(0,0,1)$ the quadratic form is\par
 \paperformula[D.42]{K_j=c_p\frac{2^j}{j!}
  \left[uu^{\mathsf T}+\mathbf1_{j+2\le p-1}(vv^{\mathsf T}+8E_{33})
  +16\mathbf1_{j+4\le p-1} E_{33}\right].}
 Fixing the LLL component sets the first coordinate to one. The form $K_j$ is positive definite for $j<p-1$ and has a zero lift at $j=p-1$. For two pairs put\par
 \paperformula[D.43]{\begin{aligned}
  e_j&=1/(K_j^{-1})_{11}\quad(j<p-1),\qquad e_{p-1}=0,\\
- B_{jk}&=K_j\otimes M_k+M_j\otimes K_k,\qquad
+ B_{jk}&=K_j\otimes \mathsf G_k+\mathsf G_j\otimes K_k,\qquad
  d_{jk}=1/(B_{jk}^{-1})_{11}-e_j-e_k\quad(\min(j,k)<p-1),\\
  d_{p-1,p-1}&=0.
 \end{aligned}}
 Use the product of zero lifts in the last case. Otherwise at least one pair is positive definite and $B_{jk}$ is invertible. At fixed internal degrees the LLL input has dimension one, so $d_{jk}\ge0$ is the corresponding eigenvalue of (D.34).\par
 
 
-\textbf{Statistics and the maximum.} The separation modes of the three $2+2$ partitions are pairwise orthogonal. At $m>2B$ their LLL ranges $\operatorname{im}\Pi_T$ are orthogonal, since $m$ quanta cannot supply $m-B$ in each of two orthogonal modes. By (D.34) the three $D_T$ have these orthogonal supports in the LLL.\par
-At a fixed partition write $|j,k\rangle$ for the LLL vector with occupations $(j,k,m-j-k)$ of the two internal relative modes and the separation mode. Every candidate satisfies $j+k\le2(p-1)\le B$, so it lies in the corresponding $\Pi_T$ for $m>2B$. Interchanging whole pairs is an even permutation reversing the separation coordinate. As $j+k$ is even, the internal combination is $|j,k\rangle+(-1)^m|k,j\rangle$. For $j=k$ only even $m$ is allowed. Summing an allowed direction over the three partitions with the statistics signs gives a nonzero eigenvector of $\sum_{T:\,2+2}D_T$ by orthogonality. Conversely the component of any physical vector on one partition obeys this same interchange condition.\par
-Thus the maximum below is the largest eigenvalue of $\sum_{T:\,2+2}D_T$ on the physical subspace. This sum is positive semidefinite, so (D.40) bounds the least eigenvalue of $C_{4,m}$ from below by $-O_p(e^{-cm})$. It is at most zero by the null direction of D04. The largest eigenvalue also has error at most $O_p(e^{-cm})$, giving the limiting width\par
-\paperformula[D.44]{W_\varepsilon=\max\{d_{jk}:j,k\in\mathcal J_p,\ j\le k,\ j<k\ \text{or}\ \varepsilon=0\},\qquad \varepsilon=m\bmod2.}
+\textbf{Statistics and the maximum.} The separation modes of the three $2+2$ partitions are pairwise orthogonal. At $M>2B$ their LLL ranges $\operatorname{im}\Pi_T$ are orthogonal, since $M$ quanta cannot supply $M-B$ in each of two orthogonal modes. By (D.34) the three $D_T$ have these orthogonal supports in the LLL.\par
+At a fixed partition write $|j,k\rangle$ for the LLL vector with occupations $(j,k,M-j-k)$ of the two internal relative modes and the separation mode. Every candidate satisfies $j+k\le2(p-1)\le B$, so it lies in the corresponding $\Pi_T$ for $M>2B$. Interchanging whole pairs is an even permutation reversing the separation coordinate. As $j+k$ is even, the internal combination is $|j,k\rangle+(-1)^M|k,j\rangle$. For $j=k$ only even $M$ is allowed. Summing an allowed direction over the three partitions with the statistics signs gives a nonzero eigenvector of $\sum_{T:\,2+2}D_T$ by orthogonality. Conversely the component of any physical vector on one partition obeys this same interchange condition.\par
+Thus the maximum below is the largest eigenvalue of $\sum_{T:\,2+2}D_T$ on the physical subspace. This sum is positive semidefinite, so (D.40) bounds the least eigenvalue of $C_{4,M}$ from below by $-O_p(e^{-cm})$. It is at most zero by the null direction of D04. The largest eigenvalue also has error at most $O_p(e^{-cm})$, giving the limiting width\par
+\paperformula[D.44]{W_\varepsilon=\max\{d_{jk}:j,k\in\mathcal J_p,\ j\le k,\ j<k\ \text{or}\ \varepsilon=0\},\qquad \varepsilon=M\bmod2.}
 \textbf{Finite verification for all $p$.} Suppose $j\le k$. Use a single-pair minimizer $Y_j$ on the first pair and the normalized LLL input on the second. This trial gives\par
 \paperformula[D.45]{0\le d_{jk}\le \|Y_j\|^2 c_p\,2^k/k!.}
 One may always take $\|Y_j\|^2\le7$. For $j=p-1$ use $(1,1/\sqrt a,0)$ in the orthonormal basis of (D.22). Otherwise let $t=2+4\mathbf1_{j+4\le p-1}$. Write $Y_j=(1,x,y)$ in the unscaled orthonormal basis and set $\beta=\sqrt{ab}\,y/2$, $\alpha=\sqrt a\,x-2\beta$. Dividing the form (D.42) by $c_p2^j/j!$ gives\par
@@ -389,19 +584,19 @@ Thus the norm squared is at most $1+4/a+4/(ab)\le7$. For $k\ge7$, $d_{jk}/c_p\le
 
 
 \papersection{Envelopes}{Appendix · D07 · Finite thresholds for the width bounds}
-\textbf{Proposition.} For five particles take $p\ge1$ and put $\delta_p^{(5)}=\delta_p$. For four take $p\ge3$ and use $\delta_p^{(4)}$ of (D.24). With the weights in (D.2), rational arithmetic gives a sufficient threshold $m_s$ such that the following holds for every $m\ge m_s$. A dash marks an inapplicable bound.\par
-\paperformula[D.47]{\operatorname{width}C_{s,m}>\frac12\delta_p^{(s)},\qquad
+\textbf{Proposition.} For five particles take $p\ge1$ and put $\delta_p^{(5)}=\delta_p$. For four take $p\ge3$ and use $\delta_p^{(4)}$ of (D.24). With the weights in (D.2), rational arithmetic gives a sufficient threshold $M_s$ such that the following holds for every $M\ge M_s$. A dash marks an inapplicable bound.\par
+\paperformula[D.47]{\operatorname{width}C_{s,M}>\frac12\delta_p^{(s)},\qquad
  \begin{array}{c|rrrrrrrr}
  p&1&2&3&4&5&6&7&8\\\hline
- m_4&-&-&108&130&154&178&202&226\\
- m_5&109&159&207&253&299&344&391&438
+ M_4&-&-&108&130&154&178&202&226\\
+ M_5&109&159&207&253&299&344&391&438
  \end{array}}
 These thresholds need not be optimal. For $p=2$ the appendix gives the stronger five-body lower bound $0.05787$ from the larger threshold $200$.\par
-\textbf{Proof.} Use $g,n=m-d,D=d+s,L=p+2,\eta_n,\tau_n$ from D04. Take $\omega$ to be the trace on the full two-body block of physical degree $p+2$. Nonzero action uses only relative guiding degrees at most $L$. Each such internal block embeds into this block by raising the guiding center of mass, so $\omega\ge\Omega_p$. Set\par
+\textbf{Proof.} Use $g,n=M-d,D=d+s,L=p+2,\eta_n,\tau_n$ from D04. Take $\omega$ to be the trace on the full two-body block of physical degree $p+2$. Nonzero action uses only relative guiding degrees at most $L$. Each such internal block embeds into this block by raising the guiding center of mass, so $\omega\ge\Omega_p$. Set\par
 \paperformula[D.48]{\begin{aligned}
- M&=\binom s2\omega,\qquad a=(g-1)\eta_n,\qquad \bar e_I=g^{-1}\sum_\alpha e_{I,\alpha},\\
+ E_{\max}&=\binom s2\omega,\qquad a=(g-1)\eta_n,\qquad \bar e_I=g^{-1}\sum_\alpha e_{I,\alpha},\\
  R^2&=\max\{4,\|Y_A\|^2,\|Y_{AB}\|^2\},\\
- E_n&=M\{4a+2R^2[2\sqrt{2g\tau_n}+g\tau_n]\}.
+ E_n&=E_{\max}\{4a+2R^2[2\sqrt{2g\tau_n}+g\tau_n]\}.
 \end{aligned}}
 Here $Y_A,Y_{AB}$ minimize for $a_1$ alone and for $a_1\otimes b_1$, replacing $a_1$ by the two-particle input of (D.15) at order four. We take guiding center of mass zero in each group. In the last line of (D.17) each retained pair has relative degree at least $p-1$. At $p-1$ use coefficients $(1,1/\sqrt p)$ on the first two columns of (D.22) at this degree, cancelling the contact. Higher allowed degrees lift by the identity. The squared norm of this linear lift is at most $1+1/p$ per pair and at most four for two pairs. Taking the minimum norm among minimizers in each partition therefore bounds its square by $R^2$. The two assignments at order four stay orthogonal.\par
 To compute the norms use $G$ of (D.13) and $G_2(t)=P_A(H_A+t)^{-2}P_A$ restricted to the LLL. Use $\pi=(1,0)$ for the first lift and $\pi=(1-w_p,w_p)$ for the joint lift. Then\par
@@ -409,7 +604,7 @@ To compute the norms use $G$ of (D.13) and $G_2(t)=P_A(H_A+t)^{-2}P_A$ restricte
  \|Y_\pi\|^2=\langle u_\pi,[\pi_0G_2(0)+\pi_1G_2(\mu_p)]u_\pi\rangle .}
 This follows by resolving the minimizer of (D.13) into the two spectral components of the second cluster and taking its squared norm.\par
 For the calculation use the unnormalized polynomials $(c^\dagger)^\ell z^r$ from D01, summed over all permutations with statistics signs and a factor $1/\sqrt{N!}$. The squared norm of each occupation vector is the product of the orbital factors $r!$ times the factorials of all occupation multiplicities. The contact and metric matrices are rational. Compute quadratic forms on unnormalized inputs, then divide by their squared norms. Hence $\delta_p^{(s)},R^2,\omega$ are rational as well.\par
-For $a\le1/2$, (D.20) bounds the distance from $\Pi_\alpha X$ to $\chi(\alpha)x_\alpha/\sqrt g$ by $a/\sqrt g$. Use $0\le S_I^\alpha\le M$ and $1-a\le\|X\|^2\le1+a$ to obtain\par
+For $a\le1/2$, (D.20) bounds the distance from $\Pi_\alpha X$ to $\chi(\alpha)x_\alpha/\sqrt g$ by $a/\sqrt g$. Use $0\le S_I^\alpha\le E_{\max}$ and $1-a\le\|X\|^2\le1+a$ to obtain\par
 \paperformula[D.50]{\langle x,S_I x\rangle\ge
  \frac{\max(0,\bar e_I-2Ma)}{(1+a)^2}\ge\bar e_I-4Ma .}
 In the reverse direction use the signed sum of the lifts in (D.21) for the unnormalized $X$. For each pair $e$, split the result after $\sqrt{h_e}$ into contributions $A_e,B_e$ with the pair internal or crossing, respectively. The internal terms preserve occupation in the mode $v_\alpha$ and satisfy the Gram bound. Sum the crossing terms using (D.19).\par
@@ -420,19 +615,19 @@ In the reverse direction use the signed sum of the lifts in (D.21) for the unnor
  &\le\frac{(\sqrt{(1+a)\bar e_I}+\sqrt{Mg\tau_n}\,R)^2}{1-a}
  \le\bar e_I+E_n .
 \end{aligned}}
-Expanding the square and using $a\le1/2,\ \bar e_I\le M$ bounds the excess over $\bar e_I$ by $M(4a+4R\sqrt{2g\tau_n}+2R^2g\tau_n)$. Now use $R\le R^2$. Sum over the nontrivial subsets in (D.14) and apply (D.18) to get\par
-\paperformula[D.52]{\left|\langle x,C_{s,m}x\rangle-\delta_p^{(s)}\right|
+Expanding the square and using $a\le1/2,\ \bar e_I\le E_{\max}$ bounds the excess over $\bar e_I$ by $E_{\max}(4a+4R\sqrt{2g\tau_n}+2R^2g\tau_n)$. Now use $R\le R^2$. Sum over the nontrivial subsets in (D.14) and apply (D.18) to get\par
+\paperformula[D.52]{\left|\langle x,C_{s,M}x\rangle-\delta_p^{(s)}\right|
  \le(2^s-s-1)E_n.}
-Start with $n>D+L$ and $m\ge\binom s2(p+1)+2$, the latter ensuring the zero direction in D04. Ratios from $n$ to $n+1$ of nonzero summands of (D.19) are bounded respectively by\par
+Start with $n>D+L$ and $M\ge\binom s2(p+1)+2$, the latter ensuring the zero direction in D04. Ratios from $n$ to $n+1$ of nonzero summands of (D.19) are bounded respectively by\par
 \paperformula[D.53]{\rho\,\frac{n+1}{n+1-D},\qquad
  (1-\sigma)\frac{n+D+1}{n+1}\left(\frac{n+D+1}{n+D+1-L}\right)^2.}
 Both bounds are nonincreasing with limits below one. Use $\rho=2/3,\sigma=5/12$ at order five and $\rho=0,\sigma=1/2$ at order four. Once both ratios are below one, the tests $a\le1/2$ and $(2^s-s-1)E_n<\delta_p^{(s)}/2$ hold thereafter as soon as they pass. The second test is equivalent to the two rational inequalities\par
-\paperformula{A=(2^s-s-1)M,\qquad L_*=\frac{\delta_p^{(s)}}2-A(4a+2R^2 g\tau_n),\qquad
+\paperformula{A=(2^s-s-1)E_{\max},\qquad L_*=\frac{\delta_p^{(s)}}2-A(4a+2R^2 g\tau_n),\qquad
  L_*>0,\qquad L_*^2>32A^2 R^4 g\tau_n .}
 Both errors tend to zero and $\delta_p^{(s)}>0$, so the search terminates. Equation (D.52) gives an expectation above half the cluster difference. The zero direction in the same block now proves (D.47). The calculation is implemented in \texttt{checks/series\_clusters.py}.\par
 
 \clearpage
-In the following appendices $p=2$. We use the TK normalization to obtain the exact fraction for the polar limit and a numerical bound at every planar $m\ge200$.\par
+In the following appendices $p=2$. We use the TK normalization to obtain the exact fraction for the polar limit and a numerical bound at every planar $M\ge200$.\par
 \papersection{TKElimination}{Appendix · D01 · 2/5 · Static elimination and the variational formula}
 Write $N_{\phi}=2Q$ and $N_{\phi}^{*}=N_{\phi}-2(N-1)$. The two electronic Landau levels have single-particle angular momenta $Q,Q+1$. The electronic lowest Landau level (LLL) projector $P$ requires every electron to occupy the lowest level, and $P_{\perp}=1-P$. For $N_{\phi}^{*}\ge0$ the composite-fermion (CF) levels $\Lambda_0,\Lambda_1$ have $N_{\phi}^{*}+1,N_{\phi}^{*}+3$ orbitals, respectively. We eliminate electronic excitations without restricting the number of CF levels occupied in the trial determinants used as diagnostics.\par
 The input $H$ is the Trugman–Kivelson (TK) contact interaction in two degenerate electronic Landau levels. We use the \href{https://arxiv.org/pdf/1702.00706\#page=13}{spherical operators of Chen, Bandyopadhyay, and Seidel, Eqs. (28)–(33)}. Throughout, we take the energies inside the brackets in Eq. (32), dropping the overall factor $1/(4\pi)$. The relative weights of the four sets of two-body channels are unchanged.\par
@@ -456,7 +651,7 @@ For a given LLL state, higher-level components can cancel some contact amplitude
  441/256 &(N,N_{\phi})=(4,6),\\
  67042200770050809600/27600197935949799979 &(N,N_{\phi})=(6,11).
  \end{cases}}
-For reproduction, expand the filled shell of Paper II, (B.3), in monomial determinants. At fixed pair exponent sum $i+j$ project orthogonally in the spherical metric onto the $J=N_{\phi}-1$ direction. Rotating the highest weight $q$ from D01, or equivalently expanding $(z_2-z_1)(1+t z_1)^{N_{\phi}-1}(1+t z_2)^{N_{\phi}-1}$, gives the coordinates\par
+For reproduction, expand the filled shell of (B.3), in monomial determinants. At fixed pair exponent sum $i+j$ project orthogonally in the spherical metric onto the $J=N_{\phi}-1$ direction. Rotating the highest weight $q$ from D01, or equivalently expanding $(z_2-z_1)(1+t z_1)^{N_{\phi}-1}(1+t z_2)^{N_{\phi}-1}$, gives the coordinates\par
 \paperformula{c_{ij}=\binom{N_{\phi}-1}i\binom{N_{\phi}-1}{j-1}-\binom{N_{\phi}-1}{i-1}\binom{N_{\phi}-1}j,\qquad i<j.}
 Out-of-range binomial coefficients vanish. The metric weights are proportional to $[\binom{N_{\phi}}i\binom{N_{\phi}}j]^{-1}$. With spectator orbitals fixed, multiply each pair projection by $V_1^{\rm TK}$, add them with determinant signs, then take the squared norm.\par
 \textbf{Scope.} The two electronic Landau levels are degenerate in the input model. The minimization fixes the LLL amplitude while allowing the norm of the full wave function to vary. To preserve a positive eigenenergy $E$ of the original model, elimination instead gives $A-B(D-E)^{-1}B^\dagger$, which can be used directly when the inverse exists. See \href{https://arxiv.org/pdf/2105.02058\#page=5}{Dusson, Sigal, and Stamm, Eqs. (1.15)–(1.16)}. The positive spectrum discussed below is that of the static operator $S$. Adding $\omega_c N_{\rm cyc}$, with $N_{\rm cyc}$ the number of excited electrons, gives $N_{\rm cyc}\ge1$ on $P_{\perp}$. In each fixed finite block the new static complement differs from $PHP$ in norm by at most $\|B\|^2/\omega_c$. Thus the large-cyclotron-energy limit recovers $PHP$. The long-range results below concern the original degenerate model.\par
@@ -475,7 +670,7 @@ Division by $\Delta_N^2$ leaves bidegree $(N_{\phi}^{*}+1,1)$ per particle. At $
   \ker S=\{\,P(\Delta_N^2\Phi):\Phi\in\bigwedge^N(\Lambda_0\oplus\Lambda_1)\,\}.
 }
 Requiring a single lift to a zero mode of the full TK model excludes the extra states that satisfy only the original local six-body constraints. If a trial state containing an exciton in a higher $\Lambda$ level becomes a zero mode upon projection, it must admit a representation as the projection of a two-level state. It cannot supply an independent direction.\par
-At closure $N=2n,N_{\phi}=5n-4$ we have $N_{\phi}^{*}=n-2$. The unique filled shell has nonzero projection by Paper I. With one hole $N=2n+1,N_{\phi}=5n-1$ we have $N_{\phi}^{*}=n-1$ and $2n+2$ orbitals. Both cases satisfy the injection condition $N\ge N_{\phi}^{*}+4$ of Paper II, B01, for $n\ge2$. Thus both one-hole multiplets survive. At $n=1$ the electronic space $\bigwedge^3 V_2=V_3\oplus V_1$ lacks the spin-zero lower-level hole, with $V_j$ denoting spin $j$.\par
+At closure $N=2n,N_{\phi}=5n-4$ we have $N_{\phi}^{*}=n-2$. The unique filled shell has nonzero projection by Paper I. With one hole $N=2n+1,N_{\phi}=5n-1$ we have $N_{\phi}^{*}=n-1$ and $2n+2$ orbitals. Both cases satisfy the injection condition $N\ge N_{\phi}^{*}+4$ of (B.4) for $n\ge2$. Thus both one-hole multiplets survive. At $n=1$ the electronic space $\bigwedge^3 V_2=V_3\oplus V_1$ lacks the spin-zero lower-level hole, with $V_j$ denoting spin $j$.\par
 
 \papersection{TKSphere}{Appendix · D03 · 2/5 · Nonadditivity of the energy at opposite poles of the sphere}
 \textbf{Result.} Confine three electrons near the north pole and two near the south pole. Even as the sphere radius tends to infinity, changing the relative angular momentum of the southern pair changes the energy cost of a local rearrangement at the north pole. In units with LLL $V_1=1$ in the planar limit of the original model, this difference is $0.057871246922776\ldots$. The global static Schur complement thus violates energy additivity at large separations.\par
@@ -526,11 +721,11 @@ Since $0<g_{N_{\phi}}<f_{N_{\phi}}$, the connected difference is strictly positi
 
 \subsection*{\large\color{sea}3. Lower bounds on the full sphere}
 We must still rule out the possibility that including all other orbitals in the minimization eliminates the difference. We obtain lower bounds by retaining selected positive terms of the original Hamiltonian.\par
-Decompose the positive TK terms by the sum $M$ of the two electronic magnetic quantum numbers. Keep only the northern terms with $M\ge N_{\phi}-4$, denoted by $H_N$, and the southern terms with $M\le -N_{\phi}+1$, denoted by $H_S$. Each electron satisfies $-s-1\le m_z\le s+1$, so the northern terms involve only orbitals with $m_z\ge s-5$ and the southern terms only orbitals with $m_z\le -s+2$. These sets are disjoint for large $N_{\phi}$, and\par
+Decompose the positive TK terms by the sum $M_z$ of the two electronic magnetic quantum numbers. Keep only the northern terms with $M_z\ge N_{\phi}-4$, denoted by $H_N$, and the southern terms with $M_z\le -N_{\phi}+1$, denoted by $H_S$. Each electron satisfies $-s-1\le m_z\le s+1$, so the northern terms involve only orbitals with $m_z\ge s-5$ and the southern terms only orbitals with $m_z\le -s+2$. These sets are disjoint for large $N_{\phi}$, and\par
 \paperformula{
   H\ \ge\ H_N+H_S .
 }
-In the northern three-electron block with total $M_A=3s-3$, every pair has $M$ at least $N_{\phi}-4$ because the third electron contributes at most $s+1$. The southern two-electron block has exactly $-N_{\phi}+1$. The retained operator therefore equals $A_{N_{\phi}}\otimes I+I\otimes B_{N_{\phi}}$ on this product block. Specifying the particle counts and total $M$ at each pole and leaving all other orbitals empty defines the block. Both the retained operator and $P$ preserve it. Its orthogonal complement contributes only nonnegative energy.\par
+In the northern three-electron block with total $M_A=3s-3$, every pair has $M_z$ at least $N_{\phi}-4$ because the third electron contributes at most $s+1$. The southern two-electron block has exactly $-N_{\phi}+1$. The retained operator therefore equals $A_{N_{\phi}}\otimes I+I\otimes B_{N_{\phi}}$ on this product block. Specifying the particle counts and total $M_z$ at each pole and leaving all other orbitals empty defines the block. Both the retained operator and $P$ preserve it. Its orthogonal complement contributes only nonnegative energy.\par
 This proves $E_{11}\ge e_{11}$ on the full sphere, even if the elimination includes all higher-level and equatorial orbitals. Similarly, retaining only $H_N$ and fixing the two external electrons in $b_0$ gives $E_{10}\ge e_{10}$. Positivity suffices for the other two terms.\par
 
 \subsection*{\large\color{sea}4. Upper bounds on the full sphere and the large-separation limit}
@@ -569,7 +764,7 @@ Since the matrix is positive semidefinite, a nonzero determinant guarantees posi
 }
 
 \papersection{TKPlane}{Appendix · D04 · 2/5 · A rigorous lower bound on the irreducible five-body term in the plane}
-\textbf{Result.} The bare static Schur complement cannot produce an exponentially decaying sequence of pseudopotentials. In units with $V_1=1$, after subtracting all lower-body terms, the five-body pseudopotential in the multiplicity space of every $m\ge 200$ still has a normalized direction with expectation value greater than $0.05787$ and another direction with exactly zero expectation value. No shift of the energy origin can make it decay exponentially. Here $m$ is the relative angular momentum of the entire cluster.\par
+\textbf{Result.} The bare static Schur complement cannot produce an exponentially decaying sequence of pseudopotentials. In units with $V_1=1$, after subtracting all lower-body terms, the five-body pseudopotential in the multiplicity space of every $M\ge 200$ still has a normalized direction with expectation value greater than $0.05787$ and another direction with exactly zero expectation value. No shift of the energy origin can make it decay exponentially. Here $M$ is the relative angular momentum of the entire cluster.\par
 
 \subsection*{\large\color{sea}1. Static elimination and irreducible pseudopotentials}
 We restrict the electrons to two degenerate Landau levels and take the \href{https://arxiv.org/pdf/1702.00706\#page=13}{TK interaction of Chen, Bandyopadhyay, and Seidel} as $H$. For the sphere we use the energies inside the brackets in Eq. (32). In the planar limit the two-electron $V_1$ coefficient in the pure LLL is one. We study the five-body tail after static elimination. The original paper treats the model before full projection.\par
@@ -578,8 +773,8 @@ Let $P$ project all electrons into the LLL and set $P_{\perp}=1-P$. Write the co
 \paperformula{
   S_I=A_I-B_I D_I^+B_I^\dagger,\qquad \langle x,S_Ix\rangle=\min_{P_I y=x}\langle y,H_Iy\rangle .
 }
-Positivity and completion of the square give $\ker S_I=P_I(\ker H_I)$. Returning to the sphere, D02 and Paper II, B01, give one projected Jain state at closure and both hole multiplets in the one-hole sector for $n\ge2$. A zero mode lying entirely in the higher-level sector projects to zero.\par
-To reproduce $S_I$ at every particle number with a single set of interactions, define the connected terms recursively over subsets by $C_I=S_I-\sum_{J\subsetneq I}C_J$. Embed each subset operator by tensoring with the identity on all other particles. For two electrons, higher-level components can completely cancel the only penalized LLL channel $m=1$, so $S_1=S_2=0$. It follows that\par
+Positivity and completion of the square give $\ker S_I=P_I(\ker H_I)$. Returning to the sphere, D02 and (B.4) give one projected Jain state at closure and both hole multiplets in the one-hole sector for $n\ge2$. A zero mode lying entirely in the higher-level sector projects to zero.\par
+To reproduce $S_I$ at every particle number with a single set of interactions, define the connected terms recursively over subsets by $C_I=S_I-\sum_{J\subsetneq I}C_J$. Embed each subset operator by tensoring with the identity on all other particles. For two electrons, higher-level components can completely cancel the only penalized LLL channel $M=1$, so $S_1=S_2=0$. It follows that\par
 \paperformula{
   C_5=S_{12345}-\sum_{|I|=4} S_I+\sum_{|I|=3} S_I.
 }
@@ -604,19 +799,19 @@ For a positive definite matrix $T$, fixing the amplitude along a unit vector $x$
   \boxed{\delta=e_{AB}-e_A=\frac{54130344250743}{935358180945625} =0.057871246922776\ldots>0.}
 }
 \textbf{Physical origin.} For the isolated pair, eliminating higher levels cancels the contact interaction in the relative-angular-momentum-one channel completely. At fixed LLL amplitude one, this requires a lift with squared norm at least $1/(1-w)=9/7$. If the other cluster has a positive energy that cannot be canceled, taking the tensor product of the two optimal lifts multiplies that energy by $9/7$. Global minimization can readjust the balance but still incurs the extra cost $\delta$. Even without direct interactions between the clusters, the constraint on the amplitude for all electrons to occupy the LLL simultaneously couples the clusters.\par
-The two-pole test on the sphere gave the same number. We now show that it occurs in every planar pseudopotential block at large $m$ and survives subtraction of all three- and four-body terms.\par
+The two-pole test on the sphere gave the same number. We now show that it occurs in every planar pseudopotential block at large $M$ and survives subtraction of all three- and four-body terms.\par
 
 \subsection*{\large\color{sea}3. A fermionic state in each block of large relative angular momentum}
 Temporarily label the five electrons and choose a partition $a_*=(A,B)$ with $|A|=3,|B|=2$. There are ten such partitions. Let $b_i^\dagger$ be the guiding-center raising operator and define\par
 \paperformula{
-  v_{a_*}=\sqrt{5/6}\,(\mathbf 1_A-\tfrac35\mathbf1),\qquad x_{a_*}=\frac{(v_{a_*}\cdot b^\dagger)^n}{\sqrt{n!}}\,(a_A\otimes b_B), \qquad m=n+4 .
+  v_{a_*}=\sqrt{5/6}\,(\mathbf 1_A-\tfrac35\mathbf1),\qquad x_{a_*}=\frac{(v_{a_*}\cdot b^\dagger)^n}{\sqrt{n!}}\,(a_A\otimes b_B), \qquad M=n+4 .
 }
 The unit vector $v$ is orthogonal to the total center-of-mass direction. It describes the relative motion of the two cluster centers of mass and is orthogonal to the internal relative motion of each cluster. Thus $x_{a_*}$ is normalized and has zero center-of-mass occupation. Sum the ten terms with their permutation signs to obtain\par
 \paperformula{
   X=\frac1{\sqrt{10}}\sum_{a_*}\sigma_{a_*}x_{a_*},\quad D_X=\|X\|^2,\qquad x=X/\sqrt{D_X}.
 }
 Here $\sigma$ is the sign of the permutation obtained by concatenating $A,B$ in that order, with each group sorted in increasing order. We use $\alpha,\beta$ as shorthand for partitions. To evaluate the expectation of $C_5$ in $x$, we must control both possible cancellations from fermionic exchange between partitions and the participation of arbitrary additional higher-level orbitals in the elimination.\par
-\textbf{Overlap between partitions.} In the labeled two-level space of fixed physical degree $m$, let $\Pi_\alpha$ project onto the subspace with exactly $n$ quanta in mode $v_\alpha$. The total guiding-center degree is $m+j$ with $0\le j\le5$, leaving at most nine quanta in all other modes combined. For distinct partitions, $|v_\alpha\cdot v_\beta|=2/3$ or $1/6$. For $n\ge 9$ we have\par
+\textbf{Overlap between partitions.} In the labeled two-level space of fixed physical degree $M$, let $\Pi_\alpha$ project onto the subspace with exactly $n$ quanta in mode $v_\alpha$. The total guiding-center degree is $M+j$ with $0\le j\le5$, leaving at most nine quanta in all other modes combined. For distinct partitions, $|v_\alpha\cdot v_\beta|=2/3$ or $1/6$. For $n\ge 9$ we have\par
 \paperformula{
   \|\Pi_\alpha\Pi_\beta\|\le \eta_n=\sum_{\ell=0}^9\binom n\ell\binom9\ell(2/3)^{n-\ell},\qquad \left\|\sum_\alpha\Pi_\alpha\right\|\le1+d_n,\quad |D_X-1|\le d_n,\quad d_n=9\eta_n .
 }
@@ -628,7 +823,7 @@ It suffices to rotate two modes. With all spectator modes fixed, the input is $|
 Again rotate only two modes. The squared normalization factor for the transition from $|n,t\rangle$ to $|r,n+t-r\rangle$ is $\binom{n+t}{t}/\binom{n+t}{r}$. In the expansion, at least $n-r$ of the original $n$ quanta must move into the direction orthogonal to $u$. The sum of the absolute values of the remaining binomial coefficients is at most $\binom{n+t}{r}$. Fixing the spectator modes and total degree separates distinct inputs into orthogonal blocks, so a uniform bound over $0\le t\le9$ suffices. Both errors are bounded by a polynomial times an exponentially decaying factor.\par
 
 \subsection*{\large\color{sea}4. Bounding the full elimination before subtracting lower-body terms}
-In the labeled space, extend each $H_{ij}$ by zero on the exchange-symmetric two-particle subspace. This preserves positivity, center-of-mass conservation, and the range of the contact interaction. For a given $I$, fix the input $x$ with the all-electron LLL projector and include only interactions within $I$. This is equivalent to embedding $S_I$ in the five-electron space. Different electronic Landau-level components outside $I$ do not couple, and the fermionic antisymmetrizer within $I$ commutes with $H_I,P$, so the extra components can be discarded. We can also fix the total angular momentum to $m$.\par
+In the labeled space, extend each $H_{ij}$ by zero on the exchange-symmetric two-particle subspace. This preserves positivity, center-of-mass conservation, and the range of the contact interaction. For a given $I$, fix the input $x$ with the all-electron LLL projector and include only interactions within $I$. This is equivalent to embedding $S_I$ in the five-electron space. Different electronic Landau-level components outside $I$ do not couple, and the fermionic antisymmetrizer within $I$ commutes with $H_I,P$, so the extra components can be discarded. We can also fix the total angular momentum to $M$.\par
 Let $H_I^\alpha$ contain only the pairs in $I$ whose members belong to the same cluster, and let $S_I^\alpha$ be its Schur complement. Define $e_{I\alpha}=\langle x_\alpha,S_I^\alpha x_\alpha\rangle$. If $I$ contains the entire triple but only part or none of the pair, the value is $e_A$. If it contains both clusters, the value is $e_{AB}$. In every other case there are at most two disjoint pairs, each admitting a zero-energy lift for any LLL input, so the value is zero. Averaging over partitions gives\par
 \paperformula{
   \bar e_5=e_{AB},\qquad \bar e_4=\frac25 e_A,\qquad \bar e_3=\frac1{10} e_A .
@@ -649,25 +844,202 @@ Use the signed sum of these lifts as a trial vector. For each partition, the dia
 }
 \textbf{Five-body bound.} Substitution into the subset expansion gives\par
 \paperformula{
-  L_5-5U_4+10L_3\le\langle x,C_{5,m}x\rangle\le U_5-5L_4+10U_3 .
+  L_5-5U_4+10L_3\le\langle x,C_{5,M}x\rangle\le U_5-5L_4+10U_3 .
 }
 \par{\centering\fit{\begin{tabular}{lll}\toprule
-Planar $m$ & Lower bound (rounded down) & Upper bound (rounded up)\\
+Planar $M$ & Lower bound (rounded down) & Upper bound (rounded up)\\
 \midrule
 140 & 0.04983677 & 0.06858380\\
 160 & 0.05779143 & 0.05797767\\
 180 & 0.05787052 & 0.05787222\\
 200 & 0.05787124 & 0.05787126\\
 \bottomrule\end{tabular}}\par}
-For $n\ge32$ the ratios of each summand at successive values of $n$ in $\eta_n,\tau_n$ are bounded above by $\frac23\frac{n+1}{n-8}$ and $\frac7{12}\frac{n+10}{n+1}(\frac{n+10}{n+7})^2$, respectively. Both bounds are less than one, so the last row also controls all larger $m$. The script tail.py verifies the bounds using rational arithmetic and upper bounds on square roots. In particular,\par
+For $n\ge32$ the ratios of each summand at successive values of $n$ in $\eta_n,\tau_n$ are bounded above by $\frac23\frac{n+1}{n-8}$ and $\frac7{12}\frac{n+10}{n+1}(\frac{n+10}{n+7})^2$, respectively. Both bounds are less than one, so the last row also controls all larger $M$. The script tail.py verifies the bounds using rational arithmetic and upper bounds on square roots. In particular,\par
 \paperformula{
-  \boxed{\lim_{m\to\infty}\langle x_m,C_{5,m}x_m\rangle=\delta,\qquad \liminf_{m\to\infty}\|C_{5,m}\|\ge\delta .}
+  \boxed{\lim_{M\to\infty}\langle x_M,C_{5,M}x_M\rangle=\delta,\qquad \liminf_{M\to\infty}\|C_{5,M}\|\ge\delta .}
 }
-At the same $m$, multiplying $\Delta_5^3$ by any nonzero translation-invariant symmetric homogeneous polynomial of degree $m-30$ gives an exact zero direction. Products of the degree-two and degree-three power sums in relative coordinates realize all the large degrees needed here. Every pair in such a state already has zero LLL contact energy. Consequently, even after subtracting an arbitrary scalar at each $m$, the lower limit of the remaining operator norm is at least $\delta/2$. The proof does not claim that all eigenvalues tend to the same number.\par
+At the same $M$, multiplying $\Delta_5^3$ by any nonzero translation-invariant symmetric homogeneous polynomial of degree $M-30$ gives an exact zero direction. Products of the degree-two and degree-three power sums in relative coordinates realize all the large degrees needed here. Every pair in such a state already has zero LLL contact energy. Consequently, even after subtracting an arbitrary scalar at each $M$, the lower limit of the remaining operator norm is at least $\delta/2$. The proof does not claim that all eigenvalues tend to the same number.\par
 
 
+\papersection{PairLayers}{Appendix · First-order rows at finite flux}
+We derive the row decomposition needed for F04 and F06. Local labels match those in Paper III. First we use arbitrary polynomial rows and only later impose the orbital bound for each electron.\par
+Fix a positive integer $p$. For nonnegative integers $s,h$ set
+\paperformula[F.1]{N=2s+h+4,\qquad \mu=N_\phi^*=s+h,\qquad
+ N_\phi=p(N-1)+\mu,\qquad h=2\mu+4-N.}
+Let $\mathcal U_N$ be the image of (B.3) without bounds on $A,B$ or a relation between leading coefficients. The image with physical row bounds is $\mathcal C_N$, and $\mathcal C_N^{\min}$ additionally fills the lowest level. Define\par
+\paperformula[IV.P]{W_N=\mathcal U_N\cap\{\deg_{z_i}\le N_\phi\ \forall i\},\qquad\mathcal C_N^{\min}\subseteq\mathcal C_N\subseteq W_N .}
+Let $B_t$ be the binary forms of degree $t$, the spin-$t/2$ representation of rotations. Set $B_t=0$ for $t<0$ and take every zeroth symmetric power to be one-dimensional.\par
+\textbf{Theorem.} Throughout (F.1), the spherical rotation representation and dimensions are
+\paperformula[F.2]{\boxed{W_N\simeq\bigoplus_{r=0}^h
+  \operatorname{Sym}^r B_{s-1}\otimes
+  \bigwedge^{N-r}\!\left(B_{\mu-r}\oplus B_{\mu-r+2}\right).}}
+\paperformula[F.3]{\begin{aligned}
+ \dim\mathcal C_N^{\min}&=\binom{\mu+3}{h},\qquad
+ \dim\mathcal C_N=\binom{N+h}{h},\\
+ \dim W_N&=\sum_{r=0}^h \binom{s+r-1}{r}\binom{N+h-2r}{h-r}.
+\end{aligned}}
+At $r=0$ the first factor is one and the summand may be chosen to be $\mathcal C_N$. At $s=0$ all positive-$r$ summands vanish. The label $r$ describes the decomposition below and does not determine the number of CF excitons. If $m_M$ counts weights $L_z=M$ in (F.2), the spin-$L$ multiplicity is $m_L-m_{L+1}$ for $L\ge0$.\par
+Write $Z_N$ for the kernel of the six-body model of Paper I. We separate out the identification theorem F03 from Paper III below. Its only use is to replace $W_N$ by all of $Z_N$. Neither equality of the two ordinary supports nor the order bound for $W_N$ requires this input.\par
+\paperformula[F.4]{s\ge S(h)\ \Longrightarrow\ Z_N=W_N,\qquad
+ S(h)=\begin{cases}
+ 0,2,5 & h=0,1,2\ \text{respectively},\\
+ \max\{6h-3,\ 2h+3+\lfloor(h-1)^2/8\rfloor\} & h\ge3 .
+ \end{cases}}
+\paperhead{Proof of (F.2) and (F.3)}
+Since $N-\mu-4=s$, (B.4) counts both physically restricted images. We need two local properties for $W_N$. Expand the determinant and fix the rows assigned to the outside columns and the factors differentiated there. Each cross term left on the inside is a product of one-variable polynomials. Composing an inner $A+B\partial$ with multiplication by its factor leaves a first-order row by the product rule. Alternating the inner row tensor does not change the electronic state, which already has the required exchange statistics. Every spectator coefficient thus belongs to the corresponding $\mathcal U$.\par
+Next group terms on $k$ particles by the number $g$ of derivatives on their internal Vandermonde. Derivative columns and multiplication columns are separately alternating, giving two Vandermondes. After removing $\Delta_N^{p-1}$ the residual degree bound is\par
+\paperformula[IV.Q]{\min_{0\le g\le k}\left\{\binom k2+\binom g2+\binom{k-g}2-g\right\}=0,2,6,11\quad(k=2,3,4,5).}
+The pair bound gives divisibility simultaneously for all pairs since the distinct linear differences are relatively prime. The other bounds therefore constrain a polynomial quotient.\par
+\subsection*{\large\color{sea}Pairs and interpolation at marked centers}
+Write $\Delta_q(z)=\prod_{i<j\le q}(z_j-z_i)$. The pair condition gives $\Psi=\Delta_N^{p-1}G$ with $G$ symmetric of individual degree at most $D=N-1+\mu$. The triple, quartet and quintet orders of $G$ are at least $2,6,11$. Write $R_aG=G(w_1,w_1,\ldots,w_a,w_a,y_1,\ldots,y_b)$, with $2a+b=N$. In the layer allowing at most $a$ pairs, impose $R_{a+1}G=0$ whenever defined. Then
+\paperformula[F.6]{\begin{aligned}
+ R_aG&=\Delta_a(w)^6\prod_{\ell=1}^b Q(y_\ell)^2\,\Delta_b(y)^2 T(w;y),
+ &Q(x)&=\prod_{i=1}^a(x-w_i),\\
+ d&=(h-b)/2=a-s-2,\qquad e=d+1,
+ &\deg_{w_i}T&\le h+b,\quad\deg_{y_\ell}T\le a+d-1 .
+\end{aligned}}
+The first two factors follow from the quartet and triple bounds. Two coincident singles would give another pair, so symmetry gives the final square. Subtracting the individual degrees gives the stated caps. The quotient $T$ is separately symmetric. For $a=0$ the remaining cap is $\mu-N+1=-s-3<0$, so that layer is empty in (F.1).\par
+For $a\ge1$ place $j$ singles at centers, allowing repetitions. Record them in an ordered list $\sigma=(i_1,\ldots,i_j)$, write $n_i$ for the multiplicity of label $i$, and let $x$ denote the $b-j$ remaining singles. Set
+\paperformula[F.7]{\begin{aligned}
+ \beta&=(p-1)/2,\qquad \gamma=2p-\beta,\qquad
+ \lambda=p-\beta,\qquad c_l=\prod_{q=0}^{l-1}(\gamma+q\lambda),\quad c_0=1,\\
+ K_\sigma(w;x)&=\frac{T(w;w_{i_1},\ldots,w_{i_j},x)}
+ {\prod_i c_{n_i}Q'(w_i)^{n_i}} .
+\end{aligned}}
+The interpolation condition requires, for every $0\le j\le b$, a polynomial $P_j(w;x;\zeta_1,\ldots,\zeta_j)$ giving $K_\sigma$ at $\zeta_l=w_{i_l}$. We can reduce each marked variable modulo $Q(\zeta_l)$ to degree below $a$. Uniqueness for distinct centers gives symmetry within each of the three groups. The substantive condition is that the remainder coefficients stay polynomial through center collisions.\par
+It suffices to work at one pair $u,v$ at a time, with $\delta=v-u$ and other centers generic. In any $q$ slots take the mixed difference of the value at $v$ minus that at $u$, leaving every other slot assigned. We require
+\paperformula[F.8]{\text{Every mixed difference of order }q\text{ is divisible by }\delta^q\quad(q\ge0).}
+Order zero means no pole at a generic collision. Necessity follows by taking differences. Conversely, write $L_i$ for the univariate Lagrange basis. At a generic $u=v$ the functions $L_u+L_v,\delta L_v$ and the other $L_i$ are regular. In each slot write $K_uL_u+K_vL_v=K_u(L_u+L_v)+(K_v-K_u)L_v$. Then (F.8) removes all poles. Center differences are the only original denominators. If every additional mark makes the data vanish, divide out one $Q$ per free point, obtaining
+\paperformula[F.9]{P_\sigma^\circ(w;x)=\frac{K_\sigma(w;x)}{\prod_\ell Q(x_\ell)},\qquad
+ \deg^{\rm hom}_{w_i}P_\sigma^\circ=h+n_i e,\qquad
+ \deg^{\rm hom}_{x_\ell}P_\sigma^\circ=d-1 .}
+At a root of a free variable the interpolating remainder vanishes on all marked combinations, so each coefficient admits the division. Homogeneous degrees are transformation weights obtained by replacing differences with spinor brackets. Each free $Q$ uses one degree at every center. A mark at $i$ adds $a+d-1$, costing $a-1$ there and one at each other center. This gives (F.9). These chart formulas hold for any $s$ under the degree caps and interpolation condition of (F.6)–(F.8).\par
+
+\subsection*{\large\color{sea}Pair-layer lemma and its affine proof}
+\textbf{Pair-layer lemma.} Drop the individual degree caps. For fixed $a\ge1$ with $R_{a+1}G=0$, the polynomials $T$ in (F.6) realized by the first-order space $\mathcal U_N$ are exactly the separately symmetric polynomials satisfying (F.7),(F.8). For the sublayer with at most $j$ marks, modulo fewer marks, (F.9) realizes every polynomial remainder separately symmetric in $w,x,\zeta$.\par
+\paperhead{The two columns at a coincidence}
+Write $D=A+B\partial$ and $U=A+\beta B'$, with capitals denoting columns over all rows. At $z_1=w,z_2=w+\eta$ the term without derivatives contains $\eta^p$. Single derivatives contribute $2pA\wedge B$ at order $p-1$. For two derivatives use $\partial_1\partial_2\eta^p=-p(p-1)\eta^{p-2}$ and $B(w)\wedge B(w+\eta)=\eta B\wedge B'+O(\eta^2)$. Suppressing a common spectator value gives\par
+\paperformula[Pair]{2pA\wedge B-p(p-1)B\wedge B'=2p\,U\wedge B .}
+Derivatives hitting external factors either leave an extra power of $\eta$ or add a multiple of $B$ to the first column. Among $b$ singles take $B$ on $S$ and $U$ elsewhere. Alternation of same-color columns gives the following factors in the ordinary determinant.\par
+\paperformula[F.10]{\Delta_a(w)^2\prod_{\ell=1}^b Q(y_\ell)\, H_S(w;y).}
+The $H_S$ alternate under simultaneous permutations of singles and their two color labels. Divide the left side of (F.6) by its displayed factors. Even when this quotient is only rational, it satisfies the following identity. Use $l,r$ to separate row coefficients from the Jastrow factor. The derivatives do not act on the displayed $Q_i=Q(y_i)$.\par
+\paperformula[F.11]{T=\frac{(2p)^a}{\Delta_b(y)^{p+1}}\sum_{S\subseteq[b]}
+ \Big(\prod_{i\notin S}Q_i\Big)
+ \left.\left[\prod_{i\in S}
+ \big\{\gamma Q'_i+Q_i(\partial_{r_i}-\beta\partial_{l_i})\big\}\right]
+ \left(H_S(w;l)\Delta_b(r)^p\right)\right|_{l=r=y}.}
+Here $Q'_i=Q'(y_i)$. The right derivative on the cross factor $Q_i^{2p}$ gives $2p Q'_i$, and the left derivative on the $Q_i$ in (F.10) gives $-\beta Q'_i$, resulting in $\gamma Q'_i$. The other powers cancel in the paired residues of $\Psi/\Delta_N^p=G/\Delta_N$.\par
+
+\textbf{Realizing specified marks.} For fixed $j$ use in (F.11)
+\paperformula[F.12]{H_S=(2p)^{-a}\Delta_b(y)\,\Phi(w;y_{S^c};y_S)
+ \quad (|S|=j),\qquad H_S=0\quad (|S|\ne j),}
+Here $\Phi$ is symmetric in each group. To see that these data come from rows, collect all $U$ coordinates in $X$ and all $B$ coordinates in $Y$, of sizes $a+b-j,a+j$. A polynomial alternating in each group expands in products of two monomial determinants, realized by $(U,B)=(z^q,0),(0,z^q)$. Take the polynomial below with the overall sign and normalization fixed by the column order and (F.12).\par
+\paperformula[F.13]{\Delta(X)\Delta(Y)\!
+ \sum_{\substack{J\subseteq Y\\|J|=a}}
+ \Phi(J;X-J;Y\setminus J)
+ \prod_{t\in Y\setminus J}
+ \frac{\prod_{x\in X}(t-x)}{\prod_{v\in J}(t-v)} .}
+For $X-J$, express the second group of $\Phi$ in the first $b-j$ power sums and substitute $p_l(X)-p_l(J)$. Each denominator divides $\Delta(Y)$. With more than $a$ distinct common values every numerator vanishes. With exactly $a$ common values $w$, only $J=w$ survives, giving $\Delta(X)\Delta(Y)\prod_{t\in Y\setminus w,\,x\in X\setminus w}(t-x)$ times $\Phi$. Reordering columns yields precisely (F.10),(F.12). Higher pair restrictions thus vanish, and the quotient in (F.6) is polynomial.\par
+In this construction every singleton placed at a center must use $B$. Indeed (F.12) contains the full $\Delta_b$. Cancel the left and right Vandermonde factors involving the already placed coordinates. If $q$ of them are at $w_i$, the next $B$ column contributes
+\paperformula{\left.\left(\gamma Q'(z)+(p-\beta)q\,\frac{Q(z)}{z-w_i}\right)\right|_{z=w_i}
+ =(\gamma+q\lambda)Q'(w_i).}
+All regular corrections vanish with $Q(z)$. Keep the other singles generic at each step. A placed point $\zeta$ adds only $\lambda Q(z)/(z-\zeta)$ to the order-zero term in each remaining $B$ column, equivalently $\lambda(Q(z)-Q(\zeta))/(z-\zeta)$. Thus at $j$ marks $P^\circ_\sigma=\Phi(w;x;w_\sigma)$, and one more mark gives zero. For fewer marks the normalized expression also admits interpolation. Its remainder in the marked variables has denominators only in differences of free points, while slotwise Lagrange interpolation allows only differences of centers. The two kinds are coprime. Descending from the largest $j$ to zero now realizes (F.9) successively and proves sufficiency.\par
+
+\textbf{The possible obstruction at two centers.} The following calculation serves necessity. Assume interpolation for fewer marks. In $j\ge1$ slots fix $u=c-\delta/2,\ v=c+\delta/2$. Keep only the denominators from these two centers and set
+\paperformula[F.14]{\begin{aligned}
+ f_r&=\frac{T(w;u^{[r]},v^{[j-r]},x)}
+ {(-1)^r\delta^j c_r c_{j-r}},\qquad 0\le r\le j,\\
+ k_r(y)&=\frac{T(w;u^{[r]},v^{[j-1-r]},y,x)}
+ {(-1)^r\delta^{j-1} c_r c_{j-1-r}},\qquad 0\le r<j .
+\end{aligned}}
+Square brackets denote repetitions. Compared with (F.7) we omit the product of $R(z)=Q(z)/((z-u)(z-v))$ at the marks. At a generic $u=v$, multiplication or division by these slotwise regular units preserves (F.8). The definitions of $k_r(v),k_r(u)$ give
+\paperformula[F.15]{(\gamma+r\lambda) f_{r+1}
+ +(\gamma+(j-1-r)\lambda) f_r
+ =\frac{k_r(v)-k_r(u)}{\delta}.}
+For functions of the discrete variable $r$ on $0,\ldots,j-1$, (F.8) says that the coefficient of $r^q$ in the interpolant of degree $<j$ is divisible by $\delta^q$, by Newton differences. This holds for the right side because the differences of $k_r(y)$ are still polynomials in $y$, and the divided difference in $y$ preserves their factors. The operator on the left has leading coefficient $2\gamma+(j-1+q)\lambda>0$ on $r^q$. Solving downward in degrees $<j$ gives a particular solution $P(r)$ whose degree-$q$ coefficient still contains $\delta^q$. The homogeneous recurrence has one free parameter, so
+\paperformula[F.16]{f_r=P(r)+A\,\frac{(-1)^r}{c_r c_{j-r}},\qquad
+ A=\delta^{j-2}g(c)+O(\delta^j).}
+For the second formula take the difference of order $j-1$ in $k_r(v)=\delta(\gamma+(j-1-r)\lambda)f_r$. The left side contains $\delta^{j-1}$. The contribution of $P$ also does, since only terms of degree at least $j-2$ can survive. The alternating signs in the term with $A$ cancel the signs in the difference, giving a nonzero constant times $\delta A$. Hence $A$ has order at least $j-2$. Exchanging $u,v$ and replacing $r$ by $j-r$ gives $A(-\delta)=(-1)^j A(\delta)$ by uniqueness. This proves (F.16), where $g$ may also depend on the other parameters. If $g=0$ all differences satisfy (F.8). Conversely, the difference of order $j$ kills $P$ and is nonzero on the homogeneous solution, forcing $g=0$.\par
+
+\textbf{First-order rows exclude the obstruction.} Take exactly two centers and $b=j$, so $Q(x)=(x-u)(x-v)$. For real $u<v$ let $\langle\cdot\rangle$ denote normalized averaging over $u<y_1<\cdots<y_j<v$ with density proportional to
+\paperformula{\Delta_j(y)^{p+1}\prod_i\rho(y_i),\qquad \rho(y)=|Q(y)|^{\gamma-1}.}
+Equation (F.11) implies
+\paperformula[F.17]{\langle T\rangle=(2p)^2
+ \left\langle \prod_i Q(y_i)\,
+ \frac{\sum_S(-1-\beta)^{|S|}\partial_S H_S(w;y)}{\Delta_j(y)}\right\rangle
+ \in\delta^{2j}\mathbb C[c,\delta],\qquad \partial_S=\prod_{i\in S}\partial_{y_i}.}
+Indeed the density cancels the denominator of (F.11). Integrating each right derivative by parts cancels the order-zero term by $(\rho Q)'=\gamma\rho Q'$, leaving $-(1+\beta)Q$ times the left derivative. At the endpoints $\rho Q=0$. On a collision boundary the derivative being transferred has yet to act on its variable, and the neighbor can remove at most one difference. When $p=1$ and the neighbor has a remaining right derivative, both are unprocessed $B$ columns, so $H_S$ on the left retains a difference. All boundary terms vanish. The numerator after summation alternates, making the quotient by $\Delta_j$ polynomial. For $y_i=u+\delta t_i$ the normalized measure is independent of $u,v$, while each $Q$ supplies $\delta^2$. Divisibility thus holds as a polynomial identity.\par
+Induct on the number $j$ of marks on the colliding pair of centers, starting with no condition for $j=0$. It suffices at each step to treat exactly two centers and $j$ singles. Fix the other particles. Slices remain first-order states by the slice argument preceding (IV.Q). More precisely, fix exterior particles at generic distinct positions and divide by the internal $\Delta_{4+j}^{p-1}$ to obtain the symmetric quotient of a first-order state. For exterior pairs take their intrapair coefficients of order $p-1$ before this division. Pair divisibility gives precisely $G$ evaluated on those pairs times the other difference powers. One more pair inside still gives zero. By (F.6) the small-group quotient $T$ differs from the original $T$ by a factor independent of the chosen singles and the same polynomial multiplier on each of them. These factors are units at a generic $u=v$ with the selected singles there. Thus (F.8) is equivalent for the two quotients. Other marks may first be left free and specialized after proving divisibility.\par
+For two centers and $j$ singles the induction covers fewer marks. Put $T_*=T-\delta^{2j-2}g(c)$ using (F.16). Here $g(c)$ is polynomial since (F.14) divides only by powers of $\delta$ and constants, and solving for $P$ divides only by nonzero constants. The subtraction cancels the obstruction at $j$ marks. With $l<j$ marks its normalized contribution retains $\delta^{2j-2-l}$, where $2j-2-l\ge l$. Thus $T_*$ passes every interpolation condition and is realized by first-order rows by the sufficiency already proved. Apply (F.17) to $T$ and $T_*$. Their difference is independent of the singles, so $\delta^{2j}\mid\delta^{2j-2}g(c)$ and $g=0$. This completes the pair-layer lemma without any restriction on $s$.\par
+
+\subsection*{\large\color{sea}Lifting the affine layers at fixed flux}
+An affine lift may exceed the individual degree caps. We use line bundles to check that local lifts glue across charts. Identify $m$ unordered points of the sphere with the roots of a binary form of degree $m$, parametrized by $\mathbb P^m$. A symmetric expression homogeneous of degree $t$ at each root is a global section of $\mathcal O(t)$ on the coefficient space. In a chart with no roots at infinity this follows from elementary symmetric polynomials and the dimension $\binom{m+t}m$. Write $H^0$ for global sections. For a short exact sequence we use
+\paperformula[F.18]{0\to\mathscr A\to\mathscr B\to\mathscr C\to0,\qquad
+ H^1(\mathscr A)=0\ \Longrightarrow\ H^0(\mathscr B)\twoheadrightarrow H^0(\mathscr C).}
+We use the standard formulas for \href{https://stacks.math.columbia.edu/tag/01XS}{cohomology of projective space}, \href{https://stacks.math.columbia.edu/tag/0BEC}{products} and \href{https://stacks.math.columbia.edu/tag/0AVV}{affine pushforward}. For $m\ge1$, $\mathcal O(t)$ has possible cohomology only in degree zero for $t\ge0$, or degree $m$ for $t\le-m-1$. On a point $\mathbb P^0$ every line bundle has a one-dimensional space of sections.\par
+Chart compatibility follows directly from (B.3). For any finite list of polynomial rows choose an auxiliary effective flux $\mu'$ so large that both leading coefficients in (B.3) vanish. Projection commutes with rotations at that flux and the transformed rows remain first order. On an overlap changing the auxiliary flux only multiplies by an integer power of the coordinate denominator, an invertible symmetric factor.\par
+In $\mathcal O_{\mathbb P^N}(D)$ take the subsheaf defined locally by $\Delta_N^{p-1}G\in\mathcal U_N$. This affine condition gives an ideal of symmetric polynomials. Indeed symmetric multipliers are spanned by $\prod_i q(z_i)$ and can be absorbed by right composition with multiplication by $q$. Thus the subsheaf is well defined and its $H^0$ restores $W_N$ after multiplication by the statistics factor. Filter by allowing at most $a$ pairs in increasing order. Within the $a$th quotient increase the permitted number $j$ of marks. The vanishing conditions are preserved by chart changes.\par
+\textbf{Fix $a\ge1$.} Let $Q$ denote the binary form of the centers and let $\pi$ forget a selected root. Define
+\paperformula[F.19]{\mathcal D=\{(Q,\zeta)\in\mathbb P^a\times\mathbb P^1:Q(\zeta)=0\},
+ \qquad \mathcal E_e=\pi_*\big(\mathcal O_{\mathbb P^1}(e)|_{\mathcal D}\big).}
+Pull the displayed line bundle back to the product before restricting. The rank-$a$ bundle $\mathcal E_e$ is represented on a finite-root chart by remainders modulo $Q$, retaining derivatives at multiple roots. By (F.9) the $(a,j)$ quotient has the cohomology of
+\paperformula[F.20]{\big(\mathcal O_{\mathbb P^a}(h)\otimes\operatorname{Sym}^j\mathcal E_e\big)
+ \boxtimes \mathcal O_{\mathbb P^{b-j}}(d-1).}
+Here $\boxtimes$ denotes tensor product after pullback from the two factors. To verify (F.20), first order the $j$ marks. Take the $j$-fold fiber product of $\mathcal D$ over $\mathbb P^a$ and multiply by $\mathbb P^{b-j}$ for the free points. The map to electronic configurations is
+\paperformula{(Q;\zeta_1,\ldots,\zeta_j;X)\longmapsto Q^2 X \prod_l l_{\zeta_l},}
+Here $l_{\zeta}$ is a linear form vanishing at $\zeta$. This map is finite because on each affine chart all roots satisfy the original monic electronic equation. Pullback of a symmetric multiplier gives exactly its action on (F.9). The pair-layer lemma gives the module isomorphism with remainders, and (F.9) gives its transition weights. Reduction by a monic polynomial in each slot makes the ordered remainder module free over the center and free-point coefficient ring. Chart identities checked at distinct roots thus extend to multiple roots. This description does not require $s\ge0$. The quotient is therefore the symmetric part in the marks of the finite pushforward of the corresponding line bundle. Taking the finite pushforward to centers and free points instead gives (F.20). Finite pushforward preserves cohomology, and averaging over marks selects a direct summand.\par
+The equation of $\mathcal D$ gives the following sequence, in which we take cohomology along the root variable.\par
+\paperformula{0\to\mathcal O(-1)\boxtimes\mathcal O(e-a)
+ \xrightarrow{\times Q}\mathcal O\boxtimes\mathcal O(e)\to\mathcal O_{\mathcal D}(e)\to0.}
+On $\mathbb P^1$, $H^0(\mathcal O(t))=B_t$ and $H^1(\mathcal O(t))=B_{-t-2}^*$. These rotation representations are self-dual. Since $e=a-s-1$, for $s\ge0$ we obtain
+\paperformula[F.21]{\begin{aligned}
+ -1\le e\le a-1:\quad &\mathcal E_e\simeq
+ B_e\otimes\mathcal O\ \oplus\ B_{s-1}\otimes\mathcal O(-1),\\
+ e\le-1:\quad &0\to\mathcal E_e\to B_{s-1}\otimes\mathcal O(-1)
+ \to B_{-e-2}\otimes\mathcal O\to0 .
+\end{aligned}}
+The short exact sequence in the first case splits since $H^1(\mathbb P^a,\mathcal O(1))=0$. Averaging over rotations gives an equivariant splitting.\par
+
+\textbf{Checking the obstruction to lifting.} If $b\le h$ then $d\ge0$. The center factor of (F.20) involves only $\mathcal O(h-r)$ with $0\le r\le j\le b\le h$, and the free-point degree is at least $-1$. Each step has vanishing higher cohomology. We next prove that the whole pair quotient for $b>h$ has zero $H^0,H^1$.\par
+The zero-pair layer is $\Delta_N^2$ times a symmetric polynomial. Conversely, after restoring the statistics factor and dividing by $\Delta_N^p$ the result alternates and expands into determinants of multiplication rows. Thus this layer corresponds to $\mathcal O_{\mathbb P^N}(-s-3)$. With one pair there are no center collisions and every $T$ lifts, giving $\mathcal O_{\mathbb P^1}(h+b)\boxtimes\mathcal O_{\mathbb P^b}(-1-s)$ directly. Both have zero $H^0,H^1$, using $b=N-2\ge2$ in the latter. Now take $a\ge2$.\par
+If $b\ge h+4$, then $e\le-1$. With at least two free points their factor has zero $H^0,H^1$. With just one, $j=b-1>h$ and (F.21) embeds the center factor into copies of $\mathcal O(h-j)$, so it has no sections. Again the product has zero $H^0,H^1$. For $j=b$ call the middle and last bundles of the second line in (F.21) $A,B$. We have
+\paperformula{0\to\operatorname{Sym}^b\mathcal E_e\to\operatorname{Sym}^b A
+ \longrightarrow\operatorname{Sym}^{b-1}A\otimes B .}
+The last map projects one factor to $B$ and sums. Its kernel follows by local splitting. After twisting by $h$ the last term has degree $h-b+1<0$, so the image has no sections. The middle term consists of copies of $\mathcal O(h-b)$ and has zero $H^0,H^1$ since $a\ge2$. The short exact sequence with the image gives the same vanishing for the first term.\par
+Finally if $b=h+2$, then $d=-1,e=0$. For $j\le b-2$ the free factor is $\mathcal O(-2)$ on a projective space of dimension at least two, with all cohomology zero. The remaining comparison is between $H^1$ at $j=b-1$ and $H^0$ at $j=b$. By (F.21) both equal
+\paperformula[F.22]{\bigoplus_{r=0}^{h}
+ \operatorname{Sym}^r B_{s-1}\otimes H^0(\mathbb P^a,\mathcal O(h-r)).}
+The first uses $H^1(\mathbb P^1,\mathcal O(-2))\simeq\mathbb C$, and the last step has zero $H^1$. It suffices to show that the entire pair quotient has no sections. The connecting map will then be an isomorphism by equal dimensions.\par
+Fix distinct finite centers. A section gives the table in (F.7) at $j=b$. By (F.22) every summand has at least one slot from $B_0\otimes\mathcal O$, hence is independent of that slot. On the other hand fix the first $b-1$ slots $\tau$. The last single has degree at most $a-2$. Interpolating at all $a$ centers gives zero coefficient at degree $a-1$, or
+\paperformula[F.23]{0=\sum_i(\gamma+\lambda n_i(\tau))K_{(\tau,i)},\qquad
+ \langle H,K\rangle_c=\sum_\sigma\Big(\prod_i c_{n_i(\sigma)}\Big)\overline{H_\sigma}K_\sigma .}
+Thus $K$ is orthogonal to all tables independent of the last slot and by symmetry to those independent of any one slot. It is itself a sum of such tables. All weights are positive, so $K=0$. Interpolating variable by variable gives $T=0$, proving the required vanishing.\par
+Applying (F.18) in increasing $a$ now lifts each pair quotient's global data at the original flux. For $b\le h$ each marked sublayer lifts as well. For $b>h$ we use vanishing only for the whole pair quotient.\par
+
+\subsection*{\large\color{sea}Recovering the spin representation}
+An invariant inner product realizes each successive quotient as a direct summand. For $b\le h$ take $r$ copies of the second term of (F.21) among the $j$ factors. Use unordered roots for the free points and coefficients for the centers, via $H^0(\mathbb P^m,\mathcal O(t))\simeq\operatorname{Sym}^m B_t\simeq\operatorname{Sym}^t B_m$ for $t\ge0$. Equation (F.20) then gives
+\paperformula[F.24]{\operatorname{Sym}^{h-r}B_a\otimes\operatorname{Sym}^r B_{s-1}
+ \otimes\operatorname{Sym}^{j-r}B_{d+1}\otimes\operatorname{Sym}^{b-j}B_{d-1},
+ \qquad 0\le r\le j\le b.}
+For $d=0$ only the term with no free points survives. Adding spins $d/2$ and $1/2$ and summing the last two factors at fixed $r$ gives
+\paperformula[F.25]{\bigoplus_{j=r}^b
+ \operatorname{Sym}^{j-r}B_{d+1}\otimes\operatorname{Sym}^{b-j}B_{d-1}
+ \simeq \operatorname{Sym}^{b-r}(B_d\otimes B_1).}
+
+\textbf{Layerwise surjectivity for a two-color exterior power.} Take arbitrary nonnegative integers $N',\mu'$ with $h'=2\mu'+4-N'\ge0$. There is no condition $N'\ge\mu'+4$. Write $f,g$ for the two components of $B_{\mu'+1}\otimes B_1$, independent polynomials of degree at most $\mu'+1$. In the $N'$th exterior power take both $f,g$ columns at each of $a$ centers and choose either color at each of $b'=N'-2a$ singles. On the kernel of all higher pair evaluations, divide each component by
+\paperformula{\Delta_a(w)^2\prod_{\ell=1}^{b'} Q(y_\ell)\,\Delta_{b'}(y).}
+Alternation in like columns supplies the first two factors. Coincident singles vanish by alternation for equal colors and by the extra pair for opposite colors. This gives the last factor. The quotient $\Phi$ is symmetric in centers and under simultaneous permutations of singles and their colors. Its caps are $2(\mu'+1)-2(a-1)-b'=h'$ at a center and $\mu'+1-a-(b'-1)=d'=(h'-b')/2$ at a single. If $d'<0$ then $b'\ge h'+2$ and the layer is empty. Contracting each color pair by a determinant and homogenizing differences as spinor brackets respect rotations.\par
+Thus the $a$th layer embeds in $\operatorname{Sym}^{h'}B_a\otimes\operatorname{Sym}^{b'}(B_{d'}\otimes B_1)$. Evaluation with zero pairs retains all components. The layer dimensions therefore sum to the input dimension, as do their upper bounds,
+\paperformula[F.26]{\sum_{2a+b'=N'}\binom{h'+a}{a}\binom{h'+1}{b'}
+ =[x^{N'}]\frac{(1+x)^{h'+1}}{(1-x^2)^{h'+1}}
+ =\binom{N'+h'}{N'}.}
+Consequently every allowed $\Phi$ is realized on its layer. Since $B_{\mu'+1}\otimes B_1\simeq B_{\mu'}\oplus B_{\mu'+2}$, we have
+\paperformula[F.27]{\bigwedge^{N'}(B_{\mu'}\oplus B_{\mu'+2})
+ \simeq\bigoplus_{\substack{2a+b'=N'\\0\le b'\le h'}}
+ \operatorname{Sym}^{h'}B_a\otimes\operatorname{Sym}^{b'}(B_{d'}\otimes B_1).}
+Surjectivity here concerns formal two-color rows. Applying it to differential rows requires a change of rows to be verified separately. Set $N'=N-r,\ \mu'=\mu-r,\ h'=h-r,\ b'=b-r$. Then $d'=d$. Summing (F.24),(F.25) over $a$ gives (F.27) with a common factor $\operatorname{Sym}^r B_{s-1}$. Summing over $r$ proves (F.2). By (B.4) the subspace $\mathcal C_N$ is isomorphic to the $r=0$ representation and may be chosen for that summand. Dimensions give (F.3).\par
 \papersection{ParticleSupport}{Appendix · F04 · Particle support of the lowest CF branch and a bound on body order}
-This appendix uses (F.1) through (F.30) of F03 in Paper II. The space $W_N$ is generated by the first-order projected rows there, and $S(h)$ is the sufficient threshold for $W_N=Z_N$. We first define the particle cut, then prove equality of the retained supports.\par
+We retain $k$ particles. We first prove injectivity on the traced side and then determine support on the retained side. The individual cap defining $W_k$ always uses the original electronic flux.\par
 Fix $p\ge1$ and $h,s\ge0$ on the sphere of (F.1). Thus $\mu=s+h$, $N=2s+h+4$ and $N_\phi=p(N-1)+\mu$. The lowest branch fills $\Lambda_0$ before projection and leaves all $h$ holes in $\Lambda_1$. Its occupations are $(\mu+1,\mu+3-h)$. The space $\mathcal C_N^{\min}$ spans the projections of all orbital choices at these occupations. The full $\mathcal C_N$ allows holes in either level. The particle cut below retains all orbitals and holds the flux $N_\phi$ fixed as the particle number changes.\par
 \textbf{Definition.} For a nonzero $N$-particle space $S$ let $P_S$ be its orthogonal projector. Its $k$-particle support is\par
 \paperformula[P.1]{\mathcal R_k(S)=\operatorname{im}\operatorname{Tr}_{k+1,\ldots,N}
@@ -688,7 +1060,7 @@ In affine coordinates write a one-particle wavefunction of bidegree $(N_\phi+1,1
  \Pi(u,v)&=(N_\phi+1)u-zu'+v',\\
  \Pi(gu,gv)&=Ag+Bg',\qquad B=v-zu,\quad A=(N_\phi+2)u+B'.
 \end{aligned}}
-The first line adds the two homogeneous spinor derivatives. Use $\mathcal A_m=\mathbb C[z]_{\le m+1}\otimes\mathbb C^2$ for the two-component row coordinates. For $j$ particles put $P_j=p(j-1)$ and $m=\mu_j=N_\phi-P_j$. By (P.4), $\mathcal A_m$ corresponds to $E_m(P_j)$ in Paper II, (B.3). The top coefficients satisfy $A_{m+1}=-P_jB_{m+2}$, with inverse $u=(A-B')/(N_\phi+2)$ and $v=B+zu$. Thus\par
+The first line adds the two homogeneous spinor derivatives. Use $\mathcal A_m=\mathbb C[z]_{\le m+1}\otimes\mathbb C^2$ for the two-component row coordinates. For $j$ particles put $P_j=p(j-1)$ and $m=\mu_j=N_\phi-P_j$. By (P.4), $\mathcal A_m$ corresponds to $E_m(P_j)$ in (B.3). The top coefficients satisfy $A_{m+1}=-P_jB_{m+2}$, with inverse $u=(A-B')/(N_\phi+2)$ and $v=B+zu$. Thus\par
 \paperformula[P.5]{\mathcal H_j=\Delta_j^p\textstyle\bigwedge^j\mathcal A_{\mu_j},
  \qquad \Pi^{\otimes j}\mathcal H_j=\mathcal C_j,\qquad
  \Delta_j=\prod_{i<l\le j}(z_l-z_i).}
@@ -703,7 +1075,7 @@ The exterior power antisymmetrizes coordinates and component labels together. We
 \end{aligned}}
 Here $D_0$ is $\Lambda_0$. Multiplying a lowest-level orbital $f$ by the squared norm of the unit spinor gives $(f,zf)$, equivalently $B=0$. Once $D_0$ is filled, wedging kills the $D_0$ components of the other rows, so any quotient representatives suffice. Each color has $\mu+2$ orbitals, whereas the two levels have $\mu+1$ and $\mu+3$.\par
 
-Factor $\Delta_N^p$ into the two internal factors and a cross factor. The latter adds only $p(N-k)$ degrees per retained variable and $pk$ per traced variable. After removing the respective Vandermonde powers, each side retains exterior statistics. Thus both input spaces lie in $\mathcal H_k\otimes\mathcal H_{N-k}$. The projection on the traced side is injective by Paper II, (B.4), since\par
+Factor $\Delta_N^p$ into the two internal factors and a cross factor. The latter adds only $p(N-k)$ degrees per retained variable and $pk$ per traced variable. After removing the respective Vandermonde powers, each side retains exterior statistics. Thus both input spaces lie in $\mathcal H_k\otimes\mathcal H_{N-k}$. The projection on the traced side is injective by (B.4), since\par
 \paperformula[P.7]{(N-k)-\mu_{N-k}-4=s-(p+1)k\ge0 .}
 Every functional on the traced side factors through this projection by taking the inverse on its image and extending linearly. Thus $\mathcal R_k(\Pi^{\otimes N}S)=\Pi^{\otimes k}\mathcal R_k(S)$ for either input space. The retained projection may have a kernel. To prove (P.2) it remains to show\par
 \paperformula[P.8]{\mathcal R_k(\mathcal H_N^{\min})=\mathcal H_k .}
@@ -748,7 +1120,7 @@ Apply these identities $u+v$ times in (P.15). Before the last application, if ne
 \paperformula[P.17]{D+h=\mu_k+2-a,\qquad E=\mu_k+2-b.}
 Restoring both same-color Vandermondes gives every separately alternating component of individual degree at most $\mu_k+1$, precisely the color sector of (P.5) after removing $\Delta_k^p$. Statistics fixes the other orderings. Descending as after (P.11) proves (P.8), and (P.7) then proves (P.2).\par
 
-\textbf{Role of termwise positivity.} If $S\subseteq\ker H$, the nonnegative expectations of the terms sum to zero, so each vanishes on $S$. If a positive $j$-body term $B$ has zero expectation on $S$, then $B^{1/2}$ annihilates every slice in (P.1), so $B\mathcal R_j(S)=0$. The converse holds too. For $j\le K$, (P.2) forces each such term annihilating $\mathcal C_N^{\min}$ to annihilate $\mathcal C_N$. Since $N-\mu-4=s\ge0$, Paper II, (B.4), gives\par
+\textbf{Role of termwise positivity.} If $S\subseteq\ker H$, the nonnegative expectations of the terms sum to zero, so each vanishes on $S$. If a positive $j$-body term $B$ has zero expectation on $S$, then $B^{1/2}$ annihilates every slice in (P.1), so $B\mathcal R_j(S)=0$. The converse holds too. For $j\le K$, (P.2) forces each such term annihilating $\mathcal C_N^{\min}$ to annihilate $\mathcal C_N$. Since $N-\mu-4=s\ge0$, (B.4), gives\par
 \paperformula[P.18]{\dim\mathcal C_N^{\min}=\binom{\mu+3}h
  <\binom{2\mu+4}h=\dim\mathcal C_N\qquad(h\ge1).}
 Selecting the lowest branch exactly therefore requires at least order $K+1$, proving (P.3). When $K=0$ a constant cannot select a nonzero proper subspace either. At fixed $h$ the ratio $\dim\mathcal C_N/\dim\mathcal C_N^{\min}$ tends to $2^h$.\par
@@ -757,7 +1129,7 @@ Selecting the lowest branch exactly therefore requires at least order $K+1$, pro
 In the range of (P.2) we have the stronger statement\par
 \paperformula[P.19]{\boxed{\mathcal R_k(W_N)=\mathcal R_k(\mathcal C_N^{\min})
  =\mathcal C_k=W_k .}}
-Paper II, C01, proves closure of the unrestricted first-order row space $\mathcal U_N$ under taking spectator coefficients. The individual degree bounds are preserved as well. Since $\mathcal C_N^{\min}\subseteq W_N$, we have $\mathcal C_k\subseteq\mathcal R_k(W_N)\subseteq W_k$. It remains to prove $W_k\subseteq\mathcal C_k$ at the present flux. The retained system has large effective flux, outside the nonnegative-$s$ counting regime of F03.\par
+The slice argument preceding (IV.Q) proves closure of the unrestricted first-order row space $\mathcal U_N$ under taking spectator coefficients. The individual degree bounds are preserved as well. Since $\mathcal C_N^{\min}\subseteq W_N$, we have $\mathcal C_k\subseteq\mathcal R_k(W_N)\subseteq W_k$. It remains to prove $W_k\subseteq\mathcal C_k$ at the present flux. The retained system has large effective flux, outside the nonnegative-$s$ counting regime of F03.\par
 
 \textbf{Degree bounds.} For $k=1$ multiplication rows suffice. For $k\ge2$ use the retained parameters\par
 \paperformula[P.20]{\begin{aligned}
@@ -808,14 +1180,14 @@ Nonzero minors modulo the prime $1000003$ certify lower bounds on the integer ma
 
 
 \papersection{OrderJump}{Appendix F06 · Minimum body order after a particle cut}
-\subsection*{\large\color{sea}Proof of (III.2)}
+\subsection*{\large\color{sea}Proof of (IV.2)}
 With both levels filled at $h=0$, (P.8) identifies the unprojected support as $\mathcal H_k$. The pair contacts used in D02 have precisely this unprojected kernel at the same electronic flux. The one-particle support fills both levels, so any annihilating positive one-body term vanishes. The pair condition excludes an allowed lowest-order contact, making the kernel proper. Thus the minimum is two.\par
-After projection (P.19) gives $\mathcal R_a(J)=W_a$ for all $a\le k$. As defined after (F.1) in II, $W_a$ is the first-order determinant image with the orbital bound imposed on its output. For $X$ the complement of $Y$, construct\par
+After projection (P.19) gives $\mathcal R_a(J)=W_a$ for all $a\le k$. As defined after (F.1), $W_a$ is the first-order determinant image with the orbital bound imposed on its output. For $X$ the complement of $Y$, construct\par
 \paperformula[P.24]{\Omega_k=\Delta_k^{p-1}G,\qquad G=\sum_{|Y|=2}\Delta_X^2\Delta_Y^{2(k-3)},\quad \deg_i\Omega_k\le(p-1)(k-1)+2(k-3).}
 The orbital degree fits within the flux, and $G>0$ on distinct real coordinates. For $k=3$ it is a nonzero constant violating the triple condition. For $k=4$ two pairs give $4(v-u)^4$, violating the fourth-particle bound of degree six.\par
 For $k\ge5$ three pairs force a pair in $X$, giving zero. For two pairs at $u,v$, one member of each must belong to $Y$, giving four assignments. Put $\delta=v-u$, $b=k-4$. Factoring the single-point and cross differences from $\Delta_X^2$ as in (F.6) leaves\par
 \paperformula[P.25]{T=4\delta^{2+2(k-3)-6}=4\delta^{2b-2}.}
-Mark all $b$ singles at the centers with $j$ at $v$. In (F.7) of II, $Q'(u)=-\delta$ and $Q'(v)=\delta$. The table and its full difference are\par
+Mark all $b$ singles at the centers with $j$ at $v$. In (F.7), $Q'(u)=-\delta$ and $Q'(v)=\delta$. The table and its full difference are\par
 \paperformula[P.26]{K_j=\frac{4(-1)^{b-j}\delta^{b-2}}{c_jc_{b-j}},\qquad \sum_{j=0}^b(-1)^{b-j}\binom bj K_j=4\delta^{b-2}\sum_{j=0}^b\frac{\binom bj}{c_jc_{b-j}} .}
 All $c_j$ are positive. Divisibility by $\delta^b$ in (F.8) fails, with a pole already for $b=1$. Thus $\Omega_k\notin W_k$.\par
 \subsection*{\large\color{sea}Every test on one fewer particle passes}

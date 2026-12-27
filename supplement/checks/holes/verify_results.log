@@ -1,0 +1,41 @@
+All layer-resolved exterior-power weights match for h = 2
+All layer-resolved exterior-power weights match for h = 3
+RUN spin.py --check
+h = 2 passed
+h = 3 passed
+RUN check_char.py
+angular identity h 2 passed with m symbolic
+angular identity h 3 passed with m symbolic
+order 1 Euler exponent polynomial 2*x**2 + x + 1
+order 2 Euler exponent polynomial x**2
+order 3 Euler exponent polynomial 2*x**8 + 2*x**7 + x**6 - x**5 + x**4 + x**2
+RUN check_stable.py
+1 [1, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+2 [2, 4, 11, 17, 27, 33, 43, 49, 59, 65, 75, 81, 91, 97, 107, 113]
+3 [1, 6, 13, 30, 57, 97, 145, 207, 273, 355, 445, 547, 657, 783, 913, 1059]
+All certificate and formula checks passed.
+RUN pair_order.py
+12 76 13 [(6, 0, 32, 0), (5, 2, 59, 0)]
+13 91 14 [(6, 1, 165, 0), (5, 3, 32, 0)]
+p [0, 0, 0, 2, 4, 6, 12, 20, 29, 39, 51, 63, 77, 92, 108]
+RUN ope.py
+((0, 1, 1), -3) 0
+((1, 0, 1), -2) 0
+X: all principal parts cancel
+RUN two_fields.py
+U terms 16 all poles cancel. Highest component {((), (), (1,)): 1}
+V terms 73 all poles cancel. Highest component {((1,), (1,), (1,)): 1, ((), (1, 1), (1,)): -1, ((1,), (), (1, 1)): -1, ((), (1,), (1, 1)): 1, ((), (), (1, 2)): 1, ((), (1,), (2,)): -1}
+RUN polecost.py
+U terms 16 max 2
+V terms 73 max 2
+h 1 e=0.. 2 [1, 2, 2]
+h 2 e=0.. 4 [1, 1, 2, 2, 3]
+h 3 e=0.. 7 [0, 1, 1, 2, 2, 3, 3, 3]
+RUN _qa_q7/quick.py
+Bareiss: det of the supplied 92 x 92 matrix mod 65521 = 57546
+Descent, decaying bounds for all allowed j, and affine inequalities passed.
+Selected finite certificate logs agree with stated sizes and ranks.
+q7 fresh rebuild: 22 / 22
+target rank, source rank, joint rank, determinant mod 65521 65 27 92 57546
+92x92 equal to supplied table: True
+Requested checks passed.

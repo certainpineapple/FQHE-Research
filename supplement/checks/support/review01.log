@@ -1,0 +1,378 @@
+[1/33] build_ref
+exact.cpp
+  正在创建库 exact.lib 和对象 exact.exp
+exact10.cpp
+  正在创建库 exact10.lib 和对象 exact10.exp
+lift.cpp
+  正在创建库 lift.lib 和对象 lift.exp
+merge.cpp
+  正在创建库 merge.lib 和对象 merge.exp
+six.cpp
+  正在创建库 six.lib 和对象 six.exp
+cross.cpp
+  正在创建库 cross.lib 和对象 cross.exp
+certificate.cpp
+Passed build_ref in 17.46s.
+[2/33] build_cert
+spin.cpp
+  正在创建库 spin.lib 和对象 spin.exp
+jets.cpp
+  正在创建库 jets.lib 和对象 jets.exp
+jets6.cpp
+  正在创建库 jets6.lib 和对象 jets6.exp
+Passed build_cert in 8.16s.
+[3/33] arithmetic
+All affine, order, integer and spin checks passed.
+Passed arithmetic in 1.88s.
+[4/33] groups_exact
+[22, 17, 13, 12, 7, 6, 11, 5] [2, 3, 7, 4, 5, 2, 1, -1] 10
+[17, 13, 10, 9, 6, 5, 8, 4] [3, 3, 6, 3, 6, 3, 0, 0] 12
+[13, 10, 9, 8, 6, 5, 7, 4] [7, 6, 11, 8, 10, 7, 5, 4] 23
+[12, 9, 8, 7, 5, 4, 6, 3] [4, 3, 8, 5, 7, 4, 2, 1] 14
+[7, 6, 6, 5, 4, 3, 4, 2] [5, 6, 10, 7, 8, 5, 4, 2] 19
+[6, 5, 5, 4, 3, 2, 3, 1] [2, 3, 7, 4, 5, 2, 1, -1] 4
+[11, 8, 7, 6, 4, 3, 6, 2] [1, 0, 5, 2, 4, 1, 2, -2] -4
+[5, 4, 4, 3, 2, 1, 2, 2] [-1, 0, 4, 1, 2, -1, -2, 2] -5
+pre 2 -2 [7, 6, 8, 5, 7, 4, 2, 1]
+pre 2 -1 [4, 3, 5, 2, 4, 1, -1, -2]
+pre 3 1 [3, 3, 6, 3, 3, 0, 0, -3]
+negative two
+[(8, 2, (1, 1), (4, 4))]
+negative one
+[(8, 2, (0, 3), (4, 2)), (8, 2, (1, 1), (3, 3)), (11, 3, (1, 1, 1), (4, 4, 4))]
+regular pair
+[(8, 0, (0, 0), (2, 2))]
+triplet first
+[]
+Passed groups_exact in 0.17s.
+[5/33] mixedsmall
+p 2 1702
+(1702, 0)
+Passed mixedsmall in 3.18s.
+[6/33] check_jets
+Independent checks (k,l): representatives, nonzero Taylor coefficients
+(5, 2) (67, 110)
+(5, 3) (67, 129)
+(6, 2) (18, 36)
+(6, 3) (18, 36)
+Passed check_jets in 6.85s.
+[7/33] local_start
+primary 11 112 cap 21 rows 15035 derivative 37 after 9/74 0
+primary 12 136 cap 23 rows 51963 derivative 43 after 9/74 0
+primary 11 113 cap 22 rows 21810 derivative 102 after 9/74 3
+8 1 [3, 12]
+8 2 [3]
+E 9 1 rank [1, 9, 27, 76] columns [1, 9, 27, 79] Ward [0, 0, 0, 3]
+E 9 2 rank [1, 9, 27] columns [1, 9, 27] Ward [0, 0, 0]
+E 10 1 rank [3, 12, 42, 105, 246] columns [3, 12, 42, 108, 261] Ward [0, 0, 0, 3, 15]
+E 10 2 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+E 11 2 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+E 11 3 rank [3, 12] columns [3, 12] Ward [0, 0]
+E 12 2 rank [1, 9, 27, 82] columns [1, 9, 27, 82] Ward [0, 0, 0, 0]
+E 12 3 rank [1, 9, 27] columns [1, 9, 27] Ward [0, 0, 0]
+E 13 3 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+Joint 2 3 0 multipliers 0 decay 1 rank E/constant/stack 0 3 3 columns/Ward 3 0
+Joint 3 2 0 multipliers 0 decay 1 rank E/constant/stack 0 1 1 columns/Ward 1 0
+Joint 4 2 0 multipliers 0 decay 1 rank E/constant/stack 2 3 3 columns/Ward 3 0
+Joint 4 3 0 multipliers 0 decay 1 rank E/constant/stack 2 3 3 columns/Ward 3 0
+Joint 4 3 1 multipliers 1 decay 1 rank E/constant/stack 5 15 15 columns/Ward 15 0
+Joint 4 3 2 multipliers 2 decay 1 rank E/constant/stack 17 60 60 columns/Ward 60 0
+Joint 5 2 2 multipliers 0 decay 1 rank E/constant/stack 24 38 42 columns/Ward 42 0
+Joint 7 1 3 multipliers 0 decay 1 rank E/constant/stack 98 48 105 columns/Ward 108 3
+Starting spaces, restrictions and joint ranks passed.
+Passed local_start in 18.94s.
+[8/33] disk_verify
+integer coefficients 6 26 24 1 1
+integer coefficients 7 39 110 3 3
+integer coefficients 8 54 382 3 3
+integer coefficients 8 55 542 12 12
+integer coefficients 8 56 727 41 40
+integer coefficients 9 71 1253 1 1
+integer coefficients 9 72 1814 9 9
+integer coefficients 9 73 2430 27 27
+integer coefficients 9 74 3230 79 76
+Passed disk_verify in 204.95s.
+[9/33] check11
+primary 11 113 cap 22 rows 21810 derivative 102 after 9/74 3
+primary 11 114 cap 23 rows 30538 derivative 187 after 9/74 9
+after10 114 (30538, 9)
+ker (9, 0)
+primary 11 115 cap 24 rows 40307 derivative 311 after 9/74 55
+after10 115 (40307, 30)
+ker (30, 0)
+primary 11 116 cap 25 rows 52295 derivative 458 after 9/74 137
+after10 116 (52295, 76)
+ker (76, 0)
+primary 11 117 cap 26 rows 65990 derivative 670 after 9/74 270
+after10 117 (65990, 201)
+ker (201, 12)
+max rank 0 12 12
+Passed check11 in 132.13s.
+[10/33] check12
+primary 12 140 cap 27 rows 188924 derivative 855 after 9/74 129
+primary12 (188924, 127)
+after10 22 (188924, 68)
+after10 21 (188924, 55)
+after10 20 (188924, 55)
+after10 19 (188924, 55)
+after10 18 (188924, 55)
+after triple (188924, 29)
+(29, 0)
+Passed check12 in 256.29s.
+[11/33] check13
+145845 627 (145845, 222)
+after10 22 (145845, 163)
+after10 21 (145845, 111)
+after triple (145845, 84)
+(84, 53)
+26 53
+Passed check13 in 141.97s.
+[12/33] u26
+start 154140
+der (154140, 717)
+full (154140, 770)
+local (154140, 417)
+after10 23 (154140, 358)
+after10 22 (154140, 330)
+after triple (154140, 303)
+(303, 255)
+done (154140, 255)
+Passed u26 in 198.38s.
+[13/33] lift_extra
+167 99449 (99449, 53) 205909
+167 after (53, 0)
+168 102005 (102005, 255) 203899
+168 after (255, 0)
+Passed lift_extra in 29.45s.
+[14/33] cross
+coefficient -1/27
+141 (53, 0)
+142 (255, 0)
+Passed cross in 10.84s.
+[15/33] prepare
+primary 12 140 cap 27 rows 188924 derivative 855 after 9/74 129
+primary12 (188924, 127)
+after10 22 (188924, 68)
+after10 21 (188924, 55)
+after10 20 (188924, 55)
+after10 19 (188924, 55)
+after10 18 (188924, 55)
+primary 12 137 cap 24 rows 76474 derivative 134 after 9/74 1
+137 (76474, 1)
+primary 12 138 cap 25 rows 108508 derivative 319 after 9/74 8
+138 (108508, 9)
+primary 12 139 cap 26 rows 143832 derivative 512 after 9/74 18
+139 (143832, 27)
+140 (188924, 82)
+Passed prepare in 386.83s.
+[16/33] test
+163 alt (1, 1)
+164 alt (9, 9)
+165 alt (27, 24)
+166 alt (82, 70)
+Passed test in 7.02s.
+[17/33] lall
+163 (1, 1) (1, 1)
+164 (9, 3) (3, 3)
+165 (24, 9) (9, 9)
+166 (70, 30) (30, 30)
+Passed lall in 27.85s.
+[18/33] t163
+(285434, 13) (285434, 1) 65520
+derivative 0
+(9, 74) (285434, 0)
+(7, 39) (285434, 0)
+(6, 26) (285434, 1)
+(8, 54) (285434, 0)
+Passed t163 in 4.52s.
+[19/33] build
+164 373889 27
+165 498727 28
+166 657934 29
+Passed build in 3.35s.
+[20/33] base14
+primary 164 (373889, 3) 3
+dimension upper bound 0
+primary 165 (422433, 8) 7
+all 165 (347, 11) 8
+dimension upper bound 3
+Passed base14 in 5.89s.
+[21/33] local_bounds
+k=5, alpha<= 5
+j,d 3 7 monomials, TI, regular 2580 156 156
+l 3 -1 120 0 49 1 1
+l 2 -1 0 0 0 1 0
+k=5, alpha<= 6
+j,d 3 8 monomials, TI, regular 3547 236 236
+l 3 -1 200 0 92 1 37
+l 2 -1 10 0 0 1 0
+k=5, alpha<= 5
+j,d 4 8 monomials, TI, regular 2682 228 228
+l 3 -1 174 0 54 1 0
+k=6, alpha<=6
+j,d 3 14 monomials, TI 27830 356
+block 3 0 done
+block 3 1 done
+block 3 2 done
+block 3 3 done
+l 3 -1 313 0 198 1 96
+block 2 0 done
+block 2 1 done
+block 2 2 done
+block 2 3 done
+l 2 -1 60 0 3 1 0
+All four local exclusions proved.
+Passed local_bounds in 33.06s.
+[22/33] five
+j,d 3 9 monomials, TI, regular 3694 143 143
+l 3 -1 134 0 98 1 44
+l 2 -1 41 0 0 1 0
+j,d 3 10 monomials, TI, regular 3581 21 21
+l 3 -1 21 0 17 1 4
+l 2 -1 4 0 4 1 0
+j,d 4 9 monomials, TI, regular 3365 222 222
+l 3 -1 192 0 72 1 6
+l 2 -1 4 0 0 1 0
+j,d 4 10 monomials, TI, regular 3499 94 94
+l 3 -1 91 0 48 1 0
+j,d 5 9 monomials, TI, regular 2031 210 210
+l 3 -1 159 0 44 1 0
+j,d 5 10 monomials, TI, regular 2195 123 123
+l 3 -1 102 0 35 1 0
+j,d 6 9 monomials, TI, regular 816 118 118
+l 3 -1 80 0 25 1 0
+j,d 7 9 monomials, TI, regular 220 46 46
+l 3 -1 30 0 12 1 0
+All mixed-sector kernels vanish.
+Passed five in 27.96s.
+[23/33] upper_low
+t 113 dim (3, 3) (3, 3) 3 rows [0, 1, 2]
+det z**3 roots {0: 3}
+t 114 dim (12, 12) (12, 12) 12 rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+det z**9*(z + 1)**3 roots {-1: 3, 0: 9}
+t 115 dim (42, 35) (40, 35) 35 rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 38, 39]
+det z**23*(z + 1)**5*(z + 2)*(718004140601400*z**6 + 8994115835068230*z**5 + 46259057297675907*z**4 + 124800295303716167*z**3 + 185835192054074373*z**2 + 144404240931700275*z + 45590415167650304)/718004140601400 roots {-2: 1, -1: 5, 0: 23}
+Passed upper_low in 3.54s.
+[24/33] pencil
+t 113 Slater, TI, after lifts 21810 102 (21810, 3)
+t 114 Slater, TI, after lifts 30538 187 (30538, 12)
+t 115 Slater, TI, after lifts 34408 253 (34408, 39)
+t 116 Slater, TI, after lifts 38440 310 (38440, 103)
+t 116 V11,W8,coupled 63 34 29
+chain [29, 22, 15, 14]
+chain [0, 2, 4, 6, 8, 10, 12, 14]
+kernel bound at every parameter 2
+t 117 Slater, TI, after lifts 41511 365 (41511, 253)
+t 117 V11,W8,coupled 96 45 32
+chain [32, 11, 7]
+chain [0, 1, 2, 3, 4, 5, 6, 7]
+kernel bound at every parameter 1
+Passed pencil in 31.02s.
+[25/33] upper_top
+basic Matrix([[3240, 3528, 4752]]) Matrix([[984960, 1871424, 7435584]])
+1 Matrix([[51500883456, 574925091840, 153951114240]]) None
+2 Matrix([[90115255296, 1496496798720, 2137036400640]]) Matrix([[207659510784, 3446991313920, 4901062256640]])
+3 Matrix([[128729627136, 2839316198400, 5723841438720]]) Matrix([[296589579264, 6539545082880, 13142553523200]])
+4 Matrix([[167343998976, 4603383290880, 10914366228480]]) Matrix([[385519647744, 10602245053440, 25070600355840]])
+minor (0, 1) -131110018744320*(194940*h**2 + 116793*h + 18542)
+minor (0, 2) -11919092613120*(57*h + 58)*(194940*h**2 + 116793*h + 18542)
+minor (1, 2) -10835538739200*(342*h**2 + 453*h + 581)*(194940*h**2 + 116793*h + 18542)
+Passed upper_top in 1.62s.
+[26/33] compare
+q 2 X 12/12
+single row {'12/2//1': -1}
+pair {'2/12/1': p, '1/12/2': -p, '12//12': p}
+e 0 shape (0, 1) p=2 rank 0 null 1 CF 1 maximal minor in p 1
+e 1 shape (2, 4) p=2 rank 2 null 2 CF 2 maximal minor in p 1
+e 2 shape (6, 9) p=2 rank 6 null 3 CF 2 maximal minor in p -p**2
+q 3 X 123/123/23
+single row {'123/23/23/1': 1, '123/123/3//2': -1}
+pair {'23/123/123': p, '123/23/13/2': -p, '123/23/12/3': p, '123/13/23/2': p, '123/12/23/3': -p, '123/123//23': p}
+e 0 shape (3, 3) p=2 rank 2 null 1 CF 1 maximal minor in p 1
+e 1 shape (15, 12) p=2 rank 10 null 2 CF 2 maximal minor in p p**2*(p + 1)
+all 7 entries coincide with Eq. (25) at p=2
+e 2 shape (57, 42) p=2 rank 38 null 4 CF 3 maximal minor in p p**13*(3*p + 1)**2*(p**2 + 1)/8
+Passed compare in 1.24s.
+[27/33] checks
+q p mu N 2 1 3 9 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 1 5 13 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 2 3 9 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 2 5 13 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 3 3 9 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 3 5 13 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 4 3 9 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 4 5 13 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 7 3 9 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 2 7 5 13 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 0 1
+q p mu N 3 2 1 11 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 1 2
+q p mu N 3 2 2 14 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 1 2
+q p mu N 3 2 3 17 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 1 2
+q p mu N 3 2 5 23 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 1 2
+q p mu N 3 2 7 29 physical orbitals and quotient OK. Highest weights at e=2: pure, augmented 1 2
+contact exchange 2*(2*p + 1)/(3*p + 1) at p=2 10/7
+q s 2 0 character [1, 4, 9, 20, 42]
+q s 2 1 character [2, 4, 12, 24, 50]
+q s 3 0 character [1, 9, 27, 82, 207]
+q s 3 1 character [3, 12, 42, 111, 279]
+q s 3 2 character [3, 12, 42, 111, 279]
+All cross-checks passed.
+Passed checks in 1.38s.
+[28/33] pair_audit
+dmin(2) = -4
+exact 7
+difference 7
+dmin(2) = -3
+exact 9
+difference 10
+The old equal-rank step cannot be used. No source files were changed.
+Passed pair_audit in 13.13s.
+[29/33] prefix
+Initial six-particle coefficient mod 65521 [14826]
+n, low, e, size, determinant: 11 -2 0 3 35093
+n, low, e, size, determinant: 11 -2 1 12 38647
+n, low, e, size, determinant: 11 -2 2 42 49723
+n, low, e, size, determinant: 14 -2 0 3 53375
+n, low, e, size, determinant: 14 -2 1 12 9205
+n, low, e, size, determinant: 14 -2 2 42 56762
+n, low, e, size, determinant: 11 0 0 3 41853
+n, low, e, size, determinant: 11 0 1 12 43479
+n, low, e, size, determinant: 11 0 2 42 29983
+All nine minor checks passed.
+Passed prefix in 0.36s.
+[30/33] cf_spin
+Symbolic cancellation of L_+ in both formulas passed.
+m, canonical highest weight terms 4 14
+m, canonical highest weight terms 5 18
+m, canonical highest weight terms 6 22
+m, canonical highest weight terms 7 26
+m, canonical highest weight terms 12 46
+m, canonical highest weight terms 31 122
+Highest weight cross-checks passed.
+Passed cf_spin in 0.97s.
+[31/33] check_maps
+Gamma (last three -> one center) 5 12 map comparisons, 90 entries
+Gamma (last three -> one center) 7 1 map comparisons, 6 entries
+Gamma (last three -> one center) 8 9 map comparisons, 2296 entries
+Gamma (last three -> one center) 9 16 map comparisons, 30508 entries
+U 8 0 14 1626 entries
+U 8 1 14 8724 entries
+U 9 0 16 1814 entries
+U 9 1 16 21870 entries
+U 9 2 16 87210 entries
+Slater and formal calculations agree over the integers.
+Passed check_maps in 3.65s.
+[32/33] check_spin
+Exact spin determinants 13 6 33 12 234 entries, nonzero 135
+Exact spin determinants 27 13 164 23 234 entries, nonzero 53
+Exact spin determinants 27 13 165 21 234 entries, nonzero 24
+Exact spin determinants 27 13 165 22 234 entries, nonzero 41
+Spin coefficient checks passed.
+Passed check_spin in 5.30s.
+[33/33] physical11
+(0, 1, 2, 5, 8, 10, 13, 16, 19, 20, 21) [26360, 23559, 29631, 10114]
+(0, 1, 2, 5, 8, 10, 14, 15, 19, 20, 21) [23811, 53016, 1913, 1693]
+(0, 1, 2, 5, 8, 11, 12, 16, 19, 20, 21) [47114, 44967, 25117, 1329]
+(0, 1, 2, 5, 8, 11, 13, 16, 18, 20, 21) [52375, 42170, 34187, 55368]
+Raw spherical projection, determinant mod 65521 = 21712
+Passed physical11 in 0.83s.
+Complete proof run passed.

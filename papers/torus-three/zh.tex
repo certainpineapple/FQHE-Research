@@ -1,0 +1,666 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{3/7 母模型的额外零模与闭隙}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+
+\newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
+\newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+{\color{sea}\large FQHE Research \quad / \quad VII}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}局域测量、长波密度激发与七维选态}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+\paperhead{同一填充下，局部接触还允许七十个态}
+完全投影的 $3/7$ Jain 态在球面闭壳上由十体模型唯一选出。把相同的局部微分条件搬到平直环面，七个质心平移态之外还留下七十个零模。对 $N=3n$、$N_\phi=7n$ 和任意扭转，$n\ge4$ 时这个计数精确成立。\par
+七维子空间与整个核的扭转陈数除以各自维数都给 $3/7$。固定小圆盘内三个轨道的联合占据却能把七维与其核内正交补区分开。\par
+\paperformula{\begin{array}{c|c|c} H&\dim\ker H&\Delta_N\\\hline H_{10},\,H_{9+10}&77&\le C/N^2\\H_{\rm jet}&77&\le C/N\end{array}}
+$\Delta_N$ 从全部 77 个零模上方向上数。固定形状、磁长及局域强度，大尺寸上界来自配对零模的长波密度形变。对前两个模型，多处同时形变还给出固定正总能量以下至少 $\exp(c N^{2/3})$ 个态。\par
+\paperhead{十三体选态}
+一条十三电子相对通道留下七维。已知的劈裂只描述修正在原核内的压缩谱，修正模型的热力学能隙仍未确定。\par
+\vfill{\footnotesize\color{sea}FQHE Research \quad N01--N05}\par
+\clearpage
+\papersection{SeventySeven}{N01 · 电子空间与完整核}
+\paperhead{定义 1 · 电子 Hilbert 空间}
+取单组分费米子，环面周期为 $L,L\tau$，$\operatorname{Im}\tau>0$，面积 $L^2\operatorname{Im}\tau=2\pi N_\phi\ell_B^2$，磁长 $\ell_B$。在全局无量纲坐标 $z=(x+iy)/L$ 中，单电子最低朗道能级（LLL）由下列全纯函数构成。物理内积的度量因子为 $e^{-2\pi N_\phi(\operatorname{Im}z)^2/\operatorname{Im}\tau}$，电子空间取其 $N$ 次外幂。\par
+\paperformula[VII.0]{f(z+1)=e^{2\pi i\varphi_1}f(z),\qquad f(z+\tau)=e^{2\pi i\varphi_2-\pi iN_\phi(\tau+2z)}f(z),\quad \varphi_i\in\mathbb R/\mathbb Z.}
+\paperhead{定义 2 · 在接触点检验的振幅}
+以 $u$ 为中心用局部磁坐标 $w=((x-x_u)+i(y-y_u))/(\sqrt2\ell_B)$，$d\mu=d^2w/\pi$，$\int d\mu=N_\phi$。在磁标架把单电子态展开为 $e^{-|w|^2/2}\sum_a f_a w^a/\sqrt{a!}$。$a_{a,u}$ 是系数泛函 $f\mapsto f_a$ 的费米湮灭算符。此处采用平面归一化，环面上不同阶泛函无须严格正交。\par
+$k$ 人总次数 $t$ 的交替齐次空间用平面正交 Slater 基。令 $V_k(w)=\prod_{i<j}(w_j-w_i)$。允许振幅为\par
+\paperformula[VII.D]{D_{k,t}=\operatorname{span}\left\{\det_{ij}(w_j^{a_i}\partial_j^{r_i})V_k^2\ \middle|\ \begin{gathered}a_i\ge0,\quad r_i=0,1,2,\quad (a_i,r_i)\text{ distinct},\\ \sum_i(a_i-r_i)=t-k(k-1)\end{gathered}\right\}.}
+每条正交补单位行把 Slater 系数换成相应的 $k$ 个湮灭算符之积，得到 $L_{k,t,\alpha}(u)$。取正交补的一组正交基并对所有中心积分。以下耦合均取一，换成与尺寸无关的严格正权重只改变估计的常数。\par
+\paperformula[VII.1]{\begin{aligned}C(k,T)&=\sum_{t\le T,\alpha}\int L_{k,t,\alpha}(u)^\dagger L_{k,t,\alpha}(u)\,d\mu(u),\\H_{10}&=C(10,95),\qquad H_{9+10}=H_{10}+C(9,72),\\H_{\rm jet}&=\sum_{k=4}^{10} C(k,T_k),\quad (T_4,\ldots,T_{10})=(8,17,28,41,57,75,95).\end{aligned}}
+这里对所有中心和所有低次同时检验。球面的单个极点切片使用旋转平均。两种几何的低体后果需要分开证明。\par
+{\par\medskip\bfseries\color{sea}定理 · 任意扭转，$n\ge4$\par\smallskip}
+令 $E(z)=\vartheta_1(z|\tau)/\vartheta'_1(0|\tau)$，$\Delta(X)=\prod_{i<j} E(x_j-x_i)$，$\Psi=\Delta P$。奇函数 $E$ 在格点有单零点，故商 $P$ 全纯对称。定义 $p_k$ 为一般旁观坐标和中心 $v$ 下 $P(v+w_1,\ldots,v+w_k,\ldots)$ 的最低总次数。记 $Z=\ker H_{10}$，$\mathcal J$ 为下文式 (A.1) 的磁平移张成。三个模型的零模空间均为 $Z$，且\par
+\paperformula[VII.2]{\begin{gathered}Z=\mathcal J\oplus\mathcal V,\qquad\mathcal V=\{\Delta P:p_{10}\ge51\},\qquad (\dim\mathcal J,\dim\mathcal V)=(7,70),\\\mathcal B=\{\Delta P:p_3\ge2,\ p_4\ge5\}\subset\mathcal V,\quad\dim\mathcal B=14,\qquad Q=Z\ominus\mathcal J.\end{gathered}}
+$\mathcal V$ 是代数补。物理测量使用正交补 $Q$。同人数更低磁通无核。第六篇给出 $\mathcal J$ 与 $Z$ 的扭转陈数。\par
+\papersection{Distinguish}{N02 · 固定圆盘中的局域区分}
+令 $A_u=a_{2,u}a_{1,u}a_{0,u}$。对充分大的固定形状环面，压缩到 $Z$ 的三体接触具有以下矩阵形式，误差取算符范数。\par
+\paperformula[VII.3]{P_Z A_u^\dagger A_u P_Z=\begin{pmatrix}j_N I_7+O(e^{-cN})&O(e^{-cN})\\ O(e^{-cN})&O(N^{-1})\end{pmatrix}_{\mathcal J,Q},\qquad j_N\ge c_0>0 .}
+这里 $P_X$ 表示到 $X$ 的物理正交投影。令 $B=\int A_v^\dagger A_v\,d\mu(v)$，$j_N=N_\phi^{-1}\langle\psi,B\psi\rangle$，$\psi$ 为任一 Jain 单位态。磁平移不可约性使其与态无关。用半径固定为 $R>0$ 的盘将平面前三个轨道截断并重新归一。角向积分只保留各自的 Taylor 分量，重叠因子为 $\sqrt{h_a}$，$h_a=\int_0^{R^2}t^ae^{-t}\,dt/a!$。故同时占据三个盘内轨道的投影压至 LLL 为 $h_0h_1h_2 A_u^\dagger A_u$，信号保持正下界。\par
+更一般地，先在固定物理盘内取固定体数、算符范数一致有界的测量核，再投影。七维内的非标量部分及其与 $Q$ 间的矩阵元均为 $O(e^{-cN})$。该结论不要求 $Q$ 内部也不可区分。\par
+\papersection{Waves}{N03 · 完整核上方的长波激发}
+记 $E^+_{j,N}$ 为计重数的第 $j$ 个严格正能量。小非零倒格波矢 $q$ 的平移扇区有至少十四个低能态。固定形状下，可取与尺寸无关的 $c,C>0$，使 $1\le m\le cN$ 时\par
+\paperformula[VII.4]{E^+_{14m,N}\le\begin{cases} C(m/N)^2&H_{10},H_{9+10},\\ C m/N&H_{\rm jet}.\end{cases}}
+上界约束最低可达能量，真实色散的首幂尚未确定。该构造使用 $\mathcal B$ 的局部零点。未得到两层 $2/5$ 物理点的闭隙。\par
+\papersection{Counting}{N04 · 固定总能量窗中的态数}
+对前两个模型令 $\mathcal N(E)=\operatorname{Tr}\mathbf1_{[0,E]}(H)$，包含核与全部重数。存在固定正数 $a,b,c$，使充分大尺寸满足\par
+\paperformula[VII.5]{aN^{-2}\le E\le bN\qquad\Longrightarrow\qquad \log\mathcal N(E)\ge c(N^2 E)^{1/3}.}
+因此固定正总能量内的态数随尺寸至少按 $\exp(c_E N^{2/3})$ 增长。这个结论需要多区试探空间，单个密度波的计数不足以推出它。\par
+\papersection{Thirteen}{N05 · 十三电子通道选出七维}
+对任一原模型 $H_0$，存在相对次数 174 的单位湮灭行 $L_u$。取 $U_u=L_u^\dagger L_u$。对充分大体系、任意中心和 $\lambda>0$，\par
+\paperformula[VII.6]{\ker(H_0+\lambda U_u)=\ker\left(H_0+\lambda\int U_u\,d\mu(u)\right)=\mathcal J .}
+这只给出充分体数。分别令 $U=U_u$ 或 $U=\int U_u\,d\mu(u)$，则 $\lambda P_Z U P_Z$ 在 $Z$ 上的七维核以外，全部本征值分别为 $\Theta(\lambda)$ 或 $\Theta(\lambda N)$。该压缩排除了与 $Z^\perp$ 的混合，故其正谱下界不能直接用作完整修正模型的隙下界。\par
+\papersection{Ranks}{附录 A · 从局部条件到三人合并}
+以下先给 $Z$ 中的七个物理解，再构造五组各十四个独立的额外解。上界证明从最宽松的十体检验出发，依次确定合并零组、一组及全部三人组时新增的维数。\par
+\paperhead{引理 A1 · 完全投影与局部微分行}
+令 $\Phi_s^{(a)}$ 为磁通 $a$ 下填满最低 $s$ 个朗道能级的 Slater 行列式，三个因子的扭转相加为电子扭转，$N_\phi^*=N_\phi-2N=n$。下式是对整个乘积的正交投影。\par
+\paperformula[A.1]{\Psi_J=\mathcal P_{\rm LLL}^{(7n)}\left[\Phi_3^{(n)}\Phi_1^{(N,b)}\Phi_1^{(N,c)}\right].}
+该态非零，满足任意 $k,t$ 的允许条件。其平移张成七维，$P$ 在所有 $n$ 组三人分别合并后的限制在这七维上单射。\par
+\paperhead{证明}
+先处理一个电子。将输入磁通分成 $a,b'>0$，$a+b'=N_\phi$。在全纯标架写升阶算符 $\nabla_a=\partial+aA$，$A=\pi(z-\bar z)/\operatorname{Im}\tau$。对变量 $u,v$ 上的两个全纯因子 $f,g$，分解\par
+\paperformula[A.2]{\begin{aligned}
+\nabla_a&=\tfrac a{N_\phi}(\nabla_a+\nabla_{b'})+(b'\nabla_a-a\nabla_{b'})/N_\phi,\\
+\mathcal P_{\rm LLL}[(\nabla_a^r f)g]&=\left.\left(\tfrac{b'\partial_u-a\partial_v}{N_\phi}\right)^r f(u)g(v)\right|_{u=v=z}
++\mathbf1_{r=2}\tfrac{ab'}{N_\phi}(\partial A)fg,\qquad 0\le r\le2.
+\end{aligned}}
+两部分对易，第一部分限制到对角后正比于总升阶算符，因伴随消灭 LLL，含它的项投影后都为零。第二部分的联络为 $ab'(A(u)-A(v))/N_\phi$，只有再求一次导数才留下常数。取 $a=n$，常数项重复已占据的零阶行。先沿外列展开，组内输入为 $V_k^2$ 乘对称解析因子。乘积求导法则使每列只余至多二阶导数，系数各次对称幂和可以逐项分配给各行，得到 (VII.D)。同理，乘对称解析单位及其逆均保持逐次检验。\par
+记 $\theta$ 为零特征一级 theta 函数。填满一层的行列式除以 $\Delta$ 后沿总和固定方向无零点、无极点，故除指数标架外为 $\theta(\sum z+\alpha)$。先取 $\varphi_1=\varphi_2=(N-1)/2\bmod1$，令三份满层的中心参数满足 $\alpha+b+c=0$。其他扭转由 $f\mapsto e^{2\pi i\mu\sum z_i}f(z_i+\lambda)$ 得到，两扭转改变 $\mu,\mu\tau-N_\phi\lambda$。\par
+三人内部差积平方为六次，电子交替首项为三次。每组至少消耗三个内部导数，全部 $3n$ 个导数恰用完。同组若重复颜色还会多一次差，故每组分别用 $0,1,2$ 阶。令 $y^{[3]}$ 表示每个中心重复三次，$W=\sum_a y_a$。展开三行并计入跨两组幂数 $18+3-9=12$ 得\par
+\paperformula[A.3]{\det(1,\partial,\partial^2)_{\rm rows} V_3^2=132V_3,\qquad
+\frac{(\Psi_J/\Delta)(y^{[3]})}{\Delta(y)^{12}}=\mathrm{const}\ \theta(W+\alpha)^3\theta(3W+b)\theta(3W+c)\not\equiv0.}
+还须限制因子扭转给出的列数。令 $b,c$ 变化，$\alpha=-b-c$。实周期下不变。$b\mapsto b+\tau$ 使三色的升阶行混入较低同轨道行，因低层填满而可作行消元。指数坐标因子抵消，剩余乘子为 $e^{-\pi i(4\tau+2(4b+3c))}$，$c$ 同理。极化矩阵 $\left(\begin{smallmatrix}4&3\\3&4\end{smallmatrix}\right)$ 的行列式为七。一般正定整矩阵 $K$ 的虚周期条件将实周期 Fourier 系数按 $K\mathbb Z^d$ 递推，每陪集至多一个独立系数，故此处最多七列。\par
+沿两周期的 $1/N_\phi$ 步整体磁平移 $T_1,T_2$ 保持这族并满足 $T_1T_2=e^{2\pi i3/7}T_2T_1$。$T_2$ 使任一 $T_1$ 本征值轮转七次，所以非零族恰好七维且不可约。合并限制的核也平移不变，(A.3) 使其只能为零。\par
+\paperhead{引理 A2 · 沿相对平移方向可用的零点数}
+沿 $z_i=z_i^0+v_i s$ 移动，$v_i$ 先取整数。由边界式积分对数导数，零点数减极点数等于次数型。单个 $E(z_i-z_j)$ 贡献 $(v_i-v_j)^2$。组心取首项时低阶系数为零，乘子可直接合并。于是\par
+\paperformula[A.4]{Q_P(v)=N_\phi\sum_i v_i^2-\sum_{i<j}(v_i-v_j)^2
+=\tfrac43\sum_{i<j}(v_i-v_j)^2+\tfrac73(\sum_i v_i)^2,\qquad p_{k+1}-p_k\le\lfloor4k/3\rfloor.}
+最后一式取 $k$ 人首项，使组心相对其余人速度为一，再减去所有速度的均值使总和不变。有理速度统一清分母后两侧同乘平方。每名余人至少给 $p_{k+1}-p_k$ 个零点，总次数为 $4k(N-k)/3$。更一般地，若先后抽取阶 $a,b$ 的两组首项，联合阶至少为 $c$，组心相遇时至少有 $c-a-b$ 阶。把两个内部尺度先取为远小于组间距离，再同时缩放三种长度即可逐项比较。\par
+若 $k=3l$ 且增量达 $4l$，除去与每个外人之间的 $4l$ 次差。余商在固定总和与外人相对位置下次数为零且无极点，故沿此方向不变。于是只要余下 $b$ 人的某阶系数非零，就能移至该组心检验，余阶至少为 $p_{k+b}-p_k-4lb$。以下称此步为饱和传递。\par
+\papersection{Families}{附录 A · 五族显式解与十四维配对空间}
+\paperhead{引理 A3 · 配对限制的像}
+设 $p_3\ge2,p_4\ge5$。尽量多地合并不交电子对而使 $P$ 非零，得到 $c$ 对 $w$ 和 $s$ 名单人 $x$，$2c+s=3n$。两对互换对称把五阶提升到六阶。单人再合并必为零，且对称性给二阶。故\par
+\paperformula[A.5]{\begin{gathered}
+P(w^{[2]},x)=\Delta(w)^6\Delta(x)^2\prod_{i,j}E(x_j-w_i)^2\,T,\\
+6(c-1)+2s\le\tfrac83(N-2),\qquad 2c+2(s-1)\le\tfrac43(N-1).
+\end{gathered}}
+两个计数分别移动一对和一名单人，缺一类时另一式排除该情形。故 $|s-c|\le1$，又 $3\mid s-c$，必有 $s=c=n$。将 $Y=\sum w_i,X=\sum x_i$ 也用作对应速度和，减去差幂后\par
+\paperformula[A.6]{Q_T=10Y^2+8YX+3X^2,\qquad K_2=\begin{pmatrix}10&4\\4&3\end{pmatrix},\qquad\det K_2=14.}
+同类差方向都平坦，故仅余两个和坐标的十四维上界。若先有若干饱和的三人组，两个和各加其中心和，矩阵不变。进一步把每名单人与一对合成三人并取二次，仍为单射。否则 $T$ 在 $Y=X$ 恒为零，除以 $E(Y-X)$ 后矩阵变为 $\left(\begin{smallmatrix}9&5\\5&2\end{smallmatrix}\right)$，行列式为负。沿负次数方向不可能有非零全纯截面。\par
+\paperhead{构造 A4 · 两种奇偶性与七个质心扇区}
+取引理 A1 的参考扭转，把电子分成三色 $A,B,C$ 各 $n$ 人，$U=(\sum A,\sum B,\sum C)^{\mathsf T}$，$\mathbf t=(1,1,1)^{\mathsf T}$，$K=I+2\mathbf t\mathbf t^{\mathsf T}$，$d=(1,-1,0)^{\mathsf T}$。以下对所有有标号分色和匹配 $\pi:A\to B$ 求和。置\par
+\paperformula[A.7]{\begin{aligned}
+\Theta_j(U;b)&=\sum_{p\in\mathbb Z^3,\ \mathbf t^{\mathsf T}p\equiv j\ (7)}
+e^{\pi i\tau p^{\mathsf T}K^{-1}p+2\pi i p^{\mathsf T}(U+K^{-1}b)},\qquad D_\delta(z)=E(z+\delta)/E(z),\\
+G&=\Delta(A)^2\Delta(B)^2\Delta(C)^2
+\prod_{a,b} E(b-a)\prod_{a,c} E(c-a)\prod_{b,c}E(c-b),\\
+P_0&=\sum_{A,B,C,\pi}G\Theta_j(U;\delta d)\prod_{a} D_\delta(\pi(a)-a).
+\end{aligned}}
+各分母约去一条异色边。乘回 $\Delta$ 后，同色三次、异色二次，中心矩阵 $K$ 补成每人 $7n$。沿虚周期平移一名 $A,B$ 电子时匹配边多出 $e^{\pm 2\pi i\delta}$，由 theta 参数抵消。内部 $k$ 人的颜色数为 $a,b,c$ 时，最多损失 $\min(a,b)$ 条边。直接最小化得\par
+\paperformula[A.8]{\begin{aligned}
+p_k(P_0)&\ge b_k:=\min_{a+b+c=k}\left\{\tbinom k2+\tbinom a2+\tbinom b2+\tbinom c2-\min(a,b)\right\},\\
+(b_3,\ldots,b_{14})&=(2,6,10,16,24,32,42,54,66,80,96,112).
+\end{aligned}}
+合并 $n$ 对时只有匹配边能重合。每对两个方向给相同的 $E(\delta)$，不同对之间仅有公共符号。(A.5) 的余商正比于 $E(\delta)^n\Theta_j((Y,Y,X)^{\mathsf T};\delta d)$。令 $u=p_1+p_2,v=p_1-p_2,w=p_3$，得\par
+\paperformula{p^{\mathsf T}K^{-1}p=(u,w)K_2^{-1}(u,w)^{\mathsf T}+v^2/2,\qquad
+u+w\equiv j\pmod7,\quad v\equiv u\pmod2.}
+按 $u$ 奇偶，$\delta$ 的级数分别只含偶频或奇频，均非零。共同乘上 $E(\delta)^n$ 仍独立。七个 $j$ 的频率支持互斥，故得到十四维并取满 A3。于是 (A.8) 对整个 $\mathcal B$ 成立。\par
+\paperhead{引理 A5 · 另四组各十四维}
+逐项修改 (A.7) 后再求和。$P_A,P_C$ 分别乘以 $\sum_{a<a'}\wp(a-a')$、$\sum_{c<c'}\wp(c-c')$，$\wp$ 为主部 $1/z^2$ 的椭圆函数。另选一条匹配边 $a\to b$ 和顶点 $c\in C$，将该边替为\par
+\paperformula[A.9]{D_{\delta+\gamma}(b-a)\,D_{\gamma-\epsilon}(c-b)\,D_{\gamma+\epsilon}(a-c).}
+再乘 $\prod_{r\ne a,b,c}D_{\epsilon l_r}(r-c)$，并将 theta 参数改为 $\delta d-\epsilon l$，其中 $l=(1,1,-2)^{\mathsf T}$，$l_r$ 取其颜色分量。对标记求和，在 $\epsilon=0$ 取值及求一阶导数，分别得 $P_\triangle,P_*$。每条极点均由原差约去。环边 $\gamma$ 的入出贡献相消，外边 $l_r$ 总和为零，三顶点新增入减出为 $(1,1,-2)$，故边界仍成立。\par
+以下按顺序对线性关系取系数。先合一组三人。只有所选三角形能无代价合并，另加一条边也无法在其余互不相交的匹配上形成新三角形。设中心为 $y$，除去与余人间四次差，再按 (A.5) 合 $n-1$ 对。$P_\triangle$ 余下\par
+\paperformula{\mathrm{const}\ E(\delta+\gamma)E(\gamma)^2 E(\delta)^{n-1}
+\Theta_j((Y+y,Y+y,X+y)^{\mathsf T};\delta d).}
+常数非零，因三角形内部定向同号。$P_*$ 对外边求导多出 $2\sum_i E'(w_i-y)/E(w_i-y)-2\sum_j E'(x_j-y)/E(x_j-y)$，其余导数在 $y=w_1$ 正则。先取此留数，再取未求导的限制，两和仍可独立变化，依次分离 $P_*,P_\triangle$ 各十四列。\par
+其余三族最多能合 $n+1$ 对，只有 $P_C$ 能达到。$CC$ 对标为 $w_l$，按 (A.5) 仅除四次对间差，余下除共同因子为\par
+\paperformula{\sum_{l=1}^{n+1}\Delta(w_{\widehat l})^2\prod_j E(x_j-w_l)^2
+\Theta_j^*(Y-w_l,X+2w_l),\qquad\Theta_j^*(U,V)=\Theta_j((U,U,V)^{\mathsf T};\delta d).}
+右端 theta 下标固定为扇区号，与单人连乘的哑指标无关。令 $w_1=w_2$，只剩两项且相等，分离十四列。最后合 $n$ 对，$P_A$ 比 $P_0$ 多出 $\sum\wp(w_i-w_j)$。先读二阶主部，再读常值，各十四列。由此三人恒零的有 $42$ 列，一次合并后新增 $28$ 列。\par
+\paperhead{检验标记导数产生的局部振幅}
+前三种修改使 (A.8) 的次数至多降低二，求导至多再低一，故都有 $p_{10}\ge51$。加回电子差积的 $\binom k2$ 次，且对前三人只用反对称性，得到 $P_*$ 对应的电子下界 $s_i$。与 (VII.1) 比较，只有五、六、八、九人可能恰好达到检验的最高次数，且这四档只需检查 $P_*$。\par
+\paperformula{(s_i)_{i=1}^9=(0,1,3,9,17,28,42,57,75),\qquad
+(s'_i)_{i=1}^9=(0,1,3,8,16,26,39,54,71).}
+第二组下界用于 (VII.D) 的所有微分列。任取 $i$ 人，内部差积平方贡献 $i(i-1)$ 次。从行列式中选 $i$ 个互异行，增加的次数至少为最小的 $i$ 个位移 $a-r$ 之和。再与反对称下界 $\binom i2$ 取大即得 $s'_i$。\par
+固定 $t=s_k$，令 $\mathcal A$ 为所有非负、严格递增、总和为 $t$ 的 $k$ 元组。定义 $S_i(a)=\sum_{m=1}^i a_m$，$b=s_k-s_{k-1}$，$\bar a_m=b-a_{k+1-m}$。微分列的行标用 $G$，待检振幅的行标用 $B$，\par
+\paperformula{\begin{aligned}
+G&=\{a\in\mathcal A:S_i(a)\ge s'_i\ (1\le i<k)\},\\
+B&=\{a\in\mathcal A:a_k\le b,\quad S_i(a),\,S_i(\bar a)\ge s_i\ (1\le i<k)\}\subseteq G.
+\end{aligned}}
+在局部原点令 $i$ 个坐标同时缩小，逐单项式比较次数给出正向前缀。特别地，$G$ 只推出 $a_k\le t-s'_{k-1}$。电子首项 $f$ 还满足较强的 $a_k\le b$，故 $\prod_m w_m^b f(1/w_1,\ldots,1/w_k)$ 是多项式。在非零点附近，倒数换元的导数非零，前因子是解析单位，故各子组下界保留。低次系数是中心的多项式，在所有非零中心为零，故在零也为零。其正向前缀正给出 $B$ 的反向条件。\par
+首项在共同平移下不变，因为把所有偏移增加同一常数等效于在缩放时微移展开中心。记 $e_a=\det(w_j^{a_i})$，$\mathcal D=\sum_m\partial_{w_m}$。无须归一化 Slater 基，逐行求导即得\par
+\paperformula{\mathcal D e_a=\sum_{m:\,a_m>0}a_m e_{a-\mathbf e_m},\qquad
+L_k=\ker\!\left(\mathcal D|_{\operatorname{span}\{e_a:a\in B\}}\right).}
+$\mathbf e_m$ 是第 $m$ 个单位向量，出现重复幂时行列式为零。用两个置换和展开 $V_k^2$，每个微分行将幂 $h$ 换为 $(h)_{\underline r}w^{h-r+a}$，按行列式符号相加，收集递增幂的系数，得到行标为 $G$ 的整数矩阵 $X$。置 $C=\binom{X_{G\setminus B}}{\mathcal D X}$。下面最后两行的秩差与模核上界相等。\par
+\paperformula[A.10]{\begin{array}{c|rrrr}
+ k&5&6&8&9\\\hline
+ t&17&28&57&75\\
+ t-s'_{k-1}&9&12&18&21\\
+ |G|&11&49&950&4110\\
+ \#\operatorname{cols}X&11&24&100&189\\\hline
+ b&8&11&15&18\\
+ \#\{a\in\mathcal A:a_k\le b\}&9&42&499&2630\\
+ |B|&9&39&470&2016\\
+ \dim\ker_{\mathbb F_{65521}}\mathcal D|_B&1&2&6&13\\\hline
+ \operatorname{rank}_{\mathbb Q}X&4&12&78&168\\
+ \operatorname{rank}_{\mathbb Q}C&3&10&72&155
+\end{array}}
+具体地，$X$ 将 $\ker C$ 满射到 $D_{k,t}\cap L_k$，核为 $\ker X$。整数矩阵的模秩不超过有理秩，所以\par
+\paperformula{\operatorname{rank}_{\mathbb Q}X-\operatorname{rank}_{\mathbb Q}C
+=\dim(D_{k,t}\cap L_k)\le\dim L_k\le\dim\ker_{\mathbb F_{65521}}\mathcal D|_B .}
+两端相等，故 $L_k\subseteq D_{k,t}$，七十列均通过最强模型。复算时，\texttt{supplement/checks/torus} 下 \texttt{derivative\_jet.py} 的 \texttt{exact\_matrix} 生成 $G,X$，\texttt{raw} 另以 \texttt{rank/blocks.py} 生成 $B$ 和总导数的模核。只有最后两行使用有理秩。\par
+\papersection{Cuts}{附录 A · 三人合并的逐层上界}
+从现在起只假设十体条件。令 $Z_h\subseteq Z$ 为 $P$ 在任意 $h+1$ 组互不相交的三人同时合并时恒零的空间，取 $Z_n=Z$。要证明\par
+\paperformula[VII.7]{\dim Z_0=42,\quad \dim(Z_1/Z_0)=28,\quad Z_1=Z_{n-1},\quad\dim(Z/Z_{n-1})=7.}
+\paperhead{引理 A6 · 从十体条件下降}
+把 $D_{k,t}$ 除以 $V_k$，商次数为 $a=t-\binom k2$。取低体检验首次失败的次数 $r$，用一个消灭允许空间的行提取非零系数。低次全已允许，故换标架只乘合并乘子。高一体的每个允许多项式对最后一个变量取系数仍允许。沿最后一列展开，外导数先打在跨组差上，用乘积求导法则把余乘子分配到行，除跨组差时按末变量无穷远展开其逆即可。于是每个外人接近组心，失败分量至少消失 $a_{k+1}+1-r$ 阶。引理 A2 需要它不超过 $4k/3$，与下表冲突。\par
+\paperformula[A.11]{\begin{array}{c|rrrrrrr}k&4&5&6&7&8&9&10\\\hline
+a_k&0&5&11&19&28&38&50\\
+a_{k+1}+1-a_k&6&7&9&10&11&13&-\\
+\min t\text{ from shifts}&8&16&26&39&54&71&91
+\end{array}}
+末行由 $k(k-1)$ 加最小 $k$ 个位移 $-2,-1,-1,0,0,0,1,1,1,\ldots$ 得出。尤其 $p_4\ge2$（对称首项无一次），$p_6\ge11,p_7\ge18,p_{10}\ge46$。\par
+\paperhead{定义 A7 · 合并后的联合阶}
+取 $h$ 组三人中心 $y$，余 $s=N-3h$ 个自由电子 $x$。记 $S=\sum x_i+3\sum y_a$。两个中心相遇时至少十一阶由对称性升至十二阶。提出中心差得到\par
+\paperformula[A.12]{R_h=\frac{P(x,y^{[3]})}{\Delta(y)^{12}\prod_{i,a} E(y_a-x_i)^4},\qquad
+Q_{R_h}=\tfrac43\sum_{i<j\le s}(x_i-x_j)^2+\tfrac73 S^2.}
+极点只在 $y_a=x_i$。一人分别与一、二、三中心相遇的阶至少是 $2-4,18-20,46-48$。故同一电子在 Laurent 单项中承受的全部负幂之和的绝对值至多二，否则某个至多三个中心的子集已超限。设 $q_{k,j}$ 为 $k$ 人和 $j$ 中心同点缩放的最低联合阶，$q_k=\min_{0\le j\le h}q_{k,j}$。在取到最小值的组心处没有与余中心的极点，故\par
+\paperformula[A.13]{(s-k)(q_{k+1,j}-q_{k,j})\le\tfrac43 k(s-k),\qquad
+q_{k+1}-q_k\le\lfloor4k/3\rfloor\quad(k<s).}
+前式也适用于 $q_{k,j+1}\ge q_{k,j}$。若对外人用尽次数，不能再与未用中心相遇时为零。以下只取一般位置的首项，每次取完在未用变量中重新极小化。两组合并的下界仍可用 A2 的缩放比较。\par
+\paperhead{有限引理 A8 · 联合阶的矩阵检验}
+令 $g$ 为 $\ell=k+3j$ 人交替齐次多项式，对每个子组施加 (A.11) 全部适用次数的条件。$E_jg$ 先除每组三人的内部普通差积再合并。最低阶 $r$ 的非零联合首项必有形式\par
+\paperformula[A.14]{H=\frac{E_jg}{V_k(x)V_j(y)^{21}\prod_{i,a}(y_a-x_i)^7},
+\qquad t=\deg g=r+\tbinom{\ell}2+4kj+12\tbinom j2.}
+这是把原波函数在合并前先取齐次项，外部解析单位由 A1 除去，内部合并各消三次。首项同时平移不变，因为共同平移偏移量等于微移原组心。若 $h$ 为最多可合组数，且 $k\ge3$，还有 $E_{j+1}g=0$。若 $q_{k,j}<q_{k,j-1}$，令一个中心趋于无穷，最高幂至多 $q_{k,j}-q_{k,j-1}<0$，称为衰减情形。\par
+下面给出可直接用有理数重建的有限检验。只对需要的格子列下界，括号内为衰减时下界，横线表示不用。\par
+\paperformula[A.15]{\begin{array}{c|rrrrr}
+ k\backslash j&0&1&2&3&4\\\hline
+2&0&-2&-2&-2(-1)&-2(-1)\\
+3&2&-1&-1(0)&-1(2)&-\\
+4&4&2&2(3)&2(5)&-\\
+5&-&7&8(9)&8(9)&-(9)\\
+6&-&14&15&15&-\\
+7&-&21&22&-&-\\
+8&28&30&31&-&-\\
+9&39&40&-&-&-\\
+10&51&-&-&-&-
+\end{array}}
+为明确检验的独立输入，用以下逐列消元规则。令 $e_\lambda=\det z_b^{\lambda_a}$，$\lambda$ 遍历非负严格递增、和为 $t$ 的 $\ell$ 元组。给定子组大小 $l$，其余指数固定，内部变量写成 $u+w$。局部行 $\eta$ 的矩阵元为\par
+\paperformula[A.16]{Y_{\eta,\lambda}=\operatorname{sgn}(\pi)\det_{a,b\le l}\binom{\lambda_{\pi(a)}}{\eta_b}\,
+u^{\sum_{a\le l}\lambda_{\pi(a)}-\sum_b\eta_b},\qquad
+E_1(e_{a,b,c})=\tfrac12(b-a)(c-a)(c-b)y^{a+b+c-3}.}
+$\pi$ 按该分配把内部指数放在前，组内递增。合并多组时对全部有序分配求和，乘换序符号。取 $X$ 为 (A.10) 的微分列的一组有理列基，$J$ 为主元行。对 $Y$ 的各次系数叠放 $Y-X X_J^{-1}Y_J$，得到子组方程 $B$。无列时直接叠放 $Y$。再叠放适用的 $E_{j+1}$，以及 $H$ 的总导数为零的方程（先清分母）。若要求衰减，再叠放 $E_j$ 中任何中心幂不小于 $21(j-1)+7k$ 的行。\par
+将 (A.15) 的下界按 (A.14) 换算成电子次数。从 $\binom\ell2$ 起，逐个检查小于该下界的 $t$。要证明的是 $\ker B\subseteq\ker E_j$。在有理数上取 $B$ 的独立行 $B_0$ 和同样多的主元列 $I$，可逐行核对\par
+\paperformula{E_j-(E_j)_{:,I}(B_{0,:,I})^{-1} B_0=0 .}
+这里 $B_{0,:,I}$ 表示 $B_0$ 的 $I$ 列。等式成立时每一行都由已有条件推出。反过来，左边在 $I$ 列已经为零，若还有非零项，取对应的自由坐标为一，其余自由坐标为零，解出主元坐标便给出反例。这个检验等价于在有理数上比较叠入 $E_j$ 前后的秩。\par
+下面用模 $65521$ 的非零子式压缩计算。模秩只给有理秩下界，两次模秩相同本身不足以推出上式。对已知允许像先以整数关系列给出维数上界，再用非零子式取满该界。对未知系数则保留必要条件，逐次用模素数非零的主元消元。若余下 $m$ 个自由坐标又受到秩 $m$ 的检验，联合方程在有理数上也无非零解。这不要求每一中间模核都能提升。\par
+以下证书路径均相对 \texttt{supplement/checks}。令 $V_{\ell,t}$ 为通过子组检验的交替齐次空间。下表 $t_{\min}$ 为其最低电子次数，$E_j$ 栏给出在 $V_{\ell,t}$ 上单射的截止次数，含端点。\par
+\paperformula{\begin{array}{c|rrrrrrr}
+l&8&9&10&11&12&13&14\\\hline
+t_{\min}&54&71&91&113&137&164&193\\
+E_1&55&74&95&-&-&-&-\\
+E_2&54&73&93&116&140&-&-\\
+E_3&-&-&-&114&140&167&197
+\end{array}}
+\paperhead{最低次数与高幂补全}
+取 $V_{\ell,t}$ 中非零的最低档，或取其中 $E_j$ 核的最低档。总导数保持子组条件，与合并后的总导数对易，故该档有 $\mathcal Dg=0$。若前一人数的相应最低次数下界为 $a$，取一个外电子的最高幂 $b$ 得 $b\le t-a$（使用 $E_j$ 时须有 $\ell-1\ge3j$）。在逐变量上限 $b_i$ 内，令单项式正交、平方范数为 $\prod_i\binom{b_i}{a_i}^{-1}$，$a_i$ 为指数。置\par
+\paperformula{\mathcal U=\sum_i(b_i z_i-z_i^2\partial_i),\quad C_b=\sum_i b_i,\quad
+ \mathcal D^\dagger=\mathcal U,\qquad
+ [\mathcal D,\mathcal U]|_t=C_b-2t .}
+伴随式逐个比较相邻幂的二项式权重即可。取共同上限 $b$，有 $0\le\|\mathcal U g\|^2=(\ell b-2t)\|g\|^2$，故 $t\ge\lceil\ell a/(\ell-2)\rceil$。在等号附近只须列出两端前缀满足已证低体阶的指标，方法同 (A.10)。\par
+例如十人 95 次检验先取 \texttt{torus/rank/test\_rows.csv} 指定的行。261 个微分列在这些行上有 \texttt{d1095\_null.csv} 给出的 15 个独立整数关系，模秩 246，故该限制像的维数恰为 246。只要求在这些行上属于该像，给的是必要条件。下表第一行组内先取总导数核再检验九人 74 次和适用的十人 95 次，十二人 140 次还加入六人 26、七人 39、八人 54 至 56、九人 71 至 73 次。第二行给全空间的累计上界，因为 $\mathcal D$ 把每一档映入前一档。\par
+\paperformula{\begin{array}{c|rrr|rrrr}
+ \ell&11&11&11&12&12&12&12\\
+ t&113&114&115&137&138&139&140\\\hline
+ \dim(V_{\ell,t}\cap\ker\mathcal D)\le&3&9&30&1&8&18&55\\
+ \dim V_{\ell,t}\le&3&12&42&1&9&27&82
+\end{array}}
+同样先排除 112、136 次。以 (A.16) 计算 $E_2D_{\ell,t}$ 的模秩恰达累计上界，故这些档有 $V_{\ell,t}=D_{\ell,t}$。十一人 116 次另在 76 个平移不变候选上得 $E_2$ 满秩。十二人 140 次若 $E_3g=0$，先合一组，其三个指数和至少 67 时，剩余九人至多 73 次且落在 $E_2$ 的核，必须为零。55 列施加此条件后余 29 列，再施加 $E_3=0$ 后余零列。对应文件为 \texttt{torus/rank} 下的 \texttt{base.py}、\texttt{check11.py}、\texttt{check12.py} 及 \texttt{prepare.py}。\par
+对 $(9,1)$，还要排除十二人 141 次且 $E_2g=0$。这已蕴含 $E_3g=0$。取单人上限 $141-113=28$，按总导数、低体、十体、三指数和至少 68 的输出为零及 $E_3=0$ 依次消元，\par
+\paperformula{238500\longrightarrow1227\longrightarrow289\longrightarrow153
+ \longrightarrow126\longrightarrow65 .}
+在中心 $0,1$ 取 $E_2$。首个三元组只能是 $0,1,2$，有 8993 行。余下九个指数任选三个，乘 (A.16) 的差积及排列符号，按余下六元组合并成 65108 行。省去公共的 $1/2$，指定 65 行的行列式模素数为 18025。输入由 \texttt{torus/rank/check141.py} 生成，行标和收缩见 \texttt{torus/extra141\_rows.csv} 与 \texttt{torus/extra141.py}。\par
+\paperhead{十三人的输入空间}
+十二人下界先给十三人次数至少 162，且 $E_3$ 单射到 166。若 $t=162$，则单人上限 25，$(k,j)=(4,3)$ 在 (A.14) 有 $r=0$，电子最高幂至多 $25-3-21=1$。移走一个中心后，十人最低次数 91 给余阶至少 $91-45-32-12=2$，故中心最高幂至多 $-2$。乘 $\prod_{i,a}(y_a-x_i)^2$ 清分母，应用上面的伴随式并消去新增幂，得 $0\le4-6$，矛盾。\par
+在 $t=163,\ldots,166$ 的平移不变候选中写 $u_p=[X^p]g$，$X$ 是末电子。$u_{26}\in V_{12,t-26}$，且 $u_{p+1}=-\mathcal D u_p/(p+1)$。因此任一幂至少 26 的部分 $A$ 全由已知十二人空间决定。重复幂置零，同一指标集合的不同排列按交替符号相等。余多项式 $Z$ 的上限全为 25，$C_b=325<2t$，故 $\mathcal DZ=-\mathcal DA$ 至多有一解。\par
+具体令 $f=\mathcal DA$，先令所有越出上限的项为零。置 $h=C_b-2(t-1)$，$c_0=1$，$c_i=c_{i-1}/[i(h-i-1)]$。所有和因 $\mathcal U$ 幂零而有限。计算\par
+\paperformula{\begin{aligned}
+ P f&=\sum_{i\ge0}c_i\mathcal D^i\mathcal U^i f=f+\mathcal D Z,\quad
+ Z=\sum_{i\ge1}c_i\mathcal D^{i-1}\mathcal U^i f,\\
+ \mathcal U\mathcal D^i\mathcal U^i f
+ &=\mathcal D^i\mathcal U^{i+1}f-i(h-i-1)\mathcal D^{i-1}\mathcal U^i f\quad(i\ge1).
+\end{aligned}}
+第二式由交换子逐次移过 $\mathcal D$ 得到，求和时相邻项相消，故 $\mathcal UP f=0$。若补全可行，$f$ 属于 $\operatorname{im}\mathcal D$，$P f$ 同时属于该像和其正交补，必为零。反之 $P f=0$ 即给出补全。按上述步骤取系数得到\par
+\paperformula{\begin{array}{c|rrrr}
+ t&163&164&165&166\\\hline
+ u_{26}&1&9&27&82\\
+ \text{alternation}&1&9&24&70\\
+ P f=0&1&3&9&30\\
+ \text{subgroup tests}&0&3&9&30
+\end{array}}
+末行在 163 次用九人 74 次切片。加回总导数前一档，后三档上界为 $3,12,42$，由 $E_3D_{13,t}$ 的同秩子式取满。复算用 \texttt{torus/rank} 下的 \texttt{test.py}、\texttt{lall.py}、\texttt{t163.py} 和 \texttt{build.py}。\par
+\paperhead{十四人 193 次的上下界}
+由十三人最低次数 164，十四人至少有 $\lceil14\cdot164/12\rceil=192$ 次。依次检验 $t=192,193$ 的平移不变最低档，单人上限 $t-164\le29$。所有幂都不超过 27 时，$2t>14\cdot27$ 与伴随不等式矛盾。仍用末电子 $X$，置\par
+\paperformula{w=[X^{28}]g,\qquad w_{29}=[X^{29}]g=-\mathcal D w/29,\qquad
+ w\in V_{13,t-28},\quad \deg_iw\le27.}
+上限来自 $t-28-137\le28$，且提取过的幂 28 不能重复。若 $w=0$，$w_{29}=0$，故 $w$ 唯一确定 $g$。记 $e_i=z^i$，$\wedge$ 为添一行幂后交替化。在 $\mathcal D(e_{28}\wedge w+e_{29}\wedge w_{29})$ 中，含 28 的两项抵消，含 29 的项因 $\mathcal D w_{29}=0$ 消失。要由低幂部分补全，必须在上限 27 内满足\par
+\paperformula{e_{27}\wedge w\in\operatorname{im}\mathcal D .}
+当 $t=192$，$w$ 在 164 次三列内。当 $t=193$，令 $v=\mathcal D w/23$，$z_0=w-\mathcal U v$，$\mathcal U$ 取十三人上限 27。$v$ 为 164 次，故 $\mathcal Dv=0$，$\mathcal D\mathcal U v=(13\cdot27-328)v=23v$，所以 $\mathcal Dz_0=0$。$\mathcal U v$ 仍在受检空间，因为 $v\in D_{13,164}$，且\par
+\paperformula{\begin{aligned}
+ [z^2\partial,z^a\partial^r]&=(a-2r)z^{a+1}\partial^r-r(r-1)z^a\partial^{r-1},\\
+ \left(\sum_i z_i^2\partial_i\right)V_\ell^2&=2(\ell-1)\left(\sum_i z_i\right)V_\ell^2 .
+\end{aligned}}
+第一式仍为允许行，第二式的对称乘子逐行分配。因此 $z_0$ 落在 165 次平移不变列中，在九列上将含幂 28 的行置零得八列上界。$w$ 共至多 $8+3$ 列。\par
+下面直接检验补全条件。对上述平移不变的十三人列 $v'$，记 $R=13\cdot27-2\deg v'$。写 $s=0$ 或 1，以处理 $w$ 的 $v'$ 或 $\mathcal Uv'$ 分量。定义\par
+\paperformula{\begin{aligned}
+ J(v',s)&=\sum_{i=0}^{R-s}\frac{(-1)^i}{i!}e_{27-i}\wedge\mathcal U^{i+s}v',\\
+ c(R,s)&=\sum_{i=0}^{R-s}\binom{i+s}{s}\binom{R-s}{i}/\binom{27}{i}.
+\end{aligned}}
+由交换子得 $\mathcal D\mathcal U^i v'=i(R-i+1)\mathcal U^{i-1}v'$。取 $i=R+1$ 并用伴随式得 $\mathcal U^{R+1}v'=0$。因 $\mathcal Ue_{27-i}=i e_{28-i}$，相邻两项相消，故 $\mathcal UJ=0$。另一方面，在模去 $\operatorname{im}\mathcal D$ 后对 $e_{28-i}\wedge\mathcal U^{i+s}v'$ 求导给出\par
+\paperformula{e_{27-i}\wedge\mathcal U^{i+s}v'
+ \equiv-\frac{(i+s)(R-i-s+1)}{28-i}e_{28-i}\wedge\mathcal U^{i+s-1}v'\quad (i\ge1).}
+递推后 $J(v',s)\equiv c(R,s)e_{27}\wedge\mathcal U^s v'$。故 $J/c$ 是相应列到 $\ker\mathcal U$ 的正交投影。补全要求这些投影的组合为零。$c(23,0)=28/5$、$c(21,0)=4$、$c(23,1)=58/3$，均为模素数单位。取递增十四元组上的 Slater 系数，列秩不受这些缩放影响，\par
+\paperformula{\begin{array}{c|ccc}
+ t&\#\text{ inputs}&\operatorname{rank}_{65521} J\ \text{on selected rows}&\dim_{\max}\\\hline
+ 192&3&3&0\\193&8+3&8&3
+ \end{array}}
+具体用 \texttt{torus/rank/build.py} 生成的 \texttt{p164.npz}、\texttt{p165.npz} 中的幂表和列矩阵。选行和外幂计算见 \texttt{hole/cert/base14.py}、\texttt{spin.cpp}。每个抽取行都满足幂上限 27、总和 $t-1$，非零子式已足够。故 192 次无解，193 次至多三维。\par
+反向在 (VII.D) 按 $(a-r,r)$ 字典序取所有位移低于 3 的十二行，再取位移 3 的两行，导数阶对依次为 $(0,1),(0,2),(1,2)$。用 (A.16) 对这三列取\par
+\paperformula{\begin{aligned}
+ &[x_1^5x_2^b y_1^0y_2^{43-b}y_3^{56}y_4^{77}]E_4g,\qquad b=8,9,10,\\
+ &M\equiv\begin{pmatrix}1515&4291&24195\\25779&53385&30266\\10074&37959&1940\end{pmatrix},
+ \qquad\det M\equiv1072\pmod{65521}.
+\end{aligned}}
+该矩阵可由 \texttt{sphere/audit\_direct.py} 的 \texttt{mat(4)} 直接展开。因此三列独立，取满 $V_{14,193}$。对衰减的 $(2,4)$，每个中心给一个简单极点，每个电子承受两个。按分配作部分分式展开，由对称性各项的系数相同，故取 $y_4^{-1}$ 系数非零，三中心界给 $r+1\ge-1$。边界 $r=-2$ 对应 $t=193$。衰减要求 $E_4g$ 的 $y_4$ 次数低于 $3\cdot21+2\cdot7=77$，故上述三行全零，与单射矛盾。\par
+\paperhead{三组合并的两个截止点}
+最后说明 $E_3$ 单射至 167 和 197 次的计算。十三人在 167 次若有首个核向量，则由十二人下界 141，单人上限为 26，且 $2t>13\cdot25$。取非零的 $u_{26}$，余十二人 141 次，上限 25，落在 $\ker E_3\cap\ker\mathcal D$。与先前的上限 28 相比，按相同顺序消元得到\par
+\paperformula{145845\longrightarrow627\longrightarrow222\longrightarrow111
+ \longrightarrow84\longrightarrow53 .}
+在其余幂上限 25 内，高幂求导只余 $26e_{25}\wedge u_{26}$。上面 $P f=0$ 的矩阵对这 53 列秩为 53，故十三人 $E_3$ 核至少 168 次。十四人由次数不等式至少 196 次。若为 $t=196,197$，最高幂 $p$ 分别为 28、29。取 $w=[X^p]g$，它是十三人 168 次平移不变列，$E_3w=0$，逐人幂至多 $168-141=27$。\par
+合一组取指数和 $p+27+26$，剩十一人 115 次在 $E_2$ 核内，故为零。不含 $p$ 的三列之和不够大，含 $p$ 的只能另取 $27,26$。由 (A.16) 这排除了 $w$ 中同时含二者的行。令 $w_i$ 为 $w$ 的末电子 $i$ 次系数，则\par
+\paperformula{\deg w_{27}=141,\quad\mathcal D w_{27}=0,\qquad
+ \deg w_{26}=142,\quad\mathcal D w_{26}=-27w_{27}.}
+两者均有上限 25。因 $\mathcal D\mathcal U w_{27}=18w_{27}$，$w_{26}$ 在平移不变空间与上述 53 列的 $\mathcal U$ 像之和内。对这组上界依次施加子组、十人、三列和至少 69 的输出为零以及 $E_3=0$，得\par
+\paperformula{717+53\longrightarrow417\longrightarrow330\longrightarrow303\longrightarrow255.}
+此时求导只余 $26 e_{25}\wedge w_{26}$，补全检验秩 255，迫使 $w_{26}=w_{27}=0$。这与 $2\cdot168>13\cdot25$ 矛盾。两组矩阵见 \texttt{torus/rank} 下的 \texttt{check13.py}、\texttt{u26.py}、\texttt{lift\_extra.py} 和 \texttt{cross.py}。\par
+\paperhead{中心幂与衰减检验}
+对任何一个中心 $Y$ 在无穷远展开。定义作用在原电子多项式上的取系数算符，其中 $Z'$ 是除该组三人以外的电子，\par
+\paperformula{\Gamma_i g=[Y^{-i}]\frac{E_1g(Z';Y)}{\prod_{z\in Z'}(Y-z)^7}.}
+逐项展开逆乘子只产生对称多项式，故保留余人的检验。由 (A.14)，$[Y^{-i}]H$ 用 $\Gamma_i g$ 和少一个中心的同一公式得到。衰减要求 $E_{j-1}\Gamma_0g=0$。与适用时的 $E_{j+1}g=0$ 联立。下表列出尚需排除的 $r$，列数为所用输入数，秩亏部分由整数列关系消去。$(4,3)$ 的后两档还允许低次输入乘自由电子的一、二次对称式。\par
+\paperformula{\begin{array}{c|rrrrrrrr}
+ (k,j)&(2,3)&(3,2)&(4,2)&(4,3)&(4,3)&(4,3)&(5,2)&(7,1)\\
+ r&-2&-1&2&2&3&4&8&21\\
+ \#\text{cols}&3&1&3&3&15&60&42&108\\
+ \text{rank}&3&1&3&3&15&60&42&105
+\end{array}}
+对 $(3,3)$，在十二人 137 至 139 次 $\Gamma_0$ 为秩 $1,9,27$ 的方阵，后接九人的 $E_2$ 仍单射。以上用 \texttt{torus/rank/base.py}。一般地令\par
+\paperformula{G_{k,j}=V_k(x)\prod_{i,a}(y_a-x_i)^2H,\qquad
+ \deg G_{k,j}=r+\tbinom k2+2kj .}
+该式清尽极点。中心衰减时每个中心的幂至多 $2k-1$。下文用到 A9 中仅依赖取最高幂及次数不等式的 (A.17)。三、四人所需界只用到刚证的低体格子，可先求出。\par
+对 $(5,3)$，若有中心不衰减，取其最高幂由 $(5,2)$ 得 $r\ge8$。全衰减时 (A.17) 给 $3r\ge10+3\max(1,9-r)$，故 $r\ge7$。检验 $r=7,8,9$，电子次数 $t=187+r$。由 $E_3$ 单射至 197 和 $\mathcal D E_3g=0$ 得 $\mathcal Dg=0$。取 $a=r+21$，$u_p=[x_5^p]g$，则 $u_a\in V_{13,166}$，有 42 列，$u_{p+1}=-\mathcal Du_p/(p+1)$。把 (A.14) 的分母在 $X=x_5$ 无穷远展开，$G_{5,3}$ 中次数至少 $a-15$ 的部分等于下式同次数部分，略去全局符号，\par
+\paperformula{\sum_{p\ge a}X^{p-15} W(u_p)\prod_{c=1}^3(1-y_c/X)^{-5},
+ \quad W(u)=\frac{E_3u}{V_3(y)^{21}\prod_{i=1}^4\prod_{c=1}^3(y_c-x_i)^5}.}
+反对称性给出其他电子的高幂。余电子上限 $r+5$，中心上限记为 $b$。再用 $P f=0$ 补全，得到\par
+\paperformula{\begin{array}{c|rrrr}
+ (r,b)&(7,9)&(8,9)&(8,10)&(9,9)\\\hline
+ \text{cap and symmetry}&30&38&41&39\\
+ \text{completion}&0&0&41&39
+\end{array}}
+前两列排除衰减的临界档。$r=8$ 的无条件情形取 $b=10$，再要求自由电子三人合并为零，即三幂 $0,1,2$ 的系数为零，余 27 列。计算见 \texttt{torus/rank} 的 \texttt{get.py}、\texttt{tail.py} 与 \texttt{plus.py}。\par
+\paperhead{六人三中心的联合检验}
+若 $(6,3)$ 有 $r\le14$，移去一人或一中心，分别用五人三中心与六人二中心界。最高电子幂 $\alpha\le r-8$，中心最高幂至多 $r-15$，故 $2r\le6(r-8)+3(r-15)$，只能有 $r=14,\alpha=6$。令 $Q'=V_3(y)G_{6,3}$，则\par
+\paperformula{\deg Q'=68,\qquad\deg_{x_i}Q'\le17,\qquad\deg_{y_a}Q'\le13.}
+$[x_6^{17}]Q'$ 由上述 27 列乘 $V_3(y)$ 得到。乘法时每个不同的中心幂排列各取一次，再按行列式符号相加。其余项上限和 $6\cdot16+3\cdot13=135<136$，故每列至多一个补全，记为 $Q_i$。另一方面，$[y_3^{-1}]H$ 来自十二人 141 次、$E_3=0$ 的列，因更低次数无此核而平移不变，即上文的 65 列上界，记为 $v_s$。在 $y_1=0,y_2=1$ 提取 $y_3^{13}$，按 (A.14) 约去共同因子得到两种展开的相容条件\par
+\paperformula{\sum_{i=1}^{27}\lambda_i\prod_{\nu=1}^6(1-x_\nu)^5
+ [Y^{13}]Q_i(x;0,1,Y)
+ =\sum_{s=1}^{65}\mu_s\frac{(E_2v_s)(x;0,1)}{\prod_{\nu=1}^6 x_\nu^5}.}
+在 \texttt{torus/rank/certificate6.csv} 的 92 个递增六元组 $c$ 上取系数。左边对每个 Slater 指标 $a$ 乘 $\det_{i,j}[(-1)^{c_j-a_i}\binom5{c_j-a_i}]$，越界项为零。右边按 (A.16) 留下自由指标 $c+(5,\ldots,5)$。右列在前、左列在后的矩阵 \texttt{matrix92.csv} 模行列式为 57546，故 $\lambda=0$，排除 $r=14$。\texttt{check92.py} 重建两边，\texttt{quick.py} 只核对给定方阵。\par
+为核对具体数值，前 65 列按 \texttt{check92.py} 的约定，省去第二个三人中心的公共因子 $1/2$。若保留这个因子，行列式变为 $57546\cdot 2^{-65}\equiv24089\pmod{65521}$，两种归一化均给满秩。\par
+\paperhead{五人四中心的边界}
+若四个中心衰减，(A.17) 给 $3r\ge15+4\max(1,9-r)$，只剩 $r=8$ 待排除。由 $16\le5\alpha-4,\ \alpha\le8-3$ 得 $\alpha=4$ 或 5。\par
+当 $\alpha=5$，取电子最高幂后得到四人四中心三次函数。它各中心均有界。否则取正最高幂后再移走至多一个不衰减中心，余阶低于三，违反四人二至四中心衰减界。三人四中心一般界为 $-1$，故电子最高幂至多四。相应 $G'=G_{4,4}$ 总次数 41，电子和中心上限为 15、8。对递增电子指标 $a$ 与非降中心指标 $b$ 施加\par
+\paperformula{\sum_{\nu\le i}a_\nu+\sum_{\nu\le j}b_\nu\ge\tbinom i2+2ij+c_{ij},\quad
+ (c_{ij})_{\substack{1\le i\le4\\0\le j\le4}}=
+ \begin{pmatrix}0&-2&-2&-2&-2\\0&-2&-2&-2&-2\\2&-1&-1&-1&-1\\4&2&2&2&3\end{pmatrix}.}
+矩阵取已证子组下界，末格为该首项次数。23438 个指标经总导数检验余 127 列。记 $A_p=[y_4^p]G'$，展开 $\prod_i(1-x_i/y_4)^{-2}$ 取前两项。由 $\Gamma_0,\Gamma_1$ 依次要求\par
+\paperformula{A_8\in W(V_{13,165}),\quad A_7+2\left(\sum_i x_i\right)A_8\in W(V_{13,166}),
+ \qquad 127\to41\to0 .}
+当 $\alpha=4$，$G_{5,4}$ 次数 58，上限 16、9 的和恰为 116，故 $\mathcal U G_{5,4}=0$。仍记 $A_p=[y_4^p]G_{5,4}$，去掉 $y_4$ 的升算符记为 $\mathcal U'$。逐次比较系数有 $(10-p)A_{p-1}=-\mathcal U'A_p$，所以 $A_9\ne0$。它来自上文 $(r,b)=(9,9)$ 的 39 列，加电子上限 16 后余 36 列。交换 $y_3,y_4$ 要求\par
+\paperformula{[y_3^9](-\mathcal U'A_9)=[y_3^8]A_9 .}
+此方程模秩 36，矛盾。两支计算见 \texttt{torus/rank} 下的 \texttt{mixed.py}、\texttt{top.py}、\texttt{sing.py}。所用输入依赖次序列在同目录的 \texttt{run.py}。\par
+\paperhead{推论 A9 · 任意多个中心}
+衰减时逐中心作部分分式展开，每人最多承受二次极点，故 $j\le2k$。设每个电子最高幂 $\alpha$，中心最高幂 $-\beta$。乘 $\prod(y_a-x_i)^2$ 清分母后，平移不变多项式的两倍次数不超过各单变量上限之和。确切地，令 $\mathcal D=\sum\partial_i,\ \mathcal U=\sum(b_i z_i-z_i^2\partial_i)$，在上限 $b_i$ 的二项式内积中两者互为伴随。$\mathcal D f=0$ 给 $\|\mathcal U f\|^2=(\sum b_i-2\deg f)\|f\|^2$。消去分母贡献得 $2r\le k\alpha-j\beta$。\par
+设 $L_{k,j}$ 为衰减下界，$j=0$ 取无中心下界。移走一个中心的最高幂，余中心仍衰减。取一名电子最高幂后至多两个中心不再衰减，依次取走它们的非负最高幂不增加次数。令 $m$ 为剩余项的下界。由 $\alpha\le r-m$ 得\par
+\paperformula[A.17]{(k-2)r\ge km+j\max(1,L_{k,j-1}-r),\qquad
+m=\min_{\max(0,j-2)\le l\le\min(j,2k-2)}L_{k-1,l}.}
+也可直接用 $q_{k-1,j}$ 的已证联合下界。逐行代入，$k=3$、$j=4,5,6$ 得 $1,2,3$，$k=4$、$j=4,5,\ldots,8$ 得 $4,5,\ldots,5$，$k=5$、$j\ge5$ 得九，$k=6$、$j\ge4$ 得十五，$k=7$、$j\ge3$ 得二十二（$j=3$ 取 $m=15$）。首个跌破已证界的中心数必属衰减，故 $j\ge2$ 时恒有 $q_{6,j}\ge15,q_{7,j}\ge22$。\par
+\papersection{Poles}{附录 A · 排除中间合并层}
+\paperhead{引理 A10 · 提高联合阶}
+假定 $h\ge2$ 为最大合并数，$s=N-3h\ge6$。先证 $R_h$ 全纯，且自由电子的三、四人阶至少为二、五。若 $s\ge9$，由 (A.15) 有 $q_{9,1}\ge40$。若 $q_{9,0}=39$，与每个余人相遇至少十二阶，已经用尽 (A.13)，还要与每个中心至少一阶，矛盾。$s=9$ 时没有余人但可用次数为零。逐个固定 $j=0$ 倒推，用第一中心下界防止极点，得到下表。下行末两格和 $q_{10,1}$ 用 (A.17) 中 $(k-2)r\ge kq_{k-1,j}+j$，仅在下降时需要。\par
+\paperformula{\begin{array}{c|rrrr}k&7&8&9&10\\\hline j=0,1&21&30&40&51\\j=2&22&31&40&51\end{array}}
+故 $q_7\ge21$，$q_6\ge13$。六人十三次的无中心首项在任意三人重合时为零。若可合三对，提出对间四次差后只余平移不变对称一次式，为零。若至多两对，需四次对间差、四条二次对单差和二次单人差，至少十四次。故 $q_6\ge14,q_5\ge8,q_4\ge3$。\par
+若 $q_7=21$，取达到它的最大中心数 $j\le1$。组心与每名余人至少九阶、每个余中心至少一阶。取尽至多一阶的三人组 $b$、非正阶的两人组 $c$，余 $u$ 名单人。七人组与三类至少为 $29,19,9$ 阶。对三人组，附带中心至多一时用 $51-21-1$，否则用 $27+2$。两人组无中心时用 $40-21$，否则用 $18+1$。单人与其余各组至少二阶，由 $q_4\ge3$ 及抽尽低阶组保证。设 $l=s-7$。\par
+\paperformula[A.18]{\begin{aligned}
+l&=3b+2c+u,\qquad 9l+2b+c\le\tfrac{28}3l,\\
+9+2(b+c+u-1)&\le\tfrac43(s-1)\quad\Longrightarrow\quad l/3-1/2\le2b+c\le l/3 .
+\end{aligned}}
+首行保证 $u>0$，故可计单人。$l\equiv2\bmod3$，区间没有整数。于是 $q_7\ge22$，并由 $6r\ge8\cdot22+j$ 排除 $q_8<30$ 的首次下降。若 $q_6=14$，最多附一个中心，余人各八阶已饱和，不能再有未用中心。$s=6$ 时直接从 (A.15) 取达到 $q_6<15$ 的最大 $j$，零次数同样排除未用中心。故统一有\par
+\paperformula{q_6\ge15,\qquad q_5\ge9,\qquad q_4\ge4,\qquad q_3\ge0.}
+若 $q_3=0$，用尽每个余人的四次差，按 A2 传递后余人的三人阶至少 $15-12=3$。余商有极点则 $q'_1\le-1$，由前两步增量一、二得 $q'_3\le2$。无极点则合一对与余人每人三阶超过每人可用 $8/3$，无对可合也因每对二阶超过 $4/3$。故 $q_3\ge1$。\par
+依次取尽四阶的四人组 $a$、一阶三人组 $b$、非正阶两人组 $c$，余 $u$ 单人。若 $a,b>0$，计三人组得 $17a+13(b-1)+8c+4u\le4(s-3)$，即 $a+b\le1$。若 $a>0$，故 $b=0$。计四人和单人得\par
+\paperformula{\begin{aligned}
+22(a-1)+11c+5u&\le\tfrac{16}3(s-4)&\Longrightarrow&& u&\ge2a+c-2,\\
+5a+2c+2(u-1)&\le\tfrac43(s-1)&\Longrightarrow&& 2u&\le a+2c+2.
+\end{aligned}}
+首式和 $s\ge6$ 保证单人存在。只余 $a=1,u=c,c+1$ 或 $a=2,u=c+2$，均违反 $3\mid s$。故 $q_4\ge5$。\par
+\paperhead{引理 A11 · 简单留数的消去}
+若 $q_3\ge2$，有极点时 (A.13) 迫使 $q_1=-1,q_2=0$。先取这个极点，再取尽零阶配对 $c$ 和单人 $u$。首个极点与配对至少三阶，与单人至少一阶。其余单人对配对及彼此至少二阶。计首个极点及一名单人得\par
+\paperformula[A.19]{3c+u\le\tfrac43(s-1),\qquad 1+2c+2(u-1)\le\tfrac43(s-1),\qquad s=1+2c+u.}
+首式给 $u\ge c$，第二式给 $u\le c+1$，均与整除性冲突。若 $q_3=1$，取此首项再用 A2 传递得余三、四人阶至少 $15-1-12=2,22-1-16=5$。由刚才的计数余商无极点。因此先取任一独立负阶单人或两人后，未用三人阶至少为二（分离组心处取系数可交换）。若 $q_1=-2$，$q_2\ge-1$，首极点与配对、单人仍至少 $1+2=3,-1+2=1$，再次违反 (A.19)。\par
+剩余可能只有简单极点。为排除乘积极点，先取尽负阶两人，再取尽负阶单人 $a$，其余取尽零阶对和普通单人 $b$。令 $c$ 包括全部对，$u=a+b$。若有负阶两人或至少两个负阶单人，负阶单人对各对至少三阶，对普通单人至少一阶，彼此至少二阶（两次留数同时交换中心与电子为对称）。故 $a>0$ 时\par
+\paperformula{3c+b+2(a-1)\le\tfrac43(s-1),\quad 2c+a+2(b-1)\le\tfrac43(s-1)
+\quad\Longrightarrow\quad 3a-2\le u-c\le(3a+2)/2.}
+首式先保证 $b>0$，两式只容 $a=1,2$，区间内无三的倍数。若 $a=0$，对间至少六阶，(A.5) 给 $c=u$，每对剩余次数仅 $2/3$，两个负阶对却需第七阶。因此至多一个负阶对，且不能另有负阶单人。若起初有两个独立负阶单人，先固定它们，外部已无负阶对，仍由上式排除。故二重留数恒零。\par
+取 $T_i=[(y_a-x_i)^{-1}]R_h$。异中心异电子由二重留数为零排除，共用电子或共用中心由 $q_1,q_2\ge-1$ 排除，故 $T_i$ 全纯。固定 $S$ 及自由电子间差，余中心方向平坦。沿 $x_i,y_{b\ne a}$ 同移 $-3v$、$y_a$ 移 $(N-3)v$，总和固定，$R_h$ 为椭圆函数。每名电子有 $N^2$ 个同斜率副本，另一中心可作整格点补偿，留数相同，故 $\sum_i T_i=0$。\par
+含 $i$ 的三人组二次首项由交换另两人写成 $F_i=\alpha[(x_j-x_i)^2+(x_k-x_i)^2]+\beta(x_j-x_i)(x_k-x_i)$。若全零则去掉简单极点后至少二阶，与 $q_3=1$ 冲突。对全部自由三人组各取二次并除中心间十二次差。组内 $\sum_i F_i=(2\alpha+\beta/2)\sum_{i<j}(x_i-x_j)^2$。余组系数由 A2 饱和传递落在 A3，固定 $S$ 时与被取组中心无关。故得到\par
+\paperformula[A.20]{\sum_{a=1}^{s/3}D(S;u_1,\ldots,\widehat u_a,\ldots,u_{s/3})=0\quad\Longrightarrow\quad D=0\quad\Longrightarrow\quad 4\alpha+\beta=0.}
+第一步将最后变量取两个值相减，差函数满足少一个变量的同类式。归纳得 $D$ 为常数，再代回。第二步用 A3 的二次限制单射。现在联合两中心与三人，可能的一次首项仅为 $\sum_i F_i\sum_{a=1}^2(y_a-x_i)^{-1}$。按 (A.14) 为九人 73 次，取 $y_1=0,y_2=1$。27 个微分列加总导数为零后至多 18 列，按 (A.16) 合并秩 18，添 $\alpha=1,\beta=-4$ 的目标乘 (A.14) 分母后秩 19，矛盾。\par
+因此 $R_h$ 全纯，余人三人重合时为零，由对称性至少二阶。若 $h\ge3$，保持 $S$ 与电子差不变，将三个中心移到非零三人二次读出处，得到与中心无关的二次项。它对应十二人 140 次。令三中心为 $0,1,Y$，(A.14) 分子中每个 $x_i$ 次数至少七。按 (A.16) 将 $x_1$ 次数小于七的系数置零，在总导数核和子组检验留下的 55 个候选列上秩为 55，排除。故 $s\ge6$ 时至多合并两组。\par
+这一步用 \texttt{torus/extra140.py}。输入为 \texttt{rank/prepare.py} 生成的 \texttt{v140.npz} 的前 55 列，先取三元组 $0,1,2$。余九个指标中取三个给 $x$，其最小幂小于七，再按 (A.16) 分配两个三元组给 $1,Y$。按 $Y$ 幂叠行即可。将最小幂上限从六降到五时只能检验到秩 39，故这里需要全纯性给出的第七次差。\par
+\papersection{TwoResidues}{附录 A · 四十二维与二十八维的来源}
+\paperhead{引理 A12 · 九人首项的约束}
+设 $p_9=d,\ p_{10}\ge d+12$。置九人于 $u+\epsilon t_i$ 且 $\sum t_i=0$。取 $a=d,d+1$ 的系数后除每名余人十二次差，记为\par
+\paperformula{G_a=\frac{[\epsilon^a]P(u+\epsilon t,x)}{\prod_i E(x_i-u)^{12}},\qquad
+Q_G=\tfrac43\sum_{i<j}(x_i-x_j)^2+\tfrac73(9u+\sum x_i)^2.}
+$G_d$ 全纯，$G_{d+1}$ 至多有简单极点。二者乘子相同，因为线性修正正比于 $\sum t_i$。沿 $u\mapsto u+(N-9)v,\ x_i\mapsto x_i-9v$，前者为常数，后者总留数为零。在所有 $x_i=u$ 的碰撞点，将十人 $d+12$ 次项除余人差后平均为 $H(t,z)=z^{12}A(t)+z^{11}B(t)+\cdots$。各点斜率 $-N$ 相同，$A=G_d$，在 $\sum t_i=0$ 上 $B=0$。平移 $t_i\mapsto t_i+c$ 使 $B\mapsto B-12cA$。乘回电子差得\par
+\paperformula[A.21]{9B+12e_1(t)A=0,\qquad
+f=V_{10}H,\qquad 9[z^{20}]f+21e_1(t)[z^{21}]f=0,\quad e_1(t)=\sum_{i=1}^9 t_i .}
+\paperhead{命题 A13 · 三人恒零时上界为四十二}
+若 $P$ 在任何三人重合时为零，$E_1$ 在十人至 95 次的单射性给 $p_{10}\ge51$。A2 得 $p_9\ge39,p_8\ge29,p_7\ge20$。若 $p_7=20$，余人合最多 $c$ 对和 $u$ 单人，$l=N-7=2c+u$。配对与七人组至少十九阶，单人至少九阶。故 $9l+c\le28l/3$，必有单人，再由 $9+2(c+u-1)\le4(N-1)/3$ 得 (A.18) 同一个无整数区间。于是 $p_7\ge21$，按 A10 的六人计数得 $p_6\ge14,p_5\ge8,p_4\ge4$。\par
+先证明 $p_9\ge40$ 时的上界。此时 $p_8\ge30$，按 (A.18) 排除 $p_7=21$（只需配对和单人）。故 $p_7\ge22$。读六人十四次项，内部形状至多二。能合三对时，除十二次差只余三中心平移不变对称二次，至多一维。其核至多合两对，所需次数 $4+8+2=14$，至多再一维。一对已需 $8+12=20$。每个形状都以八次外差饱和，余人三人至少二阶，四人至少 $51-14-32=5$ 阶。由 A3 得 $2\cdot14$ 维上界。再入核，$p_6\ge15$，由 A10 末尾的四人计数得 $p_4\ge5$，故余核至多十四。合计 $42$，A5 的 $P_0,P_A,P_C$ 恰取满。此论证对九名电子且 $p_9\ge40$ 也成立，六人读出后仅余三人，无须十人界。\par
+现排除 $d=39$。对 (A.21) 的 $f$，总次数为 96。单变量指数上限为 21。两端各自的前缀下界是 $(0,1,5,10,18,29,42,57,75)$。按 (A.16) 取三条标量行\par
+\paperformula{\begin{aligned}
+J_8&=[z^{(0,1,4,5,8,11,13,15,18,21)}],\\
+J_{63}&=[z_{1:6}^{(0,1,4,5,8,11)}(z_{7:9}-1)^{(0,1,4)}z_{10}^{21}],\\
+J_{44}&=[z_{1:4}^{(0,1,4,5)}(z_{5:8}-1)^{(0,1,4,5)}z_9^{17}z_{10}^{21}].
+\end{aligned}}
+括号表示在所列中心取多元系数。8899 列逐指数降一乘原指数形成 $\mathcal D$，重复指数丢弃。模 $65521$ 的秩为 $8891$，叠 (A.21) 后为 $8898$，再叠任一行均为 $8899$。故若 $G_{39}\ne0$，必有 $G_{39}=A_*(t)g(u,x)$，固定形状的三个读出均非零。它们依次给八人二十九次、六人十四次与三人二次联合项、两组四人四次项。四人四次只要限制到两对就单射，否则一对时至少需六次。因此第三个读出保证九人内可合四对。\par
+设余 $3r=N-9$ 人在 $g$ 中最多合 $c$ 对。先用 $J_8$ 读八人，令另一人趋近组心的十次系数即恢复上述配对，故 $10(3r+1)+2c\le32(3r+1)/3$，即 $c\le r$。余单人各须与其他单人及对至少二阶，得 $2(3r-c-1)\le4(3r-1)/3$，即 $c=r$。按 (A.5) 仅除对间四次差，(A.6) 多出 $2\sum_{i<j}(w_i-w_j)^2$。单人差方向仍平坦，令各对同移后 A3 的负行列式检验不变。故全部 $r$ 个三人二次读出非零。\par
+在 $g$ 中不能再有九人三十九次项。否则两个分离九人读出可交换，第二形状也为 $A_*$，能合四对，余 $3(r-3)$ 人由上述单人计数至少还能合 $r-3$ 对，超过 $r$。故 $r\ge3$ 时，固定 $u$，$g$ 由已经证明的 $p_9\ge40$ 部分张成，且 $P_C$ 可合 $r+1$ 对，故只余 $P_0,P_A$。\par
+最后取原商中六人十四次、其余 $m=r+1$ 组三人各二次项 $L$，形状按 $J_{63}$，置\par
+\paperformula{D(u,y)=\frac{L}{\Delta(y)^{12}\prod_{a=1}^m E(y_a-u)^{24}},\quad
+S=6u+3\sum_a y_a,\qquad Q_D=7S^2/3.}
+沿 $u\mapsto u+mv,\ y_a\mapsto y_a-2v$，极点仅在 $y_a=u$，至多一阶，因为 $39-14-2=23$。留数由 $J_{63}$ 给出，为非零常数乘 $g$ 的余组三人二次读出除 $\Delta(y_{\widehat a})^{12}$，记为 $B(S;y_{\widehat a})$。跨余组差恰抵消，因 $12\cdot3=24+12$。固定 $S$ 时它在所有余中心共同平移下不变。各中心格点位移之和为三倍格点时可用九人中心整周期补偿。若 $3\nmid r$，减去共同位移即得到各自双周期。若 $3\mid r$，由上段和 A5，$B$ 是 $1,\sum\wp(y_i-y_j)$ 的线性组合，系数只依赖 $S$（共同平移任意改变余中心和），故同样双周期。各碰撞副本的斜率相同，留数和即 (A.20) 的删除式，强迫 $B=0$，与非零读出冲突。故 $\dim Z_0=42$。\par
+\paperhead{命题 A14 · 第二次合并消失，第一次合并贡献二十八维}
+取 $Z_2$ 中一次合并非零的态，先只用 (A.12) 的 $R_1$。若能再合一组，根据 A10、A11，$R_2$ 全纯且自由电子属于 A3。于是\par
+\paperformula{R_1(x',t^{[3]};y)=\prod_i E(x'_i-t)^4 R_2(x';t,y),\qquad
+(4(k-3)+b_{k-3})_{k=3}^{10}=(0,4,8,14,22,30,40,52).}
+取 $b_0=b_1=b_2=0$。若某个待排除的 $q_{k,j}$ 严格低于表值，再合内部三人时该首项必为零，所以 A8 仍适用。由此 A10 到 (A.18) 的推导对 $j\le1$ 仍成立，得 $q_7\ge22,q_6\ge14,q_5\ge8,q_4\ge3$。若 $q_{4,0}=3$，合内部三人恒零需至少四阶。若 $q_{4,1}=3$，抽出后外部三人亦不能合并，因 $R_2$ 在该四人上至少六阶。对余人最大配对得 $11c+5u\le16(s-4)/3$ 及 $5+2(c+u-1)\le4(s-1)/3$，即 $c\le u\le c+1$，与 $3\mid4+2c+u$ 冲突。故 $q_4\ge4$。\par
+把原 $P$ 首项合一次，用每名外人四次差和 A8 的 $E_1$ 单射（六人 26 次直接用一个微分列）得 $(p_4,\ldots,p_{10})\ge(2,6,12,19,28,38,50)$，其中七人由八人倒推。排除 $d=38$ 用 (A.21)。此时十人电子次数 95，单变量上限 21，前缀下界 $(0,1,3,8,16,27,40,56,74,95)$。在 $E_2 f$ 把中心放在 $0,1$，任一余人幂低于七的行必须为零，因为 $R_2$ 全纯，四次商差加三次电子差。用 (A.16) 的线性方程逐步消元，模 $65521$ 的剩余维数上界为\par
+\paperformula{\begin{array}{c|rrrrrrr}&\#\text{ indices}&\mathcal D&(A.21)&D_{9,74}&D_{8,56}&D_{10,95}&E_2\\\hline
+\dim&10430&135&59&45&45&17&0\end{array}}
+故 $p_9\ge39$。若 $R_2$ 非零，A3 的三人二次读出可在两中心相同处取非零值，因为固定总和与自由电子差时平坦。原九人阶恰为 $12+24+2=38$，矛盾。因此 $Z_2=Z_1$。又 $q_{6,1}\ge39-24=15$，若 $q_{6,0}=14$，余人八次差用尽次数却还需同中心至少一次。故 $q_6\ge15$。重复 A10 的饱和传递及四人计数，则 $q_3\ge1,q_4\ge5$。\par
+如 A11，极点至多简单，有极点时 $q_{3,1}=1$。此处只有一个中心。令 $x_i=u+t_i,\sum t_i=0,y=u+v$，固定 $S=Nu+3v$。对 $v$ 的 $n^2$ 个基本周期副本平均可用留数定理。该平均保持一次首项，因为饱和传递后两个形状系数在 A3 的配对限制中只依赖 $(Y+2w,X+2w)$，$w$ 为三人和中心的共同位置。$v$ 增加 $\tau$ 等于先全移 $-\tau/n$ 再移原中心 $\tau$。两步乘子为\par
+\paperformula{e^{-21\pi i\tau+14\pi i S},\qquad e^{-21\pi i\tau-14\pi i(S-3\tau)}.}
+两者相消，实周期乘子均为一。故 (A.20) 仍强迫 $4\alpha+\beta=0$，形状只余一种，系数至多十四维。形状为零时无极点，由 A3 至多再十四维。A5 已构造两批各十四列，因此 $\dim(Z_1/Z_0)=28$。\par
+\papersection{LastTriple}{附录 A · 最后一组三人及最密性}
+\paperhead{引理 A15 · 三名余人的周期}
+取 $h=n-1\ge3$，暂不要求最后三人恒零。写 $x_i=u+t_i,\ \sum t_i=0,\ y_a=u+v_a$，固定 $S=Nu+3\sum v_a$。$v_a$ 的格点位移总和在 $n$ 倍格时，电子都作整周期移动，(A.12) 的乘子为一。余群为 $(\mathbb Z/n)^2$，每个中心的特征标相同。投影到任一特征标仍来自零模，因为移动一个中心的周期 $\lambda$ 相当于整体平移 $-\lambda/n$ 再对那个中心补回整周期。全合并后除 $\Delta(y)^{12}$ 只依赖中心总和，非平凡分量因此在最后三人合并时为零。\par
+若该分量非零，每个 $v_a$ 都有极点，否则在 $n$ 倍周期环面全纯，常数无法有非平凡特征标。逐个取中心的负幂，余变量继承同一特征标，故可取遍所有中心。取总极点阶最大的非零系数，各电子承担阶 $\rho_i\le2$，总阶 $l\ge h$。最大性保证解析乘子只取常数项。两电子最多用四中心，由 (A.15) 其对角阶至少 $\rho_i+\rho_j-2$。若 $h\le4$，三人联合阶至少 $-1$，故该系数在三人处至少 $l-1$。固定总和只需所有速度减同一常数。\par
+若 $l\ge4$，各对阶均非负。$(2,2,2)$ 需每对二阶，超过 (A.12) 的 $4/3$。$(2,2,1)$ 需 $2,1,1$ 阶，前两人反向运动耗十次而仅有八次。$(2,2,0)$ 时除 $E(x_1-x_2)^2$ 后还在三人相遇时为零，余次数为\par
+\paperformula{\tfrac23 D^2+\tfrac73 S^2,\qquad D=x_1+x_2-2x_3.}
+固定 $S,D=0$ 的平坦方向可移到三人相等，故可除以 $E(D)$，产生负次数。$(2,1,1)$ 除两条一次差后仍在三人处为零。令 $x_2=x_3$ 后仅余 $8/3-2<1$ 次，故恒零。交换后二人及各自中心为对称，二人之间至少二阶，重现 $2,1,1$ 的矛盾。故只剩 $h=l=3$，所有极点均简单。\par
+令 $d=\min_jq_{3,j}$。在达到最小值时剩余中心方向平坦，无极点，故可将它们并入而不改最低阶。$h=3$ 时 $-1\le d\le1$ 的候选按 (A.14) 为十二人 $137,138,139$ 次，取三中心 $0,1,Y$，$A_p=[Y^p]E_3g$。下表第一行给出 (A.16) 叠加子组和总导数检验后的核维数上界。简单极点要求 $E_3g$ 的 $x_1$ 幂至少六。第二行给加入此条件的秩。\par
+\paperformula[A.22]{\begin{array}{c|rrr}t&137&138&139\\\hline
+\dim_{\max}&1&8&18\\
+\operatorname{rank}([x_1^{<6}]E_3)&1&8&18\\\hline
+\dim(A_{p>63}=0)&1&7&10\\
+\dim(+A_{62}+(21+7\sum x_i)A_{63}=0)&0&1&0\\
+\dim(+E_1 A_{63}=0)&0&0&0
+\end{array}}
+这两组检验分别从第一行开始。第二行用于这里的简单极点。横线下三行依次叠加，供 A16 检验基本周期分量。前一组由 \texttt{torus/simple3.py}、后一组由 \texttt{torus/small3.py} 生成。取 \texttt{rank/prepare.py} 输出的 \texttt{v137.npz}、\texttt{v138.npz}、\texttt{v139.npz} 的前 $1,8,18$ 列，即平移不变的候选。合并首中心时固定三个幂 $0,1,2$。对余三名自由电子逐项取幂，把另外六个指标分到 $1,Y$，各乘 (A.16) 的系数。乘 $\sum_i x_i$ 将三个自由幂逐个升一，重复幂舍去。最后的 $E_1$ 只再合并这三人。\par
+以 138 次为例，甚至只取下面这个系数多项式，就能排除简单极点候选，\par
+\paperformula{[x_1^5(x_2-1)^6]\,E_3g(x_1,x_2,x_3;0,1,Y).}
+中心零与 $x_1$ 固定前四幂 $0,1,2,5$，在原表留下 856 个递增标号。余八幂中选四个 $a_1<\cdots<a_4$ 给中心一与 $x_2$，置 $\nu=(0,1,2,6)$。余四幂选 $b<c<d$ 给 $Y$，末幂 $u$ 给 $x_3$。每一种分配对相应输出行的贡献为\par
+\paperformula{\operatorname{sgn}(\pi)\det_{i,j\le4}\binom{a_i}{\nu_j}\,
+ \frac{(c-b)(d-b)(d-c)}{2}\,x_3^u Y^{b+c+d-3}.}
+$\pi$ 是把幂移至上述次序的置换，整体固定符号可略。按 $(u,b+c+d-3)$ 收集得 602 行，对八列模秩为八，见 \texttt{torus/full3.py}。由 (A.22) 第二行三档都被排除。故非平凡分量 $q_3\ge2$，(A.19) 排除极点，矛盾。因此 $R_{n-1}$ 对每个 $v_a$ 都是基本周期椭圆函数。\par
+\paperhead{命题 A16 · 全合并商的秩}
+先设最后三人恒零。若最低 $d\le1$ 首次出现在 $j\ge4$，首项衰减且每个中心的 $Y^{-1}$ 系数为零。确实，将三个极点一起缩进小圆，椭圆函数的留数和为零，对缩放取最低项即可。于是 (A.17) 之前的次数式给 $2d\le3(d+2)-2j$，与 $d\le1$ 矛盾。故只需看三中心。其 (A.14) 分母中 $Y$ 的次数为 $63$，次高系数相对首系数为 $-21-7\sum x_i$。有界、零留数及最后三人恒零三条条件恰给 (A.22) 末三行。因此 $q_3\ge2$，由 (A.19) 无极点，三人二次项与中心无关，违反 A11 最后的 55 列检验。故 $Z_{n-1}=Z_{n-2}=Z_1$。\par
+现允许最后三人合并非零。两人带至多三中心、三人带至多三中心的阶仍至少 $-2,-1$，直接由 (A.11)、十一和十二人最低电子次数得出。记同一电子处一个二阶极点为 $2$，两个一阶极点为 $11$。两名电子上 $(2,2)$ 和 $(2,11)$ 均不可能。若第三人再取二阶，各对需二次，超过次数。故未用中心在第三人处至多只有一个简单极点，由留数和为零消去。前两名电子间至少二次，再由 A15 的 $D$ 方向排除。\par
+取 $C=[(y_2-x_2)^{-1}][(y_1-x_1)^{-2}]R_{n-1}$。先取二阶后，第二中心只有在 $x_2,x_3$ 的相反留数。由刚排除的两种组合，用相反表达可见未用中心都无极点。$x_1$ 与后二人各至少一次差。$x_2=x_3$ 至多简单极点。若存在，其留数在 $x_1=x_2=x_3$ 至少 $-1+3+1=3$ 阶，超过 $8/3$。故无极点，相反留数还给一次零点。记 $W=x_1+x_2+\sum_{a>2}y_a$，则\par
+\paperformula{U_i=x_i+W,\qquad Q_{C/\Delta(x)}=\tfrac13\sum_{i<j}(x_i-x_j)^2+\tfrac73 S^2=U^{\mathsf T} K U.}
+保留 $W$ 与除一个外的未用中心，可由 $U$ 反求三人及最后中心，故为整可逆换元，像至多七维。若全合并非零，三人三中心处的 $-1$ 阶由 (A.22) 的留数行排除，零次则必非零，因为全合并除差后只依赖总和。零次对应 $t=138$。在八个候选上取 $[x_1^5(x_2-1)^6]E_3g(x;0,1,Y)$，按 (A.16) 对 $x_3,Y$ 收集的 602 行模秩八。此系数恰先从七次差取二阶、再取一阶极点，故 $C$ 不能恒零。全合并秩至多七，A1 达到该值。\par
+\paperhead{N01 的结论与较低磁通}
+若 $p_{10}\ge51$，A2 给 $p_9\ge39$。全合并后三中心相遇只除去 $36$ 次，故余商须在三中心相同时为零。它只依赖总和，因此恒零。故 $\mathcal V\subseteq Z_1$。A5 提供七十列，A13、A14 合计至多七十，A16 再给七。由 $\ker H_{\rm jet}\subseteq\ker H_{9+10}\subseteq Z$ 且全部构造通过最强检验，(VII.2) 得证。\par
+还需确定大步平移。在参考扭转下全移 $1/n,\tau/n$，(A.7) 的 $U$ 平移 $\mathbf t,\tau\mathbf t$，因 $K\mathbf t=7\mathbf t$，$\mathbf t^{\mathsf T}b=0$，所有五族的全纯乘子为 $1,e^{-21\pi i\tau-14\pi i\sum z_i}$，参数导数不改变它们。(A.3) 中 $W$ 平移 $1,\tau$ 给相同乘子，限制单射使其适用于 $\mathcal J$。恢复磁标架再作共同平移到任意扭转，故 $T_i^7$ 在整个 $Z$ 都是标量。\par
+反设磁通 $7n-d$、$d>0$ 有零模。给每个坐标乘同一个非零 $d$ 次单粒子 theta 截面，乘积对称，按 A1 保持接触条件，得到某种扭转下的 $Z$ 中非零态。该截面有零点，故每个电子坐标都在这个固定位置为零。大步平移是标量，迫使每个坐标在其 $n^2$ 个格点副本上全为零。除去每人这 $n^2$ 个一次 theta 因子后，对称商仍全纯。任意总速度为零的相对方向剩余次数为\par
+\paperformula{(7n-3n-n^2)\sum v_i^2=n(4-n)\sum v_i^2.}
+$n>4$ 时次数为负。$n=4$ 时每个固定总和的纤维次数为零，非零截面不能有零点，但一般位置四人相遇仍有 $p_4\ge2$。沿整相对方向逐个移动可以到达该处。两种情形都矛盾。\par
+\papersection{Line}{附录 B · 局部证书与十三人相对行}
+下面同时证明 N02 与 N05。先在有限个相遇电子上找出 Jain 态与配对态不能同时满足的条件，再证明这种差异必须以正密度出现。有限检验本身只涉及普通多项式。\par
+\paperhead{引理 B1 · 配对次数下界与最低项}
+记 $\mathscr B_m$ 为 $m$ 元交替多项式 $g=V_m f$ 中满足 $p_3(f)\ge2,p_4(f)\ge5$ 的空间。按 (A.5) 合最多 $c$ 对，余 $s=m-2c$ 人，普通多项式中同样存在余因子 $T$。比较次数得\par
+\paperformula[B.1]{\begin{aligned}
+\deg g&=\tbinom m2+6\tbinom c2+2cs+2\tbinom s2+\deg T\ \ge L(m),\\
+L(m)&=\tbinom m2+\min_c\{3c^2-(2m+1)c+m(m-1)\}\\
+&=\tfrac76m^2-\tfrac{11}6m+\tfrac23\mathbf1_{m\equiv1\ (3)} .
+\end{aligned}}
+该式用于齐次分量，最小值取 $0\le c\le m/2$ 的整数。对 $m=14$，唯一极小值 $c=5$，$L(14)=203$。取 (A.7) 的普通差版本，三色人数 $5,5,4$，删去匹配边、去掉 theta 因子再乘 $V_{14}$。其五对限制各项同号相加，给出非零最低形状。对任何这样的非零形状 $g$，余因子 $T$ 必为非零常数。\par
+将每对内部电子一次差除掉再合并，结果正比于 $V_5(w)^{10}V_4(x)^3\prod(w_i-x_j)^4$。按 $w_1,x_1,w_2,x_2,\ldots,w_5$ 排列，每个差只取后一变量得到非零极端项，幂分别为 $14i,7i+4$（$i$ 从零起）。反查合并前一对的幂 $p<q$，有 $p+q-1=14i$。已确定的前 $3i$ 人恰好用去 $L(3i)$，故 $p\ge L(3i+1)-L(3i)=7i$，只能取 $7i,7i+1$。所以\par
+\paperformula[B.2]{\xi=(0,1,4,7,8,11,14,15,18,21,22,25,28),\qquad
+[z^\xi z_{14}^{29}]g\ne0,\qquad L(13)=174.}
+\paperhead{有限引理 B2 · 允许空间上的两项消元}
+每行 $z^a\partial^r$ 改成 $\partial^r\circ z^a$。固定 $a-r$ 时按 $r$ 排序为单位三角换基。列按 $r=0,1,2$ 排序，同色 $a$ 严格递增，枚举 (VII.D) 中全部行组。要取末坐标 $w$ 的 $x$ 次系数，展开选中第 $j$ 行 $(r,a)$，乘 $(-1)^{k-j}(x+r)!/x!$。对剩余行应用以下矩阵再递推，空行列式为一。\par
+\paperformula[B.3]{[v^{\,2(k-1)+a-r-x}]\bigwedge^{k-1}\big((1-vS)^2\big),\qquad S(r,a)=(r,a+1).}
+这是 $V_k^2=V_{k-1}^2 w^{2(k-1)}\prod(1-z_i/w)^2$ 的逐项展开，余变量的乘子置于导数内。每轮将每行升零或一，升一取负，重复删去，共两轮。记 $r_x$ 为全部形式列上的系数行。十一人 119 次，取前缀 $012$ 或 $013$ 的行。十三人 174 次，取至少一个前缀和小于 $L(m)$ 的行。下表给两项精确消元。\par
+\paperformula{\begin{array}{c|r|r|r|r}
+(k,t)&\#\text{ columns}&\text{minor rank mod }65521&\#\text{ independent relations}&\text{extra}\\\hline
+(11,119)&1196&1077&119&0\\
+(13,174)&15312&12943&2331&38
+\end{array}}
+十一人的 1077 行由前缀两类各 729、348 行构成。使用的关系可由乘积求导直接生成。按颜色分配 $\rho$ 展开行列式，记色内幂行列式的带符号乘积为 $A_\rho$，$\Lambda=V_k^2$，取 $v(t)=t^b\prod_{\rho_i=2}(t-z_i)$，$M_v=2\sum_{i<j}(v(z_i)-v(z_j))/(z_i-z_j)$。代入 $\sum v(z_i)\partial_i\Lambda=M_v\Lambda$ 得\par
+\paperformula{\sum_{\rho,\rho_i<2}\partial^{\rho+e_i}(A_\rho v(z_i)\Lambda)
+-\sum_\rho\partial^\rho\left[\left(M_v A_\rho+
+\sum_{\rho_i<2}\partial_i(A_\rho v(z_i))\right)\Lambda\right]=0.}
+遍历起始列，若相对最低次数的超额是 $e$，取 $b=t-t_{\min}-e-\#\{\rho_i=2\}+1\ge0$。十一人以此补足列数，故 $D_{11,119}$ 中 $p_3\ge2$ 的向量为零，因为上述前缀全被三人阶排除。低次反例乘总和的适当幂即可升至 119 次。\par
+十三人只需一组独立禁行 $R$ 使加入 $r_\xi$ 后秩不增。可按 (B.3) 顺序枚举禁行，以有理消元测试 $r_\xi$ 是否属于其张成，取对应独立行和主元列 $J$。具体短证书在 $\texttt{cert14/h13\_test.npz}$ 给出行号和列号。先用模子式证明所选方阵可逆，再将上述关系投到 $J$ 的补列，秩为 2331。加入 $\texttt{extra13.txt.gz}$ 的 38 个向量，补列秩变为 2369。最后这 38 个关系只对 $R,r_\xi$ 检验，按 (B.3) 用整数回乘全零。系数上限 $H$ 时，绝对值界为 $(13!)^3\,15312H(200/13)^{26}$，因 $\sum(x_i+2)=200$。整数重建模数取大于此界两倍即可，不能仅凭模秩接受从属。故\par
+\paperformula[VII.14]{\operatorname{rank}_{\mathbb Q}R_J=\operatorname{rank}_{\mathbb Q}\binom R{r_\xi}=12943,\qquad a=(r_\xi)_J R_J^{-1}.}
+\paperhead{推论 B3 · 相对行的定义域和非零性}
+在全部十三人 174 次交替齐次式上定义\par
+\paperformula{\ell(g)=[z^\xi]g-\sum_{x\in R}a_x[z^x]g,\qquad
+\ell_{\rm rel}(g)=\ell(g(z_1-z_{\rm cm},\ldots,z_{13}-z_{\rm cm})),\quad z_{\rm cm}=\tfrac1{13}\sum_i z_i.}
+这里 $x\in R$ 指选行指标。由 (VII.14)，$\ell$ 消去 $D_{13,174}$。相对化展开只用总导数及对称乘子，故 $\ell_{\rm rel}$ 也消去它。对 B1 的十四人最低形状取 $h=[z_{14}^{29}]g$，则 $h\in\mathscr B_{13}$ 且次数 174。其总导数仍满足配对条件却低于最低次，故为零。于是 $\ell_{\rm rel}(h)=[z^\xi]h\ne0$。将此行用平面内积归一，记湮灭行为 $L_u$，$H_U=\int L_u^\dagger L_u\,d\mu$。A1 给 $L_u\mathcal J=0$。满足配对条件且被此行处处消去时，任意十四人 203 次项必消失，因为先取十三人的 174 次再取末人 29 次即为上述检验。此论证不要求十三人整个最低次空间为一维。\par
+\papersection{DensityCost}{附录 B · 从多项式次数到正密度信号}
+\paperhead{引理 B4 · 三种严格的密度损失}
+第一种，在 $\mathscr B_m$ 中要求十四人 203 次项为零。则 $\deg g\ge(7/6+\eta)m^2-O(m+1)$，$\eta>0$。确实若 $|c-(2m+1)/6|\ge m/24$，(B.1) 配方已给正二次增量。否则 $c,s\ge m/5$ 对大 $m$ 成立。任选五对和四名单人，(B.1) 中显式差已用完最低次，故 $T$ 在这九个坐标相等时为零。再合尽 $w_i=x_i=y_i$ 共 $j$ 组保持 $T$ 非零。若 $j<m/10$，余下每条异类边都给一个差，至少 $(c-j)(s-j)\ge m^2/100$ 次。否则把 $y$ 分成尽量少的等值组且限制非零，每组至多四人，任意两组再合就为零，至少增加 $\binom{\lceil j/4\rceil}2$ 次。\par
+第二种，若把三人阶加强到三，配对与单人之间至少三次差，(B.1) 改为\par
+\paperformula{\deg g\ge\tbinom m2+6\tbinom c2+3cs+2\tbinom s2
+=\tfrac32m^2-mc+c^2-O(m)\ge\tfrac54m^2-O(m).}
+第三种，只给 $p_3\ge2,C(11,119),C(14,203)$。由 B2 有 $p_{11}\ge120-55=65$。应用 A9 的平移不等式 $2p_k\le k(p_k-p_{k-1})$，得 $p_{12},p_{13},p_{14}$ 分别至少 $78,93,109$。依次取尽下表各类最低阶不超过上限的组，余变量仍满足所有相应子组条件，因为固定一般组心先取旁观系数不破坏局部方程。\par
+\paperformula{\begin{array}{c|rrrr} k&10&9&8&7\\\hline
+r_{\max}&51&39&29&20\\
+p_{k+1}\ge&65&52&40&30\\
+p_{k+1}-r_{\max}&14&13&11&10
+\end{array}}
+每个已取组与后来每人之间的差幂超过基准 $4k/3$，所以这批共 $H$ 人之间的超额至少 $c_0H^2-O(m)$。再按 $(k,r_{\max})=(7,21),(6,14),(5,8),(4,4),(2,0)$ 取尽，余下单人，各类数为 $(a,b,d,e,c,s)$。两组间取 $p_{k+l}-r-r'$ 与 $(p_{k+1}-r)l$ 中可用的较大值。对间五阶由交换对称升至六阶。所得下界为\par
+\paperformula{\begin{array}{c|rrrrrr}k\backslash l&7&6&5&4&2&1\\\hline
+7&67&58&49&40&19&9\\
+6&&50&43&34&16&8\\
+5&&&36&28&14&7\\
+4&&&&22&11&5\\
+2&&&&&6&2\\
+1&&&&&&2
+\end{array}}
+逐项减去 $4kl/3$ 再按组数累加，丢弃非负交叉项，下界为\par
+\paperformula{c_1(b^2+d^2)+\tfrac13\big\{(a+(c-s)/2)^2+(e+(c-s)/2)^2+(c-s)^2/2\big\}-O(m).}
+故若 $H+7a+6b+5d+4e\ge\delta m$，加回基准和统计差即得严格的 $7/6+\eta$。否则回到配对前，余 $m'>(1-\delta)m$ 人满足配对条件与 $C(14,203)$。按末列展开，$D_{14,203}$ 取末人 29 次后落在 $D_{13,174}$，由 B3 与 (B.2) 排除十四人最低形状。第一种情形给余商次数至少 $(2/3+\eta')(m')^2-O(m')$。固定足够小的 $\delta$ 使 $(2/3+\eta')(1-\delta)^2>2/3$ 即得严格增量。\par
+\paperhead{引理 B5 · 热力学极限的归一化}
+记 $H_4$ 为全部四人电子次数小于十一的行平方积分之和，$H_a=C(11,119)+C(14,203)$，$H_c=B+H_4$。记 $C_u$ 为三人五次相对形状 $V_3\sum_i(w_i-w_{\rm cm})^2$ 的单位湮灭行。对大尺寸有\par
+\paperformula[B.4]{H_c+H_U\ge cN_\phi I,\qquad B+H_a\ge cN_\phi I,\qquad
+\int\|C_u\beta\|^2d\mu\ge cN_\phi\|\beta\|^2\quad(\beta\in\mathcal B).}
+证明三式用同一反证。平面 LLL 投影核 $e^{z\bar w-(|z|^2+|w|^2)/2}$ 按周期加磁相位求和即环面核，因展开积分域后按角平均得到再生公式且满足两端边界。因此固定阶场的费米反对易子有一致界\par
+\paperformula[B.5]{|\{a_{i,u},a_{j,v}^\dagger\}|\le C_{ij}e^{-c\,{\rm dist}(u,v)^2}.}
+若某式失效，取单位向量使相应能量除面积趋零。在环面均匀取原点，固定有限 Taylor 模式的反对易矩阵趋于单位矩阵，因非零周期长度至少 $c\sqrt N$。用逆平方根正交化后取对角收敛子列，得到平面费米场代数上的态。有限位移模式先在同一窗口截断，误差由反对易矩阵给出，先取大环面、再放大窗口，平面高斯尾趋零。因此极限平移不变。点值密度积分等于粒子数，比较 $e^{|z|^2}$ 乘点值密度的系数，得 $\langle c_j^\dagger c_i\rangle=\nu\delta_{ij}$，$\nu=3/7$。\par
+在此态的循环向量 $\omega$ 上每条待检行范数为零。追加旁观湮灭算符，将所有坐标及中心一起缩放，得到各齐次项\par
+\paperformula{g_{m,K}=\sum_{\sum i_a=K}\frac{z_1^{i_1}\cdots z_m^{i_m}}{\sqrt{i_1!\cdots i_m!}}c_{i_m}\cdots c_{i_1}\omega.}
+每个标量分量满足相应方程。十三人相对行在最低次数读出，低次已由 (B.1) 排除，故换标架无混合。三人五次仅有上述形状，因为对称商的相对二次只有一维。B4 三种情形分别应用于第一、第三、第二个不等式。前 $M$ 个轨道每个正概率占据图样的已占模式湮灭乘积非零，故对应人数 $m$、指标和 $K$ 必有 $g_{m,K}\ne0$。取均值并用 Jensen 得\par
+\paperformula{\tfrac12\nu M(M-1)\ge(7/6+\eta)(\nu M)^2-C(\nu M+1),}
+二次项矛盾。若只用 (B.1)，相同推导给 $\nu\le3/7$。加强三人阶则给 $\nu\le2/5$，下文还要用到。\par
+\papersection{DistinctionProof}{附录 B · 正交补、局域矩阵和精确选态}
+\paperhead{引理 B6 · 位置依赖的上界}
+把固定半径 $R$ 的 $k$ 体盘内实验随磁标架移动到 $u$，记为 $O_u$，核范数有界。由 A16，$P_ZO_uP_Z$ 对两个方向都有 $1/n$ 基本周期。故非零物理 Fourier 波矢至少为 $c\sqrt N$。为估计其系数，将平面磁单位下实中心 $(x,y)$ 延拓至 $(x,y)+ih$，$h\in\mathbb R^2$，令 $u_\pm=x\pm iy$ 也作同一延拓。标架中的湮灭场为\par
+\paperformula{b_u(z)=e^{-|z|^2/2-u_+u_-/2-u_-z}\,a(u_++z),}
+$a$ 是去掉高斯的全纯场。与真实点值场的高斯比较，单场的对数范数至多常数加 $|h|^2+2R|h|+\operatorname{Re}(\bar u\,i(h_x+ih_y))$。产生场最后一项反号，数目相等时相消。将两边 $k$ 个场各作盘内平方积分，用核的算符范数，得\par
+\paperformula{\|P_Z O_{u+ih}P_Z\|\le C_{k,R}e^{2k|h|^2+4kR|h|},\qquad
+\|\widehat O_Z(q)\|\le C_{k,R}e^{-|q|^2/(8k)+R|q|}.}
+第二式把 Fourier 路径平移 $-iq/(4k)$。求和后得\par
+\paperformula[B.6]{P_Z O_u P_Z=N_\phi^{-1} P_Z\left(\int O_v\,d\mu(v)\right)P_Z+O(e^{-cN}).}
+平均与磁平移对易，故其在 $\mathcal J$ 上的压缩为标量。局部 Taylor 行由正文的截断轨道实现，也适用此界。\par
+\paperhead{引理 B7 · 控制额外分支的物理范数}
+用 $D_{\alpha,u}$ 统一记 $H_c$ 的湮灭行。A5 五族逐项满足 $D_{\alpha,u}D_{\beta,v}\mathcal V=0$。原匹配本身通过全部行。$\wp$ 的违例需包含同一标记边，三角形及其导数的额外损失均须含同一顶点 $c$，所以不交两组不能同时违例。中心先取互异，再连续延拓。将 $H_c^2$ 中的场换序，无收缩项因此消失。每个其他项至少含一次 (B.5) 收缩，行积分一致有界。由 $2ab\le a^2+b^2$ 得\par
+\paperformula{\|H_cv\|^2\le C\sum_\alpha\int\|D_{\alpha,u}v\|^2d\mu(u)=C\langle v,H_cv\rangle,\qquad
+\|H_cP_{\mathcal V}\|\le C.}
+对 $B$ 单独同样成立。为将 $\mathcal V$ 换成物理正交补，先证短时界。对固定长度场乘积 $X$，$p$ 重交换子满足\par
+\paperformula{\|{\rm ad}_B^p X\|\le C_X C_1^p p!.}
+每次用费米反对易关系移过一个偶乘积，恰提出一个交叉收缩，第 $r$ 步可选位置至多 $6(\deg X+4r)$。按相反顺序用 (B.5) 积掉新中心即得。共轭级数在与尺寸无关的小区间绝对收敛，对固定盘内的有界测量可逐场估计再用 B6 的平方积分。\par
+取单位 $\psi\in\mathcal J$，令 $\phi(t)=e^{-tB}\psi/\|e^{-tB}\psi\|$。每条 $H_a$ 行 $X$ 消去 $\psi$，故 $e^{-tB}Xe^{tB}$ 消去 $\phi(t)$，从而 $\|X\phi(t)\|\le Ct$。对固定足够小 $t_0$，(B.4) 给\par
+\paperformula{\tfrac d{dt}\log\|e^{-tB}\psi\|=-\langle B\rangle_{\phi(t)}
+\le-(c-Ct^2)N_\phi\le-cN_\phi/2,\quad 0\le t\le t_0.}
+对单位 $v\in\mathcal V$，$BA_uv=0$，故 $B^{p+1}v=\int({\rm ad}_B^p A_u^\dagger)A_uv\,d\mu(u)$。短时界得 $\|e^{t_0B}v\|\le1+CN_\phi$。于是对 $X=I$ 或固定盘内固定体数测量，\par
+\paperformula{|\langle v,X\psi\rangle|\le\|e^{t_0B}v\|\,\|e^{-t_0B}Xe^{t_0B}\|\,\|e^{-t_0B}\psi\|\le C_Xe^{-c'N}.}
+$X=I$ 给每个 $v$ 到 $Q$ 的投影与自身相差指数小，且 $P_Q:\mathcal V\to Q$ 为同维单射，逆范数至多 $1+O(e^{-c'N})$。故混合界传至 $Q$，$B$ 在 $Q$ 上压缩为 $O(1)$，在 $\mathcal J$ 上由 (B.4) 与 $H_a\mathcal J=0$ 至少 $cN_\phi$。除以面积再用 (B.6) 证明 (VII.3)。\par
+\paperhead{N05 的证明}
+对单位 $q\in Q$ 写 $q=j+v$，$j\in\mathcal J,v\in\mathcal V$。由 $q=P_Qv$ 知 $\|v\|\ge1$。$L_u j=0$ 及 (B.4) 给\par
+\paperformula{\langle q,H_Uq\rangle=\langle v,H_Uv\rangle\ge(cN_\phi-C)\|v\|^2,\qquad
+\langle q,U_u q\rangle\ge c-C/N_\phi-O(e^{-c'N}).}
+第二式用 (B.6)。固定行有一致上界，因此压缩劈裂分别为 $\Theta(\lambda N),\Theta(\lambda)$。正算符相加取交核，给出 (VII.6)。对 $Z^\perp$ 没有使用任何能隙假设。\par
+\papersection{Density}{附录 C · 长波变分态的能量和范数}
+\paperhead{N03 的证明}
+以下取磁单位和物理倒格波矢 $q$。令 $\beta\in\mathcal B$ 为任意单位向量，$f_q(y)=e^{iq\cdot y}$，$\partial_{\bar y}f_q=b_q f_q$，$|b_q|=|q|/2$。取电子密度的 LLL 压缩\par
+\paperformula{\rho_q=\int f_q(y)a_{0,y}^\dagger a_{0,y}\,d\mu(y).}
+由 (A.8) 加统计差得到最低电子次数下界\par
+\paperformula[VII.8]{\begin{array}{c|rrrrrrrr}k&3&4&5&6&7&8&9&10\\\hline
+\ell_k&5&12&20&31&45&60&78&99\end{array}}
+若 $D_u$ 是 $k$ 人总次数 $t<\ell_k$ 的行，则 $D_u\rho_q\beta=[D_u,\rho_q]\beta$。用 (B.5) 的周期核展开积分域，每次收缩只替换一条场。平面内积中 $w^a\bar w^b$ 先乘 $w^a$ 再求 $b$ 次导数，故读到输入次数 $t+b-a$。非零项需要 $a+b\ge b-a\ge\ell_k-t$。高斯矩使 Taylor 余项在算符范数下一致有界。令 $\mathcal I(H)$ 是 (VII.1) 中实际加入的 $(k,T)$ 集合，则\par
+\paperformula[VII.9]{\|D_u\rho_q\beta\|\le C|q|^{\ell_k-t},\qquad
+\langle\rho_q\beta,H\rho_q\beta\rangle\le C N_\phi|q|^{2d},\qquad d=\min_{(k,T)\in\mathcal I(H)}(\ell_k-T).}
+十体相差四阶，附加九体相差六阶，逐阶模型最少相差三阶。对三人最低行 $A_u$，首个可能的二次项只来自 $\bar w^2$。记 $\sigma_2=\sum_i(w_i-w_{\rm cm})^2$。用乘积法则得\par
+\paperformula[VII.10]{\begin{aligned}
+\sum_i\partial_i^2(V_3\sigma_2)
+&=V_3\left(\sum_i\partial_i^2+2\sum_{i<j}\frac{\partial_i-\partial_j}{w_i-w_j}\right)\sigma_2=16V_3,\\
+A_u\rho_q\beta&=\gamma b_q^2 f_q(u)C_u\beta+O_{\rm norm}(|q|^3),\qquad\gamma\ne0.
+\end{aligned}}
+能量分子还需除以试探态范数。取\par
+\paperformula[VII.11]{v_q=\int f_q(u)A_u^\dagger C_u\beta\,d\mu(u).}
+在 $\|v_q\|^2$ 中将 $A_v$ 移过 $A_u^\dagger$，无收缩项因 $A_v C_u\beta=0$ 消失。其余都有可积高斯，一次积分有界，另一次给面积。由 (B.4)、(VII.10) 和 Cauchy 不等式，\par
+\paperformula[VII.12]{\begin{aligned}
+\|v_q\|^2&\le CN_\phi,\qquad
+|\langle v_q,\rho_q\beta\rangle|\ge|\gamma||b_q|^2\int\|C_u\beta\|^2d\mu-CN_\phi|q|^3\ge cN_\phi|q|^2,\\
+\|\rho_q\beta\|^2&\ge c'N_\phi |q|^4 .
+\end{aligned}}
+对全部十四维一致，故非零小 $q$ 时像仍为十四维，Rayleigh 商不超过 $C|q|^{2d-4}$。由 A16，大步平移在 $Z$ 为标量，而密度波使两特征标乘 $e^{\pm2\pi i j_a/n}$，$j_a$ 为倒格整数。取最近 $m$ 个非零波矢，$|q|^2\le Cm/N$。当 $m\le cN$ 且 $c$ 足够小时模 $n$ 特征标互异且不同于全核，各像彼此正交且哈密顿量无交叉项。极小极大原理给 (VII.4)。\par
+\papersection{Multiplicity}{附录 D · 多区形变和固定粒子数的低能态数}
+证明 N04 需要在指数维空间上控制每个线性组合的 Rayleigh 商。取 $H_0=H_{10}$ 或 $H_{9+10}$，$R^2=N_\phi/m$，$m_0\le m\le b'N_\phi$。取 $m_0$ 大、$b'$ 小，使半径 $20R$ 的盘可嵌入且 $R$ 足够大。取极大 $12R$ 分离中心族 $x_1,\ldots,x_M$。半径 $6R$ 盘不交，$12R$ 盘覆盖，故 $M\asymp m$。\par
+\paperhead{引理 D1 · 严格分离的局部作用}
+临时允许电子占据 LLL 外的物理轨道。令 $\Pi$ 为单体 LLL 投影，$Q_1=1-\Pi$。取实光滑函数 $\chi$ 在单位盘内为一、半径二外为零，令\par
+\paperformula[D.1]{h_j(y)=(w^2+\bar w^2)\chi(w/R),\quad w=y-x_j,\qquad g_j^0=\Pi h_j\Pi,\quad U_j=\{|w|<3R\}.}
+两侧截到 $U_j$，由核的高斯尾误差为 $O(R^2e^{-cR^2})$。再两侧投到盘内前 $\lceil BR^2\rceil$ 个截断幂轨道。单位 LLL 输入去高斯后在 $4R$ 圆上模至多 $Ce^{8R^2}$，由 Cauchy 公式在 $3R$ 盘的余项至多 $4Ce^{8R^2}(3/4)^{BR^2}$。取固定大 $B$，所得自伴 $g_j$ 满足\par
+\paperformula{g_j=\mathbf1_{U_j}g_j\mathbf1_{U_j},\qquad \operatorname{rank}g_j,\ \|g_j\|\le CR^2,\qquad
+\|g_j-g_j^0\|\le Ce^{-cR^2}.}
+$G_j={\rm d}\Gamma(g_j)$ 表示对全部电子求和，因支撑不交而对易。固定单位 $\beta\in\mathcal B$。对每个变量次数至多一的多项式 $u$ 定义\par
+\paperformula[D.2]{\Phi=\Phi(u)=u(G_1,\ldots,G_M)\beta,\qquad
+\Phi_j=\Phi(\partial_{t_j}u),\qquad
+\Phi=\Phi^{(0j)}+G_j\Phi_j.}
+后两个系数向量都不含 $G_j$。给 (VII.8) 以下的任意行和三人五次的质心二次乘交替差的行统一记 $T_y$。这些行都消去 $\beta$。用半径 $R/10$ 盘截断每条场并除正文中的 $h_a(R/10)$，记物理行为 $\widetilde T_y$。其 LLL 投影精确给原行。单体平方范数分别为 $1/h_a=1+O(e^{-cR^2})$ 和 $1+O(e^{-cN})$，故行差范数至多 $Ce^{-cR^2}$。\par
+当两中心距离不超过 $2R$，两个物理行至多遇到一个 $G_j$。移过其余算符后，交换子只替换一个场，至少一个完整行仍能移至最右侧消去 $\beta$。故\par
+\paperformula{\widetilde T_y\widetilde T'_z\Phi=0\quad({\rm dist}(y,z)\le2R),\qquad
+\widetilde T_y\Phi_j=\widetilde T_y\Phi^{(0j)}=0\quad(|y-x_j|\le4R).}
+在任一半径 $R$ 盘 $D$ 上用 B7 的二次矩估计。物理场收缩仍由截断高斯重叠控制，故 $\int_D\|\widetilde T_y\Phi\|^2d\mu\le C\|\Phi\|^2$。这是对整个向量的估计，未将误差乘上项数。\par
+\paperhead{引理 D2 · 三人五次强度和系数空间}
+定义对易的正算符\par
+\paperformula[D.3]{W_j=R^{-2}\int_{|y-x_j|\le R/2}\widetilde C_y^\dagger\widetilde C_y\,d\mu(y),\qquad
+0\le W_j\le B_0 I,\qquad
+\sum_j\langle\Phi,W_j\Phi\rangle\ge b_0 M\|\Phi\|^2 .}
+证明末式。反设有 $R\to\infty$ 的单位反例序列。每个 $G_j$ 最多使一人离开 LLL，故外部人数至多 $M=o(N_\phi)$。分别在这些半径 $R/2$ 盘的并及补集平均原点，两者面积占比均有正下界，一次固定位移的边界损失仅 $O(1/R)$。按 B5 取平面极限，两个区域的填充率加权平均为 $3/7$。D1 的盘估计覆盖全环面只需 $O(M)$ 个盘，故归一化的三、四人禁行强度都趋零。由 (B.1) 两个极限的填充均至多 $3/7$，所以均取等。若末式失效，盘并内的极限还消去 $C_y$，由 B4 第二种计数至多 $2/5$，矛盾。\par
+单个 $W_j$ 没有统一正下界，故限制系数。存在维数至少 $\gamma M$ 的 $S_0\subset\mathbb C^M$，对 $s\in S_0$ 和 $0\le w_j\le B_0$ 有\par
+\paperformula[D.4]{\sum_jw_j|s_j|^2\ge\kappa\left(M^{-1}\sum_j w_j-b_0/2\right)\|s\|^2.}
+右端为正时至少 $pM$ 个权重不小于 $b_0/4$，$p=b_0/(4B_0)$。取 $M\times d$ 独立复高斯矩阵 $U$，方差 $1/M$，$d=\lfloor\gamma'M\rfloor$。固定单位 $z$ 时 $M|(Uz)_j|^2$ 独立单位均值指数分布，由正负指数矩得\par
+\paperformula{\Pr(\|Uz\|\ge2)\le2^M e^{-2M},\qquad
+\Pr(\|(Uz)_I\|\le t)\le (e t^2/p)^{pM},\quad |I|\ge pM,\quad t^2<p/e.}
+球面 $r$ 网由体积比较可取至多 $(1+2/r)^{2d}$ 点。先用 $1/4$ 网保证 $\|U\|\le4$，再用 $t/8$ 网和至多 $2^M$ 个集合并界。先取小 $t$ 再取小 $\gamma'$，两种失败概率之和小于一。于是所有单位 $z$ 均满足 $\|(Uz)_I\|\ge t/2$，取 $S_0=\operatorname{im}U$ 即得 (D.4)。\par
+令 $\mathcal U$ 为所有 $u(t)=q(U^{\mathsf T}t)$ 且 $\partial_{t_j}^2u=0$ 的多项式。它对各偏导封闭，梯度属于 $S_0$。置 $\ell_j(x)=\sum_iU_{ji}x_i$，逐次用 $p(\partial)q(0)$ 作非退化配对，$\mathcal U$ 是分次代数 $\mathbb C[x_1,\ldots,x_d]/(\ell_1^2,\ldots,\ell_M^2)$ 的分次对偶。每加一个二次关系在次数 $r$ 最多损失此前 $r-2$ 次维数。对充分小固定 $0<a<1$，将各次维数乘 $a^r$ 求和得\par
+\paperformula{\dim\mathcal U\ge (1-a)^{-d}(1-a^2)^M\ge e^{cM}.}
+对 $(\Phi_j)_j\in S_0\otimes\mathcal H$，$\mathcal H$ 为物理 $N$ 人空间，先在 $W_j$ 联合谱上用 (D.4)，再对每个 $\Phi_j$ 用 (D.3)，得\par
+\paperformula{\sum_j\langle\Phi_j,W_j\Phi_j\rangle\ge
+\kappa\sum_j\langle\Phi_j,(M^{-1}\sum_iW_i-b_0/2)\Phi_j\rangle
+\ge\tfrac12\kappa b_0\sum_j\|\Phi_j\|^2.}
+\paperhead{引理 D3 · 范数、能量及离层误差}
+在 $|y-x_j|\le R/2$，由 D1 有 $\widetilde A_y\Phi=[\widetilde A_y,G_j]\Phi_j$。交换子只替换一条单体腿，故用 $g_j^0$ 和 LLL 行替换误差至多 $Ce^{-cR^2}\|\Phi_j\|$。在中心附近 $h_j$ 精确二次，外部误差是高斯尾。按 (VII.10)，常数及线性部分只读五次以下，二次部分读非零倍的相对行及被禁的质心项。换回物理行后由 D1 消去禁行。故\par
+\paperformula[D.5]{\begin{aligned}
+\|\widetilde A_y\Phi-a_0\widetilde C_y\Phi_j\|&\le Ce^{-cR^2}\|\Phi_j\|,\qquad a_0\ne0,\\
+cR^2\sum_j\|\Phi_j\|^2&\le CM\|\Phi\|^2+CR^2e^{-cR^2}\sum_j\|\Phi_j\|^2 .
+\end{aligned}}
+第二行对各盘平方积分，用 D1、D2 的界。故 $\sum_j\|\Phi_j\|^2\le CMR^{-2}\|\Phi\|^2$。若 $\Phi=0$，由导数封闭反复删除指标，最高项系数乘 $\beta$ 也为零，故 $u=0$。这证明试探映射单射。\par
+对原模型禁行 $L_y$，在 $4R$ 盘内作同样交换。由于至少差四阶，将 $h_j$ 展开到三次，各项都给禁行，余项受 $\|\nabla^4 h_j\|_\infty\le CR^{-2}$ 控制。盘外严格对易。换回 LLL 行的点态误差仅乘 $\|\Phi\|$，故\par
+\paperformula{\langle\Phi,H_0\Phi\rangle\le CR^{-2}\sum_j\|\Phi_j\|^2+CN_\phi e^{-cR^2}\|\Phi\|^2
+\le CMR^{-4}\|\Phi\|^2 .}
+取完备物理单体基 $e_i$。移过各 $G_j$，$g_jg_k=0$ 排除了第二次替换，故\par
+\paperformula{\begin{aligned}
+a(Q_1e_i)\Phi&=\sum_j a(g_jQ_1e_i)\Phi_j,\\
+\langle\Phi,{\rm d}\Gamma(Q_1)\Phi\rangle
+&\le\sum_{j,k}\|g_jQ_1g_k\|_1\|\Phi_j\|\|\Phi_k\|
+\le CMe^{-cR^2}\|\Phi\|^2 .
+\end{aligned}}
+第一界用单体奇异值分解，单位场范数至多一。对角迹范数由 $Q_1g_j^0=0$ 及秩界指数小，非对角用 $g_jQ_1g_k=-g_j\Pi g_k$ 与高斯核，按中心距离作环带求和，每行至多 $Ce^{-cR^2}$。这给第二界。所有外部单体腿都在 $\sum_j\operatorname{im}(Q_1g_j)$ 内，维数至多 $D=\lceil CMR^2\rceil$。\par
+\paperhead{N04 的证明 · 恢复固定人数}
+在这个有限扩充空间的 $N$ 次外幂上用极小极大原理。$\mathcal N_r(E)$ 表示同一磁通下 $r$ 人 LLL 的能量累计态数。$H_0+{\rm d}\Gamma(Q_1)$ 按外部人数 $l$ 分块，在试探空间上 Rayleigh 商至多 $E_*=CMR^{-4}$。故\par
+\paperformula{e^{c_1M}\le\sum_{0\le l\le\min(D,N,E_*)}\binom Dl\mathcal N_{N-l}(E_*-l).}
+若 $E_*<1$，只能取零。否则令 $a=E_*/D<1$，用二项式展开得\par
+\paperformula[VII.13]{\sum_{l\le E_*}\binom Dl\le a^{-E_*}(1+a)^D\le
+\exp(E_*\log(eD/E_*))=\exp(O(MR^{-4}\log R)).}
+固定足够大的 $R$ 下限，使此数至多 $e^{c_1M/2}$，则至少一个 LLL 扇区有 $e^{c_1M/2}$ 个态。取其等权混态，用正交 LLL 模式 $a_i$ 对 $r<N$ 逐次加人\par
+\paperformula{\rho^+=\frac{\sum_i a_i^\dagger\rho a_i}{N_\phi-r},\qquad
+\operatorname{Tr}\rho^+=1,\qquad \|\rho^+\|\le\frac{r+1}{N_\phi-r}\|\rho\|\le\|\rho\| .}
+前两界来自 $\sum a_i a_i^\dagger=N_\phi-r$ 与输出扇区的 $\sum a_i^\dagger a_i=r+1$，末界用 $N=3N_\phi/7$。对 $k$ 人行 $L$ 令 $D_i=La_i^\dagger-(-1)^k a_i^\dagger L$。收缩每个位置给 $\sum_i a_iD_i=(-1)^{k-1}kL$。展开平方并合并交叉项得\par
+\paperformula{\sum_i a_iL^\dagger La_i^\dagger=(N_\phi-r-k)L^\dagger L+\sum_iD_i^\dagger D_i.}
+每行是固定有限个波包乘积之和，Parseval 给 $\sum_i\|D_i\|^2\le C$。积分并除以 $N_\phi-r$，每步平均能量至多增加 $CN_\phi/(N_\phi-r)=O(1)$。补回 $l\le E_*$ 人后，平均能量 $\bar E\le C'E_*$，范数仍至多 $e^{-c_1M/2}$。取 $\Pi_*=\mathbf1_{[0,2C'E_*]}(H_0)$，则\par
+\paperformula{\tfrac12\le1-\bar E/(2C'E_*)\le\operatorname{Tr}(\Pi_*\rho_N)
+\le\operatorname{rank}\Pi_*\,e^{-c_1M/2}.}
+由于 $E_*=O(m^3/N_\phi^2)$，取 $m=\lfloor\delta(N_\phi^2 E)^{1/3}\rfloor$，先选小 $\delta$ 使 $2C'E_*\le E$，再选 (VII.5) 的下端常数足够大、上端常数足够小，使 $m$ 落在 D1 的范围内。最后 $M\asymp m$ 和 $N_\phi=7N/3$ 给 (VII.5)。\par
+\papersection{Credits}{贡献与致谢 · Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT 参与数学构造、证明、文献核对和写作。具体分工及核验范围见 AI contributions 和 Verification。\par
+
+\end{document}

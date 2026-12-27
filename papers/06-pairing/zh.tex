@@ -36,15 +36,15 @@
 \newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
 \newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \begin{document}
-{\color{sea}\large FQHE Research \quad / \quad 06}\par\bigskip
+{\color{sea}\large FQHE Research \quad / \quad VIII}\par\bigskip
 {\LARGE\bfseries\color{navy}\papertitle}\par
 {\large\color{sea}两种局部测量区分同一磁通下的两个零模}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
-\paperhead{同一填充率，不同的局部关联}\par
-在填充 $\nu=2/(2p+1)$ 的费米子模型中，保留完全投影 Jain 母哈密顿量的低体接触项，只改变六电子重合时被排斥的一个方向。沿本文的曲线，球面闭壳层通常只有一个零模。参数到达 $t_*=2/3$ 时，电子数为 $N=4k+2\ge10$ 的球面在同一磁通多出一条配对分支。\par
-四电子接触 $A$ 只在普通态上有响应，七电子接触 $B$ 只在配对态上有响应。下表列出足够大共存尺寸上两个归一化态的每电子期望值。常数 $0<c_1\le c_2$ 与尺寸无关。\par
+\paperhead{电子数相同的两个零模}
+取正偶数 $p$，沿费米序列 $\nu=2/(2p+1)$ 固定二至五电子的接触条件。六电子靠近时，最低相对次数内仍有几种独立的运动。我们只转动其中受到惩罚的方向。球面闭壳通常选出唯一零模，在 $t_*=2/3$ 且 $N=4k+2\ge10$ 时却同时允许普通态与配对态。\par
+这两个态在足够大的共存尺寸上能用固定范围的接触测量区分。下表按电子数归一化，$A$ 探测四电子相遇，$B$ 探测七电子相遇。常数 $0<c_1\le c_2$ 与尺寸无关。\par
 \paperformula{\begin{array}{c|cc}&\langle A\rangle/N&\langle B\rangle/N\\\hline\text{普通态}&[c_1,c_2]&0\\\text{配对态}&0&[c_1,c_2]\end{array}}
-\paperhead{哪个耦合产生尖点}\par
+\paperhead{四体耦合下的能量尖点}
 在共存点另加 $gA$。正耦合让配对态继续保持零能，负耦合让普通态以正比于电子数的幅度获益。每电子基态能量在 $g=0$ 的右导数为零，左导数严格为正。沿原来的六体参数 $t$ 改变方向，每电子基态能量始终为零。\par
 正文还给出六体方向的完整零能量密度条件。它决定基态能量的极限，激发能隙须另行研究。\par
 
@@ -52,31 +52,31 @@
 \clearpage
 \papersection{Direction}{保持低体相互作用不变}
 考虑自旋极化电子的最低朗道能级（LLL），固定正偶数 $p$，记 $D=2p+1$。先在球面取 $N=2n\ge6$、$N_\phi=Dn-p-2$。从第一篇的母模型保留二至五体接触项 $H_{<6}$。两体约束允许在全纯坐标中写 $\Psi=\Delta_N^{p-1}P$，其中 $\Delta_N=\prod_{i<j}(z_j-z_i)$，$P$ 对称。其余三个约束是\par
-\paperformula[VI.1]{\operatorname{ord}_3P\ge2,\qquad\operatorname{ord}_4P\ge6,\qquad\operatorname{ord}_5P\ge11 .}
+\paperformula[VIII.1]{\operatorname{ord}_3P\ge2,\qquad\operatorname{ord}_4P\ge6,\qquad\operatorname{ord}_5P\ge11 .}
 这里的阶数是任取一组电子在共同中心展开时相对坐标的最低总次数。六人的最低允许次数是十八。取此阶的相对多项式 $f$，令两对分别合在 $w,v$，记另两点为 $\xi,\eta$，$h=(w+v)/2$。用三个系数读取局部振幅。\par
-\paperformula[VI.2]{\begin{aligned}\frac{f(w,w,v,v,\xi,\eta)}{(w-v)^6\prod_{u=\xi,\eta}(u-w)^2(u-v)^2}&=c\prod_{u=\xi,\eta}(u-w)(u-v)\\&\quad+(\xi-\eta)^2[a(w-v)^2+b(\xi-h)(\eta-h)],\\ X&=-8a+2b,\quad Y=12a-b,\quad C=c.\end{aligned}}
-每个方向 $\ell=(x,y,z)\ne0$ 给一个接触项 $V[\ell]$。对每组六个电子取振幅 $xX+yY+zC$，模平方后对中心及外部电子积分，最后对各组求和。电子的实际相对次数是 $15p+3$。取固定磁长单位，所有耦合与尺寸无关。在低体核外，将这些线性泛函在相应次数空间的正交补上取零。具体局部规范及面积归一化见体能量附录。\par
-\paperformula[VI.3]{H[\ell]=H_{<6}+V[\ell],\qquad H(t)=H[(1,t,t^2)],\qquad H(\infty)=H[(0,0,1)].}
-方向的整体倍数不改变零模，改变相互作用强度。取 $t_{\rm J}=3+1/p$ 恢复完全投影 Jain 态的零模条件。用 $Y(t)$ 表示沿曲线的普通闭壳态，带参数的记号指整个波函数。单独的 $Y$ 是 (VI.2) 的局部振幅。\par
+\paperformula[VIII.2]{\begin{aligned}\frac{f(w,w,v,v,\xi,\eta)}{(w-v)^6\prod_{u=\xi,\eta}(u-w)^2(u-v)^2}&=c\prod_{u=\xi,\eta}(u-w)(u-v)\\&\quad+(\xi-\eta)^2[a(w-v)^2+b(\xi-h)(\eta-h)],\\ X&=-8a+2b,\quad Y=12a-b,\quad C=c.\end{aligned}}
+每个方向 $\ell=(x,y,z)\ne0$ 给一个接触项 $V[\ell]$。对每组六个电子取振幅 $xX+yY+zC$，模平方后对中心及外部电子积分，最后对各组求和。电子的实际相对次数是 $15p+3$。取固定磁长单位，所有耦合与尺寸无关。在磁长单位的局部坐标中，给该次数的带标号 Taylor 单项式系数取固定的欧氏内积。将每个泛函在允许子空间的正交补上延拓为零，所有尺寸用同一延拓。具体局部规范及面积归一化见体能量附录。\par
+\paperformula[VIII.3]{H[\ell]=H_{<6}+V[\ell],\qquad H(t)=H[(1,t,t^2)],\qquad H(\infty)=H[(0,0,1)].}
+方向的整体倍数不改变零模，改变相互作用强度。取 $t_{\rm J}=3+1/p$ 恢复完全投影 Jain 态的零模条件。用 $Y(t)$ 表示沿曲线的普通闭壳态，带参数的记号指整个波函数。单独的 $Y$ 是 (VIII.2) 的局部振幅。\par
 \papersection{Coexistence}{两个分支的局部信号}
-取 $t_*=2/3$，$H_*=H(t_*)$。闭壳层的计数为\par
-\paperformula[VI.4]{\dim\ker H(t)=1+\mathbf1_{\{t=t_*,\ N=4k+2\ge10\}} .}
+取 $t_*=2/3$，$H_*=H(t_*)$。这个数是六电子方向的参数，填充率仍为 $2/D$。在固定的 $N$ 和 $N_\phi$ 上，闭壳计数为\par
+\paperformula[VIII.4]{\dim\ker H(t)=1+\mathbf1_{\{t=t_*,\ N=4k+2\ge10\}} .}
 在多出一个零模的尺寸，令 $\psi_{\rm R}$ 是归一化的 $Y(t_*)$。第二个态 $\psi_{\rm P}$ 由两组不同的组内排斥产生。对所有分组求和，电子本身没有额外的组标签。\par
-\paperformula[VI.5]{\psi_{\rm P}\ \propto\ \Delta_N^{p-1}\sum_{|I|=(n+1)/2}\Delta_I^6\Delta_{I^c}^2 .}
+\paperformula[VIII.5]{\psi_{\rm P}\ \propto\ \Delta_N^{p-1}\sum_{|I|=(n+1)/2}\Delta_I^6\Delta_{I^c}^2 .}
 让两对电子靠近，每一对都必须横跨两组，两个中心之间的相对零点因此至少有八阶。四体接触 $A$ 测量的是剥去统计因子后两对间的六次项。它在配对态上严格为零。相反，七体接触 $B$ 在七人二十六次项中取六人的十八次项，再读 $12a+(1+t_*)c$，它在普通态上严格为零。两个接触都用振幅的模平方定义。\par
-\paperformula[VI.6]{\ker(H_*+A)=\mathbb C\psi_{\rm P},\qquad \ker(H_*+B)=\mathbb C\psi_{\rm R}.}
-单靠 (VI.6) 看不出信号会不会随尺寸消失。若两个信号都很弱，局域轨道的占据分布就必须接近两组约束的共同核。附录证明这会把可达到的填充率严格压低到 $2/D$ 以下。故在目标填充率，至少一个信号具有非零的每电子下界。代入各自严格为零的一项就得到首页的表格。\par
+在 $N=4k+2\ge10$ 的共存序列上，将归一化两态的矩阵元写成二次型。正算符的零期望向量被算符湮灭，故交叉元为零。以下矩阵使用两态作基，允许它们不正交。\par
+\paperformula[VIII.S]{U=(\psi_{\rm R},\psi_{\rm P}),\quad U^\dagger A U=\begin{pmatrix}a_N&0\\0&0\end{pmatrix},\quad U^\dagger B U=\begin{pmatrix}0&0\\0&b_N\end{pmatrix},\qquad a_N,b_N>0 .}
+下文用七电子限制和最大配对数证明这两个对角元严格为正。因此\par
+\paperformula[VIII.6]{\ker(H_*+A)=\mathbb C\psi_{\rm P},\qquad \ker(H_*+B)=\mathbb C\psi_{\rm R}.}
+单靠 (VIII.6) 看不出信号会不会随尺寸消失。若两个信号都很弱，局域轨道的占据分布就必须接近两组约束的共同核。附录证明这会把可达到的填充率严格压低到 $2/D$ 以下。故在目标填充率，对低体零模或低体能量为 $o(N)$ 的序列，两个信号中较大者的每电子下界严格为正。对一般态，下界约束的是低体能量与两个信号之和。代入各自严格为零的一项就得到首页的表格。\par
 \papersection{EnergyDensity}{改变耦合后的基态能量}
 在球面和固定形状的环面分别取 $d=N_\phi+1$ 和 $d=N_\phi$。对给定模型 $K$，令 $e(K)$ 是 $N/d\to2/D$ 时基态能量除以 $N$ 的极限。相同的平面接触归一化下两种几何的极限相同。令 $e_A(g)=e(H_*+gA)$。\par
-\paperformula[VI.7]{e_A(g)=0\quad(g\ge0),\qquad c_2g\le e_A(g)\le c_1g\quad(g<0).}
+\paperformula[VIII.7]{e_A(g)=0\quad(g\ge0),\qquad c_2g\le e_A(g)\le c_1g\quad(g<0).}
 对 $g<0$，普通态提供上界，局部接触积分的算符范数至多正比于面积，给出下界。基态能量关于 $g$ 是凹函数，故左右斜率存在且不同。这里不需要假定负耦合下普通态仍是精确基态。\par
-对一般六体方向，下式列出所有零能量密度的可能。\par
-\paperformula[VI.8]{\boxed{e(H[\ell])=0\quad\Longleftrightarrow\quad z(x-3y/2)(xz-y^2)=0.}}
+这里的尖点意味着 $e_A'(0^+)=0$ 而 $c_1\le e_A'(0^-)\le c_2$。改变 $g$ 奖励或惩罚一种局域关联。对每个 $t$，式 (VIII.4) 指定的球面闭壳上都有精确零模。由共同极限定理，所有允许序列的每电子基态能量都趋于零。对任意非零 $\ell=(x,y,z)$，所有零能量密度方向恰为\par
+\paperformula[VIII.8]{\boxed{e(H[\ell])=0\quad\Longleftrightarrow\quad z(x-3y/2)(xz-y^2)=0.}}
 三项因子各有一族零能试探态。$z=0$ 允许 Gaffnian 型态，$x=3y/2$ 允许配对态，$xz=y^2$ 包含整个 $H(t)$ 曲线。反向证明从十二个电子的最低次空间排除其余方向，再用局域占据估计得到正的体能量密度。\par
-每电子能量趋于零允许有限体系的总能量非零。此判据也没有给出相的分类。第七篇另行估计两个端点的第一正能量。\par
-
-\clearpage
-
+每电子能量趋于零允许有限体系的总能量非零。此判据也没有给出相的分类。第九篇另行估计两个端点的第一正能量。\par
 
 \clearpage
 \newcounter{kpair}
@@ -119,13 +119,13 @@
  \operatorname{span}\{1-n\lambda/2,\lambda^2,\ldots,\lambda^{d_0}\},
  \qquad \varphi\longmapsto \varphi(Y(\lambda)).
 \end{aligned}}
-第一篇证明了所需整除性、这些取值的唯一多项式延拓，以及 $W_n$ 是 $d_0$ 维旋转单态空间。$\operatorname{monic}$ 把下面全取 $\kpR$ 的系数置一。于是 $Y(t_J)$ 和完全投影 Jain 态成正比。定义 $Y(\infty)=[\lambda^{d_0}]Y(\lambda)$。有限 $\lambda$ 时上式各基多项式没有公共零点，无穷远则最高次系数可以取一，所以各态都非零。
+这里 $Y(\lambda)$ 在离散点由投影定义，$\operatorname{monic}$ 指全取 $\kpR$ 的系数置一。以下证明这些点有唯一的多项式延拓，并取 $Y(\infty)=[\lambda^{d_0}]Y(\lambda)$。式中基多项式没有公共有限零点，且有一个恰为 $d_0$ 次，故延拓后各态非零。\par
 
 依次将带标号变量分成 $n$ 对，首末两对固定取指数 $(0,p-1)$、$(N_\phi-p+1,N_\phi)$。方括号表示取当前这对变量的普通单项式系数。对内部第 $j$ 对定义
 \kpeq{letters}{b_j=Dj-1,\qquad
  \kpR_j=[(b_j,b_j+p+1)],\qquad
  \kpD_j=[(b_j+1,b_j+p)]+(p+1)\kpR_j,\qquad 1\le j\le n-2.}
-用一个长 $n-2$ 的串按次序记这些操作。含 $\kpR$ 的串作用在 $Y(\lambda)$ 上给 $\lambda^2$ 乘每个极大连续 $\kpD$ 段的因子。第一篇的段公式为
+将 $n-2$ 个操作顺次写成串。有 $\kpR$ 时，每个极大连续 $\kpD$ 段各贡献下表的因子，相乘后再乘 $\lambda^2$。全 $\kpD$ 另列。\par
 \kpeq{runs}{\begin{array}{c|c}
  \text{段的位置}&\text{因子}\\ \hline
  \kpR\kpD^h\kpR&(-2)^h(1+h\lambda/2)\\
@@ -133,7 +133,31 @@
  \end{array}
  \qquad
  [\kpD^{n-2}]Y(\lambda)=(-2)^{n-2}(2n\lambda-4).}
-
+\paperhead{证明 · 先给出与候选态无关的上界}
+设 $k$ 为对称商 $P$ 同时合并不相交对后还不恒零的最大对数，置 $h=n-k$。每元次数至多 $3n-3$。若 $k=0$，反复用交换对称性得 $\Delta^2\mid P$，超出此上限。$k>0$ 时，合并中心为 $w_i$，剩余 $2h$ 个电子为 $z_j$。两个中心碰撞用四人条件，中心遇单点用三人条件，两个单点相遇用最大性和对称性，故\par
+\paperformula[VIII.9]{\begin{aligned}P(w_1,w_1,\ldots,w_k,w_k,z)&=\Delta(w)^6\Delta(z)^2\prod_{i,j}(w_i-z_j)^2 T(w,z),\\ \deg_{w_i}T&\le2h,\quad\deg_{z_j}T\le k-h-1,\quad T|_{w_i=w_l=z_j}=0\quad(i\ne l).\end{aligned}}
+最后的零点来自五人下界十一，已有因子只给十次。\par
+再把 $k$ 个中心分成若干组，令每组内的中心重合。选取使 $T$ 限制后非零的、按降序后字典序最大的分拆 $a_1\ge\cdots\ge a_g$。以 $W_i$ 为各组新中心，新的多项式必含因子\par
+\paperformula[VIII.10]{
+  \prod_{i<j}(W_i-W_j)^{2\min(a_i,a_j)}\prod_{i,t}(W_i-z_t)^{a_i-1}.
+}
+为证第一类重数，令大小 $A\ge B$ 的两组合在同一点，再把其中 $u$ 个变量平移同一个小量。展开到 $r$ 阶，其系数是 $u$ 的至多 $r$ 次多项式，因使用了 $j$ 个不同变量的项带 $\binom uj$。当 $u=0,\ldots,B-1,A+1,\ldots,A+B$ 时分拆更大，系数为零。共有 $2B$ 个根，故 $r<2B$ 时系数恒零。对第二类重数，以 $z_t$ 为中心展开一组的变量，任意两个偏移量同时为零就消失，故每项至少含 $a_i-1$ 个不同偏移量。\par
+若 $h>0$，从单粒子和最小组的次数分别得\par
+\paperformula{
+  k-g\le k-h-1,\qquad 2a_g(g-1)+2h(a_g-1)\le 2ha_g .
+}
+前者给 $g\ge h+1$，后者给 $a_g(g-1)\le h$。故 $g=h+1,\ a_g=1$。每组扣去与单粒子的混合因子后至多剩 $2h$ 次，另 $h$ 组各至少消耗两次。任意两组至少一组大小为一，分拆只能是 $(n-2h,1^h)$，所有变量的次数用尽，商为常数。若 $h=0$，$T$ 的每元次数已是零，直接得到同样结论。\par
+每个 $k$ 的最大限制除去这些差幂后只给一个常数。若它为零，便已在少一对的子空间中。因此 $\dim W_n\le \#\{h:0\le h,\ n-2h\ge1\}=d_0$。\par
+\paperhead{投影的行权重与相反方向的维数界}
+令 $N_\phi(q)=q(N-1)+n-2$。满壳轨道 $(\bar u,\bar v)u^{n-1-j}v^j$ 用球面范数 $\|u^{D'-a}v^a\|^2=1/[(D'+1)\binom{D'}a]$ 投影。两个共轭因子分别换成 $\partial_u/(N_\phi(q)+2)$ 和 $\partial_v/(N_\phi(q)+2)$。若差积输入幂为 $a$，略去公共因子，得到\par
+\paperformula[VIII.11]{\begin{array}{c|cc}&\bar u&\bar v\\\hline \text{shift}&j&j-1\\\text{weight}&N_\phi(q)+1-a-j&a+j\end{array}\qquad(0\le j<n).}
+取 $l$ 人时，每份差积至少贡献 $\binom l2$，另加前 $l$ 个位移的和。位移表从 $-1,0,0,1,1,2,\ldots$ 开始。由满壳旋转不变性，极点的下界在所有中心成立。取 $l=2$ 并用唯一分解得 $\Delta^{q-1}\mid\Psi_q$，除去它后 $l=3,4,5,6$ 的下界恰为 $2,6,11,18$。因此候选态均在 $W_n$ 中。\par
+在指定串上每个偶数前缀都饱和，须让每份差积和位移各自取最小和。第 $j$ 对只能用每份差积的幂 $2j,2j+1$ 及位移 $j-1,j$。在对称商内，奇前缀界和本对总次仅允许 $(3j-1,3j+1)$、反序和 $(3j,3j)$。若前两种的共同系数为 $r$，最后为 $s$，乘回组内差的 $p-1$ 次方给 $\kpR=r,\ \kpD=s+2r$。故可在 $p=q$ 计算归一化振幅。\par
+相同位移的两权重之和是非零常数，换成 $1,a/q$。将内部对输入写成 $2qj+qu_j,2qj+q-qu_j$。$\kpR$ 固定 $u_j=0$。对 $\kpD$，原分配、从一份差积交换两个幂、交换两行依次给下表，重复位置权重相加。\par
+\paperformula[VIII.12]{\begin{array}{c|ccc}u&0&1/q&1\\\hline \kpD&q+1&-q&-1\end{array}\qquad \langle1\rangle_{\kpD}=0,\quad\langle u\rangle_{\kpD}=-2,\quad\langle u^2\rangle_{\kpD}=2-\lambda .}
+相邻两对共用位移的二行行列式等于输入幂差除以 $q$，即 $1+u_j+u_{j+1}$。首对两种分配的权重均为 $-q$，普通行的输入幂取 $q-1,q$ 的平均，故归一化后首边因子为 $1+2u_1/\lambda$，末端由反转相同。全 $\kpR$ 系数非零。长 $h$ 的 $\kpD$ 段两端因子记 $1+\alpha u_1,1+\beta u_h$，遇 $\kpR$ 取一、接端取 $2/\lambda$。零阶矩为零，每个变量至少出现一次。取一次常数或一个二次变量，段和为\par
+\paperformula[VIII.13]{(-2)^h[\alpha+\beta+(h-1)\alpha\beta]+h(2-\lambda)(-2)^{h-1}\alpha\beta=(-2)^h[\alpha+\beta+(h\lambda/2-1)\alpha\beta].}
+这给出 \kpref{runs}。取全 $\kpD$ 及 $\kpD^{n-2j-1}\kpR(\kpD\kpR)^{j-1}$，$1\le j<d_0$，后者为 $(-2)^{n-2-j}(n-2j)\lambda^2(1+\lambda/2)^{j-1}$。首个读数常数项非零，余下次数依次为 $2,\ldots,d_0$，故线性独立。结合上界，它们给出 $W_n^*$ 的基，在无穷多个参数点唯一确定多项式延拓。\par
 \kphead{六人坐标的换算}
 取 $W_n$ 中态的前六个变量在原点的 $15(p-1)+18$ 次项。它有形式 $\Delta_6^{p-1}f$，$f$ 为对称十八次多项式，旁观变量暂作系数。令 $a,b,c$ 由两对限制定义，写 $h=(w+v)/2$。
 \kpeq{abc}{\frac{f(w,w,v,v,\xi,\eta)}
@@ -162,13 +186,15 @@
  G_2(1,1,\xi,\eta)/(\xi\eta)^3&=c\xi\eta+b(\xi-\eta)^2,\\
  G_2(r,s,1,1)&=crs+(a+b/4)(r-s)^2 .
 \end{aligned}}
-于是 $\kpe=b,\ \kpc=c,\ \kpb=a+b/4$。第一篇 A03 式 (16)–(20) 的 $\kpe=-4\kpa$ 可用于 $W_n$ 的每个六人首项，因为投影族张成 $W_n$。这给出最后一个坐标。\kpend
+于是 $\kpe=b,\ \kpc=c,\ \kpb=a+b/4$。还需求 $\kpa$。对任意旁观切片，六人最低次要求每份差积都恰好给出 $0,\ldots,5$，位移取 $-1,0,0,1,1,2$。写 $E_z=z\partial_z$，前五行可换成 $\partial_z,1,E_z,z,zE_z$，末行在 $z^2,z^2 E_z$ 中取线性组合。因此固定 $q$ 的全部六人首项至多二维。由 \kpref{runs} 取六人全态和八人末对固定在根系数的切片，得到\par
+\paperformula[VIII.14]{\begin{pmatrix}\kpa\\\kpb\\\kpe\\\kpc\end{pmatrix}_{6,8}=\begin{pmatrix}0&\lambda^2\\ \lambda^2&-4\lambda^2\\0&-4\lambda^2\\8-12\lambda&32\lambda-16\end{pmatrix}.}
+前两行给非零子式 $-\lambda^4$，故两列张满。第三行是第一行的 $-4$ 倍，这个恒等式适用于所有旁观切片，再用投影族张满 $W_n$ 即得 $\kpa=-b/4$。\par
 
 \kphead{由旁观粒子读出的秩}
 代入 \kpref{change} 得
 \kpeq{row}{\mathcal L_{[u:v]}=\alpha\kpa+\beta\kpb+\gamma\kpc,\qquad
  (\alpha,\beta,\gamma)=\bigl(16v(u-v),4v(3u-2v),u^2\bigr).}
-先证普通态通过这一行。按第一篇 A03 式 (18)–(21)，在 $\lambda=3+1/q$ 时对旁观变量任意取系数，所得 $(\kpa,\kpb,\kpc)^{\mathsf T}$ 在下列矩阵列空间内。直接相乘有
+先检验普通态。对任意 $\lambda=3+1/q$，由 (VIII.14) 保留第一、二、四行，直接相乘给\par
 \kpeq{ann}{\begin{pmatrix}16(\lambda-1)&12\lambda-8&\lambda^2\end{pmatrix}
  \begin{pmatrix}0&\lambda^2\\ \lambda^2&-4\lambda^2\\
  8-12\lambda&32\lambda-16\end{pmatrix}

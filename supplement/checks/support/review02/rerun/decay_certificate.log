@@ -1,0 +1,8 @@
+direct Slater check k 7 pass
+direct Slater check k 8 pass
+b 3 cut rows 0
+sparse 1988 x 2032 dim 8 nnz 80169 sec 0.017
+joint 3 (269, 23) (23, 0) null 0
+b 4 cut rows 360
+sparse 19827 x 20721 dim 24 nnz 7882861 sec 8.493
+joint 4 (1003, 60) (60, 0) null 0

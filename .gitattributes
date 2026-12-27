@@ -1,0 +1,7 @@
+# Preserve the archived input tables, scripts and transcripts byte for byte.
+supplement/checks/** -text
+*.pdf binary
+*.png binary
+*.npz binary
+*.gz binary
+*.xz binary

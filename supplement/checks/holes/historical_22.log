@@ -1,0 +1,225 @@
+START base
+primary 11 112 cap 21 rows 15035 derivative 37 after 9/74 0
+primary 12 136 cap 23 rows 51963 derivative 43 after 9/74 0
+primary 11 113 cap 22 rows 21810 derivative 102 after 9/74 3
+six / nine 407952 16723648428182784
+8 1 [3, 12]
+8 2 [3]
+E 9 1 rank [1, 9, 27, 76] columns [1, 9, 27, 79] Ward [0, 0, 0, 3]
+E 9 2 rank [1, 9, 27] columns [1, 9, 27] Ward [0, 0, 0]
+E 10 1 rank [3, 12, 42, 105, 246] columns [3, 12, 42, 108, 261] Ward [0, 0, 0, 3, 15]
+E 10 2 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+E 11 2 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+E 11 3 rank [3, 12] columns [3, 12] Ward [0, 0]
+E 12 2 rank [1, 9, 27, 82] columns [1, 9, 27, 82] Ward [0, 0, 0, 0]
+E 12 3 rank [1, 9, 27] columns [1, 9, 27] Ward [0, 0, 0]
+E 13 3 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+Joint 2 3 0 multipliers 0 decay 1 rank E/constant/stack 0 3 3 columns/Ward 3 0
+Joint 3 2 0 multipliers 0 decay 1 rank E/constant/stack 0 1 1 columns/Ward 1 0
+Joint 4 2 0 multipliers 0 decay 1 rank E/constant/stack 2 3 3 columns/Ward 3 0
+Joint 4 3 0 multipliers 0 decay 1 rank E/constant/stack 2 3 3 columns/Ward 3 0
+Joint 4 3 1 multipliers 1 decay 1 rank E/constant/stack 5 15 15 columns/Ward 15 0
+Joint 4 3 2 multipliers 2 decay 1 rank E/constant/stack 17 60 60 columns/Ward 60 0
+Joint 5 2 2 multipliers 0 decay 1 rank E/constant/stack 24 38 42 columns/Ward 42 0
+Joint 7 1 3 multipliers 0 decay 1 rank E/constant/stack 98 48 105 columns/Ward 108 3
+(1,) 0
+(2,) 0
+(1, 1) 0
+(3,) 11848598784*x**2 - 11848598784*x*y - 11848598784*x*z + 11848598784*y**2 - 11848598784*y*z + 11848598784*z**2
+(2, 1) 21063753216*x**2 - 21063753216*x*y - 21063753216*x*z + 21063753216*y**2 - 21063753216*y*z + 21063753216*z**2
+(1, 1, 1) 31274449920*x**2 - 31274449920*x*y - 31274449920*x*z + 31274449920*y**2 - 31274449920*y*z + 31274449920*z**2
+-41472*h*(754110*h**2 + 785088*h + 175009)*(x**2 - x*y - x*z + y**2 - y*z + z**2)
+12 12166492167065567232
+9 2
+t 0 (2, 9)
+t 1 (8, 9)
+t 2 (28, 9)
+t 3 (58, 9)
+t 4 (121, 9)
+(0, 1, 2, 8, 9, 18, 28, 43, 58) -63497497802919375984050438277085498776709605148621705052160
+12 2
+t 0 (2, 9)
+t 1 (8, 9)
+t 2 (28, 9)
+t 3 (58, 9)
+t 4 (121, 9)
+(0, 1, 2, 8, 9, 18, 28, 43, 58) -10089302466888487216333032498956904809103360*(h - 1)*(46173*h + 109664)*(13496412267573008335*h + 4614650532892807746)*(5848200*h**4 + 12229920*h**3 + 9382917*h**2 + 3110339*h + 372680)
+Earlier tests passed.
+END base exit 0 elapsed 106.12
+START disk_verify
+integer coefficients 6 26 24 1 1
+integer coefficients 7 39 110 3 3
+integer coefficients 8 54 382 3 3
+integer coefficients 8 55 542 12 12
+integer coefficients 8 56 727 41 40
+integer coefficients 9 71 1253 1 1
+integer coefficients 9 72 1814 9 9
+integer coefficients 9 73 2430 27 27
+integer coefficients 9 74 3230 79 76
+END disk_verify exit 0 elapsed 267.47
+START pair
+exact 7
+difference 7
+END pair exit 0 elapsed 10.81
+START check11
+primary 11 113 cap 22 rows 21810 derivative 102 after 9/74 3
+primary 11 114 cap 23 rows 30538 derivative 187 after 9/74 9
+after10 114 (30538, 9)
+ker (9, 0)
+primary 11 115 cap 24 rows 40307 derivative 311 after 9/74 55
+after10 115 (40307, 30)
+ker (30, 0)
+primary 11 116 cap 25 rows 52295 derivative 458 after 9/74 137
+after10 116 (52295, 76)
+ker (76, 0)
+primary 11 117 cap 26 rows 65990 derivative 670 after 9/74 270
+after10 117 (65990, 201)
+ker (201, 12)
+max rank 0 12 12
+END check11 exit 0 elapsed 219.73
+START check12
+primary 12 140 cap 27 rows 188924 derivative 855 after 9/74 129
+primary12 (188924, 127)
+after10 22 (188924, 68)
+after10 21 (188924, 55)
+after10 20 (188924, 55)
+after10 19 (188924, 55)
+after10 18 (188924, 55)
+after triple (188924, 29)
+(29, 0)
+END check12 exit 0 elapsed 508.06
+START check13
+145845 627 (145845, 222)
+after10 22 (145845, 163)
+after10 21 (145845, 111)
+after triple (145845, 84)
+(84, 53)
+26 53
+END check13 exit 0 elapsed 291.11
+START check141
+238500 1227 (238500, 289)
+after10 22 (238500, 230)
+after10 21 (238500, 172)
+after10 20 (238500, 153)
+after10 19 (238500, 153)
+after10 18 (238500, 153)
+after triple (238500, 126)
+(126, 65)
+END check141 exit 0 elapsed 892.8
+START u26
+start 154140
+der (154140, 717)
+full (154140, 770)
+local (154140, 417)
+after10 23 (154140, 358)
+after10 22 (154140, 330)
+after triple (154140, 303)
+(303, 255)
+done (154140, 255)
+END u26 exit 0 elapsed 230.94
+START lift_extra
+167 99449 (99449, 53) 205909
+167 after (53, 0)
+168 102005 (102005, 255) 203899
+168 after (255, 0)
+END lift_extra exit 0 elapsed 34.3
+START cross
+coefficient -1/27
+141 (53, 0)
+142 (255, 0)
+END cross exit 0 elapsed 12.99
+START prepare
+primary 12 140 cap 27 rows 188924 derivative 855 after 9/74 129
+primary12 (188924, 127)
+after10 22 (188924, 68)
+after10 21 (188924, 55)
+after10 20 (188924, 55)
+after10 19 (188924, 55)
+after10 18 (188924, 55)
+primary 12 137 cap 24 rows 76474 derivative 134 after 9/74 1
+137 (76474, 1)
+primary 12 138 cap 25 rows 108508 derivative 319 after 9/74 8
+138 (108508, 9)
+primary 12 139 cap 26 rows 143832 derivative 512 after 9/74 18
+139 (143832, 27)
+140 (188924, 82)
+END prepare exit 0 elapsed 461.73
+START test
+163 alt (1, 1)
+164 alt (9, 9)
+165 alt (27, 24)
+166 alt (82, 70)
+END test exit 0 elapsed 7.83
+START lall
+163 (1, 1) (1, 1)
+164 (9, 3) (3, 3)
+165 (24, 9) (9, 9)
+166 (70, 30) (30, 30)
+END lall exit 0 elapsed 30.75
+START t163
+(285434, 13) (285434, 1) 65520
+derivative 0
+(9, 74) (285434, 0)
+(7, 39) (285434, 0)
+(6, 26) (285434, 1)
+(8, 54) (285434, 0)
+END t163 exit 0 elapsed 4.7
+START build
+164 373889 27
+165 498727 28
+166 657934 29
+END build exit 0 elapsed 3.74
+START get
+start 164 27511
+y2 17002 0
+done 164 18479 9 12
+start 165 33341
+y2 22034 0
+done 165 26880 10 13
+start 166 39907
+y2 27888 0
+done 166 37274 11 14
+END get exit 0 elapsed 46.91
+START tail
+high 7 (42, 30)
+7 der 0
+slack -5 4913
+7 lift (30, 0)
+high 8 (42, 38)
+8 der 0
+slack -2 6026
+8 lift (38, 0)
+high 8 (42, 41)
+8 der 0
+slack 1 6678
+8 lift (41, 41)
+convolution 39299
+all derivative equations checked 188321
+END tail exit 0 elapsed 29.16
+START check92
+target rank, source rank, joint rank, determinant mod 65521 65 27 92 57546
+END check92 exit 0 elapsed 3.99
+START mixed
+23438
+low 12939
+23438 TI 127
+END mixed exit 0 elapsed 2.0
+START top
+8 (127, 41)
+7 (41, 0)
+END top exit 0 elapsed 5.33
+START extra9
+high 9 (42, 39)
+9 der 0
+slack 1 6819
+9 lift (39, 39)
+cap (39, 36)
+1 8493 (36, 0)
+END extra9 exit 0 elapsed 11.0
+START audit
+degree 164 all derivative rows 380211 confluent factor {-4}
+degree 165 all derivative rows 506318 confluent factor {-4}
+degree 166 all derivative rows 666849 confluent factor {-4}
+d 8 all completed derivative rows 40588
+d 9 all completed derivative rows 43401
+END audit exit 0 elapsed 14.12

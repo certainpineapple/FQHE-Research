@@ -1,0 +1,18 @@
+ten ideal 46 3 3 poly [] seconds 3.29
+ten ideal 47 12 12 poly [] seconds 4.34
+ten ideal 48 39 54 poly None seconds 5.36
+ten ideal 49 90 130 poly None seconds 7.59
+ten ideal 50 189 242 poly None seconds 12.13
+fields 51 rank 244 U 247 seconds 12.96
+additional jets required 51 3 seconds 15.32
+jets 10 51 247 of 247 products 244 sampled 3 seconds 48.3
+ten ideal 51 334 347 poly None seconds 48.71
+fields 52 rank 376 U 376 seconds 50.07
+ten ideal 52 476 421 poly None seconds 50.96
+fields 53 rank 500 U 500 seconds 52.25
+ten ideal 53 528 435 poly [(48, 15), (49, 25), (50, 28)] seconds 53.07
+fields 54 rank 690 U 690 seconds 54.25
+ten ideal 54 529 436 poly [(48, 15), (49, 25), (50, 28)] seconds 54.78
+fields 55 rank 877 U 877 seconds 56.63
+ten ideal 55 529 436 poly [(48, 15), (49, 25), (50, 28)] seconds 57.05
+verified K 10 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 9, 27, 51, 99, 145, 142, 52, -62, -204, -315, -405, -430, -391, -281, -67, 219, 527, 750, 879, 814, 638, 323, -40, -443, -787, -1012, -1023, -870, -584, -195, 201, 554, 761, 851, 752, 545, 242, -16, -259, -428, -499, -449, -310, -133, 21, 119, 177, 170, 168, 121, 56, -25, -71, -92, -64, -13, 25, 28]

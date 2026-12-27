@@ -1,0 +1,21 @@
+samples 9 72 1814 (17, 9) 9 s 0.01
+prime 65521 bits 1 s 0.19
+prime 65519 bits 16 s 0.34
+prime 65497 bits 32 s 0.52
+prime 65479 bits 48 s 0.68
+prime 65449 bits 64 s 0.85
+prime 65447 bits 80 s 1.02
+prime 65437 bits 96 s 1.21
+prime 65423 bits 112 s 1.37
+PASS: all integer coefficients Y9_72.npz (1814, 9) max bits 54 primes 7 time 1.45
+samples 10 95 17215 (274, 261) 246 s 11.15
+prime 65521 bits 1 s 15.65
+prime 65519 bits 16 s 20.55
+prime 65497 bits 32 s 25.56
+prime 65479 bits 48 s 30.84
+prime 65449 bits 64 s 35.71
+prime 65447 bits 80 s 40.77
+prime 65437 bits 96 s 45.23
+prime 65423 bits 112 s 50.49
+prime 65419 bits 128 s 56.45
+PASS: all integer coefficients Y10_95.npz (17215, 246) max bits 69 primes 8 time 66.05

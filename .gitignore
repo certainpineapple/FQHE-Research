@@ -9,3 +9,4 @@ checks/tail.csv
 /papers/*/en.pdf
 /logs/
 .DS_Store
+!/supplement/checks/**/*.log

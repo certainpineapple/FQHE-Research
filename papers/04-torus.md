@@ -1,12 +1,14 @@
-# 环面上完全投影 Jain 准空穴的分数电荷与交换
+# 环面上的扭转响应、准空穴钉扎与输运
 
 [Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-在 2/5，两个异位空穴的钉扎依次留下 20、10、5 个零模。这三个空间等权取态并对扭转平均后，泵送电荷大小都是 e/5。对全钉扎还可控制固定扭转下的任意初态。交换矩阵只对指定路径求得，先在每个尺寸取绝热极限。
+2/5 全钉扎的绝热扭转平均泵送为 e/5。3/7 的七维和 77 维平均扭转响应相同。钉扎单空穴时，最高层七维分支的几何比值为 1/7。把它解释成独立的 e/7 泵还需要隔离该丛。
 
-[G01](#torus) · [G04](#pinning) · [G05](#layers) · [I01](#locality) · [I02](#pump) · [I03](#paired) · [I04](#exchange)
+[Technical supplement · 技术附录](../supplement/README.md) · [Review scope · 审查范围](../supplement/REVIEW.md)
+
+证明入口　[G01](#torus) · [G04](#pinning) · [G05](#layers) · [I01](#locality) · [I02](#pump) · [I03](#paired) · [I04](#exchange) · [I05](#twistproof) · [I06](#vacancies)
 
 <details><summary>精确命题、适用范围与证明入口</summary>
 
@@ -38,6 +40,14 @@ G01 的闭壳扭转陈数绝对值为 2。给出射影模变换，奇磁通零�
 
 G04 的两个上层空穴固定质心，相对坐标沿原点居中的基本平行四边形边界逆时针走半圈。先取有限尺寸绝热极限，扣除均匀磁场背景后交换矩阵以指数精度趋于 exp[iπ(p+1)/D] I<sub>D</sub>。未证明路径无关。
 
+**[I05 · 不同简并度给出相同平均陈数](#twists)** · [证明](#twistproof)
+
+3/7 环面闭壳 n ≥ 4，Jain 七维与 N01 的完整 77 维扭转陈数绝对值为 3 和 33，除以各自维数同为 3/7。
+
+**[I06 · 三层空穴的几何响应与不动分支](#pinned)** · [证明](#vacancies)
+
+环面 N = 3n−1、Nφ = 7n−2、n ≥ 3。普通三人钉扎在投影普通空穴像中留下最高层七维，混合陈数绝对值为 1。未钉扎的核至少 11Nφ 维，钉扎后至少 6Nφ+21 维，其中至少 6Nφ 维对所有位置不动。单独解释最高层的 e/7 平均泵需要隔离该丛。
+
 </details>
 
 ## Response
@@ -46,29 +56,37 @@ G04 的两个上层空穴固定质心，相对坐标沿原点居中的基本平�
 
 ![第 2 页](../pages/04-torus/02.png)
 
+## Twists
+
+**I05 · 三层闭壳的平均霍尔响应**
+
+## Pinned
+
+**I06 · 三层单空穴的移动支与不动支**
+
 ![第 3 页](../pages/04-torus/03.png)
-
-## Torus
-
-**附录 A · G01 · 电子边界、局域模型与最密零模**
 
 ![第 4 页](../pages/04-torus/04.png)
 
 [Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)
 
+## Torus
+
+**附录 A · G01 · 电子边界、局域模型与最密零模**
+
 ![第 5 页](../pages/04-torus/05.png)
+
+![第 6 页](../pages/04-torus/06.png)
 
 ## Pinning
 
 **G04 · 指定位置的上层空穴**
 
-![第 6 页](../pages/04-torus/06.png)
+![第 7 页](../pages/04-torus/07.png)
 
 ## Counting
 
 **由配对取值证明上界**
-
-![第 7 页](../pages/04-torus/07.png)
 
 ![第 8 页](../pages/04-torus/08.png)
 
@@ -76,11 +94,11 @@ G04 的两个上层空穴固定质心，相对坐标沿原点居中的基本平�
 
 ![第 9 页](../pages/04-torus/09.png)
 
+![第 10 页](../pages/04-torus/10.png)
+
 ## Projection
 
 **完全投影给出全部定点零模**
-
-![第 10 页](../pages/04-torus/10.png)
 
 ![第 11 页](../pages/04-torus/11.png)
 
@@ -88,31 +106,27 @@ G04 的两个上层空穴固定质心，相对坐标沿原点居中的基本平�
 
 [Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)
 
-## Span
-
-**G04 · 放开钉扎位置后的线性张成**
-
 ![第 13 页](../pages/04-torus/13.png)
 
 ![第 14 页](../pages/04-torus/14.png)
 
+## Span
+
+**G04 · 放开钉扎位置后的线性张成**
+
 ![第 15 页](../pages/04-torus/15.png)
-
-## Layers
-
-**附录 B · G05 · 部分选层的钉扎**
 
 ![第 16 页](../pages/04-torus/16.png)
 
 [Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)
 
+## Layers
+
+**附录 B · G05 · 部分选层的钉扎**
+
 ![第 17 页](../pages/04-torus/17.png)
 
 ![第 18 页](../pages/04-torus/18.png)
-
-## Pump
-
-**附录 C · I02 · 扭转响应与几何电荷**
 
 ![第 19 页](../pages/04-torus/19.png)
 
@@ -120,13 +134,17 @@ G04 的两个上层空穴固定质心，相对坐标沿原点居中的基本平�
 
 [Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)
 
-## Metric
+## Pump
 
-**附录 D · 物理内积与逐态泵送**
+**附录 C · I02 · 扭转响应与几何电荷**
 
 ![第 21 页](../pages/04-torus/21.png)
 
 ![第 22 页](../pages/04-torus/22.png)
+
+## Metric
+
+**附录 D · 物理内积与逐态泵送**
 
 ![第 23 页](../pages/04-torus/23.png)
 
@@ -134,23 +152,19 @@ G04 的两个上层空穴固定质心，相对坐标沿原点居中的基本平�
 
 [Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)
 
+![第 25 页](../pages/04-torus/25.png)
+
 ## Exchange
 
 **附录 E · I04 · 双空穴交换矩阵**
 
-![第 25 页](../pages/04-torus/25.png)
+![第 26 页](../pages/04-torus/26.png)
 
 ## Locality
 
 **附录 F · I01 · 局域不可区分性**
 
-![第 26 页](../pages/04-torus/26.png)
-
 ![第 27 页](../pages/04-torus/27.png)
-
-## Paired
-
-**附录 G · I03 · 配对点的双缺陷泵送**
 
 ![第 28 页](../pages/04-torus/28.png)
 
@@ -158,6 +172,42 @@ G04 的两个上层空穴固定质心，相对坐标沿原点居中的基本平�
 
 ![第 29 页](../pages/04-torus/29.png)
 
+## Paired
+
+**附录 G · I03 · 配对点的双缺陷泵送**
+
 ![第 30 页](../pages/04-torus/30.png)
+
+![第 31 页](../pages/04-torus/31.png)
+
+## TwistProof
+
+**附录 H · 三层接触条件与扭转陈数**
+
+![第 32 页](../pages/04-torus/32.png)
+
+[Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)
+
+## Vacancies
+
+**附录 H · 各层空穴投影后的维数**
+
+![第 33 页](../pages/04-torus/33.png)
+
+![第 34 页](../pages/04-torus/34.png)
+
+![第 35 页](../pages/04-torus/35.png)
+
+## Unpinned
+
+**附录 H · 完整电子核中的额外分支**
+
+![第 36 页](../pages/04-torus/36.png)
+
+[Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)
+
+![第 37 页](../pages/04-torus/37.png)
+
+![第 38 页](../pages/04-torus/38.png)
 
 [Overview](../README.md) · [English](04-torus.en.md) · [PDF](../pdf/04-torus.pdf) · [LaTeX](04-torus/zh.tex) · [Index](../RESULTS.md)

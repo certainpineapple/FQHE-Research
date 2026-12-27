@@ -1,0 +1,6 @@
+(1, 1, 1) (0, 1, 2) Rloc 3 B coefficient 132
+(1, 2, 1) (0, 1, 2, 6) Rloc 4 B coefficient -684
+(1, 1, 2) (0, 1, 2, 5) Rloc 5 B coefficient 3240
+(1, 2, 2) (0, 1, 2, 5, 8) Rloc 6 B coefficient 22392
+(2, 2, 2) (2, 3, 4, 5, 6, 7) Rloc 6 B coefficient -2515968
+(3, 3, 3) (4, 5, 6, 7, 8, 9, 10, 11, 12) Rloc 9 B coefficient -621242556480

@@ -1,0 +1,66 @@
+Verified identical source/input files for reused stages: 52
+RUN build_q7
+PASS build_q7 15.44 certificate.cpp
+RUN q7_base
+PASS q7_base 50.22 Earlier tests passed.
+REUSE FROM 01 disk_verify
+RUN q7_pair
+PASS q7_pair 5.88 difference 7
+REUSE FROM 01 check11
+REUSE FROM 01 check12
+REUSE FROM 01 check13
+RUN q7_check141
+PASS q7_check141 612.41 (126, 65)
+REUSE FROM 01 u26
+REUSE FROM 01 lift_extra
+REUSE FROM 01 cross
+REUSE FROM 01 prepare
+REUSE FROM 01 test
+REUSE FROM 01 lall
+REUSE FROM 01 t163
+REUSE FROM 01 build
+RUN q7_get
+PASS q7_get 41.55 done 166 37274 11 14
+RUN q7_tail
+PASS q7_tail 27.12 all derivative equations checked 188321
+RUN q7_check92
+PASS q7_check92 1.97 target rank, source rank, joint rank, determinant mod 65521 65 27 92 57546
+RUN q7_mixed
+PASS q7_mixed 2.3 23438 TI 127
+RUN q7_top
+PASS q7_top 5.56 7 (41, 0)
+RUN q7_extra9
+PASS q7_extra9 10.3 1 8493 (36, 0)
+RUN q7_audit
+PASS q7_audit 13.66 d 9 all completed derivative rows 43401
+q7 22 stages: new 10 reused 12
+RUN nine
+PASS nine 0.11 rank,det (9, 50513)
+RUN pair_order
+PASS pair_order 0.06 p [0, 0, 0, 2, 4, 6, 12, 20, 29, 39, 51, 63, 77, 92, 108]
+RUN packets
+PASS packets 0.38 (1, 3, 5) 72 9 9 [(0, 1, 2, 5, 8, 10, 13, 15, 18), (0, 1, 2, 5, 8, 10, 13, 16, 17), (0, 1, 2, 5, 8, 10, 14, 15, 17), (0, 1, 2, 5, 8, 11, 12, 15, 
+RUN fiber
+PASS fiber 0.08 
+RUN jets9
+PASS jets9 0.81 p 65521 rank 27 det mod p 55098
+RUN ope
+PASS ope 1.11 X: all principal parts cancel
+RUN two_fields
+PASS two_fields 0.12 V terms 73 all poles cancel. Highest component {((1,), (1,), (1,)): 1, ((), (1, 1), (1,)): -1, ((1,), (), (1, 1)): -1, ((), (1,), (1, 1)): 1, (()
+RUN polecost
+PASS polecost 0.08 h 3 e=0.. 7 [0, 1, 1, 2, 2, 3, 3, 3]
+RUN edge
+PASS edge 135.25 3 7 2205 1998 207 115 178 29 8
+RUN constant_triple
+PASS constant_triple 5.99 final 3 0 True
+RUN triple_direct
+PASS triple_direct 5.05 p 1000003 product of pivot entries 784675
+RUN triple_check
+PASS triple_check 4.69 compared 492 raw entries at p 65521
+RUN decay_certificate
+PASS decay_certificate 14.97 joint 4 (1003, 60) (60, 0) null 0
+RUN build_modes
+PASS build_modes 7.01 modes.cpp
+RUN modes3
+PASS modes3 18.12 h=3 e=11 n=28539 rows=40295 nz=1229347 build=0.24 rank=27992 dim=547 pivterms=4174741 ops=5090217005 time=15.16 0,0:14 0,1:42 0,2:36 0,3:8 1,0:25

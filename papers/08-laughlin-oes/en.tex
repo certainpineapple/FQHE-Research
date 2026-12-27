@@ -32,6 +32,7 @@
   {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
   \smallskip}
 \usepackage{amsthm}
+\newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
 \newtheoremstyle{statements}{.6em}{.35em}{\normalfont}{}{\bfseries\color{sea}}{.}{.5em}{}
 \theoremstyle{statements}
 \newtheorem{theorem}{Theorem}
@@ -40,59 +41,59 @@
 \newtheorem{definition}{Definition}
 \renewcommand{\proofname}{Proof}
 \begin{document}
-{\color{sea}\large FQHE Research \quad / \quad 08}\par\bigskip
+{\color{sea}\large FQHE Research \quad / \quad X}\par\bigskip
 {\LARGE\bfseries\color{navy}\raggedright\papertitle\par}
 {\large\color{sea}Finite spheres and zero modes in a polar orbital window}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
 
-{\color{sea}\bfseries Counting states after an orbital cut}\par
-Keep consecutive orbitals starting at the north pole in the lowest Landau level on a sphere. Trace out the rest. At fixed retained particle number and angular momentum, the count of finite entanglement energies is bounded by the numbers of independent states available on the two sides.
-
-For the bosonic $1/2$ and fermionic $1/3$ Laughlin states, every block attains the smaller count at every cut on a finite sphere. For fermionic $1/5,1/7,\ldots$, keeping between $2$ and $N-1$ polar orbitals in an $N$-particle system makes the count on the retained side exact.
-
-{\color{sea}\bfseries Selecting the states with nonzero weight}\par
-On the retained orbitals, use one number-conserving Hamiltonian whose zero modes span exactly the states with nonzero Schmidt weight. Within this range of polar windows, the minimum interaction order reaches a filling-dependent value.
+\paperhead{Two observables at the same orbital cut}
+Keep the first $\ell$ orbitals from the north pole in the lowest Landau level on a sphere. At fixed particle count and axial angular momentum, the rank of the reduced density matrix counts the finite entanglement levels. One side can run out of partners while the other still has available configurations.\par
+For the bosonic $1/2$ and fermionic $1/3$ Laughlin states, each block attains the smaller of the two rectangular partition counts at every single cut on a finite sphere. For fermionic $1/(2r-1)$, $r\ge2$, the northern rectangle gives the exact rank and the corresponding symmetric polynomials multiplied by $\Delta_a^m$, restricted to the window and given their spherical weights, span the northern support whenever $2\le\ell\le N-1$.\par
+\paperhead{Orbital truncation changes the zero-mode conditions}
+Now require a single number-conserving Hamiltonian on this window to select the Schmidt support in every particle sector. Along the fermionic sequence its minimum body order is $r$ from $\ell=r(r-1)$ through $\ell=N-1$.\par
 \paperformula{\begin{array}{c|ccc}\nu&1/3&1/5&1/7\\\hline \ell_{\rm onset}&2&6&12\\ p_{\min}\ (\ell_{\rm onset}\le\ell\le N-1)&2&3&4\end{array}}
-Here $\ell_{\rm onset}$ is the first window size requiring the stated order. At $1/5$ with six orbitals, the configuration occupying the three highest orbitals passes every pair test yet has zero Schmidt weight. A single three-body condition removes it.
-
-The results determine the number of nonzero weights and their support. They leave entanglement level spacings and the bulk gap undetermined.
+Here $\ell_{\rm onset}$ is the first window attaining that order. In six orbitals at $1/5$ the state occupying the three highest orbitals passes all pair tests but has zero Schmidt weight. One additional three-body constraint excludes it.\par
+These results determine the support and its dimension. Entanglement spacings and the bulk energy gap remain undetermined.\par
 \par\vfill{\footnotesize Research draft for review. ChatGPT contributed to derivations and writing.}\clearpage
 
 \setlength{\parskip}{.4em}
 \papersection{Orbital}{Counting finite entanglement energies after an orbital cut}
 \subsection*{\large\color{sea}Particle number and angular momentum}
 Take the spherical Laughlin state of $N$ particles at filling $\nu=1/m$ and flux $N_\phi=2Q=m(N-1)$. The positive integer $m$ is even for bosons and odd for fermions. The lowest Landau level orbital $j=0,\ldots,N_\phi$ has magnetic quantum number $Q-j$. Assign the first $\ell_A$ orbitals from the north pole to A and the remaining $\ell_B=N_\phi+1-\ell_A$ to B.
-
-In normalized occupation bases fix the particle number $a$ and angular momentum component $L_z^A$ in A. Then B contains $b=N-a$ particles with $L_z^B=-L_z^A$. Write $M_{a,d}$ for the matrix of wavefunction coefficients in these bases. The offset $d$ measures angular momentum down from the Laughlin root configuration.
-\paperformula[VIII.1]{d=aQ-m\binom a2-L_z^A=\sum_{\alpha=1}^a j_\alpha-m\binom a2,\qquad \rho_{A,a,d}=M_{a,d}M_{a,d}^\dagger .}
+In the northern coordinate $z=v/u$ remove $u^{N_\phi}$ per particle. The polynomial is proportional to $\prod_{i<j}(z_j-z_i)^m$. Write $a$ for the particle count in A and $b=N-a$. In normalized occupation bases on both sides the pure state reads\par
+\paperformula[X.A]{|\Psi\rangle=\sum_{a,d}\sum_{I,J}(M_{a,d})_{IJ}|I\rangle_A\otimes |J\rangle_B,\qquad L_z^B=-L_z^A .}
+The labels $I,J$ run within the indicated sectors. The root occupations $0,m,\ldots,(a-1)m$ give orbital sum $m\binom a2$ on A. Measure the offset $d$ from this value. Tracing over B gives\par
+\paperformula[X.1]{d=aQ-m\binom a2-L_z^A=\sum_{\alpha=1}^a j_\alpha-m\binom a2,\qquad \rho_{A,a,d}=M_{a,d}M_{a,d}^\dagger .}
 Here $\rho_{A,a,d}$ is the corresponding block of the reduced density matrix. Each positive eigenvalue $\lambda$ contributes a finite entanglement energy $\xi=-\log\lambda$. Counting multiplicities, the number of such levels is the rank of $M_{a,d}$.
 
 \subsection*{\large\color{sea}Restrictions from the two finite windows}
 Before the cut the Laughlin wavefunction contains an $m$th power of every pair difference on each side. Multiply any symmetric polynomial by those factors and drop all terms outside the window. Integer partitions count the resulting independent directions. Let $B_d(s,t)$ count partitions of $d$ into at most $s$ positive parts, each at most $t$. A negative $d$ or side length gives zero. The empty partition counts once for nonnegative sides. Set
-\paperformula[VIII.2]{r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\qquad v=\ell_B-1-r(b-1).}
-By the truncation lemma of Appendix A, side A has $B_d(a,u)$ independent directions available. Reversing the orbital order on B leaves the same offset $d$, giving $B_d(b,v)$ directions there. Each Schmidt pair requires one independent direction on each side. Consequently
-\paperformula[VIII.3]{\boxed{\operatorname{rank}\rho_{A,a,d}\le\min\{B_d(a,u),B_d(b,v)\}.}}
+\paperformula[X.2]{r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\qquad v=\ell_B-1-r(b-1).}
+Number B from the south by $j'=N_\phi-j$. The total sum $\sum_{A\cup B}j=m\binom N2$ makes the offsets coincide.\par
+\paperformula[X.B]{\sum_B j'-m\binom b2=bN_\phi-m\binom N2+\sum_A j-m\binom b2=\sum_A j-m\binom a2=d .}
+The truncation lemma of Appendix A gives the dimensions $B_d(a,u)$ and $B_d(b,v)$ separately. Each Schmidt pair occupies one independent direction on each side, so\par
+\paperformula[X.3]{\boxed{\operatorname{rank}\rho_{A,a,d}\le\min\{B_d(a,u),B_d(b,v)\}.}}
 \textbf{Bosonic $1/2$ and fermionic $1/3$.} Equality holds at every size, single cut and block. Each direction on the smaller side finds a partner, including blocks near the largest angular momentum and those near the orbital boundary.
 
-\textbf{All fermionic odd denominators $m=2r-1\ge3$.} If $\ell=\ell_A$ satisfies $2\le\ell\le N-1$, then $\operatorname{rank}\rho_{A,a,d}=B_d(a,u)$. The vacuum has rank one and at most $\lceil\ell/r\rceil$ particles can occur in A. For larger windows at $m\ge5$, (VIII.3) remains an upper bound.
+\textbf{All fermionic odd denominators $m=2r-1\ge3$.} If $\ell=\ell_A$ satisfies $2\le\ell\le N-1$, then $\operatorname{rank}\rho_{A,a,d}=B_d(a,u)$. The vacuum has rank one and at most $\lceil\ell/r\rceil$ particles can occur in A. For larger windows at $m\ge5$, (X.3) remains an upper bound.
 \clearpage
 \papersection{Support}{Interaction order in a polar orbital window}
 \subsection*{\large\color{sea}One Hamiltonian across particle sectors}
 Take fermionic Laughlin states with $m=2r-1\ge3$ and $2\le\ell\le N-1$. In the sector with $a$ particles in A let $\mathcal S_a$ be the span of the Schmidt vectors with positive weight. On the $\ell$ retained orbitals we seek
-\paperformula[VIII.4]{H_A\ge0,\qquad [H_A,\hat N_A]=0,\qquad \ker H_A=\bigoplus_{a=0}^{\ell}\mathcal S_a .}
-Here $\hat N_A$ counts particles. An order-$p$ term has $p$ creation and $p$ annihilation operators. The same coefficients act at every particle number. We allow arbitrary orbital range and combinations of different orders. Define $p_{\min}$ as the smallest maximum order that achieves (VIII.4). The condition selects subspaces and leaves the eigenvalues of $\rho_A$ unspecified.
-
-\paperformula[VIII.5]{q=\lceil\ell/r\rceil,\qquad \delta=\ell-1-r(q-1),\qquad \boxed{p_{\min}=\begin{cases} r,&q\ge r,\\ q+\mathbf1_{\{\delta\ge q\}},&q<r.\end{cases}}}
+\paperformula[X.4]{H_A\ge0,\qquad [H_A,\hat N_A]=0,\qquad \ker H_A=\bigoplus_{a=0}^{\ell}\mathcal S_a .}
+Here $\hat N_A$ counts particles. An order-$p$ term has $p$ creation and $p$ annihilation operators. The same coefficients act at every particle number. We allow arbitrary orbital range and combinations of different orders. Define $p_{\min}$ as the smallest maximum order that achieves (X.4). The condition selects subspaces and leaves the eigenvalues of $\rho_A$ unspecified.
+On a full sphere the order-$m$ pair zeros impose two-body constraints. A relation at fixed orbital sum can involve amplitudes on both sides of the cutoff. Dropping outside amplitudes can invalidate the pair relation. To decide whether the surviving tests select the support we compare their full null spaces. Let $q$ be the largest occupied particle sector with positive weight and $\delta$ its partition width. Appendices F and G give\par
+\paperformula[X.5]{q=\lceil\ell/r\rceil,\qquad \delta=\ell-1-r(q-1),\qquad \boxed{p_{\min}=\begin{cases} r,&q\ge r,\\ q+\mathbf1_{\{\delta\ge q\}},&q<r.\end{cases}}}
 For $\ell\ge r(r-1)$ the answer is always $r$. After imposing all lower-order conditions, exactly one independent $r$-body annihilation condition is still needed at each of the following orbital sums $K$.
-\paperformula[VIII.6]{L=\ell-r(r-1),\quad B=r(\ell-1)-\binom r2,\qquad B-2L\le K\le B-L .}
-There are $L+1$ new conditions. At fixed $K$ the corresponding weighted sum of all amplitudes for $r$ orbitals of total index $K$ must vanish. Equation \eqref{o:top} gives the weights.
+\paperformula[X.6]{L=\ell-r(r-1),\quad B=r(\ell-1)-\binom r2,\qquad B-2L\le K\le B-L .}
+Modulo the lower-order relations there are $L+1$ independent tests. Without conservation of $K$, any invertible mixing of them works. Their dimension does not fix the number of positive terms in a representation of the Hamiltonian. At each $K$ set the weighted annihilator $D_K^{(r)}$ in \eqref{o:top} to zero. Summing $D_K^{(r)\dagger}D_K^{(r)}$ and the lower-order constraints realizes (X.4). Mixing different orders still requires (X.5) since the same interaction coefficients act on every sector.\par
 
 \subsection*{\large\color{sea}Six orbitals at one fifth}
 Take $m=5,\ \ell=6,\ N\ge7$. Here $r=3$. The two-particle sector has $u=2$ and gives $1,1,2,1,1$ finite entanglement energies at offsets $d=0,1,2,3,4$. The three-particle sector has $u=-1$, so every weight vanishes.
 
 Consider the state $|3,4,5\rangle$ occupying the three highest orbitals. Remove any one particle. The two remaining indices sum to $7$, $8$ or $9$. The complete pair conditions in \eqref{o:fifth} involve only sums up to $6$. Each removal therefore leaves a state in the two-particle support, and all pair constraints admit this three-particle state.
 
-Equation (VIII.6) leaves just $K=12$. The only triple at that sum is $(3,4,5)$. The additional term can therefore be $n_3 n_4 n_5$, where $n_j$ is the orbital occupation. With this term the kernel agrees with the support at every particle number. Thus the pair zeros of the full Laughlin wavefunction can leave additional conditions to be imposed after an orbital cut.
+Equation (X.6) leaves just $K=12$. The only triple at that sum is $(3,4,5)$. The additional term can therefore be $n_3 n_4 n_5$, where $n_j$ is the orbital occupation. With this term the kernel agrees with the support at every particle number. Thus the pair zeros of the full Laughlin wavefunction can leave additional conditions to be imposed after an orbital cut.
 \clearpage
 \setlength{\parskip}{.28em}
 
@@ -102,7 +103,9 @@ We study the \href{https://arxiv.org/pdf/1009.4199\#page=2}{finite-size counting
 Take $N$ particles at filling $1/m$, with integer $m\ge1$ and flux $N_{\phi}=2Q=m(N-1)$. Here $m$ is the Laughlin exponent and orbital $j$ has magnetic quantum number $Q-j$. Removing the common spinor factors gives $\Psi=\Delta_N^m$, $\Delta_N=\prod_{i<j}(z_j-z_i)$. Number orbitals from zero. Assign the first $\ell_A$ to A and the remaining $\ell_B=N_{\phi}+1-\ell_A$ to B. Fix $a=N_A,\ b=N_B=N-a$. Assume $a,b\ge1$ until we discuss empty groups. Measure the orbital sum in A from its root value by\par
 \paperformula[1]{d=\sum_{i\in A}j_i-m\binom a2,\qquad r=\lceil m/2\rceil,\qquad u=\ell_A-1-r(a-1),\quad v=\ell_B-1-r(b-1).}
 Thus $d$ measures the distance below the largest root value of $L_z^A$. Write $R_d(s,t)$ for the partitions of $d$ with at most $s$ rows of length at most $t$ and $B_d(s,t)$ for their number. A negative side length or $d<0$ gives the empty set.\par
-\paperformula[2]{\sum_{d\ge0} B_d(s,t)x^d=\prod_{i=1}^s\frac{1-x^{t+i}}{1-x^i}\qquad(s,t\ge0).}
+For $s,t\ge0$ separate partitions by whether they contain a row of length $t$. Removing one such row leaves at most $s-1$ rows. This yields the recurrence and generating function\par
+\paperformula[2]{\begin{aligned}B_d(s,t)&=B_d(s,t-1)+B_{d-t}(s-1,t)\quad(s,t\ge1),\\ \sum_{d\ge0}B_d(s,t)x^d&=\prod_{i=1}^s\frac{1-x^{t+i}}{1-x^i}.\end{aligned}}
+The product is one at either zero side length. Dividing the two terms of the generating-function recurrence by the product yields $(1-x^t)/(1-x^{s+t})$ and $x^t(1-x^s)/(1-x^{s+t})$. Their sum is one, proving the second line by induction.\par
 \begin{theorem}
 Write $r_d$ for the rank of the corresponding OEM block. For every finite size, cut and block,\par
 \paperformula[3]{r_d\le\min\{B_d(a,u),B_d(b,v)\}.}
@@ -119,13 +122,14 @@ The fermionic Laughlin state at $1/3$ attains equality on every finite sphere, f
 \href{https://arxiv.org/pdf/1009.4199\#page=2}{Hermanns et al.} conjectured this finite-size counting rule. \href{https://arxiv.org/pdf/1102.2218\#page=9}{Chandran et al.} proved equality of particle and orbital ranks under conditions on intact unit cells and distances beyond the cut on both sides. \href{https://arxiv.org/pdf/2507.06220v3\#page=14}{Gangl, Gutiérrez and Szwej, Corollary 5.1} established saturation for the Laughlin particle cut. The orbital cut restricts both rows and columns. Full rank of a matrix alone does not determine the rank of that submatrix.\par
 \subsection*{\large\color{sea}2\quad Orbital restrictions as partition rectangles}
 Reverse the B orbitals by taking $y_j=1/w_j$ in the original B variables and multiplying by $\prod_j y_j^{N_{\phi}}$. Up to a common sign,\par
-\paperformula[5]{\Psi=\Delta_a(x)^m\Delta_b(y)^m K(x,y),\qquad K(x,y)=\prod_{i=1}^a\prod_{j=1}^b(1-x_i y_j)^m.}
-Each side now admits exponents from zero through $\ell-1$ for its own window length $\ell$. Write $K_d$ for the part of bidegree $(d,d)$. Reading labeled monomial coefficients modulo exchange symmetry differs from normalized spherical Fock coefficients by invertible row and column scalings and permutations. These preserve rank.\par
+\paperformula[5]{\begin{aligned} \left(\prod_j y_j^{N_\phi}\right)\Delta_N(x,y^{-1})^m&=\pm\Delta_a(x)^m\Delta_b(y)^m K(x,y),\\ K(x,y)&=\prod_{i=1}^a\prod_{j=1}^b(1-x_i y_j)^m .\end{aligned}}
+Each $y_j$ supplies denominator degree $m(b-1)$ within B and $ma$ across the cut. The total cancels $N_\phi$. Each $x_i y_j$ adds one degree on either side. Thus the $(d,d)$ part $K_d$ alone determines the block in (X.1). The orbital bounds are $\ell_A-1,\ell_B-1$. Labeled coefficients after exchange reduction differ from normalized occupation coefficients by invertible row and column scalings and permutations, preserving rank.\par
 \begin{lemma}
 Take $s$ variables and retain $\ell$ orbitals. Multiplying a symmetric polynomial $f$ by $\Delta_s^m$ and truncating to that window retains exactly the coefficients of $f$ in the following rectangle of monic Jack polynomials $P_\lambda^{(\alpha)}$,\par
 \paperformula[6]{\alpha=1/r,\qquad \ell(\lambda)\le s,\qquad \lambda_1\le\ell-1-r(s-1).}
 \end{lemma}
-Here $\ell(\lambda)$ is partition length. For $m=2$ these polynomials are Schur functions.\par
+Here $\ell(\lambda)$ is partition length. The monomial symmetric function $m_\lambda$ sums the distinct permutations of the exponent list padded with zeros. For partitions of equal size write $\mu\lhd\lambda$ when every prefix sum is at most the corresponding sum for $\lambda$ and at least one is smaller. Our Jack basis is monic in this order and obeys the orthogonality in (8).\par
+\paperformula[X.C]{P_\lambda^{(\alpha)}=m_\lambda+\sum_{\mu\lhd\lambda}b_{\lambda\mu}m_\mu,\qquad \alpha=1/r>0 .}
 \begin{proof}
 Put $\epsilon=m\bmod 2,\ h=(m-\epsilon)(s-1)/2$ and $Z=\prod_i z_i$. Every admissible test polynomial has the form $\Delta_s^\epsilon g$ with $g$ symmetric and degree at most $\ell-1-\epsilon(s-1)$ in each variable. Indeed every alternating polynomial vanishes at pair coincidence and is divisible by $\Delta_s$. Removing it reduces each individual degree by $s-1$.\par
 Let $\operatorname{CT}$ take the constant term in all variables. The coefficient pairing with a test polynomial becomes, up to sign,\par
@@ -135,8 +139,10 @@ The exponents balance because $m+\epsilon=2r$. For real coefficients $\langle p,
 and positivity of the norms. Only $\rho=\lambda+(h^s)$ reads the coefficient at $\lambda$. The condition $\lambda_1+h\le\ell-1-\epsilon(s-1)$ is exactly Eq. (6). Each coefficient in that rectangle can be read separately.
 \end{proof}
 Applying the lemma on both sides yields the stronger rank identity\par
-\paperformula[9]{r_d=\operatorname{rank}\left([P_\lambda^{(\alpha)}(x)P_\mu^{(\alpha)}(y)]K_d\right)_{\lambda\in R_d(a,u),\ \mu\in R_d(b,v)} .}
-The brackets mean coefficient extraction in the stated bases. By Eq. (8), changing test bases gives one nonzero row or column scaling for each retained label and zero on the other tests. Discarding those zero directions gives Eq. (9). Counting rows and columns proves Eq. (3). The circle inner product is used here only to extract coefficients.\par
+\paperformula[9]{\begin{aligned}C_{\lambda\mu}&=[P_\lambda^{(\alpha)}(x)P_\mu^{(\alpha)}(y)]K_d,\\ r_d&=\operatorname{rank}C_{R_d(a,u),R_d(b,v)} .\end{aligned}}
+The brackets extract a basis coefficient. Let $T_A,T_B$ multiply the full degree-$d$ Jack columns by the same-side Vandermonde powers and truncate. Let $S_A,S_B$ select the rectangle coordinates. Equations (7),(8) give $T_A=U_AS_A$ with $U_A$ of full column rank, and likewise for B. Up to orbital scalings the coefficient matrix is\par
+\paperformula[X.D]{T_A C T_B^{\mathsf T}=U_A(S_A C S_B^{\mathsf T})U_B^{\mathsf T}.}
+A left inverse of $U_A$ and the transpose of a left inverse of $U_B$ recover the middle matrix. This proves equality of ranks and the row and column counts give (3). The circle inner product serves only to extract coefficients.\par
 \subsubsection*{\normalsize\color{navy}Jack identities and normalization}
 Finite-variable orthogonality, rectangular shifts and dual Cauchy identities follow by taking $q=t^\alpha$, $t\to1$, in the \href{https://arxiv.org/pdf/math/0608751\#page=3}{Macdonald formulas in Section 2 of Matsumoto}. See also Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second edition, Chapter VI, Section 10. Multiplication by $Z^h$ preserves circle inner products and leading-term triangularity, giving the shift in Eq. (8). The circle norm in finitely many variables differs from the power-sum norm in the ring of symmetric functions.\par
 
@@ -179,11 +185,13 @@ The final count also follows by tracing the boundary of a partition in a rectang
 \subsection*{\large\color{sea}5\quad Displacements from the central orbitals}
 Let $X=(X_1,\ldots,X_a)$ and $Y=(Y_1,\ldots,Y_b)$ be auxiliary alphabets. Combine the blocks into a generating function. Start with the $n$ consecutive orbitals $n-1,\ldots,2n-2$. Move the left particles outward to the left and the right particles outward to the right. Two partitions $\rho,\sigma$, padded by zeros, specify the displacements.\par
 \paperformula[19]{L_i=n-1+i-1-\rho_i\quad(1\le i\le a),\qquad H_j=2n-2-(j-1)+\sigma_j\quad(1\le j\le b).}
-Every allowed left configuration satisfies $L_i\le n+i-2$, and every right configuration satisfies $H_j\ge2n-1-j$. Fermi statistics make the displacements weakly decreasing, so Eq. (19) parametrizes the configurations exactly. Set coefficients to zero for displacements greater than $n-1$. Degree conservation gives\par
+The distinct orbitals $0\le L_1<\cdots<L_a<\ell_A$ give $L_i\le\ell_A-a+i-1=n+i-2$. Descending order on B gives $H_j\ge\ell_A+b-j=2n-1-j$. Both displacements are nonnegative, with $\rho_i-\rho_{i+1}=L_{i+1}-L_i-1\ge0$ and $\sigma_j-\sigma_{j+1}=H_j-H_{j+1}-1\ge0$. Inverting (19) gives every configuration. We assign zero to displacements above $n-1$. The central orbital sum is $3\binom n2$. A decreases it by $|\rho|$ and B increases it by $|\sigma|$. Conservation gives\par
 \paperformula[20]{|\rho|=|\sigma|=h,\qquad d=ab-h .}
 Let $D_{\rho\sigma}(z)$ be the Slater determinant with exponents $L_1,\ldots,L_a,H_b,\ldots,H_1$. The central determinant is $D_{00}=(\prod_i z_i)^{n-1}\Delta_n(z)$. Denote by $\mathbb E_n$ normalized circle averaging with weight $|\Delta_n(z)|^4$. To read coefficients by constant terms use\par
 \paperformula[21]{D_{00}(z^{-1})\Delta_n(z)^3=(-1)^{\binom n2}|\Delta_n(z)|^4 ,}
-Thus the central coefficient is nonzero. Divide all coefficients by it. Invariance of circle averaging under $z_i\mapsto z_i^{-1}$ gives the normalized matrix $T$ and generating function $\mathcal T$,\par
+Write $A_{\rho\sigma}$ for the Slater coefficients of $\Delta_n^3$. Constant-term pairing of determinants in increasing order gives $n!$ times a Kronecker delta since both the orbital list and its permutation must agree. Equation (21) gives\par
+\paperformula[X.E]{\begin{aligned}n!A_{\rho\sigma}&=\operatorname{CT}[D_{\rho\sigma}(z^{-1})\Delta_n(z)^3],\\ \frac{A_{\rho\sigma}}{A_{00}}&=\mathbb E_n\!\left[\frac{D_{\rho\sigma}(z^{-1})}{D_{00}(z^{-1})}\right],\quad n!A_{00}=(-1)^{\binom n2}\operatorname{CT}|\Delta_n|^4\ne0.\end{aligned}}
+The circle measure is invariant under $z_i\mapsto z_i^{-1}$. Divide by $A_{00}$ and record the row and column labels with Schur polynomials, defining\par
 \paperformula[22]{T_{\rho\sigma}=\mathbb E_n\!\left[\frac{D_{\rho\sigma}(z)}{D_{00}(z)}\right],\qquad \mathcal T(X,Y)=\sum_{\rho,\sigma}T_{\rho\sigma}s_\rho(X)s_\sigma(Y).}
 Here $s_\rho$ is a Schur polynomial. The lengths on the two sides are bounded by $a,b$, respectively. Out-of-window zero rows and columns do not affect rank. Therefore $\mathcal R$ is the dimension of the span in $Y$ of all coefficients of $\mathcal T$ as a polynomial in $X$.\par
 \begin{lemma}
@@ -202,16 +210,18 @@ Equating the right sides of Eqs. (25) and (26) and averaging gives Eq. (23). We 
 
 \papersection{Quotient}{Appendix D · The quotient ring and the Jack kernel}
 \subsection*{\large\color{sea}6\quad A square polynomial for the right orbital window}
-Instead of evaluating mixed Jack determinants, apply a linear map to the $Y$ side. Even when information is lost, the resulting dimension gives a lower bound for the original rank.\par
+Our target is a lower bound $\binom na$ for the total rank in (18). Regard $\mathcal T$ as a polynomial in $X$ with symmetric functions of $Y$ as coefficients. Applying one linear map $\phi$ to all these coefficients cannot increase their span dimension. We choose the map to turn the first powers in the $Y$ denominators of (23) into squares, which allows evaluation by orthogonality for the circle weight $|\Delta_n|^4$.\par
 \begin{definition}
-Put $s=n-1$. With $[t^j]$ denoting coefficient extraction define the polynomial $C(t)$ and the quotient $Q$ by\par
-\paperformula[27]{\begin{aligned} C(t)&=1+c_1t+\cdots+c_s t^s,\\ Q&=\mathbb C[c_1,\ldots,c_s]\Big/\big([t^j]C(t)^2\ \big|\ b<j\le2s\big).\end{aligned}}
+Put $s=n-1$. With $[t^j]$ denoting coefficient extraction define the polynomial $C(t)$ and the quotient $\mathcal Q$ by\par
+\paperformula[27]{\begin{aligned} C(t)&=1+c_1t+\cdots+c_s t^s,\\ \mathcal Q&=\mathbb C[c_1,\ldots,c_s]\Big/\big([t^j]C(t)^2\ \big|\ b<j\le2s\big).\end{aligned}}
 \end{definition}
 Let $e_i$ denote elementary symmetric polynomials. The symmetric polynomial ring in $Y$ is freely generated by $e_1(Y),\ldots,e_b(Y)$. Define a ring homomorphism $\phi$ by\par
 \paperformula[28]{\phi\!\left(\prod_{j=1}^b(1-Y_jt)\right)=C(t)^2,\qquad \phi((-1)^j e_j(Y))=[t^j]C(t)^2\quad(1\le j\le b).}
 Equation (27) kills the coefficients of degree above $b$. Introduce $V=(v_1,\ldots,v_s)$ and write $c_j=(-1)^je_j(V)$. Compute first in the symmetric polynomial ring on $V$ and then reduce modulo Eq. (27). Equation (28) thus duplicates the alphabet $V$ before reduction. The operation is defined on symmetric coefficients and does not assign numerical values to individual variables $Y_j$.\par
-Set $D_0=D(X,V)$ and $f(z)=\prod_{i,k}(1-X_i z_k)^{-1}$. Substitution in Eq. (23) yields\par
-\paperformula[29]{\phi(\mathcal T)= D_0^2\,\mathbb E_n\!\left[f(z^{-1})\prod_{i=1}^s\prod_{k=1}^n(1-v_i z_k)^{-2}\right]\quad\text{in }Q .}
+Put $D_0=D(X,V)$ and $f(z)=\prod_{i,k}(1-X_i z_k)^{-1}$. The product $\prod_j(1-Y_jt)$ has constant term one, so formal inversion commutes with $\phi$. Thus\par
+\paperformula[X.F]{\begin{aligned}\phi(D(X,Y))&=\prod_{i=1}^a C(X_i)^2=D_0^2,\\ \phi\left(\prod_{j,k}(1-Y_j z_k)^{-1}\right)&=\prod_{k}C(z_k)^{-2}=\prod_{i,k}(1-v_i z_k)^{-2} .\end{aligned}}
+Applying these substitutions degree by degree to (23) yields\par
+\paperformula[29]{\phi(\mathcal T)= D_0^2\,\mathbb E_n\!\left[f(z^{-1})\prod_{i=1}^s\prod_{k=1}^n(1-v_i z_k)^{-2}\right]\quad\text{in }\mathcal Q .}
 The doubled alphabet gives the Jack reproducing kernel at parameter $1/2$, matching the circle weight $|\Delta_n|^4$.\par
 \subsubsection*{\normalsize\color{navy}The finite-particle correction to circle averaging}
 \begin{definition}
@@ -221,7 +231,7 @@ Set $w=\tfrac12-n$ and $(w)_s=\prod_{j=1}^s(w+j-1)$. Define the normalized Sekig
 Expand the determinant by permutations. Operators from different rows act on distinct variables. Since $w$ is a half-integer, the constant factors in the denominator are nonzero. The numerator acting on a symmetric polynomial is alternating and hence divisible by $\delta(V)$.\par
 \begin{lemma}
 The image in Eq. (29) satisfies\par
-\paperformula[31]{\phi(\mathcal T)=D_0^2 A_{1/2}(D_0^{-1})=A_{-1/2}D_0\quad\text{in }Q .}
+\paperformula[31]{\phi(\mathcal T)=D_0^2 A_{1/2}(D_0^{-1})=A_{-1/2}D_0\quad\text{in }\mathcal Q .}
 \end{lemma}
 \begin{proof}
 Work before reduction. Write $P_\lambda=P_\lambda^{(1/2)}$ and denote its squared norm in Eq. (12) at parameter $1/2$ by $j_\lambda$. Expand $f=\sum_\lambda f_\lambda(X)P_\lambda$. The reproducing kernel and circle orthogonality give\par
@@ -254,7 +264,7 @@ Reverse the coefficients of $C(t)$ to obtain a monic polynomial $Z(t)$. Set $M=2
 \end{definition}
 Here $z_i$ are coefficients in the quotient. The earlier integration variables have been eliminated. Use $z_s=1$ and set out-of-range coefficients to zero.\par
 \begin{lemma}
-If $\ell(\rho)\le a,\ \rho_1\le s$ and $r_\rho=0$, then $c_\rho=0$ in $Q$.
+If $\ell(\rho)\le a,\ \rho_1\le s$ and $r_\rho=0$, then $c_\rho=0$ in $\mathcal Q$.
 \end{lemma}
 \begin{proof}
 Choose $j$ giving a zero factor in Eq. (35) and let $L=n-j\ge1$. Then\par
@@ -268,23 +278,23 @@ Each term preserves the index sum and strictly increases the sum of squares. Kee
 Indeed $i_0\ge0$. If $i_q\ge2q$ but $i_{q+1}<2q+2$, the difference is at most one and the sum at most $4q+2<M$, contradicting termination. Equation (42) contradicts Eq. (40), leaving no nonzero terminal term.
 \end{proof}
 \begin{corollary}
-Let $Q_{\le a}$ be the span in $Q$ of products of at most $a$ factors from $c_1,\ldots,c_s$, including the constant. This filtration by the number of factors is separate from the angular grading by their index sum. Then\par
-\paperformula[43]{\mathcal R\ \ge\ \dim\operatorname{span}_{\mathbb C}\{[m_\rho(X)]\phi(\mathcal T)\}=\dim Q_{\le a}.}
+Let $\mathcal Q_{\le a}$ be the span in $\mathcal Q$ of products of at most $a$ factors from $c_1,\ldots,c_s$, including the constant. This filtration by the number of factors is separate from the angular grading by their index sum. Then\par
+\paperformula[43]{\mathcal R\ \ge\ \dim\operatorname{span}_{\mathbb C}\{[m_\rho(X)]\phi(\mathcal T)\}=\dim \mathcal Q_{\le a}.}
 \end{corollary}
 \begin{proof}
 Since $\phi$ is linear on the $Y$ coefficients, rank cannot increase. Equations (31) and (35) identify the resulting coefficients with the classes of $A_{-1/2}c_\rho$. At fixed index sum take any order refining dominance, from largest to smallest. For $r_\rho=0$ the required $c_\rho$ vanishes by Lemma 6. Otherwise\par
-\paperformula[44]{c_\rho=r_\rho^{-1}\left([m_\rho(X)]\phi(\mathcal T)-\sum_{\nu\triangleright\rho} b_{\rho\nu}c_\nu\right)\quad\text{in }Q .}
+\paperformula[44]{c_\rho=r_\rho^{-1}\left([m_\rho(X)]\phi(\mathcal T)-\sum_{\nu\triangleright\rho} b_{\rho\nu}c_\nu\right)\quad\text{in }\mathcal Q .}
 Only previously recovered terms occur on the right. This recovers every $c_\rho$ in the coefficient span. The opposite inclusion follows from Eq. (35). We have not assumed independence of the classes $c_\rho$.
 \end{proof}
 
 \papersection{Rank}{Appendix E · Total and block ranks at one third}
 \subsection*{\large\color{sea}8\quad From free coefficients to a monic polynomial}
-It remains to show $\dim Q_{\le a}\ge\binom{n}{a}$. One branch of the recursion sets the constant term of $Z$ to zero. The other counts the independent directions left after multiplication by that term, which requires its annihilator.\par
+It remains to show $\dim \mathcal Q_{\le a}\ge\binom{n}{a}$. One branch of the recursion sets the constant term of $Z$ to zero. The other counts the independent directions left after multiplication by that term, which requires its annihilator.\par
 \begin{definition}
 Allow $s,M$ to vary. For $Z_s(t)=t^s+\sum_{i=0}^{s-1}z_it^i$ put\par
 \paperformula[45]{\begin{aligned} I_{s,M}&=\big([t^i]Z_s(t)^2\ \big|\ 0\le i<M\big)\subseteq\mathbb C[z_0,\ldots,z_{s-1}],\\ R_{s,M}&=\mathbb C[z_0,\ldots,z_{s-1}]/I_{s,M},\\ H(s,M,k)&=\dim\operatorname{span}\{\overline{z^\gamma}:\ \sum_i\gamma_i\le k\}\quad\text{in }R_{s,M}.\end{aligned}}
 \end{definition}
-For $M\le0$ there are no relations. For $M>2s$ the ideal contains the leading coefficient one and the quotient is zero. Take $Z_0=1$. By Eq. (38), $Q=R_{n-1,2a+b-2}$.\par
+For $M\le0$ there are no relations. For $M>2s$ the ideal contains the leading coefficient one and the quotient is zero. Take $Z_0=1$. By Eq. (38), $\mathcal Q=R_{n-1,2a+b-2}$.\par
 \begin{lemma}
 For $s\ge2,\ 2\le M\le 2s$,\par
 \paperformula[46]{\begin{aligned}R_{s,M}/(z_0)&\simeq R_{s-1,M-2},\\ R_{s,M}/\operatorname{Ann}(z_0)&\simeq R_{s-2,M-3},\qquad \operatorname{Ann}(z_0)=\{f\in R_{s,M}:z_0 f=0\}.\end{aligned}}
@@ -300,7 +310,9 @@ Complete at the point $U(t)=t^s$. Introduce $M-s$ variables $u_i$ and make the f
 The linear variation at $z=u=0$ is\par
 \paperformula[49]{\sum_{i=0}^{s-1}z_i t^i+\sum_{i=0}^{M-s-1}u_i t^{s+i}.}
 These $M$ coefficients are precisely the new variables. The linear part is invertible, so recursive comparison of homogeneous terms constructs a formal inverse. Since $B(0)$ is a unit, multiplication by $B(t)^2$ is invertible modulo $t^M$. Moreover $x_0=B(0)z_0$. Thus $J_M$ becomes the extension of $I_{s,M}$ and in taking the colon we can replace $x_0$ by $z_0$.\par
-By \href{https://stacks.math.columbia.edu/tag/00MB}{flatness of completion for Noetherian rings}, completion preserves the kernel of multiplication by $x_0$ on the quotient, namely $(J_M:x_0)/J_M$. Hence Eq. (47) holds in the formal coordinates. The ideal $(x_0,x_1)$ becomes $(z_0,z_1)$. Modulo these variables, $U(t)/t^2\equiv B(t) Z_{s-2}(t)\pmod{t^{M-2}}$, which determines the needed $M-3$ coefficients. Removing the unit $B^2$ gives\par
+To check compatibility of the multiplication kernel with this formal change, let $R=\mathbb C[x_0,\ldots,x_{M-1}]$ and complete the localization at $U(t)=t^s$ to $R^\wedge$. The following sequence is exact.\par
+\paperformula[X.G]{0\longrightarrow (J_M:x_0)/J_M\longrightarrow R/J_M\xrightarrow{\ \times x_0\ }R/J_M .}
+Both localization and \href{https://stacks.math.columbia.edu/tag/00MB}{completion of a Noetherian ring} are flat. Tensoring with $R^\wedge$ therefore extends the original kernel to precisely the new kernel. We may apply (47) before the change. Since $x_0=(1+u_0)z_0$ and $x_1=(1+u_0)z_1+u_1z_0$, with absent $u_i$ set to zero, the ideal $(x_0,x_1)$ becomes $(z_0,z_1)$. Modulo it, $U(t)/t^2\equiv B(t)Z_{s-2}(t)\pmod{t^{M-2}}$, enough for $M-3$ coefficients. Removing the unit $B^2$ gives\par
 \paperformula[50]{(I_{s,M}:z_0)=(z_0,z_1)+I_{s-2,M-3}(z_2,\ldots,z_{s-1}).}
 To return to polynomials first set the auxiliary $u_i$ to zero. Give $z_i$ positive weight $s-i$. Both ideals in Eq. (50) are homogeneous for this grading. In any power series expression in homogeneous generators, a fixed weight involves only finitely many terms. Taking the weight components of a polynomial recovers membership in the polynomial ideal. This descends Eq. (50) and proves the second assertion.
 \end{proof}
@@ -329,11 +341,11 @@ Omit terms of negative lower index. The first two lines count monomials of degre
 \end{proof}
 \begin{proof}[Proof of Theorem 3]
 Set $s=n-1,\ M=2a+b-2,\ k=a$. Then $w_0=b,\ J=0$. Combining Eqs. (18), (43) and (52) gives\par
-\paperformula[56]{\binom{n}{a}\ \ge\ \mathcal R\ \ge\ \dim Q_{\le a}\ \ge\ [x^b](1-x)^{-a-1}=\binom{n}{a}.}
+\paperformula[56]{\binom{n}{a}\ \ge\ \mathcal R\ \ge\ \dim \mathcal Q_{\le a}\ \ge\ [x^b](1-x)^{-a-1}=\binom{n}{a}.}
 All inequalities are therefore equalities. In particular, at a matching cut,\par
 \paperformula[57]{0=\binom{n}{a}-\mathcal R=\sum_{d=0}^{ab}\big(B_d(a,b)-r_d\big),\qquad B_d(a,b)-r_d\ge0.}
 Every summand vanishes. Applying Lemma 2 to return to arbitrary cuts proves\par
-\paperformula[58]{\boxed{\displaystyle\operatorname{rank}\mathrm{OEM}_{N_A,L_z^A}=\min\{B_d(a,u),B_d(b,v)\}\qquad (m=3).}}
+\paperformula[58]{\boxed{\displaystyle\operatorname{rank}M_{a,d}=\min\{B_d(a,u),B_d(b,v)\}\qquad (m=3).}}
 \hfill\qedhere
 \end{proof}
 \textbf{Counting at $1/3$.} In every finite block the smaller partition count gives exactly the number of nonzero singular values. No additional loss of rank arises from coefficient cancellations. The proof uses neither an edge approximation nor a thermodynamic limit.\par
@@ -365,8 +377,13 @@ For $r\ge3$, $q\le\lceil\ell/3\rceil\le\ell/2$. Since $N\ge\ell+1$,
 \oddeq{o:ineq}{b\ge\ell+1-q>a,\qquad (r-1)(b-1)\ge2(\ell-q)\ge\ell,\qquad v_a\ge ma,\qquad mb\ge u_a .}
 Write $Y=(y_1,\ldots,y_b)$ and pad each partition $\lambda$ with zeros to length $a$. Expanding the cross factor in (5) in monomial symmetric functions $m_\lambda$ on A gives
 \oddeq{o:kernel}{\begin{aligned}G(t)&=\prod_{j=1}^b(1-y_jt),\qquad G(t)^m=\sum_{s=0}^{mb}A_st^s,\\ K(X,Y)&=\prod_{i=1}^a G(x_i)^m=\sum_{\lambda\subseteq(mb)^a}m_\lambda(X)\prod_{i=1}^a A_{\lambda_i}.\end{aligned}}
-By \href{https://arxiv.org/pdf/2602.15175\#page=2}{Raicu, Sam, Weyman and Yang, Theorem 1.4}, the coefficients of the $m$th power of a general binary form of degree $b$ satisfy no nonzero homogeneous polynomial relation of degree $a\le b$. Distinct $\lambda$ in \eqref{o:kernel} give distinct monomials of degree $a$ in those coefficients. A linear dependence here would hold, after homogenizing $G$, on the chart with constant coefficient one, since every such polynomial factors as displayed over $\mathbb C$. Scaling $G$ by any nonzero constant scales every term by the same $ma$th power. The relation would hold on the dense open set with nonzero constant coefficient and hence everywhere, a contradiction.
-Each B coefficient has individual degree at most $ma\le v_a$. They remain independent after multiplication by $\Delta_b^m$ and projection. Contraction with their dual vectors extracts each $\pi_\ell(\Delta_a^m m_\lambda)$ separately. Since $mb\ge u_a$, these span $W_a$. This proves the reverse inclusion and \eqref{o:rank} block by block.
+We use a theorem on binary forms. Put $U(t)=\sum_{j=0}^b u_j t^j$ and $A_s(U)=[t^s]U(t)^m$, taking independent coefficients. The following map is injective when $a\le b$.\par
+\paperformula[X.H]{\begin{aligned}\mathbb C[T_0,\ldots,T_{mb}]_a&\longrightarrow\mathbb C[u_0,\ldots,u_b]_{ma},\\ P&\longmapsto P(A_0(U),\ldots,A_{mb}(U)).\end{aligned}}
+Subscripts denote ordinary homogeneous degree. Viewing $U$ as a binary form of degree $b$ gives the pullback by the power map of \href{https://arxiv.org/pdf/2602.15175\#page=2}{Raicu, Sam, Weyman and Yang, Theorem 1.4}. Their power, form degree and relation degree are $m,b,a$ here. Equation \eqref{o:ineq} gives $a\le b$.\par
+Distinct padded partitions give distinct monomials $\prod_iT_{\lambda_i}$. Any linear relation among their images at $U=G$ holds throughout $u_0=1$ because every such complex polynomial factors into the indicated linear factors, with $y_j=0$ padding smaller degrees. For $u_0\ne0$ divide $U$ by $u_0$, scaling every term by $u_0^{-ma}$. The relation holds on this dense open set, hence identically, contradicting (X.H).\par
+Write $b_\lambda$ for the vector obtained from $\prod_i A_{\lambda_i}$ by multiplication by $\Delta_b^m$ and truncation on B, and $a_\lambda=\pi_\ell(\Delta_a^m m_\lambda)$. Each $y_j$ has degree at most $ma\le v_a$ in $\prod_i A_{\lambda_i}$. The truncation lemma thus preserves independence of the $b_\lambda$. Take their dual functionals to obtain\par
+\paperformula[X.I]{b_\mu^*(b_\lambda)=\delta_{\mu\lambda},\qquad (1\otimes b_\mu^*)\sum_\lambda a_\lambda\otimes b_\lambda=a_\mu .}
+Since $mb\ge u_a$, every $a_\mu$ required by the rectangle is recovered. These vectors span $W_a$, proving reverse inclusion and the block ranks.\par
 \end{proof}
 
 \papersection{OddOrder}{Appendix G · Minimum order for the orbital support}
@@ -390,9 +407,12 @@ Extracting a coefficient in one variable of $\Delta_a^m f$ leaves $\Delta_{a-1}^
 Take a basis $\mathcal B_j$ of $I_j$, and put $f(d)=\sum_J f_Jd_J$ and $|O|^2=O^\dagger O$. For any $a$-particle state $\psi$,
 \oddeq{o:kerneltest}{\begin{aligned} H^{[p]}&=\sum_{j=1}^p\sum_{f\in\mathcal B_j}|f(d)|^2,\qquad \langle0|d_T f(d)|\psi\rangle=\pm f(d_T\psi),\\ \psi\in\ker H^{[p]}&\iff d_T\psi\in W_j\qquad (1\le j\le\min(p,a),\ |T|=a-j,\ \forall T).\end{aligned}}
 The first line follows by fermionic anticommutation. The second uses completeness of the Slater basis and the fact that the common null space of $I_j$ is $W_j$. If all $\mathcal P_a$ with $a>p$ vanish, repeated exterior multiplication from $j\le p$ generates $I_a$. The right side then requires exactly $\psi\in W_a$. If some $\mathcal P_a\ne0$ at $a>p$, the exterior products span a proper subspace of $I_a$ whose common null space strictly contains $W_a$.
-It remains to allow the mixing of orders in \eqref{o:ham}. The constant vanishes because the vacuum is in the kernel. Write $H_i$ for the order-$i$ part. Expand the action of its annihilation operators on a $j$-particle state $\psi$ in residual configurations $T$ of size $j-i$. This gives
+It remains to allow cancellations between different orders. The vacuum in the support forces the constant term of \eqref{o:ham} to vanish. Write $H_i$ for the order-$i$ part. In a sector $j\ge i$ first expand $d_J|\psi\rangle$ in the orthonormal basis $|T\rangle$ and commute $d_T$ to the right of $d_J$. In detail,\par
+\paperformula[X.J]{\begin{aligned}d_J|\psi\rangle&=\sum_{|T|=j-i}|T\rangle\langle0|d_Td_J|\psi\rangle\\ &=(-1)^{i(j-i)}\sum_{|T|=j-i}|T\rangle(d_T\psi)_J,\qquad (d_T\psi)_J=\langle0|d_Jd_T|\psi\rangle.\end{aligned}}
+Multiplying by $h^{(i)}_{IJ}d_I^\dagger$ and summing over $I,J$ gives\par
 \oddeq{o:mixed}{H_i\psi=\sum_{|T|=j-i}\sum_{|I|=i}(-1)^{i(j-i)} d_I^\dagger |T\rangle\,\big(h^{(i)}d_T\psi\big)_I,\qquad j\ge i .}
-Induct on $j$. If $h^{(i)}W_i=0$ for $i<j$, equation \eqref{o:mixed} kills every lower-order term on $W_j$. Higher orders vanish there as well, so $H_AW_j=0$ forces $h^{(j)}W_j=0$. Substituting \eqref{o:kerneltest} into \eqref{o:mixed} now gives $\ker H^{[p]}\subseteq\ker H_A$. Mixing orders cannot lower the threshold.
+On one particle $H_A=h^{(1)}$, so $h^{(1)}W_1=0$. Assume $h^{(i)}W_i=0$ for $i<j$. For $\psi\in W_j$ closure under contraction gives $d_T\psi\in W_i$ and every term in \eqref{o:mixed} vanishes. Orders above $j$ annihilate too many particles. This leaves $H_A\psi=h^{(j)}\psi=0$, completing the induction through $p$.\par
+Conversely any $\psi\in\ker H^{[p]}$ passes all contraction tests in \eqref{o:kerneltest}. By (X.J) and \eqref{o:mixed} it obeys $H_i\psi=0$ for every $i\le p$. Hence $\ker H^{[p]}\subseteq\ker H_A$. If $\mathcal P_a\ne0$ for any $a>p$, the first kernel is already too large for the second to equal the required support.\par
 \end{proof}
 \subsection*{\large\color{sea}All conditions in reversed orbital indices}
 To compute exterior products with polynomials, put $\mathcal A_a=\det[x_i^{a-j}]=(-1)^{\binom a2}\Delta_a$ and $Z=\prod_i x_i$. Let $[Z^c]$ extract the coefficient with every exponent equal to $c$. For $P\in S_a$ and a state $\Psi$ in polynomial coordinates, define
@@ -488,7 +508,9 @@ If $j<L$, then $e_r^{L-j}$ divides $A_j$. Indeed, selecting the highest term in 
 Each step spends only one $e_r$ while increasing the index by at least one, so all indices can be raised to at least $L$. By \eqref{o:cancel}, each step preserves the sum of the multipliers evaluated at $\mathbf1$. Initially this sum is $\sum_j A_j(\mathbf1)=(1-1)^{r(r-1)}=0$. Thus $\Lambda_n(Ph_d)=0$ for every $P$ of the required degree. Both parts of the denominator vanish under the functional, yet $\Lambda_n(g_n)=1$. Hence $[g_L],\ldots,[g_{2L}]$ are individually nonzero and form a basis.
 \textbf{Step 4. Orbital coefficients.} Take $D_1>\cdots>D_r\ge0$ with $\sum_iD_i=\binom r2+n$. Absorb the factors of $\prod_i(1-x_it)^{-r}$ into successive rows of $\mathcal A_r$ and expand each row by the binomial series to obtain
 \oddeq{o:vander}{[x_1^{D_1}\cdots x_r^{D_r}]\mathcal A_r g_n=\det_{i,j}\binom{D_i+j-1}{r-1}=\frac{\prod_{i<j}(D_i-D_j)}{\prod_{j=1}^{r-1}j!}.}
-Each column evaluates a polynomial of degree at most $r-1$ at the points $D_i$. Expanding the columns in $1,D,\ldots,D^{r-1}$ gives the Vandermonde times a constant. At $D_i=r-i$ the matrix is upper triangular with unit diagonal, fixing the constant. By \eqref{o:op}, $D_\alpha-D_\beta=i_\beta-i_\alpha$ and $\sum i_\alpha=B-n$. Taking $n=L,\ldots,2L$ and absorbing the common constant gives \eqref{o:top}.
+To verify the last equality set $C_{qj}=[x^{r-q}]\binom{x+j-1}{r-1}$. Expanding each column gives\par
+\paperformula[X.K]{\left[\binom{D_i+j-1}{r-1}\right]_{ij}=\begin{pmatrix}D_1^{r-1}&\cdots&D_1&1\\ \vdots&&\vdots&\vdots\\ D_r^{r-1}&\cdots&D_r&1\end{pmatrix}\begin{pmatrix}C_{11}&\cdots&C_{1r}\\ \vdots&&\vdots\\ C_{r1}&\cdots&C_{rr}\end{pmatrix}.}
+At $D_i=r-i$ the left matrix is upper triangular with unit diagonal and the first determinant on the right is $\prod_{j=1}^{r-1}j!$. Thus $\det C$ is its reciprocal, independent of the $D_i$. Equation \eqref{o:op} gives $D_\alpha-D_\beta=i_\beta-i_\alpha$ and $\sum i_\alpha=B-n$. Taking $n=L,\ldots,2L$ and absorbing the common constant gives \eqref{o:top}.\par
 \end{proof}
 \subsection*{\large\color{sea}Explicit operators at one fifth}
 \begin{corollary}

@@ -1,0 +1,13 @@
+B determinant (1, 1, 1) (0, 1, 2) 132
+B determinant (1, 2, 1) (0, 1, 2, 6) -684
+B determinant (1, 1, 2) (0, 1, 2, 5) 3240
+B determinant (1, 2, 2) (0, 1, 2, 5, 8) 22392
+S identity on Delta^2 checked coefficient-wise, N=2..5
+upper mask and order cancellation 621 row tests passed
+ordinary evaluation determinants and complementary signs 795 passed
+coefficient-wise Toeplitz minors 1124 passed
+linear-cap edge expansions by two formulas 225 passed
+linear-cap positive transfers 2548 passed, including 24 ties in u
+Gamma_0 from 14 to 11 [[132, 144, -1584], [0, 132, 108], [0, 0, 132]] det 2299968
+dimension bounds and slot bookkeeping sanity checks passed
+All checks passed.

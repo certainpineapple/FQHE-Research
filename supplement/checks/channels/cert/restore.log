@@ -1,0 +1,50 @@
+N=9 F=16 primaries 0,0,4 at t=70,71,72; U16 zero; rows 3,7,8 rank 3
+N=9 F=17 at t=72 proper 13; all rows rank 8; retained rank 3
+support 10 89 18 2663
+der 10 89 (2663, 7) 0.04
+  low 8 56 3 0.04
+  low 8 55 0 0.04
+support 10 90 19 4051
+der 10 90 (4051, 22) 0.08
+  low 8 56 18 0.08
+  low 8 55 6 0.08
+  low 8 54 0 0.08
+9/72 all sixteen proper primaries detected by the first fusion
+9 71 D primary and fusion rank 1
+9 72 D primary and fusion rank 8
+9 73 D primary and fusion rank 18
+9 74 D primary and fusion rank 49
+support 10 91 20 5899
+der 10 91 (5899, 58) 0.13
+  low 8 56 52 0.13
+  low 8 55 40 0.13
+  low 8 54 26 0.13
+  low 7 39 15 0.13
+  low 6 26 12 0.14
+determinants 2 reduced gcd 1
+support 10 92 21 7956
+der 10 92 (7956, 90) 0.21
+  low 8 56 84 0.22
+  low 8 55 66 0.23
+  low 8 54 52 0.23
+  low 7 39 37 0.23
+  low 6 26 31 0.23
+10/92 formal ranks at F=16,17 5 7
+determinants 2 reduced gcd x^4 + 65512*x^3
+free 90
+proper (63, 90) 59 31
+primary (7956, 31) bits 723
+F=17 formal rank over Q and modulo P 21 21
+support 12 138 25 108508
+der 12 138 (108508, 319) 42.96
+  low 9 74 251 43.04
+  low 9 73 190 43.07
+  low 9 72 158 43.09
+  low 8 56 122 43.11
+  low 8 55 61 43.13
+  low 8 54 28 43.13
+  low 7 39 10 43.13
+  low 6 26 10 43.14
+12/138, raw combination (12, 10) 2
+PASS: the ten-electron ranks for all F>=23 and the twelve-electron recovery at t=138
+Run restore6.py for the additional n=5 test.

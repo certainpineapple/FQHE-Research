@@ -1,0 +1,25 @@
+seven 39 rows,cols,rank 112 62 62
+seven 40 rows,cols,rank 112 68 68
+seven 41 rows,cols,rank 112 74 74
+seven 42 rows,cols,rank 112 78 78
+seven 43 rows,cols,rank 112 81 81
+seven 44 rows,cols,rank 112 81 81
+seven 45 rows,cols,rank 112 81 81
+eight 54 primary, triple rank 1 1
+eight 55 primary, triple rank 1 1
+eight 56 primary, triple rank 2 2
+ten 91 at pair,columns,rank 959 2 2
+ten 92 at pair,columns,rank 980 4 4
+ten 93 at pair,columns,rank 1000 11 11
+ten 94 at pair,columns,rank 971 15 15
+ten 95 at pair,columns,rank 929 20 20
+ten 96 at pair,columns,rank 840 15 15
+ten 97 at pair,columns,rank 727 11 11
+ten 98 at pair,columns,rank 542 4 4
+ten 99 at pair,columns,rank 382 2 2
+eleven 112 labels,primary,remaining 13951 0 0
+eleven 113 labels,primary,remaining 14840 3 0
+eleven 114 labels,primary,remaining 15665 4 0
+eleven 115 labels,primary,remaining 16084 5 0
+balanced binary evaluation at N=12 -4147200
+PASS: the four critical extra-flux reductions and the counterexample

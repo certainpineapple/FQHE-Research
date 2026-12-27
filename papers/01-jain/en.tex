@@ -51,21 +51,21 @@
 \newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
 \newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \begin{document}
-{\color{sea}\large FQHE Research \quad / \quad 01}\par\bigskip
+{\color{sea}\large FQHE Research \quad / \quad I}\par\bigskip
 {\LARGE\bfseries\color{navy}\papertitle}\par
 {\large\color{sea}State selection and minimum body order in the lowest Landau level}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
 \paperhead{Selecting a filled composite-fermion shell}\par
-Filling two composite-fermion (CF) levels and projecting to the lowest Landau level leaves a record of the occupied orbitals in short-distance electron correlations. We determine the interaction order needed to isolate that state from its short-distance correlations.\par
+Low relative powers set the cost of short-range pair pseudopotentials. For two filled composite-fermion levels, even the three- through five-particle bounds leave competing projected states. Six-particle amplitudes at the same relative angular momentum distinguish them.\par
 On the sphere take $N=2n\ge4$ and integer Jastrow exponent $p\ge1$. The flux and limiting filling are\par
 \paperformula{N_\phi=p(N-1)+n-2,\qquad \nu=\frac{2}{2p+1}.}
 At this flux local positive terms of order at most six pick out the fully projected Jain state alone. No zero mode survives at smaller flux. Even $p$ describes fermions and odd $p$ describes bosons.\par
 \paperhead{Four excluded multiplets at fermionic 2/5}\par
-\paperformula{\begin{array}{c|rrrr}k&3&4&5&6\\\hline m&3&10&20&33\end{array}}
-Each column removes one specified angular-momentum multiplet. The six-body $m=33$ sector has multiplicity. Removing the whole sector would discard part of the target state. The main text specifies the direction to remove.\par
-The two- through five-body clustering bounds leave $\lfloor(N+2)/4\rfloor$ singlets. Even with cancellations between pseudopotentials, interactions through order five at fixed cutoff cannot lift this degeneracy on sufficiently large shells. For fermions the cutoff can grow with size.\par
+\paperformula{\begin{array}{c|rrrr}k&3&4&5&6\\\hline M&3&10&20&33\end{array}}
+Each column excludes one multiplet. From $N=6$ on, the target has weight in the degenerate $M=33$ sector. Removing that entire sector would destroy the zero mode.\par
+Two- through five-body clustering leaves $\lfloor(N+2)/4\rfloor$ singlets. Fix $p$ and a relative cutoff. Use the same rotational scalar on all subsets of each size, allowing either sign. If this Hamiltonian of order at most five has the projected Jain state as an eigenstate, all these singlets share its energy at large size. For fermions the cutoff may grow.\par
 \paperhead{Geometry and excitations}\par
-The corresponding densest torus kernel has dimension $2p+1$ for fermions (IV). Adding flux creates additional zero modes (II). Closed-shell uniqueness supplies no lower bound on the bulk gap.\par
+The corresponding densest torus kernel has dimension $2p+1$ for fermions (VI). Adding flux creates additional zero modes (III). Closed-shell uniqueness supplies no lower bound on the bulk gap.\par
 
 \vfill{\footnotesize\color{sea}Research manuscript. ChatGPT assisted with derivations and writing. Scope and verification are recorded in the repository.}\par
 \clearpage
@@ -75,8 +75,8 @@ Each particle on the sphere occupies a lowest Landau level (LLL) of spin $Q=N_\p
 \paperformula[I.1]{N_\phi^*=n-2,\qquad(N_0,N_1)=(n-1,n+1),\qquad J_{N,p}=\mathcal P_{\rm LLL}\!\left[\Phi_2(N_\phi^*)\Delta^p\right].}
 Here $\Phi_2$ is the filled two-level Slater determinant. The orthogonal projection acts on the entire product. Projecting individual entries first changes which factors the derivatives act on and changes the selection problem.\par
 \subsection*{\large\color{sea}Specifying the interaction}
-For a subset $I$ of $k$ particles let $m=kQ-L_I$ be relative angular momentum. The projector $P_{I,m}$ includes all copies at $m$. A highest-weight functional $\ell$ instead specifies a single multiplet $P_{I,m}[\ell]$ through its Riesz vector and all its descendants. With positive couplings set\par
-\paperformula[I.2]{\begin{aligned}H_{<6}&=\sum_{k=2}^5\sum_{|I|=k}\sum_{m<c_k}V_{km}P_{I,m},\qquad(c_2,c_3,c_4,c_5)=(p-1,3p-1,6p,10p+1),\\H_{\rm J}&=H_{<6}+g\sum_{|I|=6}P_{I,15p+3}[\ell_p].\end{aligned}}
+For a subset $I$ of $k$ particles let $M=kQ-J_I$ be relative angular momentum, where $J_I$ is the total spin of the group. The projector $P_{I,M}$ includes all copies at $M$. A highest-weight functional $\ell$ instead specifies a single multiplet $P_{I,M}[\ell]$ through its Riesz vector and all its descendants. With positive couplings set\par
+\paperformula[I.2]{\begin{aligned}H_{<6}&=\sum_{k=2}^5\sum_{|I|=k}\sum_{M<c_k}V_{kM}P_{I,M},\qquad(c_2,c_3,c_4,c_5)=(p-1,3p-1,6p,10p+1),\\H_{\rm J}&=H_{<6}+g\sum_{|I|=6}P_{I,15p+3}[\ell_p].\end{aligned}}
 Work in $z_i=v_i/u_i$ after removing the common spinor powers. Read the following coefficients of a six-particle highest weight.\par
 \paperformula[I.3]{\begin{aligned}a_{ij}(f)&=[z_1^0z_2^{p-1}z_3^{2p+i}z_4^{3p+1-i}z_5^{4p+1+j}z_6^{5p+2-j}]f,\\\ell_p&=(3p+1)^2a_{11}+(9p^3+43p^2+19p+1)a_{01}-4(p-1)^2(2p+1)a_{00}.\end{aligned}}
 Here $i,j\in\{0,1\}$ and brackets extract labeled coefficients. The sphere inner product fixes the normalization. At $2/5$ the condition is $49a_{11}+283a_{01}-20a_{00}=0$. Penalizing every magnetic sublevel of the selected copy preserves rotational symmetry.\par
@@ -85,29 +85,45 @@ A06 gives a reduced interaction with the same kernel. Keep the pair terms and se
 \paperformula[I.4]{\Delta_3,\qquad \Delta_4\operatorname{Sym}\!\left[(z_1-z_2)^2(z_3-z_4)^2\right],\qquad \Delta_5\operatorname{Sym}\!\left[\Delta_3^2(z_4-z_5)^4\right].}
 These three projections together with the six-body projection select exactly the kernel of (I.2). Excitation energies in a diagonalization can depend on the reduction and on the couplings. A07 realizes the projectors by derivatives at coincident points.\par
 \papersection{Select}{How six-particle correlations lift the degeneracy}
-The lower-body constraints measure how fast the wave function vanishes as particles meet. Even imposing the entire sequence of higher clustering bounds leaves competing singlets. A02 and A08 identify the same states from local constraints and from the root configuration. The six-body test reads a further piece of information, a ratio of amplitudes within the same leading degree of relative motion.\par
+The lower-body constraints measure how fast the wave function vanishes as particles meet. There is one singlet at $N=4$. From $N=6$ on, even the full sequence of higher clustering bounds leaves competing singlets. A02 and A08 identify the same states from local constraints and from the root configuration. The six-body test reads a further piece of information, a ratio of amplitudes within the same leading degree of relative motion.\par
 \paperformula[I.5]{\dim\ker H_{<6}=\left\lfloor\frac{N+2}{4}\right\rfloor,\qquad \ker H_{\rm J}=\mathbb C J_{N,p}\quad(N_\phi=p(N-1)+n-2).}
-At smaller flux the kernel is empty. On a flat torus at even positive $p$, $N=2n\ge6$ and $N_\phi=(2p+1)n$, magnetic translates span all $2p+1$ densest zero modes at each boundary twist. Paper IV, G01, gives the construction and independent upper bound.\par
+At smaller flux only the zero vector remains in the kernel. On a flat torus at even positive $p$, $N=2n\ge6$ and $N_\phi=(2p+1)n$, magnetic translates span all $2p+1$ densest zero modes at each boundary twist. Paper VI, G01, gives the construction and independent upper bound.\par
 \subsection*{\large\color{sea}Minimum interaction order}
-One could try to lift the degeneracy by adjusting all couplings through order five, even allowing signs to cancel. For a fixed pseudopotential cutoff A05 proves that once the closed shell is an eigenstate, its entire lower-body kernel eventually shares its energy. For fermions A10 extends this restriction to growing relative angular momentum cutoffs with $\limsup T_N/N<1/2$. The proof tests the eigenvalue equation on separated triples and then resolves the matrices of individual spin sectors.\par
+Fix $p$ and use a common rotational scalar on all subsets of each size. One could try to lift the degeneracy by adjusting all couplings through order five, even allowing signs to cancel. For a fixed pseudopotential cutoff A05 proves that once the closed shell is an eigenstate, its entire lower-body kernel eventually shares its energy. For fermions A10 extends this restriction to growing relative angular momentum cutoffs with $\limsup T_N/N<1/2$. The proof tests the eigenvalue equation on separated triples and then resolves the matrices of individual spin sectors.\par
 The restriction concerns an exact eigenstate. It leaves open how closely a physical pair interaction can approximate the state and how large its bulk gap may be.\par
 
 \clearpage
 \papersection{Geometry}{Appendix · A03 · The parameter curve and coefficient coordinates}
-Amplitudes for six and eight particles determine a six-body constraint. Sections on a cuspidal curve explain why this constraint singles out the target state among the candidates for every closed shell.\par
+We first express zero energy as linear tests on every group. A family of candidate states and its labeled coefficients then give a lower bound on the low-order kernel dimension. Independent pair restrictions give the matching upper bound. Only then do we compute the rank of the six-particle test. Below $\Psi_p$ denotes $J_{N,p}$ of (I.1) and $H_0$ uses equal weights within each body order of the low channels in (I.2). This leaves the kernel unchanged.\par
 
-\subsection*{\large\color{sea}1  What the algebra determines}
+\subsection*{\large\color{sea}1\quad Electronic space and projected family}
 Take $N=2n\ge4$ particles on the sphere. The flux in units of the flux quantum is $N_{\phi}=2Q$, where $Q$ is the monopole strength. A lowest Landau level orbital $z^a$ has angular momentum $Q$ and magnetic quantum number $m_z=Q-a$, for $0\le a\le N_{\phi}$. At nonnegative effective flux $N_{\phi}^{*}=2Q^*$ the two lowest composite-fermion levels $\Lambda_0,\Lambda_1$ have angular momenta $Q^*$ and $Q^*+1$, with degeneracies $2Q^*+1$ and $2Q^*+3$. Shell closure sets their sum to $2n$, so $2Q^*=n-2$ and the two levels contain $n-1$ and $n+1$ particles. Denote the filled-shell determinant by $\Phi_2$.\par
 Write $p\ge1$ for the integer Jastrow exponent. Use spinor coordinates $(u_i,v_i)$ and affine coordinates $z_i=v_i/u_i$. Write $\Delta=\prod_{i<j}(z_j-z_i)$, with homogeneous form $\prod_{i<j}(u_iv_j-v_iu_j)$. The factor $\Delta^p$ contributes degree $p(N-1)$ in each particle, so $N_{\phi}=N_{\phi}^{*}+p(N-1)$. Write $N_{\phi,0}=p(N-1)+n-2$ for the closed-shell flux and $N_{\phi,0}(q)=q(N-1)+n-2$ for its value at exponent $q$. Suppressing $u_i^{N_{\phi,0}}$ for each particle, define\par
 \paperformula[1]{
   \Psi_p=\mathcal P_{\mathrm{LLL},N_{\phi,0}}[\Phi_2\Delta^p],\qquad \nu=\frac{2}{2p+1}.
 }
 Here $\mathcal P_{\mathrm{LLL},N_{\phi,0}}$ projects the entire product orthogonally onto the lowest Landau level at flux $N_{\phi,0}$, and $\nu$ is the large-$N$ limit of $N/N_{\phi,0}$. Both $\Phi_2$ and $\Delta$ are alternating, so even $p$ gives fermions and odd $p$ gives bosons.\par
-\textbf{Result.} Given the realization of the two-level Jain parameter curve in electronic wave functions, two sets of amplitudes, for six and eight particles, determine one six-body constraint valid at every size. Applying it for all spectator configurations gives precisely the hyperplanes through the target point on the cuspidal curve. Together with the exclusion of low relative angular momenta for two through five particles, this leaves only $\mathbb C\Psi_p$ at the target flux and no zero modes at lower flux.\par
-The abstract algebra gives a space of functions with no linear term. A parametrization of the curve and three physical coefficients connect this space to the coincidence of six particles. The lowest-degree terms of the determinant allow at most two independent contributions from arbitrary spectator particles. Finally, we use the normalization of the cuspidal curve to count the required constraints and construct them individually. This derivation does not assume the six-body coefficients we seek.\par
-
+\paperhead{The physical Hilbert space}
+Represent the spherical LLL by $V_{N_\phi}=\operatorname{span}\{u^{N_\phi-a}v^a:0\le a\le N_\phi\}$ with normalized area measure. After removing $u^{N_\phi}$ write the basis as $z^a$ with the inherited metric. For exchange character $\chi$ the physical space and projection onto it are\par
+\paperformula[I.6]{\begin{aligned}\langle z^a,z^b\rangle&=\frac{\delta_{ab}}{(N_\phi+1)\binom{N_\phi}a},\qquad \Pi_\chi=\frac1{N!}\sum_{\sigma\in S_N}\chi(\sigma)U_\sigma,\\ \mathcal H&=\Pi_\chi V_{N_\phi}^{\otimes N}=\begin{cases}\bigwedge^N V_{N_\phi},&p\ {\rm even},\\\operatorname{Sym}^N V_{N_\phi},&p\ {\rm odd}.\end{cases}\end{aligned}}
+Here $U_\sigma$ permutes particles and $\chi$ is respectively the sign or the constant one. Act first on the labeled tensor product, with identity outside $I$. Summing over groups commutes with $\Pi_\chi$. For positive terms $P_I$,\par
+\paperformula[I.7]{\Psi=\sum_\alpha f_{I,\alpha}\otimes|\alpha\rangle_{I^c}\in\mathcal H,\quad \left\langle\Psi,\sum_I(P_I\otimes1)\Psi\right\rangle=\sum_{I,\alpha}\|\sqrt{P_I}f_{I,\alpha}\|^2 .}
+For each $I$ choose a separate orthonormal spectator basis. Energy vanishes exactly when each slice passes its test. A change of spectator basis preserves their span.\par
+\paperhead{Lemma · Order of vanishing and relative angular momentum}
+Use the last particle of the group as center $Z$ and write the other positions as $Z+\xi_i$. Define $\operatorname{ord}_I f$ as the least total degree in the differences with nonzero polynomial coefficient, and give zero infinite order. For group spin $J$ and magnetic component $M_z$, put $M=kN_\phi/2-J$. Then\par
+\paperformula[I.8]{\operatorname{ord}_I f\ge c\quad\Longleftrightarrow\quad P_{I,M}f=0\ \ (M<c),\qquad \deg_{\rm pole}=M+(J-M_z).}
+\markproof{Proof.}
+A highest weight satisfies $\sum_i\partial_i f=0$, hence is translation invariant and its homogeneous degree $M$ is entirely relative. The derivative parts of the raising and lowering operators send a difference to zero and to $-(z_i+z_j)(z_i-z_j)$ respectively. Multiplication cannot lower order. By Leibniz, polynomials with at least $c$ difference factors form an invariant subspace. At fixed spin a nonzero subrepresentation contains a highest weight. Every nonzero combination of independent highest weights still has relative degree $M$. Hence all copies with $M\ge c$ are included and the intersection with smaller $M$ vanishes.\par
+\paperhead{The common divisor of the projected family}
+First replace $p$ by any positive integer $q$ and put $N_{\phi,0}(q)=q(N-1)+n-2$. Use filled rows $(\bar u,\bar v)u^{n-1-j}v^j$, $0\le j<n$. By the norm ratio in (I.6), projecting $\bar u,\bar v$ on a homogeneous input of degree $N_{\phi,0}(q)+1$ gives $\partial_u,\partial_v$ divided by $N_{\phi,0}(q)+2$. The sorted shifts are $-1,0,0,1,1,\ldots,n-2,n-2,n-1$. In one term of the full expansion denote the permutations of the Vandermondes by $\sigma_l$, the row assignment by $\rho$ and output exponents by $a_i$.\par
+\paperformula[I.9]{\sum_{i\in I}a_i=\sum_{l=1}^q\sum_{i\in I}(\sigma_l(i)-1)+\sum_{i\in I}\delta_{\rho(i)}\ \ge\ q\binom k2+\sum_{i=1}^k\delta_i^\uparrow .}
+Equality requires each permutation separately to supply its lowest $k$ values and the shift sum independently to attain its minimum. Cancellation can only increase the least degree. The filled shell, Vandermonde and projected state are singlets, so the polar bound rotates to every center. At $k=2$ every difference to power $q-1$ divides $\Psi_q$. Distinct differences are nonassociate irreducibles in a polynomial ring. Unique factorization gives $\Delta^{q-1}\mid\Psi_q$. Thus $\Delta^{p-q}\Psi_q$ always means the polynomial $\Delta^{p-1}(\Psi_q/\Delta^{q-1})$.\par
+\paperhead{From one relative amplitude to an invariant operator}
+Fix $s=15p+3$. Choose orthonormal highest weights $|J,J,\alpha\rangle$ for six-particle spin $J=6Q-s$, where $\alpha$ distinguishes copies. Put $c_\alpha=\ell_p(|J,J,\alpha\rangle)$. Lower each copy with the same angular momentum normalization. Then\par
+\paperformula[I.10]{|v_{M_z}\rangle=\frac{\sum_\alpha\overline{c_\alpha}|J,M_z,\alpha\rangle}{(\sum_\alpha |c_\alpha|^2)^{1/2}},\qquad P_{I,s}[\ell_p]=\sum_{M_z=-J}^J|v_{M_z}\rangle\langle v_{M_z}| .}
+Omit the term if the block is absent or $c=0$. Every magnetic component penalizes the same direction in multiplicity space. A slice can therefore have nonzero amplitude at $s$ and still be a zero mode when orthogonal to that direction. This is the information missing from a list of vanishing orders.\par
 \subsubsection*{\normalsize\color{navy}Limits of the multiplication table}
-Set $d=\lfloor(n+1)/2\rfloor$. Over the complex numbers the original finite-dimensional algebra takes the form\par
+Let $d=\lfloor(n+1)/2\rfloor$. The following finite dimensional coordinates organize the candidate amplitudes.\par
 \paperformula[2]{
   \begin{aligned} B_d&=\operatorname{span}\{1,\epsilon^j:2\le j\le d\}\subset\mathbb C[\epsilon]/(\epsilon^{d+1}),\\
   F(x)&=(1-x\epsilon)e^{x\epsilon}=1-\sum_{j=2}^d \frac{j-1}{j!}\,x^j\epsilon^j .\end{aligned}
@@ -121,12 +137,12 @@ Fix the target $p$ and introduce an independent positive integer $q$ to vary the
   \begin{gathered}Y_{n,p}(q)=\operatorname{monic}\!\left[\Delta^{p-q}\Psi_q\right],\qquad \widehat Y(X)=X^2Y_{n,p}(q),\\
   X=3+\frac1q,\quad t=3+\frac1p,\quad W_n=\operatorname{span}_{q\ge1}Y_{n,p}(q).\end{gathered}
 }
-Here $\operatorname{monic}$ sets the coefficient of the root monomial defined in Section 3 to one. For $q>p$ we first divide out a common factor. Section 4 proves divisibility. The target is the line through $\widehat Y(t)$. For now take $n\ge3$. We treat four particles separately at the end of Section 6.\par
+Build $\alpha^{\rm root}$ from the first pair $(0,p-1)$, internal pairs $((2p+1)j-1,(2p+1)j+p)$ for $1\le j\le n-2$, and the last pair $(N_{\phi,0}-p+1,N_{\phi,0})$. Define $\operatorname{monic}(f)=f/[z^{\alpha^{\rm root}}]f$. Section 3 checks the nonzero denominator on the unnormalized determinant. Take $n\ge3$ until the separate case $n=2$ in Section 6.\par
 Set $y=X/2$ and $x=y/(1-ny/d)$. Multiply the coordinates in Eq. (2) by $(1-ny/d)^d$. The constant coordinate becomes $1-ny+O(y^2)$ and the others are nonzero multiples of $y^j(1-ny/d)^{d-j}$ for $2\le j\le d$. Ordering by lowest degree gives a triangular basis of the span of $1-ny$ and $y^2,\ldots,y^d$. The physical realization asserts that the values $f_\lambda(X)=\lambda(\widehat Y(X))$ at the points in Eq. (3) extend uniquely to a polynomial for every $\lambda\in W_n^*$, and that\par
 \paperformula[4]{
   \boxed{W_n^*\simeq V_n=\{f\in\mathbb C[X]_{\le d}:2f'(0)+nf(0)=0\}.}
 }
-Equation (4) includes a normalization convention for the physical states. Sections 3 and 4 establish this realization independently, without assuming the zero-mode properties of the Hamiltonian under construction. Readers starting from the original parameter curve may use Eq. (4) and the amplitude formulas of Section 3 directly.\par
+Equation (4) is the coordinate isomorphism to be proved. We first count the tests needed on the right. Sections 3 and 4 then show respectively that physical measurements span it and that the physical space has dimension at most $d$.\par
 
 \subsubsection*{\normalsize\color{navy}The geometric criterion}
 For $d\ge3$, the curve in the $x$ coordinate is $[1:x^2:x^3:\cdots:x^d]$. Its local ring at the origin is $\mathbb C[x^2,x^3]_{(x^2,x^3)}$. At nonzero finite points we can recover the parameter as $x^3/x^2$, and at infinity we can use $x^{d-1}/x^d$ as a coordinate. Thus the projective curve $C$ has a single ordinary cusp $O$. The quotient sheaf of the normalization $\nu_C:\mathbb P^1\to C$ has length one there, accounting for the missing linear term. This gives arithmetic genus one. The hyperplane line bundle $\mathcal L$ pulls back to $\mathcal O_{\mathbb P^1}(d)$.\par
@@ -134,7 +150,7 @@ Let $P_t$ be the smooth point of $C$ corresponding to $X=t$ on the normalization
 \paperformula[5]{
   \mathcal M_t=\{f\in V_n:f(t)=0\}.
 }
-The key is to decompose this space. Evaluation at the cusp gives the short exact sequence\par
+If $f(0)=0$, (4) gives $f'(0)=0$. With $f(t)=0$ this forces $X^2(X-t)\mid f$. Every multiple within the degree bound conversely works. The choice $f=1-nX/2+(nt/2-1)X^2/t^2$ realizes $f(0)=1,f(t)=0$, hence\par
 \paperformula[6]{
   0\longrightarrow X^2(X-t)\,\mathbb C[X]_{\le d-3}\longrightarrow\mathcal M_t \xrightarrow{\ f\mapsto f(0)\ }\mathbb C\longrightarrow0 .
 }
@@ -167,8 +183,8 @@ An $R$ separates the contributions on its two sides. If the word contains at lea
 }
 For example, $K(DR)=K(RD)=-4$, $K(RDR)=-(X+2)$, and $K(DDR)=12$. These scalar formulas require only the filled-shell determinant and monomial coefficient extraction. The calculation below also provides an independent check of Eq. (4).\par
 
-\subsubsection*{\normalsize\color{navy}Correspondence with the original coordinates of the parameter algebra}
-Write the pair amplitudes originally denoted by $H_h$ as $\mathcal H_{n,h}$ to distinguish them from the Hamiltonian below. Set $\mathcal H_{n,0}=K(D^{n-2})$. For the other amplitudes, starting at the last interior pair and moving back in steps of two, fix $R$ at a total of $h$ positions. Equation (8) gives\par
+\paperhead{Amplitudes with selected internal pairs fixed}
+Set $\mathcal H_{n,0}=K(D^{n-2})$. In the other words fix $R$ in every second position starting at the last interior pair, for $h$ positions. Multiplication by the runs of (8) gives\par
 \paperformula{
   \begin{aligned} \mathcal H_{n,0}&=(-2)^{n-2}\frac{ny-1}{y^2},\quad y=X/2,\\
   \mathcal H_{n,h}&=K(D^{n-2h-1}R(DR)^{h-1})\\
@@ -185,7 +201,9 @@ Set $N_{\phi}=N_{\phi,0}(q)$. If $\Delta^q$ assigns exponent $a$ to a particle, 
 \paperformula[9]{
   (\delta,w)=(j,N_{\phi,0}(q)+1-a-j),\quad (j-1,a+j).
 }
-For each repeated shift $l=0,\ldots,n-2$ the two row weights $N_{\phi,0}(q)+1-a-l,a+l+1$ sum to $N_{\phi,0}(q)+2\ne0$, so we can take the basis $(1,a/q)$. The leftmost shift $-1$ has weight $a$ and the rightmost shift $n-1$ has weight $q(2n-1)-a$. Fixing every even prefix sum of exponents to its root value saturates the bounds of Eq. (11) for those prefixes. Each Vandermonde assigns the two exponents $2j,2j+1$ to pair $j$. The two row shifts for an interior pair are $j-1,j$.\par
+Rows of the same shift $l$ admit an explicit change of basis. With $C=N_{\phi,0}(q)+2$, the transformation on input power $a$ is\par
+\paperformula[I.11]{\begin{pmatrix}1\\a/q\end{pmatrix}=\begin{pmatrix}1/C&1/C\\-(l+1)/(qC)&(C-l-1)/(qC)\end{pmatrix}\begin{pmatrix}C-1-a-l\\a+l+1\end{pmatrix}.}
+The determinant $1/(qC)$ is nonzero. The boundary weights are $a$ and $q(2n-1)-a$. Saturate (I.9) at both $2j$ and $2j+2$. Each Vandermonde leaves exactly $2j,2j+1$ to pair $j$, and the sorted shift list leaves $j-1,j$.\par
 After multiplication or division by the common power, each difference between pairs must contribute the power of the later variable, since any other choice increases some even prefix sum. For the symmetric polynomial $\Psi_q/\Delta^{q-1}$, the odd prefix bound and the total degree of an interior pair allow only $(3j-1,3j+1)$, $(3j,3j)$, and the reverse of the former. Write $r,c$ for the two coefficients. Restoring $\Delta^{p-1}$ adds $2j(p-1)$ to each exponent from earlier pairs, followed by the binomial factor $(z_{2j+2}-z_{2j+1})^{p-1}$. Its constant and linear terms in the first variable give $R=r,\ S=c-(p-1)r,\ D=c+2r$. We can therefore compute $R,D$ at $p=q$ and use the result for any fixed $p$. The extreme coefficients at the two ends are unchanged as well.\par
 
 \subsubsection*{\normalsize\color{navy}Coefficients for runs of coincident pairs}
@@ -208,14 +226,13 @@ If the word contains an $R$, at most $\lfloor(n-3)/2\rfloor=d-2$ nonempty runs o
 \papersection{Clustering}{Appendix · A02 · Upper bound on the full space and completeness of the candidate states}
 
 \subsection*{\large\color{sea}4  The full zero-mode space in the lowest Landau level}
-For a subset $I$ of $k$ particles define the relative angular momentum by $m=kN_{\phi,0}/2-J_I$, where $J_I$ is the total orbital angular momentum of the group. At fixed $J_I$, the magnetic quantum number $M$ runs from $-J_I$ to $J_I$. A singlet means total orbital angular momentum $L=0$, independent of intrinsic spin. Write $\Pi_I(m<c)$ for the orthogonal projector onto all lower channels, including every copy of each multiplet. Its kernel consists of polynomials vanishing to order at least $c$ along the diagonal where the $k$ particles coincide. Indeed, a highest-weight state of spin $J_I$ is a relative polynomial of total degree $m$ satisfying $\sum_{i\in I}\partial_i f=0$. Every nonzero linear combination across copies of that spin has exactly this vanishing order. The generators $\sum\partial_i$ and $\sum(N_{\phi,0}\,z_i-z_i^2\partial_i)$ preserve every power of the difference ideal, since the derivative parts send $z_i-z_j$ to $0$ and $-(z_i+z_j)(z_i-z_j)$, respectively. A nonzero invariant subspace contains a highest weight. Applying this in each spin sector proves both inclusions, including all multiplicities.\par
-By Eq. (9), the shifts in increasing order are $-1,0,0,1,1,\ldots,n-2,n-2,n-1$. For any $k$ particles, each Vandermonde contributes at least $\binom{k}{2}$, and these particles must occupy distinct rows. Thus near the origin\par
+Write $\Pi_I(M<c)$ for the sum over the complete blocks $M<c$ of (I.8), including all copies. Equation (I.9) gives\par
 \paperformula[11]{
   \operatorname{ord}_I\Psi_q\ \ge\ q\binom{k}{2}+\sum_{a=1}^{k}\delta_a^\uparrow .
 }
-Both the filled shells and the homogeneous form of $\Delta^q$ are rotational singlets, and the orthogonal projection commutes with rotations. Hence Eq. (11) holds at every coincidence point. The pair bound makes $\Psi_q$ divisible by every $(z_j-z_i)^{q-1}$. The differences are pairwise coprime, so their product to this power, $\Delta^{q-1}$, also divides $\Psi_q$. Even for $q>p$ the polynomial in Eq. (3) before normalization is therefore $\Delta^{p-1}(\Psi_q/\Delta^{q-1})$. Its individual degree cap is $N_{\phi,0}(q)+(p-q)(N-1)=N_{\phi,0}$ and its homogeneous form remains a singlet. Vanishing orders add because the product of nonzero leading terms is nonzero, so the bound in Eq. (11) simply replaces $q$ by $p$. Taking the first two through six shifts gives\par
+Split $\Delta$ into internal, exterior and cross factors. The internal order is $\binom k2$. The others have nonzero constant terms at generic coincidence. Leading relative homogeneous parts multiply without vanishing in a polynomial ring, so orders add. Divide by the established common factor $\Delta^{q-1}$ and multiply by $\Delta^{p-1}$. This replaces $q$ by $p$ in (11) and gives individual cap $N_{\phi,0}$. Taking $k=2,\ldots,6$ gives\par
 \paperformula[12]{
-  \begin{aligned} H_0&=\sum_{k=2}^5g_k\sum_{|I|=k}\Pi_I(m<c_k),\qquad g_k>0,\\
+  \begin{aligned} H_0&=\sum_{k=2}^5g_k\sum_{|I|=k}\Pi_I(M<c_k),\qquad g_k>0,\\
   (c_2,c_3,c_4,c_5)&=(p-1,3p-1,6p,10p+1),\qquad s=15p+3 .\end{aligned}
 }
 Omit subsets that do not exist. All $Y_{n,p}(q)$ belong to $\ker H_0$ and have six-particle vanishing order at least $s$. To rule out additional zero modes we need a bound independent of the trial states.\par
@@ -315,6 +332,9 @@ Embed each projector in the labeled tensor product with the identity on spectato
 \paperformula[24]{
   \boxed{H=H_0+g_6\sum_{|I|=6}\Pi_I^{(\ell_p)},\qquad g_6>0.}
 }
+\paperhead{Proposition · Six-particle amplitudes and the global kernel}
+On $W_n$ define $\mathcal A_t$ by applying the six-particle functional $L_t$ to the degree-$s$ part in the first six coordinates, retaining all spectators. By (I.7), a zero mode of $H$ has every coefficient of $\mathcal A_t$ zero. The converse uses the singlet property.\par
+\paperformula[I.12]{(U_I(g)\otimes1)\Psi=(1\otimes U_{I^c}(g)^{-1})\Psi,\qquad \Psi\in W_n,\quad g\in SU(2).}
 In $W_n$ the six-particle components below $s$ already vanish. The degree-$s$ term for six particles near the north pole is therefore exactly the highest-weight component. Equations (18)–(21) hold for arbitrary spectators, so the measurement $L_t$ vanishes identically on the target state. On a singlet a rotation of the cluster acts as the inverse rotation of its spectators. Since the contraction vanishes for all spectator coefficients, it also vanishes after any rotation of the Riesz vector. Such rotations span the entire multiplet. Thus $H\Psi_p=0$. The derivative order, relative angular momentum, and functional are fixed, while the spherical normalization varies with flux.\par
 Pull the six-body constraint back to the parameter curve. For any spectator coefficient extraction $\eta$, the function\par
 \paperformula[25]{
@@ -371,7 +391,7 @@ For $n=2$ the upper bound in Eq. (13) is one and there are no interior pairs. Wi
 Suppose a lower nonnegative flux admits a nonzero zero mode $P_{\rm low}$ of $H_0$. The affine polynomials $P_{\rm low}$ and $(\prod_i z_i)P_{\rm low}$ both obey the individual degree bounds at the target flux and retain the vanishing bounds along every diagonal because the bounds are ideal membership conditions independent of flux. The embedding increases the individual degree allowance by at least one. Both must be total-spin singlets and hence have the same total degree $N\,N_{\phi,0}/2$. Yet their degrees differ by $N$, a contradiction. Positive semidefiniteness then excludes zero modes of $H$ at lower flux as well.\par
 
 \subsection*{\large\color{sea}7  Six-body constraints within the first allowed channel}
-Consider models that penalize only entire lower channels at each body order and arbitrary directions within the first $m$ that actually occurs at that order. Divide the $k$-particle leading term by $\Delta_k^{p-1}$. The remaining polynomial is symmetric and translation invariant. Its degree and the relevant dimensions are given below. Dimensions refer to the common affine polynomial space. A finite flux cutoff may exclude additional vectors. The target dimensions for two through five bodies refer to $N\ge8$. The six-body dimension is given by size.\par
+Consider models that penalize only entire lower channels at each body order and arbitrary directions within the first $M$ that actually occurs at that order. Divide the $k$-particle leading term by $\Delta_k^{p-1}$. The remaining polynomial is symmetric and translation invariant. Its degree and the relevant dimensions are given below. Dimensions refer to the common affine polynomial space. A finite flux cutoff may exclude additional vectors. The target dimensions for two through five bodies refer to $N\ge8$. The six-body dimension is given by size.\par
 \par{\centering\fit{\begin{tabular}{llll}\toprule
 Particles & Degree after removing the common factor & Dimension bound from lower-order constraints & Dimension occupied by the target\\
 \midrule
@@ -400,9 +420,9 @@ The nonzero root coefficient ensures that the two-, three-, and five-particle te
   \begin{pmatrix}1\\-4\end{pmatrix},\qquad \begin{pmatrix}(-2)^{n-3}(n-2)\\{}(-2)^{n-2}(2nt-4)/t^2\end{pmatrix}.
 }
 Up to a nonzero factor their determinant is $2nt-4-2(n-2)t^2$. At $n=4$ it equals $-4(t-1)^2$ and it decreases strictly with increasing $n$, so the columns are independent.\par
-For six particles Eq. (18) already gives an upper bound of two. For $n\ge5$ the ratios $B/A$ of the columns in Eqs. (26) and (28) are $-(t+2)$ and $-2(n-2)/(n-3)$, respectively. The first is less than $-5$ and the second is at least $-3$, so the target occupies two dimensions. At $N=6$ there are no spectators and we get just the column $u(t)$. At $N=8$ the cluster spin is $3N_{\phi,0}-s=6p+3$. Coupling to a singlet requires the two spectators to have this same spin, i.e. pair $m=N_{\phi,0}-(6p+3)=p-1$. The spin occurs once for two particles and two specified spins couple to a singlet with multiplicity one. This allows at most one direction in the six-body multiplicity space. The nonzero column $v(t)$ of Eq. (19) attains the bound.\par
+For six particles Eq. (18) already gives an upper bound of two. For $n\ge5$ the ratios $B/A$ of the columns in Eqs. (26) and (28) are $-(t+2)$ and $-2(n-2)/(n-3)$, respectively. The first is less than $-5$ and the second is at least $-3$, so the target occupies two dimensions. At $N=6$ there are no spectators and we get just the column $u(t)$. At $N=8$ the cluster spin is $3N_{\phi,0}-s=6p+3$. Coupling to a singlet requires the two spectators to have this same spin, i.e. pair $M=N_{\phi,0}-(6p+3)=p-1$. The spin occurs once for two particles and two specified spins couple to a singlet with multiplicity one. This allows at most one direction in the six-body multiplicity space. The nonzero column $v(t)$ of Eq. (19) attains the bound.\par
 Set $q=p$ and fix the first five rows of Eq. (18). Complete the determinant with $z^2$ or $z^2E_z$ and apply it to $\Delta_6^p$. The span of the two outputs contains the independent slices in Eq. (19), so it is precisely the plane $\ell_p=0$ in the three-dimensional allowed space above. Each row shifts an exponent by at most two, bounding every individual degree by $5p+2$. At flux $N_{\phi}=5p+1$, $a_{00}$ must vanish, whereas $v(t)$ has nonzero $a_{00}$. Only the line of $u(t)$ remains.\par
-\textbf{Scope.} This section treats the first allowed channel at each body order. A05 extends the analysis for two through five particles to any fixed finite relative angular momentum cutoff, allowing cancellation across body orders. Paper II treats charged sectors. Whether this model has a positive thermodynamic gap is unknown.\par
+\textbf{Scope.} This section treats the first allowed channel at each body order. A05 extends the analysis for two through five particles to any fixed finite relative angular momentum cutoff, allowing cancellation across body orders. Paper III treats charged sectors. Whether this model has a positive thermodynamic gap is unknown.\par
 
 \papersection{Transfer}{Appendix · A04 · Two transfer matrices and amplitudes of selected configurations}
 For arbitrary positive integers $p,q$ take $R_j,S_j,D_j=S_j+(p+1)R_j$ from Eq. (7). Normalize the root of $Y_{n,p}(q)$ to one. The physical state has $q=p$.\par
@@ -438,20 +458,20 @@ Equation (24) gives a six-body parent Hamiltonian. We now allow lower-body inter
 Fix an integer $p\ge1$ and a finite cutoff $T$. On the sphere let $N=2n$, $N_{\phi}=N_{\phi,0}=p(N-1)+n-2$, and take $H_0$ from Eq. (12). Consider a rotational scalar in this single-component lowest Landau level,
 \begin{equation}\label{min:model}
  H'=b\mathbf1+\sum_{k=2}^5\sum_{|I|=k} h_k^{(I)},\qquad
- h_k=\bigoplus_{m\le T} h_{k,m}\otimes\mathbf1_{J},\qquad J=kN_{\phi}/2-m .
+ h_k=\bigoplus_{M\le T} h_{k,M}\otimes\mathbf1_{J},\qquad J=kN_{\phi}/2-M .
 \end{equation}
-Each subset of size $k$ carries the same operator. The cutoff sets every block with $m>T$ to zero, and $\mathbf1_J$ acts on the spin-$J$ magnetic states. The multiplicity matrices $h_{k,m}$ may be chosen independently at each size. The scalar $b$ includes any rotationally invariant one-body term. There exists an $N_0(p,T)$ such that for every even $N\ge N_0(p,T)$,
+Each subset of size $k$ carries the same operator. The cutoff sets every block with $M>T$ to zero, and $\mathbf1_J$ acts on the spin-$J$ magnetic states. The multiplicity matrices $h_{k,M}$ may be chosen independently at each size. The scalar $b$ includes any rotationally invariant one-body term. There exists an $N_0(p,T)$ such that for every even $N\ge N_0(p,T)$,
 \begin{equation}\label{min:inclusion}
  \boxed{ H'\Psi_p=E\Psi_p\quad\Longrightarrow\quad
  E=b,\qquad \ker H_0\subseteq\ker(H'-E\mathbf1). }
 \end{equation}
 \end{mintheorem}
 By A02 the eigenspace containing the target has dimension at least $\lfloor(N+2)/4\rfloor$. For each fixed $p$, the minimum body order needed to isolate the state on arbitrarily large closed shells with a uniformly finite cutoff is therefore six. A01 attains this upper bound with $T=15p+3$. The lower bound requires neither positivity of the terms nor minimality of $E$.
-\textbf{Sharp common cutoff.} Put $s_6=15p+3$. If every body order is restricted to $m\le T$, then on sufficiently large shells the minimum possible highest order is six for $T\ge s_6$. No body order suffices for $T<s_6$. Indeed A02 gives vanishing order at least $s_6$ for each sextet $I$ throughout $\ker H_0$. For every $J\supseteq I$ the ideals generated by coordinate differences within the indicated sets satisfy
+\textbf{Sharp common cutoff.} Put $s_6=15p+3$. If every body order is restricted to $M\le T$, then on sufficiently large shells the minimum possible highest order is six for $T\ge s_6$. No body order suffices for $T<s_6$. Indeed A02 gives vanishing order at least $s_6$ for each sextet $I$ throughout $\ker H_0$. For every $J\supseteq I$ the ideals generated by coordinate differences within the indicated sets satisfy
 \paperformula{\mathfrak d_I^{s_6}\subseteq\mathfrak d_J^{s_6}.}
 At $T<s_6$ every term of order six or higher therefore annihilates all of $\ker H_0$. Delete those terms in the eigenvalue equation and apply the theorem to the remaining interaction.
 
-First we identify the local polynomial spaces generated by projected determinants with those allowed by Eq. (12) for two through five particles. Then we use the eigenvalue equation at a single large closed shell to force each interaction to annihilate its entire allowed local space. This argument uses just one flux. Paper II, B01, C01 and C02 will use the slice and detection proofs below.
+First we identify the local polynomial spaces generated by projected determinants with those allowed by Eq. (12) for two through five particles. Then we use the eigenvalue equation at a single large closed shell to force each interaction to annihilate its entire allowed local space. This argument uses just one flux. Paper III, B01, C01 and C02 will use the slice and detection proofs below.
 
 \subsection*{\large\color{sea}9  Local projected rows and pair coincidences}
 In Sections 9 through 12 $s$ counts local particles and $t$ denotes total degree. Start without a single-variable degree cap. Let $\Delta_s=\prod_{i<j\le s}(z_j-z_i)$, $\chi(\sigma)=\operatorname{sgn}(\sigma)^{p+1}$, and let $S_s$ be the symmetric polynomial ring. Write $\operatorname{ord}_I {\mathcal Q}\ge a$ for membership in the $a$th power of the difference ideal $(z_i-z_j:i,j\in I)$. Define
@@ -681,14 +701,14 @@ Apply $\mathcal D$ to the eigenvalue equation. Any untouched triple kills the te
 \end{equation}
 In the second equation $\mathcal B\subset\U_{3k}$ is any prescribed finite set and the shell must be sufficiently large. The original state is homogeneous, so extracting an external coefficient gives a homogeneous slice. The operator preserves total degree. Apply Lemma \ref{min:slice} and take a common threshold over the finitely many degrees. The individual operator $h_k^{(z)}$ need not preserve the exchange symmetry of all $3k$ particles, which is why the test retains its weighted permutation sum.
 
-For $m\le T$ let $V_{k,m}$ consist of homogeneous polynomials of degree $m$ with exchange character $\chi$ annihilated by $\sum_i\dd_i$. Put
+For $M\le T$ let $V_{k,M}$ consist of homogeneous polynomials of degree $M$ with exchange character $\chi$ annihilated by $\sum_i\dd_i$. Put
 \begin{equation}\label{min:unknown}
- W_{k,m}=V_{k,m}\cap\U_k,\qquad
- A_m=h_{k,m}|_{W_{k,m}}\in\operatorname{Hom}(W_{k,m},V_{k,m}).
+ W_{k,M}=V_{k,M}\cap\U_k,\qquad
+ A_M=h_{k,M}|_{W_{k,M}}\in\operatorname{Hom}(W_{k,M},V_{k,M}).
 \end{equation}
-\textbf{Planar measurements.} The unknown $A_m$ may map allowed inputs outside $W_{k,m}$. Write $Z=\sum_i z_i/k$. The variable $Z$ and $k-1$ independent differences are linear coordinates, with $\sum_i\dd_i=\partial_Z$. For $2\le k\le5$, $\U_k=\K_k$ is defined by difference ideals and exchange symmetry. Both conditions hold coefficient by coefficient in $Z$ and in homogeneous degree in the differences. Hence
-\paperformula{\U_{k,t}=\bigoplus_{m=0}^t Z^{t-m}W_{k,m}.}
-Use the spaces of \eqref{min:unknown} at all $m$. Define the planar operator $h_{\rm pl}$ to map $Z^a v$ to $Z^a A_m v$ for $v\in W_{k,m}$ with $m\le T$, and to zero for $m>T$. Fix $v\in W_{k,m}$ and distinct nonzero $w_i$ with $\sum w_i=0$. Put
+\textbf{Planar measurements.} The unknown $A_M$ may map allowed inputs outside $W_{k,M}$. Write $Z=\sum_i z_i/k$. The variable $Z$ and $k-1$ independent differences are linear coordinates, with $\sum_i\dd_i=\partial_Z$. For $2\le k\le5$, $\U_k=\K_k$ is defined by difference ideals and exchange symmetry. Both conditions hold coefficient by coefficient in $Z$ and in homogeneous degree in the differences. Hence
+\paperformula{\U_{k,t}=\bigoplus_{M=0}^t Z^{t-M}W_{k,M}.}
+Use the spaces of \eqref{min:unknown} at all $M$. Define the planar operator $h_{\rm pl}$ to map $Z^a v$ to $Z^a A_M v$ for $v\in W_{k,M}$ with $M\le T$, and to zero for $M>T$. Fix $v\in W_{k,M}$ and distinct nonzero $w_i$ with $\sum w_i=0$. Put
 \begin{equation}
  G(z)=\prod_{i=1}^k (z-w_i)^{2p}.
 \end{equation}
@@ -703,19 +723,19 @@ All other rows vanish to too high an order at this center, forcing $u_i,v_i$ to 
  2p(u_i-w_i)^\ell(v_i-w_i)^\ell(v_i-u_i)^{p-1}.
 \end{equation}
 First extract the spectator coefficients in $u_i,v_i$ while the active variables remain free. This commutes with the operator on active slots. The displayed term exhausts the degree budget $2\ell+p-1$ in each triple. A derivative from a designated row hitting a cross factor would leave excessive spectator degree. Thus the active slot must have order zero. For $p\ge2$ each endpoint order of the spectators contributes $2p$, since the exchange sign cancels the test sign. For $p=1$ all six identical evaluations contribute two each. The factors between centers give $\prod_{i<j}(w_j-w_i)^{4p}\ne0$.
-Each active variable receives the cross factor $G$. Right composition cancels it, including derivative terms, by $(D_a\circ M_{1/G})\circ M_G=D_a$. The errors in the row coefficients vanish through order $T$ at zero, and the derivatives act only on the polynomial to their right. Thus the active input through total degree $T$ is exactly $v$ times one common nonzero constant. Evaluating the planar output at $Z=0$ keeps only center-of-mass power zero and $m\le T$. For the resulting $P$ we obtain
+Each active variable receives the cross factor $G$. Right composition cancels it, including derivative terms, by $(D_a\circ M_{1/G})\circ M_G=D_a$. The errors in the row coefficients vanish through order $T$ at zero, and the derivatives act only on the polynomial to their right. Thus the active input through total degree $T$ is exactly $v$ times one common nonzero constant. Evaluating the planar output at $Z=0$ keeps only center-of-mass power zero and $M\le T$. For the resulting $P$ we obtain
 \begin{equation}
- \mathcal D h_{\rm pl}^{(z)}P=C(w)(A_m v)(w),\qquad C(w)\ne0 .
+ \mathcal D h_{\rm pl}^{(z)}P=C(w)(A_M v)(w),\qquad C(w)\ne0 .
 \end{equation}
-Each output $A_m v$ is translation invariant and is determined by its restriction to zero center of mass. The evaluation points are dense in $\sum w_i=0$. Finitely many evaluations separate each output space. Using them on a basis of each input space gives a finite measurement matrix of full column rank.
+Each output $A_M v$ is translation invariant and is determined by its restriction to zero center of mass. The evaluation points are dense in $\sum w_i=0$. Finitely many evaluations separate each output space. Using them on a basis of each input space gives a finite measurement matrix of full column rank.
 
 \textbf{Return to the sphere.}
-Fix the finite tests and take all their homogeneous parts as the set $\mathcal B$ in \eqref{min:probe}. Choose $N_{\phi}$ above every degree involved and above $T$. At each total degree $t$ replace $Z^{t-m}v$ in the planar basis by the corresponding power of the spherical lowering operator $L_-/(kN_{\phi})$ acting on the same highest weight $v$. Then
+Fix the finite tests and take all their homogeneous parts as the set $\mathcal B$ in \eqref{min:probe}. Choose $N_{\phi}$ above every degree involved and above $T$. At each total degree $t$ replace $Z^{t-M}v$ in the planar basis by the corresponding power of the spherical lowering operator $L_-/(kN_{\phi})$ acting on the same highest weight $v$. Then
 \begin{equation}
- \left(Z-\frac1{kN_{\phi}}\sum_i z_i^2\dd_i\right)^{t-m}v
- \ \longrightarrow\ Z^{t-m}v .
+ \left(Z-\frac1{kN_{\phi}}\sum_i z_i^2\dd_i\right)^{t-M}v
+ \ \longrightarrow\ Z^{t-M}v .
 \end{equation}
-The space $\U_k=\K_k$ is closed under spherical raising and lowering. Indeed $\sum_i\dd_i$ kills coordinate differences and $\sum_i z_i^2\dd_i$ sends $z_a-z_b$ to $(z_a+z_b)(z_a-z_b)$. The product rule preserves all powers of the difference ideals, as do multiplication terms. By Lemma \ref{min:closure}, slices in the active variables belong to $\U_k$. The full generators also preserve the individual degree cap $N_{\phi}$. This finite subrepresentation has highest weights in $W_{k,m}$. A rotational scalar uses the same $A_m$ on all descendants of those inputs, even when the output lies outside this subrepresentation. The measurements therefore use only the restrictions \eqref{min:unknown}. Use bases of $W_{k,m}$ for inputs and $V_{k,m}$ for outputs. Both sets of descendant columns are polynomial in $1/N_{\phi}$ and limit to the corresponding planar bases. The changes of basis and their inverses are therefore continuous near $1/N_{\phi}=0$. Treat the entries of the $A_m$ as formal unknowns. The spherical measurement matrix converges entrywise to the planar one, so a nonzero full-column minor stays nonzero on all sufficiently large spheres. Equation \eqref{min:probe} forces every $A_m=0$, with no convergence assumption on $h_{k,m}$.
+The space $\U_k=\K_k$ is closed under spherical raising and lowering. Indeed $\sum_i\dd_i$ kills coordinate differences and $\sum_i z_i^2\dd_i$ sends $z_a-z_b$ to $(z_a+z_b)(z_a-z_b)$. The product rule preserves all powers of the difference ideals, as do multiplication terms. By Lemma \ref{min:closure}, slices in the active variables belong to $\U_k$. The full generators also preserve the individual degree cap $N_{\phi}$. This finite subrepresentation has highest weights in $W_{k,M}$. A rotational scalar uses the same $A_M$ on all descendants of those inputs, even when the output lies outside this subrepresentation. The measurements therefore use only the restrictions \eqref{min:unknown}. Use bases of $W_{k,M}$ for inputs and $V_{k,M}$ for outputs. Both sets of descendant columns are polynomial in $1/N_{\phi}$ and limit to the corresponding planar bases. The changes of basis and their inverses are therefore continuous near $1/N_{\phi}=0$. Treat the entries of the $A_M$ as formal unknowns. The spherical measurement matrix converges entrywise to the planar one, so a nonzero full-column minor stays nonzero on all sufficiently large spheres. Equation \eqref{min:probe} forces every $A_M=0$, with no convergence assumption on $h_{k,M}$.
 
 Every $k$-particle slice of a state in $\ker H_0$ belongs to $\K_k=\U_k$. Decomposition into highest weights and descendants shows that the rotational scalar $h_k$ kills each slice. Remove the top body order and descend to two bodies. One common threshold suffices for the finite tests and rank conditions at all four orders. Only $b\id$ remains, proving \eqref{min:inclusion}.
 \end{proof}
@@ -725,7 +745,7 @@ Every $k$-particle slice of a state in $\ker H_0$ belongs to $\K_k=\U_k$. Decomp
 \clearpage
 \papersection{Reduction}{Appendix · A06 · Four forbidden multiplets and the zero-mode space}
 \subsection*{\large\color{sea}13\quad Reducing the complete lower channels}
-Distinguish the actual flux $N_{\phi}$ from the target $N_{\phi,0}$. Write $\Pi_k[q]$ for the sum over all $k$-subsets of the orthogonal projector onto the single multiplet generated by a highest weight $q$ and its descendants. Omit it if $k>N$ or if $q$ exceeds the individual degree bound $N_{\phi}$. Retain the full two-body part $H_2^{(p)}$ of Eq. (12), which excludes $m<p-1$. Put $z_{ij}=z_j-z_i$ and let $\overline{ij}$ be the complement of $i,j$ among five indices. Define
+Distinguish the actual flux $N_{\phi}$ from the target $N_{\phi,0}$. Write $\Pi_k[q]$ for the sum over all $k$-subsets of the orthogonal projector onto the single multiplet generated by a highest weight $q$ and its descendants. Omit it if $k>N$ or if $q$ exceeds the individual degree bound $N_{\phi}$. Retain the full two-body part $H_2^{(p)}$ of Eq. (12), which excludes $M<p-1$. Put $z_{ij}=z_j-z_i$ and let $\overline{ij}$ be the complement of $i,j$ among five indices. Define
 \begin{equation}\label{fourcols}
 \begin{aligned}
  U_3&=1,\qquad U_4=\tfrac12(z_{12}^2z_{34}^2+z_{13}^2z_{24}^2+z_{14}^2z_{23}^2),\\
@@ -737,7 +757,7 @@ Let $q_6$ be the highest-weight Riesz representative of Eq. (22) at the actual f
 For any positive couplings the following Hamiltonian has the same kernel at every flux as $H$ in Eq. (24).
 \begin{equation}\label{reduced}
  H_{\rm red}=H_2^{(p)}+\sum_{k=3}^6 V_k \Pi_k[q_k],\qquad
- (m_3,m_4,m_5,m_6)=(3p-3,6p-2,10p,15p+3).
+ (M_3,M_4,M_5,M_6)=(3p-3,6p-2,10p,15p+3).
 \end{equation}
 Consequently A01 gives the same uniqueness and density statements. The two-body term is absent for $p=1,2$.
 \end{mintheorem}
@@ -754,25 +774,25 @@ The symmetric translation-invariant polynomial $T$ has degree below two and is c
  S(x,x,y,y,z)=(x-y)^6(x-z)^2(y-z)^2 T,\qquad T\in\mathbb C .
 \end{equation}
 If the restriction vanishes, $\prod_i(x-y_i)^2\Delta_3(y)^2$ divides $S(x,x,y_1,y_2,y_3)$. This costs twelve degrees, so the one-pair restriction vanishes and $\Delta_5^2\mid S$ forces $S=0$. Each summand of $U_5$ splits the particles into a triple and a pair. Any three include two in the same group, and any four split as $3+1$ or $2+2$. This gives orders at least two and six, respectively. The two-pair restriction gives $T=2$.
-Restoring $\Delta_k^{p-1}$ gives the first three degrees in \eqref{reduced}. Among the inputs satisfying the lower-body constraints the only excluded highest-weight line is that of $q_k$, so excluding its full multiplet removes the entire forbidden part. The individual degrees for $k=3,4,5$ are bounded by $2(p-1),3p-1,4p$ from \eqref{fourcols}, respectively. These bounds equal $2m_k/k$. Below the corresponding flux the spin $kN_{\phi}/2-m_k$ is negative and the entire multiplet is absent. The kernels already agree before adding the identical positive six-body term and therefore agree afterwards.
+Restoring $\Delta_k^{p-1}$ gives the first three degrees in \eqref{reduced}. Among the inputs satisfying the lower-body constraints the only excluded highest-weight line is that of $q_k$, so excluding its full multiplet removes the entire forbidden part. The individual degrees for $k=3,4,5$ are bounded by $2(p-1),3p-1,4p$ from \eqref{fourcols}, respectively. These bounds equal $2M_k/k$. Below the corresponding flux the spin $kN_{\phi}/2-M_k$ is negative and the entire multiplet is absent. The kernels already agree before adding the identical positive six-body term and therefore agree afterwards.
 \end{proof}
 \subsection*{\large\color{sea}14\quad Minimum number of fixed positive projectors}
 \begin{mintheorem}
-Fix $p\ge1$ and $N_{\phi}\ge5p+1$. Each term is the sum over all subsets of the positive projector onto one complete multiplet at fixed $(k,m)$. Use the same local list for $2\le N\le6$. The minimum size matching the kernels of Eq. (24) for these five particle numbers is
+Fix $p\ge1$ and $N_{\phi}\ge5p+1$. Each term is the sum over all subsets of the positive projector onto one complete multiplet at fixed $(k,M)$. Use the same local list for $2\le N\le6$. The minimum size matching the kernels of Eq. (24) for these five particle numbers is
 \[
  \boxed{\left\lfloor\frac{p-1}{2}\right\rfloor+4.}
 \]
 Equation \eqref{reduced} attains it and matches the kernels for all $N$.
 \end{mintheorem}
 \begin{proof}
-At $N=2$, each $0\le m<p-1$ of parity $p-1$ must be excluded. This takes $\lfloor(p-1)/2\rfloor$ terms. For $k=3,4,5,6$ use the following states at $N=k$.
+At $N=2$, each $0\le M<p-1$ of parity $p-1$ must be excluded. This takes $\lfloor(p-1)/2\rfloor$ terms. For $k=3,4,5,6$ use the following states at $N=k$.
 \[
  \begin{array}{c|c|c}
  k&\text{state passing every lower order}&\text{failed condition}\\\hline
- 3&q_3&m_3=3p-3<3p-1\\
- 4&q_4&m_4=6p-2<6p\\
- 5&q_5&m_5=10p<10p+1\\
- 6&f\in\ker H_0,\quad\ell_p(f)\ne0&m_6=15p+3
+ 3&q_3&M_3=3p-3<3p-1\\
+ 4&q_4&M_4=6p-2<6p\\
+ 5&q_5&M_5=10p<10p+1\\
+ 6&f\in\ker H_0,\quad\ell_p(f)\ne0&M_6=15p+3
  \end{array}
 \]
 The first three rows have individual degrees at most $4p\le N_{\phi}$. Their coincidence conditions follow from \eqref{fourcols} and the preceding proof. For the last row take $N=6,N_{\phi}=5p+1$. A02 and A03 give two singlets, one excluded by the six-body condition. Reusing the same affine polynomial at larger $N_{\phi}$ preserves its vanishing orders and the value of $\ell_p(f)$.
@@ -782,31 +802,31 @@ In each row choose any $j<k$ particles and take coefficients in the remaining $k
 
 \textbf{Uniqueness on closed shells alone.} The preceding bound requires matching five kernels at one flux. We now require a unique zero mode only on each closed shell at its own target flux.
 \begin{mintheorem}
-For any $p\ge1$ retain the original pair exclusions and require a unique target zero mode on each closed shell from $N=4$ onward. Use a fixed finite list of additional $(k,m)$ with $k\ge3$. Each term sums the projector onto one complete multiplet over subsets and is active with positive weight on every sufficiently large closed shell. Terms may be absent on small shells, with all retained weights positive. For $p\ge3$ assume also that each triple condition on the pair-allowed space restricts one flux-independent highest-weight functional to the available degree cap. At least four more terms are necessary and \eqref{reduced} attains this bound. For $p=1,2$ the pair list is empty and all directions may depend on flux.
+For any $p\ge1$ retain the original pair exclusions and require a unique target zero mode on each closed shell from $N=4$ onward. Use a fixed finite list of additional $(k,M)$ with $k\ge3$. Each term sums the projector onto one complete multiplet over subsets and is active with positive weight on every sufficiently large closed shell. Terms may be absent on small shells, with all retained weights positive. For $p\ge3$ assume also that each triple condition on the pair-allowed space restricts one flux-independent highest-weight functional to the available degree cap. At least four more terms are necessary and \eqref{reduced} attains this bound. For $p=1,2$ the pair list is empty and all directions may depend on flux.
 \end{mintheorem}
 \begin{proof}
-Positivity forces every term to annihilate the target separately. After factoring $\Delta_3^{p-1}$, the pair-allowed triple highest weights are translation-invariant symmetric forms. Every nonconstant one has degree at least two. Fix a listed $m$. Restoring the common factor puts all these nonconstant directions in $\K_3=\U_3$. By Lemma \ref{min:slice} the local slices span them on every sufficiently large closed shell. We need a common threshold only for the finitely many listed $m$. For $p=1,2$ the pair-allowed space is the entire physical space, so a listed triple must have degree $m_3$. For $p\ge3$ each fixed functional must vanish on every nonconstant direction, hence also on its restriction to smaller flux. Only the triple at $m_3$ can matter on the pair-allowed space.
+Positivity forces every term to annihilate the target separately. After factoring $\Delta_3^{p-1}$, the pair-allowed triple highest weights are translation-invariant symmetric forms. Every nonconstant one has degree at least two. Fix a listed $M$. Restoring the common factor puts all these nonconstant directions in $\K_3=\U_3$. By Lemma \ref{min:slice} the local slices span them on every sufficiently large closed shell. We need a common threshold only for the finitely many listed $M$. For $p=1,2$ the pair-allowed space is the entire physical space, so a listed triple must have degree $M_3$. For $p\ge3$ each fixed functional must vanish on every nonconstant direction, hence also on its restriction to smaller flux. Only the triple at $M_3$ can matter on the pair-allowed space.
 At $N=4,N_{\phi}=3p$ the following nonzero highest weights have spins $6,4,2$, respectively.
 \begin{equation}
  \Delta_4^{p-1},\qquad \Delta_4^{p-1}\sum_{i<j} z_{ij}^2,\qquad q_4 .
 \end{equation}
-These three states satisfy the pair conditions and have positive spin, so all must be excluded. Since $q_4$ passes the triple condition as well, a four-body spin-two projector at $m_4$ is necessary. It misses the other two states, whose distinct spins prevent a single additional four-body projector from excluding both. Thus at least two terms have order at most four. If there are exactly two, the other must be the triple at $m_3$. By A05 a fixed finite list also needs at least one term above order five. Suppose there are just three terms in total. At $N=6,N_{\phi}=5p+1$ the first two retain both singlets of A02, so the third must be a six-body spin-zero projector. Now let $\operatorname{Sym}$ sum over all permutations and consider
+These three states satisfy the pair conditions and have positive spin, so all must be excluded. Since $q_4$ passes the triple condition as well, a four-body spin-two projector at $M_4$ is necessary. It misses the other two states, whose distinct spins prevent a single additional four-body projector from excluding both. Thus at least two terms have order at most four. If there are exactly two, the other must be the triple at $M_3$. By A05 a fixed finite list also needs at least one term above order five. Suppose there are just three terms in total. At $N=6,N_{\phi}=5p+1$ the first two retain both singlets of A02, so the third must be a six-body spin-zero projector. Now let $\operatorname{Sym}$ sum over all permutations and consider
 \begin{equation}
  f_*=\Delta_6^{p-1}\operatorname{Sym}\!\left[\Delta_4(z_1,z_2,z_3,z_4)^2(z_5-z_6)^4\right].
 \end{equation}
 At distinct real coordinates every summand inside the symmetrization is positive. Individual degrees are at most $5(p-1)+6=N_{\phi}$. Translation invariance and total degree $15p+1$ give spin two. The symmetric factor has order at least two on triples. On quartets the splits $4+0,3+1,2+2$ give orders at least twelve, six and six. It survives both lower terms and the spin-zero projector, a contradiction.
 \end{proof}
-For $p\ge3$ a freely varying triple projector could be orthogonal to the pair-allowed space at large flux and act on it at small flux. For instance, at $m_3$ the independent highest weights $\Delta_3^{p-1}$ and $\Delta_3^{p-3}\sum_{i<j}z_{ij}^6$ have individual degrees at most $3p$. The first line is the whole pair-allowed space at this degree. One could choose an orthogonal direction at large flux and the first line itself at $N_{\phi}=3p$. The proof for closed shells alone does not cover such lists. Both counts assume positive projectors.
+For $p\ge3$ a freely varying triple projector could be orthogonal to the pair-allowed space at large flux and act on it at small flux. For instance, at $M_3$ the independent highest weights $\Delta_3^{p-1}$ and $\Delta_3^{p-3}\sum_{i<j}z_{ij}^6$ have individual degrees at most $3p$. The first line is the whole pair-allowed space at this degree. One could choose an orthogonal direction at large flux and the first line itself at $N_{\phi}=3p$. The proof for closed shells alone does not cover such lists. Both counts assume positive projectors.
 
 \papersection{Contact}{Appendix · A07 · Contact integrals and orthogonal projectors}
 \subsection*{\large\color{sea}15\quad Contact derivatives in the lowest Landau level}
 First take the fermionic $2/5$ state on the sphere. Its target flux is $5N/2-4$. At the actual flux $N_{\phi}$, strip off $\prod_i u_i^{N_{\phi}}$ and put $z_i=v_i/u_i$. The orbital space is $\mathcal H_{\mathrm{LLL}}(N_{\phi})=\mathbb C[z]_{\le N_{\phi}}$ and the physical space is $\bigwedge^N \mathcal H_{\mathrm{LLL}}(N_{\phi})$ with the tensor-product inner product. We use\par
 \paperformula[79]{\langle z^a,z^b\rangle_{N_{\phi}}=\frac{\delta_{ab}}{\binom{N_{\phi}}a},\qquad d\mu(w)=\frac{d\Omega}{4\pi}=\frac{d^2w}{\pi(1+|w|^2)^2}.}
-The inner product is linear in its second argument. For $k$ particles of relative angular momentum $m$, write $J=kN_{\phi}/2-m$ and denote the magnetic quantum number by $M$.\par
-For the projector in A06 set $|q;J,J\rangle=q/\|q\|$ and normalize its descendants $|q;J,M\rangle$. Explicitly,\par
-\paperformula[80]{\Pi_k[q]=\sum_{|I|=k}\left(\sum_{M=-J}^{J}|q;J,M\rangle\langle q;J,M|\right)_I .}
+The inner product is linear in its second argument. For $k$ particles of relative angular momentum $M$, write $J=kN_{\phi}/2-M$ and denote the magnetic quantum number by $M_z$.\par
+For the projector in A06 set $|q;J,J\rangle=q/\|q\|$ and normalize its descendants $|q;J,M_z\rangle$. Explicitly,\par
+\paperformula[80]{\Pi_k[q]=\sum_{|I|=k}\left(\sum_{M_z=-J}^{J}|q;J,M_z\rangle\langle q;J,M_z|\right)_I .}
 Each summand acts on its labeled slots of $\mathcal H_{\mathrm{LLL}}(N_{\phi})^{\otimes N}$, with the identity on other slots. The sum restricts to the exterior power. When a cluster or multiplet is absent, omit both its projector and the associated annihilator. For $p=2$ the minimum fluxes for three through six particles are $2,5,8,11$, respectively. Below each threshold omit the entire term. Simply deleting individual out-of-range monomials from Eqs. (85) and (86) would give an incorrect operator.\par
-\begin{mintheorem}\label{contactidentity} Let $(m_3,m_4,m_5,m_6)=(3,10,20,33)$ and $J_k=kN_{\phi}/2-m_k$. Use $Z_k$ from Eq. (84) and the constant-coefficient differential operators in Eqs. (85), (86), (90) and (91). With $z'=(z_{k+1},\ldots,z_N)$ define a local map from $N$ to $N-k$ particles by\par
+\begin{mintheorem}\label{contactidentity} Let $(M_3,M_4,M_5,M_6)=(3,10,20,33)$ and $J_k=kN_{\phi}/2-M_k$. Use $Z_k$ from Eq. (84) and the constant-coefficient differential operators in Eqs. (85), (86), (90) and (91). With $z'=(z_{k+1},\ldots,z_N)$ define a local map from $N$ to $N-k$ particles by\par
 \paperformula[81]{\boxed{(A_k(w)\Psi)(z')=\sqrt{\frac{\binom Nk(2J_k+1)}{Z_k}}\ \frac{\left.\mathcal D_k(\partial)\Psi(z_1,\ldots,z_k,z')\right|_{z_1=\cdots=z_k=w}}{(1+|w|^2)^{J_k}}.}}
 For each term and for any linear combination we have the operator identities\par
 \paperformula[82]{\boxed{\begin{aligned}\int_{S^2} A_k(w)^\dagger A_k(w)\,d\mu(w)&=\Pi_k[q_k],\\ H_{\rm red}=\sum_{k=3}^{6}V_k \Pi_k[q_k]&=\int_{S^2}\sum_{k=3}^{6} V_k A_k(w)^\dagger A_k(w)\,d\mu(w).\end{aligned}}}
@@ -815,8 +835,8 @@ For each term and for any linear combination we have the operator identities\par
 For a tuple $\boldsymbol a=(a_1,\ldots,a_k)$ of nonnegative integers put $\partial_i=\partial/\partial z_i$. For the weights below take $a_i\le N_{\phi}$. Define\par
 \paperformula[83]{D_{\boldsymbol a}=\prod_{i=1}^{k}\frac{\partial_i^{a_i}}{a_i!},\quad e_{\boldsymbol a}=\det[z_i^{a_j}]_{i,j=1}^k,\quad G_{\boldsymbol a}=\frac{k!}{\prod_i\binom{N_{\phi}}{a_i}},\quad R_{\boldsymbol a}=G_{\boldsymbol a}D_{\boldsymbol a}.}
 The notation $D_{\boldsymbol a} f(0)$ means $(D_{\boldsymbol a} f)(0)$. For strictly increasing $\boldsymbol a$, $e_{\boldsymbol a}$ is an unnormalized Slater determinant of squared norm $G_{\boldsymbol a}$. Its ordered monomial has coefficient one, so $(R_{\boldsymbol a} f)(0)=\langle e_{\boldsymbol a},f\rangle$ on alternating inputs. At any $w$ differentiate before identifying coordinates.\par
-Put $\mathcal S_{k,m}(N_{\phi})=\{\boldsymbol a:0\le a_1<\cdots<a_k\le N_{\phi},\ \sum_i a_i=m\}$. The normalization is a finite sum,\par
-\paperformula[84]{d_{\boldsymbol a}^{(k)}=(\mathcal D_k e_{\boldsymbol a})(0),\qquad Z_k=\sum_{\boldsymbol a\in\mathcal S_{k,m_k}(N_{\phi})}\frac{|d_{\boldsymbol a}^{(k)}|^2}{G_{\boldsymbol a}}.}
+Put $\mathcal S_{k,M}(N_{\phi})=\{\boldsymbol a:0\le a_1<\cdots<a_k\le N_{\phi},\ \sum_i a_i=M\}$. The normalization is a finite sum,\par
+\paperformula[84]{d_{\boldsymbol a}^{(k)}=(\mathcal D_k e_{\boldsymbol a})(0),\qquad Z_k=\sum_{\boldsymbol a\in\mathcal S_{k,M_k}(N_{\phi})}\frac{|d_{\boldsymbol a}^{(k)}|^2}{G_{\boldsymbol a}}.}
 This is the squared norm of $f\mapsto(\mathcal D_kf)(0)$. Its Riesz representative is $q_k=\sum_{\boldsymbol a}\overline{d_{\boldsymbol a}^{(k)}}e_{\boldsymbol a}/G_{\boldsymbol a}$, hence $Z_k=\|q_k\|^2$. Omit zero directions.\par
 \subsection*{\large\color{sea}16\quad The three lower orders}
 Each digit in the following subscripts is a derivative order. For instance $D_{0145}=\partial_2\partial_3^4\partial_4^5/(4!5!)$. The spherical inner product gives\par
@@ -833,7 +853,7 @@ Thus $(\mathcal D_k f)(0)=\langle q_k,f\rangle$.\end{proof}\par
 \subsection*{\large\color{sea}17\quad The order-33 six-particle operator}
 For six particles put\par
 \paperformula[88]{\begin{aligned}\boldsymbol a&=(0,1,5,6,10,11),\qquad \boldsymbol b=(0,1,4,7,10,11),\\ \boldsymbol c&=(0,1,4,7,9,12),\qquad (\lambda_{\boldsymbol a},\lambda_{\boldsymbol b},\lambda_{\boldsymbol c})=(49,283,-20).\end{aligned}}
-The original six-body measurement on the highest weights at $m=33,\ J=3N_{\phi}-33$ is\par
+The original six-body measurement on the highest weights at $M=33,\ J=3N_{\phi}-33$ is\par
 \paperformula[89]{\ell(f)=49[z^{\boldsymbol a}]f+283[z^{\boldsymbol b}]f-20[z^{\boldsymbol c}]f.}
 Its spherical Riesz representative on this space is $q_6$. We seek a contact functional agreeing with $\ell$ there and vanishing on the orthogonal complement.\par
 \textbf{Explicit operator.} Put $S=\sum_{i=1}^6\partial_i$, $(x)^{\overline r}=x(x+1)\cdots(x+r-1)$ with empty product one. For each $\boldsymbol u$ of Eq. (88) set\par
@@ -889,18 +909,18 @@ Let $c_a$ annihilate the normalized orbital $\sqrt{\binom{N_{\phi}}a}z^a$. Remov
 \paperformula[106]{\begin{aligned}\psi(z)&=\sum_{a=0}^{N_{\phi}}\sqrt{\binom{N_{\phi}}a}\,z^a c_a,\\ A_k(w)&=\sqrt{\frac{2J_k+1}{k!Z_k}}\ \frac{\left.\mathcal D_k[\psi(z_k)\cdots\psi(z_1)]\right|_{z_i=w}}{(1+|w|^2)^{J_k}}.\end{aligned}}
 Applying $k$ fields to a normalized $N$-particle wave function gives $\sqrt{N!/(N-k)!}$ times its evaluation in the first $k$ slots. This proves agreement with Eq. (81). Differentiate the separate fields before coincidence, leaving the spherical weight outside the derivatives.\par
 \subsection*{\large\color{sea}19\quad Operator equality and the two-level sequence}
-Equation (82) gives equality on the full electronic Hilbert space with the model selecting one multiplet at each of $m=3,10,20,33$. Its derivation imposes no lower-body constraints on the input.\par
-The full positive model at $2/5$ excludes all $m<5,12,21$ for $k=3,4,5$, respectively, with the same six-body term. A06 proves equality of the kernels. The operators can differ. Take $f=\Delta_4$ at $N=4,N_{\phi}=6$. It is a highest weight of degree six, hence\par
-\paperformula[107]{\Pi^{(4)}_{m<12}f=f,\qquad \Pi_4[q_4]f=0.}
+Equation (82) gives equality on the full electronic Hilbert space with the model selecting one multiplet at each of $M=3,10,20,33$. Its derivation imposes no lower-body constraints on the input.\par
+The full positive model at $2/5$ excludes all $M<5,12,21$ for $k=3,4,5$, respectively, with the same six-body term. A06 proves equality of the kernels. The operators can differ. Take $f=\Delta_4$ at $N=4,N_{\phi}=6$. It is a highest weight of degree six, hence\par
+\paperformula[107]{\Pi^{(4)}_{M<12}f=f,\qquad \Pi_4[q_4]f=0.}
 Dividing an alternating triple highest weight by $\Delta_3$ leaves only a constant below residual degree two. Hence the three-body terms agree. Five- and six-body terms are absent. At matching couplings the energy expectations differ. The extra quartet projectors are positive, so even the traces differ.\par
-To recover the complete lower-channel operator, choose an orthonormal basis $q_{k,m,\alpha}$ of the degree-$m$ physical highest weights $\mathcal H^{\rm hw}_{k,m}=\ker L_+$ in the given cluster. For $q=\sum_{\boldsymbol a}c_{\boldsymbol a}z^{\boldsymbol a}$ set\par
+To recover the complete lower-channel operator, choose an orthonormal basis $q_{k,M,\alpha}$ of the degree-$M$ physical highest weights $\mathcal H^{\rm hw}_{k,M}=\ker L_+$ in the given cluster. For $q=\sum_{\boldsymbol a}c_{\boldsymbol a}z^{\boldsymbol a}$ set\par
 \paperformula[108]{\mathfrak D_{N_{\phi}}[q]=\sum_{\boldsymbol a}\overline{c_{\boldsymbol a}}\prod_{i=1}^k\frac{(N_{\phi}-a_i)!}{N_{\phi}!}\partial_i^{a_i}.}
-The sum includes all labeled monomials. By Eq. (79), $(\mathfrak D_{N_{\phi}}[q]f)(0)=\langle q,f\rangle$. Apply Eq. (81) to each $q_{k,m,\alpha}$ with Eq. (108), $J=kN_{\phi}/2-m$ and $Z=1$. This defines $A_{k,m,\alpha}$ and gives\par
-\paperformula[109]{\sum_{|I|=k}\Pi_I(m<c_k)=\int_{S^2}\sum_{m<c_k}\sum_\alpha A_{k,m,\alpha}(w)^\dagger A_{k,m,\alpha}(w)\,d\mu(w).}
+The sum includes all labeled monomials. By Eq. (79), $(\mathfrak D_{N_{\phi}}[q]f)(0)=\langle q,f\rangle$. Apply Eq. (81) to each $q_{k,M,\alpha}$ with Eq. (108), $J=kN_{\phi}/2-M$ and $Z=1$. This defines $A_{k,M,\alpha}$ and gives\par
+\paperformula[109]{\sum_{|I|=k}\Pi_I(M<c_k)=\int_{S^2}\sum_{M<c_k}\sum_\alpha A_{k,M,\alpha}(w)^\dagger A_{k,M,\alpha}(w)\,d\mu(w).}
 Together with Eq. (91) this reproduces the full model. Locality here means a finite-order contact quadratic form. The LLL integral kernel need not have compact support.\par
 \subsubsection*{\normalsize\color{navy}General two-level sequence}
-Fix an integer $p\ge1$. The contact formulas hold at actual flux $N_{\phi}$, with closed-shell target $N_{\phi,0}=p(N-1)+N/2-2$. Retain the pair projectors for $0\le m<p-1$, $m\equiv p-1\pmod 2$, by Eq. (109). An unnormalized highest weight is $(z_2-z_1)^m$ for $N_{\phi}\ge m$. Use $\Delta_k^{p-1}$ in place of $\Delta_k$ in Eq. (87) and apply Eq. (108) with $Z=\|q\|^2$. This yields orders $3p-3,6p-2,10p$ for three through five particles, with minimum fluxes $2(p-1),3p-1,4p$, respectively, by Section 13.\par
-For six particles take $m=15p+3$, $J=3N_{\phi}-m$ and $N_{\phi}\ge5p+1$. Use $(2J+2)^{\overline r}$ in Eq. (90). On the full physical space, alternating polynomials for even $p$ have minimum degree fifteen, whereas symmetric polynomials for odd $p$ may have degree zero. Thus the largest $r$ needed in Eqs. (95) and (90) is $m-15$ for even $p$ and $m$ for odd $p$. Use\par
+Fix an integer $p\ge1$. The contact formulas hold at actual flux $N_{\phi}$, with closed-shell target $N_{\phi,0}=p(N-1)+N/2-2$. Retain the pair projectors for $0\le M<p-1$, $M\equiv p-1\pmod 2$, by Eq. (109). An unnormalized highest weight is $(z_2-z_1)^M$ for $N_{\phi}\ge M$. Use $\Delta_k^{p-1}$ in place of $\Delta_k$ in Eq. (87) and apply Eq. (108) with $Z=\|q\|^2$. This yields orders $3p-3,6p-2,10p$ for three through five particles, with minimum fluxes $2(p-1),3p-1,4p$, respectively, by Section 13.\par
+For six particles take $M=15p+3$, $J=3N_{\phi}-M$ and $N_{\phi}\ge5p+1$. Use $(2J+2)^{\overline r}$ in Eq. (90). On the full physical space, alternating polynomials for even $p$ have minimum degree fifteen, whereas symmetric polynomials for odd $p$ may have degree zero. Thus the largest $r$ needed in Eqs. (95) and (90) is $M-15$ for even $p$ and $M$ for odd $p$. Use\par
 \paperformula[110]{\boldsymbol u_{ij}=(0,p-1,2p+i,3p+1-i,4p+1+j,5p+2-j)}
 as the labels in the same binomial formula. This gives\par
 \paperformula[111]{\mathcal D_{6,p}=(3p+1)^2\mathcal B_{\boldsymbol u_{11}}+(9p^3+43p^2+19p+1)\mathcal B_{\boldsymbol u_{01}}-4(p-1)^2(2p+1)\mathcal B_{\boldsymbol u_{00}}.}
@@ -930,9 +950,9 @@ The standard-library script \texttt{checks/jain\_contact.py} checks the availabl
 21 & 30 & 197 & 197\\
 26 & 45 & 199 & 199\\
 \bottomrule\end{tabular}\par}
-Each row above gives counts at one flux. In the accompanying derivative tables, each coefficient at fixed $N_{\phi},k,m$ multiplies $D_{\boldsymbol a}$ of Eq. (83) and already includes the spherical metric. All coefficients in that group define a single forbidden direction. Use $Z$ once in Eq. (81).\par
+Each row above gives counts at one flux. In the accompanying derivative tables, each coefficient at fixed $N_{\phi},k,M$ multiplies $D_{\boldsymbol a}$ of Eq. (83) and already includes the spherical metric. All coefficients in that group define a single forbidden direction. Use $Z$ once in Eq. (81).\par
 
-\textbf{Tables for arbitrary $p$.} The script \texttt{checks/series\_contact.py} includes pair exclusions and normalizes each $(N_{\phi},k,m)$ separately. A ladder step replaces $r$ by $r\mp1$. Drop repeated fermion indices. For bosons visit each distinct $r$ once and multiply $r$ or $N_{\phi}-r$ by the multiplicity of $r\mp1$ in the target tuple, as each such slot could have come from $r$. The script evaluates Eq. (95) recursively for the six-body direction and reproduces the original tables entry by entry at $p=2$.\par
+\textbf{Tables for arbitrary $p$.} The script \texttt{checks/series\_contact.py} includes pair exclusions and normalizes each $(N_{\phi},k,M)$ separately. A ladder step replaces $r$ by $r\mp1$. Drop repeated fermion indices. For bosons visit each distinct $r$ once and multiply $r$ or $N_{\phi}-r$ by the multiplicity of $r\mp1$ in the target tuple, as each such slot could have come from $r$. The script evaluates Eq. (95) recursively for the six-body direction and reproduces the original tables entry by entry at $p=2$.\par
 
 \clearpage
 \papersection{Squeezing}{Appendix · A08 · Singlets squeezed from the Jain root}
@@ -1358,11 +1378,11 @@ If the rotation-invariant kernel $\ker H_0$ contained a positive-spin multiplet,
 \papersection{Rotation}{Appendix · A09 · Rotational averaging at fixed total degree}
 \subsection*{\large\color{sea}26\quad Angular momentum channels in a single local test}
 A06 counts independent angular momentum multiplets. Extracting coefficients at one pole and averaging the test over the sphere can penalize many multiplets with a single positive operator. We construct a test on six particles that reproduces the kernel of Eq.~(24) at the closed-shell flux. We also give a sufficient condition for equality at higher flux.
-At physical flux $N_{\phi}$, let $J$ and $M$ denote the orbital angular momentum and its magnetic quantum number for a group of $k$ particles. Write $m$ for relative angular momentum and $t$ for total degree at the pole. Since $z^a$ has magnetic quantum number $N_{\phi}/2-a$,
+At physical flux $N_{\phi}$, let $J$ and $M_z$ denote the orbital angular momentum and its magnetic quantum number for a group of $k$ particles. Write $M$ for relative angular momentum and $t$ for total degree at the pole. Since $z^a$ has magnetic quantum number $N_{\phi}/2-a$,
 \begin{equation}\label{rot:degree}
- m=kN_{\phi}/2-J,\qquad t=kN_{\phi}/2-M=m+(J-M).
+ M=kN_{\phi}/2-J,\qquad t=kN_{\phi}/2-M_z=M+(J-M_z).
 \end{equation}
-One multiplet passes through $t=m,\ldots,kN_{\phi}-m$. At fixed $t\le kN_{\phi}/2$, each copy with $m\le t$ therefore contributes exactly one magnetic component.
+One multiplet passes through $t=M,\ldots,kN_{\phi}-M$. At fixed $t\le kN_{\phi}/2$, each copy with $M\le t$ therefore contributes exactly one magnetic component.
 Take $k=4,6$ and use $c_k$ from \eqref{sq:allorders}, so $c_4=6p$ and $c_6=15p+3$. With $E_z=z\partial_z$, introduce the ordered lists of one-variable operators
 \begin{equation}\label{rot:rows}
  \begin{aligned}
@@ -1392,9 +1412,9 @@ For $c_k\le kN_{\phi}/2$, the kernel of $B_{k,c_k}$ is characterized by the foll
 \begin{equation}\label{rot:rule}
  \begin{array}{c|c}
   \text{Relative angular momentum}&\text{Allowed highest weights}\\ \hline
-  m<c_k&0\\
-  m=c_k&\mathscr L_k\cap\{\deg_{z_j}\le N_{\phi}\ \forall j\}\\
-  m>c_k&\text{all}
+  M<c_k&0\\
+  M=c_k&\mathscr L_k\cap\{\deg_{z_j}\le N_{\phi}\ \forall j\}\\
+  M>c_k&\text{all}
  \end{array}
 \end{equation}
 \end{minlemma}
@@ -1405,12 +1425,12 @@ First, each vector in $\mathscr L_k$ is a highest weight of degree $c_k$. A row 
  [\partial_z,z^{d+r}\partial_z^r]=(d+r)z^{d+r-1}\partial_z^r .
 \end{equation}
 The total derivative $L_+=\sum_i\partial_i$ kills $\Delta_k^p$. Commuting it through the determinant replaces a row by zero or by a multiple of a row already present. Hence the polynomials are translation invariant. Translate a collision of any $j$ particles to the origin and scale those coordinates together. The internal Vandermonde contributes $p\binom j2$ powers, and the cross factors start at nonnegative degree. The shifts on these $j$ columns sum to at least the value in \eqref{rot:shifts}. Thus every internal subset also satisfies its order bound.
-Fix a group and a spectator coefficient. Positivity and continuity make zero energy equivalent to passing the test at every $g$. The span of the rotated vectors is invariant, and all its linear combinations pass. Decompose this span into irreducibles. A copy with $m<c_k$ would have a nonzero descendant $v$ at $t=c_k$ by \eqref{rot:degree}. This gives
+Fix a group and a spectator coefficient. Positivity and continuity make zero energy equivalent to passing the test at every $g$. The span of the rotated vectors is invariant, and all its linear combinations pass. Decompose this span into irreducibles. A copy with $M<c_k$ would have a nonzero descendant $v$ at $t=c_k$ by \eqref{rot:degree}. This gives
 \begin{equation}
  v\in\mathscr L_k\quad\Longrightarrow\quad L_+v=0,
- \qquad M=J-(c_k-m)<J\quad\Longrightarrow\quad L_+v\ne0 .
+ \qquad M_z=J-(c_k-M)<J\quad\Longrightarrow\quad L_+v\ne0 .
 \end{equation}
-This contradiction rules out that copy. For $m=c_k$ the slice is the highest weight itself. For $m>c_k$ it is absent. Conversely, all allowed multiplets pass the test under every rotation.
+This contradiction rules out that copy. For $M=c_k$ the slice is the highest weight itself. For $M>c_k$ it is absent. Conversely, all allowed multiplets pass the test under every rotation.
 \end{proof}
 
 \subsection*{\large\color{sea}27\quad Recovering the two- through five-body conditions}
@@ -1488,7 +1508,7 @@ Take the fermionic $2/5$ shell at $N=12,N_{\phi}=26$. For one group of six parti
  w_{N_{\phi}}(t)=[x^6y^t]\prod_{a=0}^{N_{\phi}}(1+xy^a),\qquad
  w_{26}(32)=163,\quad w_{26}(33)=199 .
 \end{equation}
-By \eqref{rot:degree}, the multiplicity at exactly $m$ is $w_{N_{\phi}}(m)-w_{N_{\phi}}(m-1)$, with $w_{N_{\phi}}(-1)=0$. Thus $B_{6,33}$ penalizes all 163 multiplets below 33 and another $199-163-2=34$ at 33, for a total of 197. The reduced list in A06 uses one multiplet at each order from three through six. Each copy counts once, without a factor of $2J+1$ or a count of subsets.
+By \eqref{rot:degree}, the multiplicity at exactly $M$ is $w_{N_{\phi}}(M)-w_{N_{\phi}}(M-1)$, with $w_{N_{\phi}}(-1)=0$. Thus $B_{6,33}$ penalizes all 163 multiplets below 33 and another $199-163-2=34$ at 33, for a total of 197. The reduced list in A06 uses one multiplet at each order from three through six. Each copy counts once, without a factor of $2J+1$ or a count of subsets.
 
 For six fermions at $N_{\phi}=11$, the isolated $\Pi_6[q_6]$ removes one singlet, leaving $\binom{12}6-1=923$ states, whereas both $B_{6,33}$ and $H$ leave one. Increase the flux to $N_{\phi}=12$. Let $\operatorname{Sym}_6$ sum over all $6!$ permutations and take
 \begin{equation}\label{rot:counter}
@@ -1507,43 +1527,43 @@ Write $V_L$ for one spin-$L$ multiplet. For $H$, use increasing exponents $a_1<\
      2V_3\oplus2V_2\oplus4V_1\ (36)
  \end{array}
 \end{equation}
-Parentheses give total dimensions. The case $n=3,h=1$ lies outside the sufficient range of \eqref{rot:flux}. The charged-sector counts in Paper II use $H$ or $H_{\rm red}$, whose kernels agree at every flux.
+Parentheses give total dimensions. The case $n=3,h=1$ lies outside the sufficient range of \eqref{rot:flux}. The charged-sector counts in Paper III use $H$ or $H_{\rm red}$, whose kernels agree at every flux.
 
 
 \papersection{Growing}{Appendix A10 · A cutoff that grows with the particle number}
 \subsection*{\large\color{sea}Statement and the range of the slice identity}
-Fix even $p\ge2$ and the spherical shell (I.1). Use the rotational scalars and multiplicity matrices of A05. Set $H'=bI+\sum_{k=2}^5\sum_{|I|=k}h_k^{(I)}$ with $h_k=0$ on blocks $m>T_N$. If $\limsup T_N/N<1/2$, then eventually\par
+Fix even $p\ge2$ and the spherical shell (I.1). Use the rotational scalars and multiplicity matrices of A05. Set $H'=bI+\sum_{k=2}^5\sum_{|I|=k}h_k^{(I)}$ with $h_k=0$ on blocks $M>T_N$. If $\limsup T_N/N<1/2$, then eventually\par
 \paperformula[A.1]{H' J_{N,p}=E J_{N,p}\quad\Longrightarrow\quad E=b,\quad h_k\big(\U_k\cap\{\deg_i\le N_\phi\}\big)=0,\quad \ker H_{<6}\subseteq\ker(H'-E).}
-\markproof{Proof.} Fix $2\le k\le5$. Use (P.19) of Paper III at $h=0$, $s=n-2$, retaining $3k$ particles. Its proof uses projection, pair interpolation and the closed-shell identification, independently of this minimality statement. Both levels are full, so $\mathcal C_N^{\min}$ is the line generated by $J_{N,p}$. Thus\par
-\paperformula[A.2]{3k(p+1)\le n-2\quad\Longrightarrow\quad \mathcal R_{3k}(J_{N,p})=\U_{3k}\cap\{\deg_i\le N_\phi\}.}
-All exterior coefficient slices span the support on the left of the equality. This avoids interchanging stabilization at fixed degree with a growing degree.\par
-\subsection*{\large\color{sea}A point evaluation using spectator particles}
-Descend from $k=5$. Put $T=T_N$, $r=k(3p+2)$, $s_0=1+(k-1)(p+1)$ and set\par
-\paperformula[A.3]{M=T+p\left[\binom{3k}{2}-\binom k2\right]+k^2(p+2)+k(2s_0-1).}
-We use $N_\phi\ge M$, $N_\phi-T\ge(k-1)r$, $kN_\phi-2T\ge kr$ and (A.2). All hold eventually. Choose distinct nonzero centers $w_i$. Use the $k$ disjoint triples of \eqref{min:probe}, alternating over exponents $(0,1,p)$ in each triple. Since $3p-1>p+1$, a term missing any triple vanishes. The $3^k$ terms hitting one particle in each triple agree. Once higher orders have been removed, (A.2) makes the resulting test zero on every input of $\U_{3k}$ of degree at most $M$.\par
-Take a highest weight $v\in\U_k$ of degree $m\le T$. Splitting rows by homogeneous degree expresses it as a sum of determinants $\det[a_i(z_j)+p^{-1}b_i(z_j)\partial_j]\Delta_k^p$. Set\par
+\markproof{Proof.} Descend from $k=5$ to $k=2$. Fix the current $k$ and test on $3k$ particles. Put $T=T_N$, $r=k(3p+2)$ and $s_0=1+(k-1)(p+1)$. Write $t_{\max}$ for the total degree cap of the test polynomial, separate from magnetic weight $M_z$.
+\paperformula[A.2]{t_{\max}=T+p\left[\binom{3k}{2}-\binom k2\right]+k^2(p+2)+k(2s_0-1).}
+Write $\mathcal R_{s,t}$ for the span after taking all spectator coefficients and keeping degree $t$ on the $s$ retained variables. The proof of Lemma \ref{min:slice} gives an explicit sufficient size. Insert $s=3k$ and any $t\le t_{\max}$ and put $D_t=t-p\binom{3k}2+3k$. Negative values give $\U_{3k,t}=0$. Otherwise it suffices that\par
+\paperformula[A.3]{\begin{aligned} n&\ge 3k(p+1)+D_{t_{\max}}+3=T+C_{p,k},\\ C_{p,k}&=3k(p+2)+3-p\binom k2+k^2(p+2)+k(2s_0-1)\\ &\Longrightarrow\quad \mathcal R_{3k,t}(J_{N,p})=\U_{3k,t}\qquad(0\le t\le t_{\max}).\end{aligned}}
+Since $N=2n$, eventually $T\le(1-\varepsilon)n$ for some $\varepsilon>0$. Then $\varepsilon n$ dominates all four constants $C_{p,k}$ simultaneously. This proves the slice assertion throughout the required window. Homogeneity of the shell fixes the interior degree for each spectator monomial, so these homogeneous slices are themselves physical slices.\par
+\paperhead{Point evaluation with spectator particles}
+We use $N_\phi\ge t_{\max}$, $N_\phi-T\ge(k-1)r$, $kN_\phi-2T\ge kr$ and (A.3). All hold eventually. Choose distinct nonzero centers $w_i$. Use the $k$ disjoint triples of \eqref{min:probe}, alternating over exponents $(0,1,p)$ in each triple. Since $3p-1>p+1$, a term missing any triple vanishes. The $3^k$ terms hitting one particle in each triple agree. Once higher orders have been removed, (A.3) makes the resulting test zero on every input of $\U_{3k}$ of degree at most $t_{\max}$.\par
+Take a highest weight $v\in\U_k$ of degree $M\le T$. Splitting rows by homogeneous degree expresses it as a sum of determinants $\det[a_i(z_j)+p^{-1}b_i(z_j)\partial_j]\Delta_k^p$. Set\par
 \paperformula[A.4]{\begin{aligned}S(z)&=\prod_j(z-w_j)^{p+2},\quad B(z)=\sum_j(z-w_j)^{-1},\quad R_i(z)=(z-w_i)\prod_{j\ne i}(z-w_j)^{p+1}. \end{aligned}}
 Use these $3k$ rows in the larger determinant. The second entry multiplies $p^{-1}\partial$.\par
 \paperformula[A.5]{\begin{pmatrix}S(a_1-2Bb_1)&Sb_1\\ \vdots&\vdots\\ S(a_k-2Bb_k)&Sb_k\\ R_1&0\\0&R_1\\ \vdots&\vdots\\ R_k&0\\0&R_k\end{pmatrix}}
-The product $SB$ is polynomial. Count the degree of a multiplier and subtract one for a differentiated row. Each of the first $k$ weights increases by at most $k(p+2)$, and each reserved pair contributes $2s_0-1$. Including the change in Vandermonde degree gives (A.3).\par
+The product $SB$ is polynomial. Count the degree of a multiplier and subtract one for a differentiated row. Each of the first $k$ weights increases by at most $k(p+2)$, and each reserved pair contributes $2s_0-1$. Including the change in Vandermonde degree gives (A.2).\par
 First extract the offsets $\eta,\zeta$ of the two spectators in triple $i$. All other rows vanish to order at least $p+1$ there, whereas each coordinate is read only through order $p$. Thus only the two $R_i$ rows contribute. With $c_i=\prod_{j\ne i}(w_i-w_j)^{p+1}$, differentiating their mutual difference gives the leading term\par
 \paperformula[A.6]{c_i^2\eta\zeta\,p^{-1}(\partial_\zeta-\partial_\eta)(\zeta-\eta)^p=2c_i^2\eta\zeta(\zeta-\eta)^{p-1}.}
 This exhausts degree $p+1$. The active variable is evaluated at order zero, the two spectator orders add to $4c_i^2$, and spectators in different groups supply a nonzero constant. Each active variable picks up $\prod_j(z-w_j)^{2p}$. Its normalized logarithmic derivative $2B$ cancels the first-column correction. Including $S$ gives\par
 \paperformula[A.7]{(h_k f_w)(w)=0,\qquad f_w(z)=v(z)\prod_{i,j}(z_i-w_j)^{3p+2}.}
 \subsection*{\large\color{sea}Isolating one relative angular momentum}
-Descend in $m$ from $T$ to zero. The polynomial $f_w$ obeys the orbital bound and belongs to $\U_k$ by closure under symmetric multiplication. For a highest weight $a$ of degree $m$, write $d=kN_\phi-2m$ and define $L_a$ by coefficients in $\lambda$.\par
+Descend in $M$ from $T$ to zero. The polynomial $f_w$ obeys the orbital bound and belongs to $\U_k$ by closure under symmetric multiplication. For a highest weight $a$ of degree $M$, write $d=kN_\phi-2M$ and define $L_a$ by coefficients in $\lambda$.\par
 \paperformula[A.8]{L_a[(1+\lambda Z)^d](z)=\prod_i(1+\lambda z_i)^{N_\phi}a(B_\lambda z),\qquad B_\lambda z_i=z_i/(1+\lambda z_i).}
-The right side exponentiates the spherical lowering operator. At $z_i=Z+\xi_i$, subtraction of $B_\lambda Z$ leaves $\xi_i/[(1+\lambda Z)(1+\lambda z_i)]$. Translation invariance gives the degree-$m$ term $a(\xi)g(Z)$ in $L_a[g]$. Independent highest weights preclude cancellation. Thus $f_w$ has no lower block and its $m$ block is $L_v[g_w]$, where $g_w=\prod_i(Z-w_i)^r$. Higher blocks vanish by descent or cutoff, using rotational closure from A05. Put $u=A_m v$. Rotational invariance turns (A.7) into\par
+The right side exponentiates the spherical lowering operator. At $z_i=Z+\xi_i$, subtraction of $B_\lambda Z$ leaves $\xi_i/[(1+\lambda Z)(1+\lambda z_i)]$. Translation invariance gives the degree-$M$ term $a(\xi)g(Z)$ in $L_a[g]$. Independent highest weights preclude cancellation. Thus $f_w$ has no lower block and its $M$ block is $L_v[g_w]$, where $g_w=\prod_i(Z-w_i)^r$. Higher blocks vanish by descent or cutoff, using rotational closure from A05. Put $u=A_M v$. Rotational invariance turns (A.7) into\par
 \paperformula[A.9]{\Lambda(g_w)=0,\qquad \Lambda(g)=L_u[g](w).}
 \subsection*{\large\color{sea}Separating input zeros from evaluation points}
 For $g=(1+\mu Z)^d$, (A.8) makes both sides below the expression at $\lambda+\mu$. These powers span all polynomials through degree $d$.\par
 \paperformula[A.10]{\Lambda((1+\lambda Z)^d g(B_\lambda Z))=\prod_i(1+\lambda w_i)^{N_\phi} L_u[g](B_\lambda w).}
 Choose $g=g_{B_\lambda w}$, so the right side vanishes. Substitute $B_\lambda Z-B_\lambda w_i=(Z-w_i)/[(1+\lambda Z)(1+\lambda w_i)]$ and compare powers. Thus $\Lambda$ annihilates $g_w\mathbb C[Z]_{\le d-kr}$. The remainder modulo $g_w$ is determined by the first $r$ Taylor coefficients at each point, since a remainder with vanishing data is divisible by $g_w$. Hence $\Lambda$ is a combination of these coefficients. Testing (A.8) gives\par
 \paperformula[A.11]{\prod_i(1+\xi w_i)^{N_\phi}u(B_\xi w)=\sum_i\sum_{j=0}^{r-1}c_{ij}\xi^j(1+\xi w_i)^{d-j}.}
-Fix $h$, let $\xi_0=-1/w_h$ and $a=(k-1)r$. The left side vanishes to order at least $N_\phi-m\ge a$, and terms with $i=h$ to order at least $d-r+1\ge a$. Put $\eta=\xi-\xi_0$ and $\lambda_i=w_i/(1+\xi_0w_i)$. In each remaining group use $\eta+\xi_0=\xi_0(1+\eta\lambda_i)+(1-\xi_0\lambda_i)\eta$ for an invertible triangular change to $\eta^j(1+\eta\lambda_i)^{d-j}$. The first $a$ coefficients give the square matrix\par
+Fix $h$, let $\xi_0=-1/w_h$ and $a=(k-1)r$. The left side vanishes to order at least $N_\phi-M\ge a$, and terms with $i=h$ to order at least $d-r+1\ge a$. Put $\eta=\xi-\xi_0$ and $\lambda_i=w_i/(1+\xi_0w_i)$. In each remaining group use $\eta+\xi_0=\xi_0(1+\eta\lambda_i)+(1-\xi_0\lambda_i)\eta$ for an invertible triangular change to $\eta^j(1+\eta\lambda_i)^{d-j}$. The first $a$ coefficients give the square matrix\par
 \paperformula[A.12]{B_{\ell,(i,j)}=\frac{\binom d\ell}{\binom d j}\binom\ell j\lambda_i^{\ell-j},\quad 0\le\ell<a,\quad i\ne h,\quad j<r,}
 Entries with $\ell<j$ are zero. After row and column scaling, the transpose reads the first $r$ Taylor coefficients of a polynomial of degree below $a$ at distinct $\lambda_i$. An element of its kernel is divisible by the degree-$a$ polynomial $\prod_{i\ne h}(Z-\lambda_i)^r$, hence vanishes. All coefficients for $i\ne h$ vanish. Use $h=1,2$ in turn and put $\xi=0$ to get $u(w)=0$. The points were arbitrary, so $u=0$.\par
-This completes descent in $m$. Since A05 gives $\U_k=\K_k$ for $k\le5$, each term separately kills every slice of the lower-body kernel. Removing this order and repeating down to pairs leaves $E=b$, proving (A.1).\hfill$\square$\par
+This completes descent in $M$. Since A05 gives $\U_k=\K_k$ for $k\le5$, each term separately kills every slice of the lower-body kernel. Removing this order and repeating down to pairs leaves $E=b$, proving (A.1).\hfill$\square$\par
 
 \papersection{Credits}{Contributions and acknowledgments}
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par

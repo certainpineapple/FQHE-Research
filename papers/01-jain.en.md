@@ -4,13 +4,15 @@
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-At the closed-shell flux on a sphere, two- through five-body constraints leave ⌊(N+2)/4⌋ singlets. Excluding one more six-body direction selects the fully projected Jain state as the unique densest zero mode. On the fermionic sequence even signed lower orders with growing cutoff limsup T<sub>N</sub>/N < 1/2 cannot isolate that state.
+For the spherical two-level sequence 2/(2p+1) with integer p ≥ 1, the two- through five-body conditions leave ⌊(N+2)/4⌋ singlets at the closed-shell flux. One six-body direction selects the fully projected Jain state as the unique densest zero mode. On the fermionic sequence use the same rotational scalar on every group of a given size. If a Hamiltonian of order at most five keeps the target as an eigenstate and limsup T<sub>N</sub>/N < 1/2, all these singlets share its energy at large size.
+
+[Review scope · 审查范围](../supplement/REVIEW.md)
 
 At 2/5 the additional six-body projection imposes one linear constraint at relative angular momentum 33. See (I.3) for the coefficients.
 
 > 49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
 
-[A01](#parent) · [A02](#clustering) · [A03](#geometry) · [A04](#transfer) · [A05](#minimality) · [A06](#reduction) · [A07](#contact) · [A08](#squeezing) · [A09](#rotation) · [A10](#growing)
+Proofs　[A01](#parent) · [A02](#clustering) · [A03](#geometry) · [A04](#transfer) · [A05](#minimality) · [A06](#reduction) · [A07](#contact) · [A08](#squeezing) · [A09](#rotation) · [A10](#growing)
 
 <details><summary>Statements, scope and proof links</summary>
 
@@ -32,7 +34,7 @@ For any p,q ≥ 1 and n ≥ 3, two 2 × 2 matrices give all root-normalized R,S 
 
 **[A05 · Six-body minimality at fixed cutoff](#minimality)**
 
-Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every sufficiently large closed shell, any rotationally invariant interaction of order at most five having the projected Jain state as an eigenstate gives the same energy to all ⌊(N+2)/4⌋ singlets of A02. The coefficients may have either sign and vary independently with size. With a common cutoff, six bodies suffice to make the target a nondegenerate eigenstate for T ≥ 15p+3. Below that value no body order suffices.
+Fix an integer p ≥ 1 and a relative angular momentum cutoff T. Use the same rotational scalar on all groups of each size. On every sufficiently large closed shell, any rotationally invariant interaction of order at most five having the projected Jain state as an eigenstate gives the same energy to all ⌊(N+2)/4⌋ singlets of A02. The coefficients may have either sign and vary independently with size. With a common cutoff, six bodies suffice to make the target a nondegenerate eigenstate for T ≥ 15p+3. Below that value no body order suffices.
 
 **[A06 · Minimum equal-kernel list](#reduction)**
 
@@ -52,7 +54,7 @@ One test collects all coefficients at the chosen degree and can penalize many mu
 
 **[A10 · Six-body minimality for growing cutoffs](#growing)**
 
-Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five with limsup T<sub>N</sub>/N < 1/2 in relative angular momentum, eigenstate status of the projected closed shell forces degeneracy with the full lower-body clustering kernel at large size. Signed size-dependent terms are allowed.
+Fix even p ≥ 2 on a sphere with a common interaction on all groups of each size. For rotational scalars of orders two through five with limsup T<sub>N</sub>/N < 1/2 in relative angular momentum, eigenstate status of the projected closed shell forces degeneracy with the full lower-body clustering kernel at large size. Signed size-dependent terms are allowed.
 
 </details>
 
@@ -86,11 +88,11 @@ Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five 
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
+![Page 9](../pages/01-jain.en/09.png)
+
 ## Clustering
 
 **Appendix · A02 · Upper bound on the full space and completeness of the candidate states**
-
-![Page 9](../pages/01-jain.en/09.png)
 
 ![Page 10](../pages/01-jain.en/10.png)
 
@@ -106,11 +108,11 @@ Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five 
 
 ![Page 13](../pages/01-jain.en/13.png)
 
+![Page 14](../pages/01-jain.en/14.png)
+
 ## Parent
 
 **Appendix · A01 · Uniqueness and maximal density**
-
-![Page 14](../pages/01-jain.en/14.png)
 
 ![Page 15](../pages/01-jain.en/15.png)
 
@@ -120,17 +122,17 @@ Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five 
 
 ![Page 17](../pages/01-jain.en/17.png)
 
+![Page 18](../pages/01-jain.en/18.png)
+
 ## Transfer
 
 **Appendix · A04 · Two transfer matrices and amplitudes of selected configurations**
 
-![Page 18](../pages/01-jain.en/18.png)
+![Page 19](../pages/01-jain.en/19.png)
 
 ## Minimality
 
 **Appendix · A05 · Minimum body order at fixed pseudopotential cutoff**
-
-![Page 19](../pages/01-jain.en/19.png)
 
 ![Page 20](../pages/01-jain.en/20.png)
 
@@ -156,23 +158,23 @@ Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five 
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
+![Page 29](../pages/01-jain.en/29.png)
+
 ## Reduction
 
 **Appendix · A06 · Four forbidden multiplets and the zero-mode space**
-
-![Page 29](../pages/01-jain.en/29.png)
 
 ![Page 30](../pages/01-jain.en/30.png)
 
 ![Page 31](../pages/01-jain.en/31.png)
 
-## Contact
-
-**Appendix · A07 · Contact integrals and orthogonal projectors**
-
 ![Page 32](../pages/01-jain.en/32.png)
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
+
+## Contact
+
+**Appendix · A07 · Contact integrals and orthogonal projectors**
 
 ![Page 33](../pages/01-jain.en/33.png)
 
@@ -190,13 +192,13 @@ Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five 
 
 ![Page 39](../pages/01-jain.en/39.png)
 
-## Squeezing
-
-**Appendix · A08 · Singlets squeezed from the Jain root**
-
 ![Page 40](../pages/01-jain.en/40.png)
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
+
+## Squeezing
+
+**Appendix · A08 · Singlets squeezed from the Jain root**
 
 ![Page 41](../pages/01-jain.en/41.png)
 
@@ -218,11 +220,11 @@ Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five 
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
+![Page 49](../pages/01-jain.en/49.png)
+
 ## Rotation
 
 **Appendix · A09 · Rotational averaging at fixed total degree**
-
-![Page 49](../pages/01-jain.en/49.png)
 
 ![Page 50](../pages/01-jain.en/50.png)
 
@@ -232,16 +234,20 @@ Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five 
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
 
+![Page 53](../pages/01-jain.en/53.png)
+
 ## Growing
 
 **Appendix A10 · A cutoff that grows with the particle number**
-
-![Page 53](../pages/01-jain.en/53.png)
 
 ![Page 54](../pages/01-jain.en/54.png)
 
 ![Page 55](../pages/01-jain.en/55.png)
 
 ![Page 56](../pages/01-jain.en/56.png)
+
+[Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)
+
+![Page 57](../pages/01-jain.en/57.png)
 
 [Overview](../README.md) · [中文](01-jain.md) · [PDF](../pdf/01-jain.en.pdf) · [LaTeX](01-jain/en.tex) · [Index](../RESULTS.md)

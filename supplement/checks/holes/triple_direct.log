@@ -1,0 +1,8 @@
+degree -3 columns 83 rank 1
+degree -2 columns 83 rank 11
+degree -1 columns 83 rank 19
+degree 0 columns 83 rank 33
+degree 1 columns 83 rank 51
+degree 2 columns 83 rank 74
+degree 3 columns 83 rank 83
+p 1000003 product of pivot entries 784675

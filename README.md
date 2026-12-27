@@ -4,17 +4,30 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 [English guide](pdf/overview-en.pdf) · [中文导读](pdf/overview-zh.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · [Results by ID · 按编号查证明](RESULTS.md)
 
+**10 bilingual papers · 76 results · [Lean 4 proofs for 5 results](lean/COVERAGE.md)**
+
+**中英双语研究稿 10 篇 · 共 76 项结论 · [其中 5 项有完整 Lean 证明](lean/COVERAGE.md)**
+
 ## Overview
 
-An exact local parent Hamiltonian for **fully projected two-level Jain states** in the lowest Landau level selects a unique densest zero mode on the sphere. The construction covers the positive Jain sequence **ν = 2/(2p+1)** at nonnegative effective flux. Even p gives fermions (2/5, 2/9, …) and odd p gives bosons (2/3, 2/7, …). At 2/5 a single six-electron condition at relative angular momentum 33 resolves the degeneracy left by the lower-body terms.
+**Exact local parent Hamiltonians for fully projected Jain states.** On the sphere the [two-level sequence](RESULTS.md#a01) at **ν = 2/(2p+1)**, including **2/5**, has a unique densest zero mode for every integer p ≥ 1. Six-body interactions suffice and are minimal. For the [three-level sequence](RESULTS.md#k01) at **ν = 3/(3p+1)** the minimum is ten at **3/7** and six for **p ≥ 3**. These minima apply on sufficiently large closed shells with a uniform finite relative angular momentum cutoff and the same rotational scalar on every group of a given size. At [bosonic 3/4](RESULTS.md#k04) the lower bound concerns the specified determinant family only.
 
-Increasing the flux exposes extra zero modes. We count their composite-fermion content, identify what local interactions can select after projection and compute transport for pinned holes. Entanglement cuts distinguish the edge count of a chosen state from the full edge space of its Hamiltonian. The gap bounds refer to two deformed six-body endpoints. **The bulk gap at the physical Jain coupling remains open.**
+**Degeneracy and gap bounds on the 3/7 torus.** For N = 3n with n ≥ 4, [three contact Hamiltonians](RESULTS.md#n01) each have **77 zero modes**. The seven Jain states and the full kernel have the same mean Chern response. A [local three-electron measurement](RESULTS.md#n02) distinguishes the seven from their orthogonal complement. At fixed shape, magnetic length and coupling strengths, the [first positive energy](RESULTS.md#n03) above all 77 modes is at most **C/N²** for the ten-body and combined nine- and ten-body models. An [added thirteen-body channel](RESULTS.md#n05) selects the seven at fixed shape on sufficiently large shells. The gap of that modified model and the gap at the physical two-level Jain point remain open.
 
 ## 研究概述
 
-在最低朗道能级内，我们构造了**完全投影的两层 Jain 态的精确局域母哈密顿量**。球面上它给出唯一最密零模，覆盖非负有效磁通下整个正向序列 **ν = 2/(2p+1)**。偶数 p 给费米子（2/5、2/9 等），奇数 p 给玻色子（2/3、2/7 等）。在 2/5，相对角动量 33 下的一个六电子条件恰好解除低体项留下的简并。
+**完全投影 Jain 态的精确局域母哈密顿量。** 在球面上，[两层序列](RESULTS.md#a01) **ν = 2/(2p+1)** 对每个正整数 p 都有唯一最密零模，包含 **2/5**。选出该态所需的最小体数是六。[三层序列](RESULTS.md#k01) **ν = 3/(3p+1)** 在 **3/7** 需要十体，**p ≥ 3** 时降至六体。这些最小体数结论适用于充分大的闭壳，要求相对角动量截断统一有限，同一体数的各组施加相同的旋转标量相互作用。[玻色 3/4](RESULTS.md#k04) 的必要性结论限于指定的行列式切片族。
 
-增加磁通会产生额外零模。我们给出它们的复合费米子构型，研究完全投影后局域相互作用能选出哪些态，并计算钉扎空穴的电荷输运。在同一模型里，切割一个球面态得到的纠缠秩可以小于圆盘边缘零模数。闭隙上界适用于形变后的两个六体端点。**物理 Jain 点的体能隙仍未确定。**
+**3/7 环面上的简并与能隙。** 取 N = 3n、n ≥ 4，[三种接触模型](RESULTS.md#n01)各有 **77 个零模**。其中的 Jain 七维与完整核有相同的平均陈响应。[局域三电子测量](RESULTS.md#n02)可区分这七维与其在核内的正交补。固定环面形状、磁长和耦合强度，十体模型及九加十体模型在全部 77 个零模以上的[第一正能量](RESULTS.md#n03)至多为 **C/N²**。固定形状下，[加入十三体通道](RESULTS.md#n05)可在充分大的闭壳上选出 Jain 七维。修正模型的能隙和两层物理 Jain 点的能隙均未确定。
+
+[Derivations · 技术附录](supplement/README.md) · [Finite checks · 有限矩阵复算](supplement/CHECKS.md) · [Internal review and scope · 交叉审查及适用范围](supplement/REVIEW.md)
+
+| Physics · 物理主题 | English | 中文 |
+|---|---|---|
+| Exact parents and minimum interaction order · 母哈密顿量与最小体数 | [I](papers/01-jain.en.md) · [II](papers/jain-three.en.md) | [I](papers/01-jain.md) · [II](papers/jain-three.md) |
+| Charged sectors, locality and entanglement · 激发、局域性与纠缠 | [III](papers/02-charged.en.md) · [IV](papers/03-schur.en.md) · [V](papers/05-edge.en.md) | [III](papers/02-charged.md) · [IV](papers/03-schur.md) · [V](papers/05-edge.md) |
+| Response, degeneracy and gaps · 响应、简并与能隙 | [VI](papers/04-torus.en.md) · [VII](papers/torus-three.en.md) · [VIII](papers/06-pairing.en.md) · [IX](papers/07-gap.en.md) | [VI](papers/04-torus.md) · [VII](papers/torus-three.md) · [VIII](papers/06-pairing.md) · [IX](papers/07-gap.md) |
+| Laughlin states · Laughlin 态 | [X](papers/08-laughlin-oes.en.md) | [X](papers/08-laughlin-oes.md) |
 
 ## Papers · 研究稿
 
@@ -23,33 +36,43 @@ Increasing the flux exposes extra zero modes. We count their composite-fermion c
 | Paper | English PDF | 中文 PDF | Online · 在线阅读 | LaTeX |
 |---|---|---|---|---|
 | I | [Exact local parent Hamiltonians for fully projected two-level Jain states](pdf/01-jain.en.pdf) | [完全投影两层 Jain 态的精确局域母哈密顿量](pdf/01-jain.pdf) | [English](papers/01-jain.en.md) · [中文](papers/01-jain.md) | [EN](papers/01-jain/en.tex) · [中文](papers/01-jain/zh.tex) |
-| II | [The origin of excess quasihole zero modes in projected Jain parent Hamiltonians](pdf/02-charged.en.pdf) | [完全投影 Jain 母模型中额外准空穴零模的起源](pdf/02-charged.pdf) | [English](papers/02-charged.en.md) · [中文](papers/02-charged.md) | [EN](papers/02-charged/en.tex) · [中文](papers/02-charged/zh.tex) |
-| III | [The cost of locality in selecting projected quasiholes](pdf/03-schur.en.pdf) | [完全投影与准空穴选态的局域性代价](pdf/03-schur.pdf) | [English](papers/03-schur.en.md) · [中文](papers/03-schur.md) | [EN](papers/03-schur/en.tex) · [中文](papers/03-schur/zh.tex) |
-| IV | [Fractional charge and exchange of fully projected Jain quasiholes on a torus](pdf/04-torus.en.pdf) | [环面上完全投影 Jain 准空穴的分数电荷与交换](pdf/04-torus.pdf) | [English](papers/04-torus.en.md) · [中文](papers/04-torus.md) | [EN](papers/04-torus/en.tex) · [中文](papers/04-torus/zh.tex) |
-| V | [Entanglement ranks and disk edge zero modes of projected Jain states](pdf/05-edge.en.pdf) | [完全投影 Jain 态的纠缠秩与圆盘边缘零模](pdf/05-edge.pdf) | [English](papers/05-edge.en.md) · [中文](papers/05-edge.md) | [EN](papers/05-edge/en.tex) · [中文](papers/05-edge/zh.tex) |
-| VI | [Pairing coexistence and bulk energy under a six-body contact](pdf/06-pairing.en.pdf) | [六体接触相互作用下的配对共存与体能量](pdf/06-pairing.pdf) | [English](papers/06-pairing.en.md) · [中文](papers/06-pairing.md) | [EN](papers/06-pairing/en.tex) · [中文](papers/06-pairing/zh.tex) |
-| VII | [Gap closure at two endpoints of a six-body Jain family](pdf/07-gap.en.pdf) | [两层 Jain 插值中两个六体端点的闭隙](pdf/07-gap.pdf) | [English](papers/07-gap.en.md) · [中文](papers/07-gap.md) | [EN](papers/07-gap/en.tex) · [中文](papers/07-gap/zh.tex) |
-| VIII | [Orbital entanglement counting and minimum interaction order for Laughlin states](pdf/08-laughlin-oes.en.pdf) | [Laughlin 态的轨道纠缠计数与最低相互作用体数](pdf/08-laughlin-oes.pdf) | [English](papers/08-laughlin-oes.en.md) · [中文](papers/08-laughlin-oes.md) | [EN](papers/08-laughlin-oes/en.tex) · [中文](papers/08-laughlin-oes/zh.tex) |
+| II | [Three-level Jain parents and their minimum interaction order](pdf/jain-three.en.pdf) | [三层 Jain 母哈密顿量与最小体数](pdf/jain-three.pdf) | [English](papers/jain-three.en.md) · [中文](papers/jain-three.md) | [EN](papers/jain-three/en.tex) · [中文](papers/jain-three/zh.tex) |
+| III | [Charged sectors and composite fermions in Jain parent models](pdf/02-charged.en.pdf) | [Jain 母模型的带电激发与复合费米子构型](pdf/02-charged.pdf) | [English](papers/02-charged.en.md) · [中文](papers/02-charged.md) | [EN](papers/02-charged/en.tex) · [中文](papers/02-charged/zh.tex) |
+| IV | [The locality cost of exact Landau-level projection](pdf/03-schur.en.pdf) | [完全投影与局域相互作用的代价](pdf/03-schur.pdf) | [English](papers/03-schur.en.md) · [中文](papers/03-schur.md) | [EN](papers/03-schur/en.tex) · [中文](papers/03-schur/zh.tex) |
+| V | [Edge zero modes and entanglement ranks of Jain states](pdf/05-edge.en.pdf) | [Jain 态的边缘零模与纠缠秩](pdf/05-edge.pdf) | [English](papers/05-edge.en.md) · [中文](papers/05-edge.md) | [EN](papers/05-edge/en.tex) · [中文](papers/05-edge/zh.tex) |
+| VI | [Twist response, pinning and transport on the torus](pdf/04-torus.en.pdf) | [环面上的扭转响应、准空穴钉扎与输运](pdf/04-torus.pdf) | [English](papers/04-torus.en.md) · [中文](papers/04-torus.md) | [EN](papers/04-torus/en.tex) · [中文](papers/04-torus/zh.tex) |
+| VII | [Excess zero modes and gapless excitations at 3/7](pdf/torus-three.en.pdf) | [3/7 母模型的额外零模与闭隙](pdf/torus-three.pdf) | [English](papers/torus-three.en.md) · [中文](papers/torus-three.md) | [EN](papers/torus-three/en.tex) · [中文](papers/torus-three/zh.tex) |
+| VIII | [Pairing coexistence and bulk energy under a six-body contact](pdf/06-pairing.en.pdf) | [六体接触相互作用下的配对共存与体能量](pdf/06-pairing.pdf) | [English](papers/06-pairing.en.md) · [中文](papers/06-pairing.md) | [EN](papers/06-pairing/en.tex) · [中文](papers/06-pairing/zh.tex) |
+| IX | [Gap closure at two endpoints of a six-body Jain family](pdf/07-gap.en.pdf) | [两层 Jain 插值中两个六体端点的闭隙](pdf/07-gap.pdf) | [English](papers/07-gap.en.md) · [中文](papers/07-gap.md) | [EN](papers/07-gap/en.tex) · [中文](papers/07-gap/zh.tex) |
+| X | [Orbital entanglement counting and minimum interaction order for Laughlin states](pdf/08-laughlin-oes.en.pdf) | [Laughlin 态的轨道纠缠计数与最低相互作用体数](pdf/08-laughlin-oes.pdf) | [English](papers/08-laughlin-oes.en.md) · [中文](papers/08-laughlin-oes.md) | [EN](papers/08-laughlin-oes/en.tex) · [中文](papers/08-laughlin-oes/zh.tex) |
 
 ## Physical results · 物理结论
 
-In Papers IV–VII, p is even and D = 2p+1. The parameter t changes a six-electron interaction. The Jain value is t = 3+1/p. The value t = 2/3 labels a coupling.
+Nφ counts flux quanta and Nφ<sup>∗</sup> denotes effective flux. On the sphere Nφ = 2Q. For k particles with total orbital angular momentum J the relative angular momentum is M = kQ − J. A magnetic component is written Jz or Mz. The exponent p is the power of the Jastrow factor. The two-level six-body coupling t has Jain value 3+1/p. A value t = 2/3 denotes a coupling. Roman numerals give reading order. File names preserve existing links.
 
-第四至七篇固定正偶数 p，D = 2p+1。参数 t 控制六体相互作用，Jain 点为 t = 3+1/p。文中的 t = 2/3 是耦合参数，与填充率分开记。
+Nφ 是磁通量子数，Nφ<sup>∗</sup> 是有效磁通。球面上 Nφ = 2Q，k 粒子组的总轨道角动量为 J，相对角动量为 M = kQ − J，磁量子数写作 Jz 或 Mz。p 为 Jastrow 实际指数。两层六体参数 t 在 Jain 点取 3+1/p，t = 2/3 表示耦合。罗马数字给出阅读次序，原文件名保留以维持链接。
 
-### I · Local parent Hamiltonian for fully projected Jain states · 完全投影 Jain 态的局域母哈密顿量
+### I · Exact local parent Hamiltonians for fully projected two-level Jain states · 完全投影两层 Jain 态的精确局域母哈密顿量
 
-At the closed-shell flux on a sphere, two- through five-body constraints leave ⌊(N+2)/4⌋ singlets. Excluding one more six-body direction selects the fully projected Jain state as the unique densest zero mode. On the fermionic sequence even signed lower orders with growing cutoff limsup T<sub>N</sub>/N < 1/2 cannot isolate that state.
+For the spherical two-level sequence 2/(2p+1) with integer p ≥ 1, the two- through five-body conditions leave ⌊(N+2)/4⌋ singlets at the closed-shell flux. One six-body direction selects the fully projected Jain state as the unique densest zero mode. On the fermionic sequence use the same rotational scalar on every group of a given size. If a Hamiltonian of order at most five keeps the target as an eigenstate and limsup T<sub>N</sub>/N < 1/2, all these singlets share its energy at large size.
 
-球面上，二至五体条件在闭壳磁通留下 ⌊(N+2)/4⌋ 个单态。再排斥一个六体方向，完全投影 Jain 态成为唯一最密零模。费米序列上，即使允许二至五体赝势有正负号、截断随 N 增长且 limsup T<sub>N</sub>/N < 1/2，仍无法单独选出它。
+球面两层 2/(2p+1) 序列取整数 p ≥ 1。闭壳磁通下，二至五体条件留下 ⌊(N+2)/4⌋ 个单态。再排斥一个六体方向，完全投影 Jain 态成为唯一最密零模。费米序列上，同体数各组施加相同旋转标量。若至多五体、保持该态为本征态且 limsup T<sub>N</sub>/N < 1/2，则充分大时所有这些单态同能。
 
 [Read · 阅读](papers/01-jain.md) · [English](papers/01-jain.en.md) · [Proofs · 命题与证明](RESULTS.md#a01)
 
-### II · Composite fermions in the extra quasihole zero modes · 额外准空穴零模的复合费米子构型
+### II · Three-level Jain parents and their minimum interaction order · 三层 Jain 母哈密顿量与最小体数
 
-For fixed h holes on a sphere the lowest branch, two-level projected image and full local kernel approach the dimension ratio 1 ∶ 2<sup>h</sup> ∶ 3<sup>h</sup>. Full coverage eventually requires exactly h promotions beyond the two levels. A free torus hole also has a third branch. Promotion to Λ₂ alone fails at generic shape.
+On sufficiently large spherical closed shells use a common rotational scalar for each group size and a uniform finite relative cutoff. The minimum order is ten at 3/7 and six for the three-level sequence with fixed p ≥ 3. The ten-body lower bound at bosonic 3/4 concerns the specified slice family.
 
-固定 h 个球面空穴，最低分支、两层投影像和完整局域核的维数之比趋于 1 ∶ 2<sup>h</sup> ∶ 3<sup>h</sup>。要张满核，充分大时恰需允许 h 人升出前两层。环面自由单空穴也有第三支，一般形状下只升到 Λ₂ 不够。
+球面充分大的闭壳上，同体数各组取同一旋转标量赝势，截断统一有限。3/7 最少需要十体。固定 p ≥ 3 后，三层序列最少需要六体。玻色 3/4 的十体下界限于指定切片族。
+
+[Read · 阅读](papers/jain-three.md) · [English](papers/jain-three.en.md) · [Proofs · 命题与证明](RESULTS.md#k01)
+
+### III · Charged sectors and composite fermions in Jain parent models · Jain 母模型的带电激发与复合费米子构型
+
+For fixed h on a sphere the lowest branch, ordinary image and local kernel approach 1 ∶ 2ʰ ∶ 3ʰ at two levels and 1 ∶ 3ʰ ∶ 4ʰ at 3/7. At 2/5 the promotion count and highest required level differ.
+
+球面固定 h 个空穴，最低分支、普通投影像、局域零模的维数比在两层趋于 1 ∶ 2ʰ ∶ 3ʰ，在三层 3/7 趋于 1 ∶ 3ʰ ∶ 4ʰ。2/5 双空穴要区分升层人数和最高层号。
 
 | Sphere · 球面 | Lowest CF branch · 最低分支 | Two-level image · 两层像 | Local kernel · 局域核 |
 |---|---:|---:|---:|
@@ -59,31 +82,39 @@ For fixed h holes on a sphere the lowest branch, two-level projected image and f
 
 [Read · 阅读](papers/02-charged.md) · [English](papers/02-charged.en.md) · [Proofs · 命题与证明](RESULTS.md#b01)
 
-### III · Locality and the cost of selecting a projected space · 完全投影后的局域性与选态代价
+### IV · The locality cost of exact Landau-level projection · 完全投影与局域相互作用的代价
 
-Keep k ≥ 3 particles in a spherical closed shell with N ≥ 2(p+1)k+4. Full projection raises the minimum order of positive terms selecting the particle support from two to k. Static Schur elimination recovers the projected kernel but can retain an energy difference between arbitrarily distant clusters.
+At 3/7 frustration-free selection of the entire top-level single-hole branch costs order linear in N. Static elimination preserves the ordinary image. The first persistent irreducible width is at order five for 2/5 and six for 3/7.
 
-在球面闭壳上保留 k ≥ 3 人且 N ≥ 2(p+1)k+4，用正项精确选出粒子支撑所需的最低体数由投影前的二升至投影后的 k。静态 Schur 补能精确保留投影后的零模空间，但分离的粒子团之间仍有不消失的能量差。
+在 3/7 逐项零能地选出最高层单空穴需要体数随 N 线性增长。静态消元保留普通投影像。首次出现不衰减不可约谱宽的体数在 2/5 为五，在 3/7 为六。
 
 [Read · 阅读](papers/03-schur.md) · [English](papers/03-schur.en.md) · [Proofs · 命题与证明](RESULTS.md#f04)
 
-### IV · Torus pinning, charge transport and exchange · 环面上的钉扎、电荷泵与交换
+### V · Edge zero modes and entanglement ranks of Jain states · Jain 态的边缘零模与纠缠秩
 
-At 2/5, resolving the levels of two pinned holes leaves 20, 10 and 5 zero modes successively. The equal-weight, twist-averaged pump has magnitude e/5 in all three spaces. Full pins also allow control at fixed twist for arbitrary initial states. Exchange is evaluated on a specified path with the adiabatic limit taken at each size first.
+At two-level coexistence the disk kernel can exceed the cut rank of the regular state. At 3/7 the low particle and orbital blocks agree for the specified cuts. Their sequences depend on the retained count modulo three.
 
-在 2/5，两个异位空穴的钉扎依次留下 20、10、5 个零模。这三个空间等权取态并对扭转平均后，泵送电荷大小都是 e/5。对全钉扎还可控制固定扭转下的任意初态。交换矩阵只对指定路径求得，先在每个尺寸取绝热极限。
-
-[Read · 阅读](papers/04-torus.md) · [English](papers/04-torus.en.md) · [Proofs · 命题与证明](RESULTS.md#g01)
-
-### V · Disk edges and three entanglement cuts · 圆盘边缘与三种纠缠切割
-
-At the Jain coupling the low disk counts match particle, polar-cap and orbital ranks of the regular state when both sides are large and the orbital cut is suitably placed. At t = 2/3 and even retained particle number, a paired branch increases the disk count by half without increasing the regular state's ranks.
-
-在 Jain 点，低阶圆盘零模数等于普通态的粒子、球冠和轨道纠缠秩，要求两侧足够大且轨道切口靠近匹配位置。在 t = 2/3 并保留偶数人时，配对分支让圆盘计数增加一半，普通态的切割秩没有增加。
+两层配对共存点的圆盘核可大于普通态的切割秩。三层 3/7 的低阶粒子与轨道块在给定切口范围内等秩，保留人数模 3 决定起始序列。
 
 [Read · 阅读](papers/05-edge.md) · [English](papers/05-edge.en.md) · [Proofs · 命题与证明](RESULTS.md#h03)
 
-### VI · Pairing coexistence and bulk energy density · 配对共存和体能量密度
+### VI · Twist response, pinning and transport on the torus · 环面上的扭转响应、准空穴钉扎与输运
+
+Full pinning at 2/5 gives an adiabatic twist-averaged pump of e/5. At 3/7 the rank-seven and rank-77 spaces have equal average twist response. The seven-dimensional pinned top-level hole branch has geometric ratio 1/7. A separate e/7 pump would require isolation of that bundle.
+
+2/5 全钉扎的绝热扭转平均泵送为 e/5。3/7 的七维和 77 维平均扭转响应相同。钉扎单空穴时，最高层七维分支的几何比值为 1/7。把它解释成独立的 e/7 泵还需要隔离该丛。
+
+[Read · 阅读](papers/04-torus.md) · [English](papers/04-torus.en.md) · [Proofs · 命题与证明](RESULTS.md#g01)
+
+### VII · Excess zero modes and gapless excitations at 3/7 · 3/7 母模型的额外零模与闭隙
+
+For 3/7 torus shells with N = 3n and n ≥ 4 the three original contact models have 77 zero modes each. At fixed shape and contact strengths the first positive energy is at most C/N² for the ten-body and combined models. At large size a thirteen-body term selects the Jain seven. Its bulk gap is open.
+
+3/7 环面闭壳 N = 3n、n ≥ 4，三个原接触模型各有 77 个零模。固定形状与接触强度，十体及九加十体模型的第一正能量至多 C/N²。充分大时十三体正项可选出 Jain 七维，修正模型的体能隙未定。
+
+[Read · 阅读](papers/torus-three.md) · [English](papers/torus-three.en.md) · [Proofs · 命题与证明](RESULTS.md#n01)
+
+### VIII · Pairing coexistence and bulk energy under a six-body contact · 六体接触相互作用下的配对共存与体能量
 
 At t = 2/3 on spherical closed shells with N = 4k+2 ≥ 10, four- and seven-body contacts select the paired and regular branches respectively. Their local responses remain distinct at large size. An added four-body field gives a cusp. Two lines and a conic exhaust the directions of vanishing bulk energy density.
 
@@ -91,7 +122,7 @@ At t = 2/3 on spherical closed shells with N = 4k+2 ≥ 10, four- and seven-body
 
 [Read · 阅读](papers/06-pairing.md) · [English](papers/06-pairing.en.md) · [Proofs · 命题与证明](RESULTS.md#h01)
 
-### VII · First positive energy at two six-body endpoints · 两个六体端点的第一正能量
+### IX · Gap closure at two endpoints of a six-body Jain family · 两层 Jain 插值中两个六体端点的闭隙
 
 With fixed contact strengths in magnetic units, the first positive energy is at most C(log N)²/N for H(∞) on a sphere or fixed-shape torus and H(0) on a fixed-shape torus, for all sufficiently large even N. The physical Jain point and three-body Gaffnian gaps remain open.
 
@@ -99,7 +130,7 @@ With fixed contact strengths in magnetic units, the first positive energy is at 
 
 [Read · 阅读](papers/07-gap.md) · [English](papers/07-gap.en.md) · [Proofs · 命题与证明](RESULTS.md#j01)
 
-### VIII · Orbital counting and minimum body order for Laughlin states · Laughlin 态的轨道纠缠计数和最低体数
+### X · Orbital entanglement counting and minimum interaction order for Laughlin states · Laughlin 态的轨道纠缠计数与最低相互作用体数
 
 For spherical fermionic Laughlin states at ν = 1/(2r−1), retain 2 ≤ ℓ ≤ N−1 consecutive polar orbitals. Rectangle partitions give every block rank. At ℓ ≥ r(r−1), selecting the Schmidt support across all particle sectors requires order r. For 1/5, pair terms cease to suffice at six orbitals.
 
@@ -109,7 +140,7 @@ For spherical fermionic Laughlin states at ν = 1/(2r−1), retain 2 ≤ ℓ ≤
 
 ## Lean 4
 
-**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **5 of 54 results**. 本仓库列出的 **54 项成果**中，以下 **5 项**已公开完整的 Lean 证明。
+**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **5 of 76 results**. 本仓库列出的 **76 项成果**中，以下 **5 项**已公开完整的 Lean 证明。
 
 | ID | Result | 结论 | Integer parameters · 整数参数范围 |
 |---|---|---|---|

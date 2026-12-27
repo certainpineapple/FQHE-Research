@@ -1,0 +1,36 @@
+n t | matrix rank kernel | columns (0-based) counts signs: 8 56 | 41 40 1 | [37, 38] [(0, 4, 4), (0, 3, 5)] [1, 1]
+B(0,q-1,q+1) -> A(0,q,q), oriented: 8
+n t | matrix rank kernel | columns (0-based) counts signs: 10 95 | 261 246 15 | [230, 231] [(0, 5, 5), (0, 4, 6)] [-1, 1]
+B(0,q-1,q+1) -> A(0,q,q), oriented: -10
+Small oriented B coefficients: [(0, 1, 2, 5, 8), (0, 1, 2, 6, 7)] [[22392, 266256], [-87552, -911136]]
+Small oriented B coefficients: [(0, 1, 2)] [[132, -408]]
+Python recurrence n, row (0-based): 8 0
+Python recurrence n, row (0-based): 8 10
+Python recurrence n, row (0-based): 8 20
+Python recurrence n, row (0-based): 8 30
+Python recurrence n, row (0-based): 10 0
+Python recurrence n, row (0-based): 10 10
+Python recurrence n, row (0-based): 10 20
+Python recurrence n, row (0-based): 10 30
+Python recurrence n, row (0-based): 10 40
+Python recurrence n, row (0-based): 10 50
+Python recurrence n, row (0-based): 10 60
+Python recurrence n, row (0-based): 10 70
+Python recurrence n, row (0-based): 10 80
+Python recurrence n, row (0-based): 10 90
+Python recurrence n, row (0-based): 10 100
+Python recurrence n, row (0-based): 10 110
+Python recurrence n, row (0-based): 10 120
+Python recurrence n, row (0-based): 10 130
+Python recurrence n, row (0-based): 10 140
+Python recurrence n, row (0-based): 10 150
+Python recurrence n, row (0-based): 10 160
+Python recurrence n, row (0-based): 10 170
+Python recurrence n, row (0-based): 10 180
+Python recurrence n, row (0-based): 10 190
+Python recurrence n, row (0-based): 10 200
+Python recurrence n, row (0-based): 10 210
+Python recurrence n, row (0-based): 10 220
+Python recurrence n, row (0-based): 10 230
+Python recurrence n, row (0-based): 10 240
+Checks passed.

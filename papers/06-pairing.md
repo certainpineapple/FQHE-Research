@@ -6,7 +6,9 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 在 t = 2/3 且 N = 4k+2 ≥ 10 的闭壳球面，四体和七体接触分别留下配对态和普通态。局部信号在大体系中仍可区分。另加四体耦合产生基态能量尖点。六体方向的零能量密度集合由两条直线与一条二次曲线给出。
 
-[H01](#interpolation) · [H04](#seven) · [H05](#limit) · [H06](#locus)
+[Review scope · 审查范围](../supplement/REVIEW.md)
+
+证明入口　[H01](#interpolation) · [H04](#seven) · [H05](#limit) · [H06](#locus)
 
 <details><summary>精确命题、适用范围与证明入口</summary>
 
@@ -58,23 +60,23 @@ H01 的共存尺寸上，两种非零响应均有正的每电子下界。取相�
 
 ![第 7 页](../pages/06-pairing/07.png)
 
-## Seven
-
-**附录 · H04 · 四体和七体项选择不同的分支**
-
 ![第 8 页](../pages/06-pairing/08.png)
 
 [Overview](../README.md) · [English](06-pairing.en.md) · [PDF](../pdf/06-pairing.pdf) · [LaTeX](06-pairing/zh.tex) · [Index](../RESULTS.md)
+
+## Seven
+
+**附录 · H04 · 四体和七体项选择不同的分支**
 
 ![第 9 页](../pages/06-pairing/09.png)
 
 ![第 10 页](../pages/06-pairing/10.png)
 
+![第 11 页](../pages/06-pairing/11.png)
+
 ## Locus
 
 **附录 · 六体方向与十二电子的最低次项**
-
-![第 11 页](../pages/06-pairing/11.png)
 
 ![第 12 页](../pages/06-pairing/12.png)
 
@@ -90,11 +92,11 @@ H01 的共存尺寸上，两种非零响应均有正的每电子下界。取相�
 
 [Overview](../README.md) · [English](06-pairing.en.md) · [PDF](../pdf/06-pairing.pdf) · [LaTeX](06-pairing/zh.tex) · [Index](../RESULTS.md)
 
+![第 17 页](../pages/06-pairing/17.png)
+
 ## Energy
 
 **附录 · 从局部次数到体能量**
-
-![第 17 页](../pages/06-pairing/17.png)
 
 ![第 18 页](../pages/06-pairing/18.png)
 
@@ -104,16 +106,20 @@ H01 的共存尺寸上，两种非零响应均有正的每电子下界。取相�
 
 [Overview](../README.md) · [English](06-pairing.en.md) · [PDF](../pdf/06-pairing.pdf) · [LaTeX](06-pairing/zh.tex) · [Index](../RESULTS.md)
 
+![第 21 页](../pages/06-pairing/21.png)
+
 ## Limit
 
 **附录 · 固定填充下的极限与尖点**
-
-![第 21 页](../pages/06-pairing/21.png)
 
 ![第 22 页](../pages/06-pairing/22.png)
 
 ![第 23 页](../pages/06-pairing/23.png)
 
 ![第 24 页](../pages/06-pairing/24.png)
+
+[Overview](../README.md) · [English](06-pairing.en.md) · [PDF](../pdf/06-pairing.pdf) · [LaTeX](06-pairing/zh.tex) · [Index](../RESULTS.md)
+
+![第 25 页](../pages/06-pairing/25.png)
 
 [Overview](../README.md) · [English](06-pairing.en.md) · [PDF](../pdf/06-pairing.pdf) · [LaTeX](06-pairing/zh.tex) · [Index](../RESULTS.md)

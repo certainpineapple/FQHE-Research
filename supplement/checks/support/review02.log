@@ -1,0 +1,8 @@
+((0, 1, 1), -3) 0
+((1, 0, 1), -2) 0
+X: all principal parts cancel
+angular identity h 2 passed with m symbolic
+angular identity h 3 passed with m symbolic
+order 1 Euler exponent polynomial 2*x**2 + x + 1
+order 2 Euler exponent polynomial x**2
+order 3 Euler exponent polynomial 2*x**8 + 2*x**7 + x**6 - x**5 + x**4 + x**2

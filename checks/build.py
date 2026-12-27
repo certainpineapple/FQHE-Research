@@ -47,6 +47,11 @@ numerals = [row[1] for row in catalog]
 rows=(base/'checks/results.txt').read_text('utf8').splitlines()
 results={k:(anchor,[zh,en],rows[j+1:j+3]) for j in range(0,len(rows),3)
          for k,anchor,zh,en in [rows[j].split('|')]}
+# Some results are stated in the physical discussion and proved in another section.
+proof_sections = json.loads((base/'checks/proof_sections.json').read_text('utf8'))
+def proof_key(k):
+    return proof_sections.get(k, results[k][0])
+
 def ids(i):
  return catalog[i][2].split()
 
@@ -91,8 +96,8 @@ def entry_link(page, target, i, chapter, offset=0, draw=False):
         x = 117 + pos * min(44, 416 / len(ids(i)))
         if draw:
             page.insert_text((x, 707), k, fontsize=9, fontname='hebo', color=(0, 0.4, 0.37))
-        page.insert_link({'kind': pdf.LINK_GOTO, 'from': pdf.Rect(x-3, 694, x+23, 713),
-                          'page': offset+chapter[results[k][0]]-1, 'to': pdf.Point(0, 0)})
+        page.insert_link({'kind': pdf.LINK_GOTO, 'from': pdf.Rect(x-2, 694, x+min(21,416/len(ids(i))-3), 713),
+                          'page': offset+chapter[proof_key(k)]-1, 'to': pdf.Point(0, 0)})
 
 
 def publish(i, en, source, raw):
@@ -102,11 +107,13 @@ def publish(i, en, source, raw):
         title = d.metadata['title']
         anchors = re.findall(r'^\\papersection\{(\w+)\}', source.decode('utf8'), re.M)
         chapters = d.get_toc()
+        if title != catalog[i][3][en]:
+            raise ValueError(f'{stem}: align the title in checks/papers.json with the PDF metadata')
         if (not title or not anchors or anchors[-1] != 'Credits' or
                 len(anchors) != len(set(anchors)) or len(anchors) != len(chapters)):
             raise ValueError(f'{stem}: check paper title, section keys and PDF bookmarks')
         chapter = {a: n for a, (_, _, n) in zip(anchors[:-1], chapters)}
-        missing = {results[key][0] for key in ids(i)} - chapter.keys()
+        missing = {a for key in ids(i) for a in (results[key][0], proof_key(key))} - chapter.keys()
         if missing:
             raise ValueError(f'{stem}: missing section bookmarks {missing}')
         if min(chapter.values()) != 2:
@@ -186,17 +193,23 @@ def web(i,en,stem,title,d,chapter,chapters):
     nav = (f"[Overview](../README.md) · [{'中文' if en else 'English'}]({alt}.md) · "
            f"[PDF](../pdf/{stem}.pdf) · [LaTeX]({names[i]}/{lang}.tex) · [Index](../RESULTS.md)")
     parts = ['# '+title, nav, credit, catalog[i][4][en]]
+    if any(k in new_ids for k in ids(i)):
+        parts.append('[Technical supplement · 技术附录](../supplement/README.md) · [Review scope · 审查范围](../supplement/REVIEW.md)')
+    else:
+        parts.append('[Review scope · 审查范围](../supplement/REVIEW.md)')
     if i == 0:
         parts.extend([['在 2/5，新增的六体投影是相对角动量 33 下的一条线性约束。系数的定义见式 (I.3)。',
                        'At 2/5 the additional six-body projection imposes one linear constraint at relative angular momentum 33. See (I.3) for the coefficients.'][en],
                       '> 49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0'])
     # Keep the physical introduction first. A result always links to the proof, even across reordering.
-    parts.append(' · '.join(f'[{k}](#{results[k][0].lower()})' for k in ids(i)))
+    parts.append(['证明入口　','Proofs　'][en] + ' · '.join(f'[{k}](#{proof_key(k).lower()})' for k in ids(i)))
     detail = ['精确命题、适用范围与证明入口','Statements, scope and proof links'][en]
     parts.append(f'<details><summary>{detail}</summary>')
     for k in ids(i):
         a,t,b = results[k]
-        parts.append(f"**[{k} · {t[en]}](#{a.lower()})**\n\n{b[en]}")
+        label = ['证明', 'Proof'][en]
+        extra = f' · [{label}](#{proof_key(k).lower()})' if a != proof_key(k) else ''
+        parts.append(f"**[{k} · {t[en]}](#{a.lower()})**{extra}\n\n{b[en]}")
     parts.append('</details>')
     dest = base/'pages'/stem
     dest.mkdir(exist_ok=True, parents=True)
@@ -241,39 +254,54 @@ def lean_coverage():
   table.append(f'| [{key}](lean/COVERAGE.md#{key.lower()}) | {en} | {zh} | {scope} |')
  return intro + '\n\n' + '\n'.join(table)
 
+new_ids = set('K01 K02 K03 K04 K05 B10 L01 L02 L03 L04 M01 M02 M03 M04 F08 I05 I06 N01 N02 N03 N04 N05'.split())
+
 def overview(titles):
     parts = ['# FQHE Research · 分数量子霍尔研究', credit,
              '[English guide](pdf/overview-en.pdf) · [中文导读](pdf/overview-zh.pdf) · '
              '[Collected papers](pdf/FQHE-en.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · '
              '[Results by ID · 按编号查证明](RESULTS.md)',
+             f'**{len(names)} bilingual papers · {len(results)} results · [Lean 4 proofs for {len(lean_results)} results](lean/COVERAGE.md)**\n\n'
+             f'**中英双语研究稿 {len(names)} 篇 · 共 {len(results)} 项结论 · [其中 {len(lean_results)} 项有完整 Lean 证明](lean/COVERAGE.md)**',
              '''## Overview
 
-An exact local parent Hamiltonian for **fully projected two-level Jain states** in the lowest Landau level selects a unique densest zero mode on the sphere. The construction covers the positive Jain sequence **ν = 2/(2p+1)** at nonnegative effective flux. Even p gives fermions (2/5, 2/9, …) and odd p gives bosons (2/3, 2/7, …). At 2/5 a single six-electron condition at relative angular momentum 33 resolves the degeneracy left by the lower-body terms.
+**Exact local parent Hamiltonians for fully projected Jain states.** On the sphere the [two-level sequence](RESULTS.md#a01) at **ν = 2/(2p+1)**, including **2/5**, has a unique densest zero mode for every integer p ≥ 1. Six-body interactions suffice and are minimal. For the [three-level sequence](RESULTS.md#k01) at **ν = 3/(3p+1)** the minimum is ten at **3/7** and six for **p ≥ 3**. These minima apply on sufficiently large closed shells with a uniform finite relative angular momentum cutoff and the same rotational scalar on every group of a given size. At [bosonic 3/4](RESULTS.md#k04) the lower bound concerns the specified determinant family only.
 
-Increasing the flux exposes extra zero modes. We count their composite-fermion content, identify what local interactions can select after projection and compute transport for pinned holes. Entanglement cuts distinguish the edge count of a chosen state from the full edge space of its Hamiltonian. The gap bounds refer to two deformed six-body endpoints. **The bulk gap at the physical Jain coupling remains open.**
+**Degeneracy and gap bounds on the 3/7 torus.** For N = 3n with n ≥ 4, [three contact Hamiltonians](RESULTS.md#n01) each have **77 zero modes**. The seven Jain states and the full kernel have the same mean Chern response. A [local three-electron measurement](RESULTS.md#n02) distinguishes the seven from their orthogonal complement. At fixed shape, magnetic length and coupling strengths, the [first positive energy](RESULTS.md#n03) above all 77 modes is at most **C/N²** for the ten-body and combined nine- and ten-body models. An [added thirteen-body channel](RESULTS.md#n05) selects the seven at fixed shape on sufficiently large shells. The gap of that modified model and the gap at the physical two-level Jain point remain open.
 
 ## 研究概述
 
-在最低朗道能级内，我们构造了**完全投影的两层 Jain 态的精确局域母哈密顿量**。球面上它给出唯一最密零模，覆盖非负有效磁通下整个正向序列 **ν = 2/(2p+1)**。偶数 p 给费米子（2/5、2/9 等），奇数 p 给玻色子（2/3、2/7 等）。在 2/5，相对角动量 33 下的一个六电子条件恰好解除低体项留下的简并。
+**完全投影 Jain 态的精确局域母哈密顿量。** 在球面上，[两层序列](RESULTS.md#a01) **ν = 2/(2p+1)** 对每个正整数 p 都有唯一最密零模，包含 **2/5**。选出该态所需的最小体数是六。[三层序列](RESULTS.md#k01) **ν = 3/(3p+1)** 在 **3/7** 需要十体，**p ≥ 3** 时降至六体。这些最小体数结论适用于充分大的闭壳，要求相对角动量截断统一有限，同一体数的各组施加相同的旋转标量相互作用。[玻色 3/4](RESULTS.md#k04) 的必要性结论限于指定的行列式切片族。
 
-增加磁通会产生额外零模。我们给出它们的复合费米子构型，研究完全投影后局域相互作用能选出哪些态，并计算钉扎空穴的电荷输运。在同一模型里，切割一个球面态得到的纠缠秩可以小于圆盘边缘零模数。闭隙上界适用于形变后的两个六体端点。**物理 Jain 点的体能隙仍未确定。**''',
+**3/7 环面上的简并与能隙。** 取 N = 3n、n ≥ 4，[三种接触模型](RESULTS.md#n01)各有 **77 个零模**。其中的 Jain 七维与完整核有相同的平均陈响应。[局域三电子测量](RESULTS.md#n02)可区分这七维与其在核内的正交补。固定环面形状、磁长和耦合强度，十体模型及九加十体模型在全部 77 个零模以上的[第一正能量](RESULTS.md#n03)至多为 **C/N²**。固定形状下，[加入十三体通道](RESULTS.md#n05)可在充分大的闭壳上选出 Jain 七维。修正模型的能隙和两层物理 Jain 点的能隙均未确定。''',
+             '[Derivations · 技术附录](supplement/README.md) · [Finite checks · 有限矩阵复算](supplement/CHECKS.md) · '
+             '[Internal review and scope · 交叉审查及适用范围](supplement/REVIEW.md)']
+    topics = [('Exact parents and minimum interaction order · 母哈密顿量与最小体数', (0,1)),
+              ('Charged sectors, locality and entanglement · 激发、局域性与纠缠', (2,3,4)),
+              ('Response, degeneracy and gaps · 响应、简并与能隙', (5,6,7,8)),
+              ('Laughlin states · Laughlin 态', (9,))]
+    guide = ['| Physics · 物理主题 | English | 中文 |','|---|---|---|']
+    for label, group in topics:
+        links = [' · '.join(f'[{numerals[i]}](papers/{names[i]}{suffix}.md)' for i in group) for suffix in ('.en','')]
+        guide.append(f'| {label} | {links[0]} | {links[1]} |')
+    parts.extend(['\n'.join(guide),
              '## Papers · 研究稿',
              '[Research roles · 研究分工](AI_CONTRIBUTIONS.md) · [References · 文献与范围](CITATIONS.md) · '
-             '[Reproduction · 复算与编译](VERIFICATION.md) · [Lean 4](lean/COVERAGE.md)']
+             '[Reproduction · 复算与编译](VERIFICATION.md) · [Lean 4](lean/COVERAGE.md)'])
     table = ['| Paper | English PDF | 中文 PDF | Online · 在线阅读 | LaTeX |','|---|---|---|---|---|']
     for i,name in enumerate(names):
         zh,en = titles[0][i],titles[1][i]
         table.append(f"| {numerals[i]} | [{en}](pdf/{name}.en.pdf) | [{zh}](pdf/{name}.pdf) | [English](papers/{name}.en.md) · [中文](papers/{name}.md) | [EN](papers/{name}/en.tex) · [中文](papers/{name}/zh.tex) |")
     parts.append('\n'.join(table))
     parts.extend(['## Physical results · 物理结论',
-                  'In Papers IV–VII, p is even and D = 2p+1. The parameter t changes a six-electron interaction. The Jain value is t = 3+1/p. The value t = 2/3 labels a coupling.\n\n第四至七篇固定正偶数 p，D = 2p+1。参数 t 控制六体相互作用，Jain 点为 t = 3+1/p。文中的 t = 2/3 是耦合参数，与填充率分开记。'])
+                  'Nφ counts flux quanta and Nφ<sup>∗</sup> denotes effective flux. On the sphere Nφ = 2Q. For k particles with total orbital angular momentum J the relative angular momentum is M = kQ − J. A magnetic component is written Jz or Mz. The exponent p is the power of the Jastrow factor. The two-level six-body coupling t has Jain value 3+1/p. A value t = 2/3 denotes a coupling. Roman numerals give reading order. File names preserve existing links.\n\nNφ 是磁通量子数，Nφ<sup>∗</sup> 是有效磁通。球面上 Nφ = 2Q，k 粒子组的总轨道角动量为 J，相对角动量为 M = kQ − J，磁量子数写作 Jz 或 Mz。p 为 Jastrow 实际指数。两层六体参数 t 在 Jain 点取 3+1/p，t = 2/3 表示耦合。罗马数字给出阅读次序，原文件名保留以维持链接。'])
     index = ['# Results · 成果索引',
-             '[Overview · 总览](README.md) · [Verification · 复算](VERIFICATION.md) · [Lean](lean/COVERAGE.md)',
-             f'{len(results)} indexed statements in eight papers. Each ID follows the result across revisions. The two titles link to the corresponding derivations.\n\n八篇稿件按物理问题组织，共 {len(results)} 项。编号跟随结论，点击中英文标题可跳至相应论证。有限体系的计算不能替代一般命题。']
+             '[Overview · 总览](README.md) · [Verification · 复算](VERIFICATION.md) · [Review · 审查记录](supplement/REVIEW.md) · [Lean](lean/COVERAGE.md)',
+             f'{len(results)} indexed statements in ten papers. Each ID follows the result across revisions. Follow a title to the statement. A separate proof link appears when the argument starts in a different section.\n\n十篇稿件按物理问题组织，共 {len(results)} 项。编号跟随结论，标题直达原文。若命题与证明分节，另列证明入口。有限体系的计算不能替代一般命题。']
     for i,(name,num,_,topic,summary) in enumerate(catalog):
         heading = f'{num} · {topic[1]} · {topic[0]}'
         parts.extend(['### '+heading, summary[1], summary[0]])
-        if i == 1:
+        if name == '02-charged':
             parts.append('''| Sphere · 球面 | Lowest CF branch · 最低分支 | Two-level image · 两层像 | Local kernel · 局域核 |
 |---|---:|---:|---:|
 | [One hole · 单空穴](papers/02-charged.en.md#singlehole), N = 2n+1, n ≥ 4 | n+2 | 2n+2 | 3n |
@@ -286,7 +314,11 @@ Increasing the flux exposes extra zero modes. We count their composite-fermion c
             index.append('### '+k)
             for en in (1,0):
                 stem = name + ('.en' if en else '')
-                index.append(f'**[{t[en]}](papers/{stem}.md#{a.lower()})**\n\n{b[en]}')
+                label = ['证明', 'Proof'][en]
+                extra = f' · [{label}](papers/{stem}.md#{proof_key(k).lower()})' if a != proof_key(k) else ''
+                index.append(f'**[{t[en]}](papers/{stem}.md#{a.lower()})**{extra}\n\n{b[en]}')
+            if k in new_ids:
+                index.append(f'[Derivation and certificates · 技术附录](supplement/README.md#{k.lower()})')
             if k in lean_results:
                 index.append(f'[Lean 4 · {k}](lean/COVERAGE.md#{k.lower()})')
     parts.extend(['## Lean 4', lean_coverage(),
@@ -304,8 +336,11 @@ def main():
     if unknown:
         parser.error('unknown paper: ' + ', '.join(sorted(unknown)))
     assigned = [key for i in range(len(names)) for key in ids(i)]
-    if len(results)*3 != len(rows) or sorted(assigned) != sorted(results) or not lean_results.keys() <= results.keys():
+    if not proof_sections.keys() <= results.keys() or len(results)*3 != len(rows) or sorted(assigned) != sorted(results) or not lean_results.keys() <= results.keys():
         raise ValueError('Malformed, duplicate or unassigned entry in checks/results.txt')
+    proof_map = (base / 'supplement/README.md').read_text(encoding='utf8')
+    if not new_ids <= set(results) or any('### '+k+'\n' not in proof_map for k in new_ids):
+        raise ValueError('Missing supplement entry')
     selected = [i for i, name in enumerate(names) if not args.papers or name in args.papers]
     languages = [en for en, lang in enumerate(['zh', 'en']) if args.lang in (None, lang)]
     jobs = {(en, i): papers / names[i] / ('en.tex' if en else 'zh.tex')

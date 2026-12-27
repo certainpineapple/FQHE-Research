@@ -1,0 +1,17 @@
+C: k 2 F 2 direct [1, 1, 1] target [1, 1, 1]
+C: k 3 F 4 direct [1, 1, 2, 2, 2, 1, 1] target [1, 1, 2, 2, 2, 1, 1]
+C: k 4 F 7 direct [0, 0, 1, 2, 4, 4, 6, 6, 7, 6, 6, 4, 4, 2, 1, 0, 0] target [0, 0, 1, 2, 4, 4, 6, 6, 7, 6, 6, 4, 4, 2, 1, 0, 0]
+verified k<=4, unshifted width 1
+verified k<=4, unshifted width 2
+verified k<=4, unshifted width 3
+verified k<=4, unshifted width 4
+verified k<=4, unshifted width 5
+verified k<=4, unshifted width 6
+verified k<=4, unshifted width 7
+verified k<=4, unshifted width 8
+k=5, D t=16..20 [2, 4, 8, 12, 18]
+k=5, F=10, C t=10..25 [0, 0, 0, 0, 0, 0, 2, 4, 8, 11, 15, 17, 21, 22, 24, 24]
+verified k=5, unshifted width 5
+verified k=5, unshifted width 6
+verified k=5, unshifted width 7
+verified k=5, unshifted width 8

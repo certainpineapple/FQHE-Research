@@ -1,0 +1,28 @@
+N F k m rank 9 16 4 6 1
+N F k m rank 9 16 5 14 1
+N F k m rank 9 16 5 15 1
+N F k m rank 9 16 6 25 2
+N F k m rank 9 16 6 26 1
+N F k m rank 9 16 7 37 1
+N F k m rank 9 16 7 38 2
+N F k m rank 9 16 7 39 4
+N F k m rank 9 16 8 54 7
+N F k m rank 9 16 8 55 6
+N F k m rank 9 16 8 56 2
+N F k m rank 9 16 9 72 3
+PASS shell_9.json.gz 31 contacts, 13597 derivatives, exact Riesz norms and within-block ranks
+N F k m rank 12 23 4 6 1
+N F k m rank 12 23 5 14 1
+N F k m rank 12 23 5 15 1
+N F k m rank 12 23 6 25 2
+N F k m rank 12 23 6 26 1
+N F k m rank 12 23 7 37 1
+N F k m rank 12 23 7 38 2
+N F k m rank 12 23 7 39 4
+N F k m rank 12 23 8 54 7
+N F k m rank 12 23 8 55 6
+N F k m rank 12 23 8 56 2
+N F k m rank 12 23 9 73 13
+N F k m rank 12 23 9 74 12
+N F k m rank 12 23 10 95 3
+PASS shell_12.json.gz 56 contacts, 256368 derivatives, exact Riesz norms and within-block ranks

@@ -5,7 +5,7 @@
 \geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
 \definecolor{sea}{HTML}{00675F}
 \definecolor{navy}{HTML}{19334E}
-\newcommand{\papertitle}{Fractional charge and exchange of fully projected Jain quasiholes on a torus}
+\newcommand{\papertitle}{Twist response, pinning and transport on the torus}
 \hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -66,26 +66,22 @@
 \newcommand{\bfx}{\mathbf x}
 \newcommand{\bk}{\mathbf k}
 \newcommand{\ve}{\varepsilon}
+\newcommand{\paperhead}[1]{{\par\medskip\bfseries\color{sea}#1\par\smallskip}}
 \begin{document}
-{\color{sea}\large FQHE Research \quad / \quad 04}\par\bigskip
+{\color{sea}\large FQHE Research \quad / \quad VI}\par\bigskip
 {\LARGE\bfseries\color{navy}\papertitle}\par
-{\large\color{sea}Pumping charge and exchanging holes within the lowest Landau level}\par\medskip
+{\large\color{sea}Branch selection and geometric charge}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
-
-{\color{sea}\bfseries Local pins resolve composite-fermion occupations}\par
-At filling $2/5$, fixing two quasihole positions still leaves a choice of which composite-fermion level each hole occupies. Pair pins at both sites leave twenty zero modes. Adding a three-body pin at one site selects an upper-level hole there and halves the count. With both sites resolved, five states remain.
-
-{\color{sea}\bfseries One circuit of a hole}\par
-Move one pin around the torus. All three spaces give the same mean pumped charge. With both holes in the upper level, the magnitude of the adiabatically pumped charge approaches this value for every initial state and boundary twist as the system grows.
-\paperformula{\begin{array}{c|ccc} \dim\ker H&20&10&5\\[2pt]\hline |\overline Q|/e&1/5&1/5&1/5\end{array}}
-
-{\color{sea}\bfseries Exchanging two holes}\par
-Hold the center fixed. Move the relative coordinate counterclockwise along half the boundary of a centered fundamental parallelogram. Parallel transport in the physical electronic inner product, followed by subtraction of the uniform magnetic phase, gives the limiting five-dimensional exchange matrix
-\paperformula{ e^{3\pi i/5}\,I_5 .}
-We treat the positive-field two-level fermionic Jain sequence. We take the adiabatic limit at each size before increasing the area at fixed torus shape. The exchange result concerns the specified path. The last appendix treats a different interaction at the point supporting paired defects.
-\par\vfill{\footnotesize Research manuscript for review. ChatGPT contributed to the derivation and writing.}\clearpage
-
-\setlength{\parskip}{.4em}
+\paperhead{Two transport measurements}
+Varying both electronic boundary phases gives the twist Chern number $C_{\rm tw}$. Replacing one twist by the pin position along a cycle gives the mixed Chern number $C_{\rm mix}$ governing the mean charge pumped by a hole.\par
+The closed-shell response of the original interaction averages over its full kernel $Z$ of rank $R$. At $3/7$ the seven-state entry gives the geometric Chern number of the subbundle $\mathcal J$ spanned by magnetic translates of the fully projected Jain state.\par
+\paperformula{\begin{array}{c|ccc}\nu& R&|C_{\rm tw}|&|C_{\rm tw}|/R\\\hline 2/5\quad(\mathcal J=Z)&5&2&2/5\\3/7\quad(\mathcal J)&7&3&3/7\\3/7\quad(Z)&77&33&3/7\end{array}}
+\paperhead{Pinning a hole}
+At $2/5$ resolving the levels of two separated holes reduces the dimension from 20 to 10 to 5. The equal-weight, twist-averaged charge remains $e/5$, where $e>0$ is the magnitude of the electron charge. Once both holes occupy the upper level, the charge pumped in one cycle approaches this value exponentially for every initial unit vector.\par
+At $3/7$ a three-electron pin retains a moving branch of seven one-hole states. If isolated, its equal-weight, twist-averaged charge is $e/7$. At fixed electronic twists the original model also admits stationary solutions with exactly zero current along any pin trajectory.\par
+All adiabatic limits are taken at fixed size first. The exchange bound applies to the path specified below. Paper VII determines the full three-level closed-shell kernel, its local distinguishability and upper bounds on positive energies.\par
+\vfill{\footnotesize\color{sea}FQHE Research \quad G01, G04, G05, I01--I06}\par
+\clearpage
 \papersection{Response}{Charge and exchange of quasiholes}
 \subsection*{\large\color{sea}Resolving positions and levels}
 Consider spin-polarized electrons in the lowest Landau level (LLL) on a flat torus. Attach a positive even number $p$ of vortices to each electron, fill two composite-fermion (CF) $\Lambda$ levels and project the full product orthogonally to the LLL. This gives the Jain state at filling $\nu=2/D$, where $D=2p+1$. At a closed shell, its collective magnetic translates span exactly the $D$ zero modes of the local six-body parent Hamiltonian.
@@ -115,14 +111,33 @@ This exchanges two upper-level holes while keeping their separation of order the
 The estimate controls the full unitary matrix. A Chern number only constrains the integrated curvature trace. Appendices D and E first suppress the traceless part by magnetic translations and then integrate over half a cell using inversion of the relative coordinate. The curvature can still vary strongly with separation, leaving general exchange paths open.
 
 Appendix G gives a contrast. Changing the six-body parameter from $3+1/p$ to $2/3$ allows two paired defects at the flux of a single hole. Moving one pumps a charge of magnitude approaching $e/(2D)$. This requires a change in interaction. All transport results take the adiabatic limit at fixed size before increasing the area. They give neither a bulk gap in the thermodynamic limit nor a uniform operation time.
+\papersection{Twists}{I05 · Mean Hall response of three filled levels}
+Take three $\Lambda$ levels of $n$ orbitals each and attach two vortices to every electron. A closed shell has $N=3n$, $\FS=n$ and $\FP=7n$. The phases of the two electronic boundaries are $2\pi\varphi_i$ with $\varphi_i\in\mathbb R/\mathbb Z$. The integer $C_{\rm tw}$ is the integral of the trace of the Berry curvature over these parameters divided by $2\pi i$, with the conventions of Appendix C.\par
+Consider the ten-body, nine-plus-ten-body or fourth-through-tenth-body interactions of Paper VII, defined in Appendix H. For $n\ge4$ they share a 77-dimensional kernel $Z$ containing the seven-dimensional $\mathcal J$. Changing twists translates every electron. Both spaces transform covariantly. Appendix H gives the response of any such rank-$R$ family,\par
+\paperformula[I05.1]{|C_{\rm tw}|=RN/\FP,\qquad (R,|C_{\rm tw}|)=(7,3),\ (77,33).}
+The equal-weight closed-shell state of the original interaction is $P_Z/77$, with $P_Z$ the orthogonal projector onto $Z$. The seven states of $\mathcal J$ are degenerate with the other seventy zero modes. Their entry in (I05.1) uses only magnetic translation covariance. Treating them alone as the adiabatic ground space would require isolating them from the other zero modes. The two ranks yield the same ratio $|C_{\rm tw}|/R$, although a fixed-disk measurement in Paper VII distinguishes the two sectors.\par
+\papersection{Pinned}{I06 · Moving and stationary branches of one hole}
+Remove a CF from any of the three levels at fixed $\FS=n$. The particle and flux numbers satisfy\par
+\paperformula{N=3n-1,\quad \FP=2N+n=7n-2,\quad 3\FP-7N=1,\quad n\ge3 .}
+Let $\mathcal C$ span the fully projected states for all vacant orbitals and all factor twists compatible with the electronic boundaries. Write $V_\eta$ for the projected family with a top-level vacancy fixed at $\eta$, defined precisely in Appendix H. Write the holomorphic electronic state as $\Psi=\Delta P$, where the odd theta product $\Delta$ supplies one simple zero per pair and $P$ is symmetric.\par
+The ordinary pin measures the alternating term of degree three of three electrons at $\eta$. Requiring it to vanish for all spectator coordinates $z'$ gives\par
+\paperformula{K_\eta=\{\Psi=\Delta P:P(\eta,\eta,\eta,z')=0\text{ for all }z'\}.}
+For each of the three models separately let $Z_{\rm free}$ denote its unpinned kernel at this flux. Appendix H proves\par
+\paperformula[I06.1]{\begin{gathered}\dim\mathcal C=3\FP,\qquad \mathcal C\cap K_\eta=V_\eta,\qquad\dim V_\eta=7,\\
+\dim Z_{\rm free}\ge11\FP,\qquad\dim(Z_{\rm free}\cap K_\eta)\ge6\FP+21.\end{gathered}}
+Within $\mathcal C$ the pin excludes vacancies in either lower level. In the full electronic space at least $6\FP$ independent states satisfy the pin at every position. At fixed electronic twists these are stationary solutions of the time-dependent equation with exactly zero current throughout any pin trajectory. The moving seven-dimensional branch has mixed Chern number of magnitude one. Interpreting $e/7$ as the measured equal-weight, twist-averaged charge requires isolating this branch. At $n=3$ there are only eight electrons and the nine- and ten-body terms vanish identically.\par
 \clearpage
-
 \papersection{Torus}{Appendix A · G01 · Electronic boundaries, local interaction and densest zero modes}
+This appendix proves the electronic zero-mode theorems for a closed shell and for holes all selected in the upper level. Local orders and the six-body relation bound the number of independent amplitudes of any solution. Fully projected determinants then realize those amplitudes. Appendix C starts the response calculation and Appendix H treats three levels separately.\par
 \subsection*{\large\color{sea}1\quad Flux and closed shells}
 
 Fix $\tau_2=\operatorname{Im}\tau>0$ and write $E_\tau=\C/(\ZZ+\tau\ZZ)$. In the lowest Landau level (LLL) the electronic wave function $\Psi$, with the Gaussian removed, is holomorphic on the cover and alternating. Each coordinate $z_i$ separately obeys the same twists $\boldsymbol\varphi=(\varphi_1,\varphi_2)\in(\mathbb R/\ZZ)^2$, with all others fixed.
 \toruseq{g:bc}{\begin{aligned}\Psi(\ldots,z_i+1,\ldots)&=e^{2\pi i\varphi_1}\Psi,\\ \Psi(\ldots,z_i+\tau,\ldots)&=e^{2\pi i\varphi_2-\pi i\FP(\tau+2z_i)}\Psi .\end{aligned}}
 Use area measure on a fundamental cell with weight $e^{-2\pi\FP(\operatorname{Im}z)^2/\tau_2}$ per coordinate. At positive integral flux $d$ the first period gives frequencies $\ZZ+\varphi_1$, and the second relates coefficients separated by $d$. This gives $d$ guiding-center orbitals in a Landau level. The first excited level is obtained by raising those same orbitals.
+Denote this one-particle holomorphic space by $\mathcal H_{d,\boldsymbol\varphi}$. The electronic space is $\bigwedge^N\mathcal H_{\FP,\boldsymbol\varphi}$. For the precise count write $f=\sum_r c_r e^{2\pi i r z}$, $r\in\ZZ+\varphi_1$. Substitution into the second boundary yields\par
+\paperformula{c_{r+d}=e^{\pi i\tau(d+2r)-2\pi i\varphi_2}c_r,\qquad
+c_{r+ld}=e^{\pi i\tau(dl^2+2lr)-2\pi i l\varphi_2}c_r.}
+Each residue modulo $d$ supplies one free coefficient and $\tau_2>0$ gives Gaussian convergence in both directions.\par
 
 Write $\Phi_r^{(d)}(\boldsymbol\theta)$ for the Slater determinant filling the lowest $r$ levels at flux $d$ and twists $\boldsymbol\theta$. Closing two CF levels requires $N=2n$ and $\FS=n$. A filled lowest level of $N$ particles supplies flux $N$, so its $p$th power brings the total to $\FP=n+pN=Dn$. Add twists modulo one.
 \toruseq{g:jain}{\begin{gathered}\boldsymbol\theta+p\boldsymbol\omega=\boldsymbol\varphi,\qquad D=2p+1,\\ \Psi_{\mathrm J}=\PP_{\LLL}^{(Dn)}\!\left[\Phi_2^{(n)}(\boldsymbol\theta)\big(\Phi_1^{(N)}(\boldsymbol\omega)\big)^p\right].\end{gathered}}
@@ -139,6 +154,7 @@ Use the odd theta function to set
 Here $E(x)=x+O(x^3)$ with zeros precisely at lattice points. Shifts by $1,\tau$ multiply it by $-1,-e^{-\pi i(\tau+2x)}$, respectively. For any $s$ electrons write their coordinates as $u+x_j$. Let $\Ord_s$ denote the lowest total degree in the $x_j$ that can be nonzero as a function of the center and the other electrons. First require
 \toruseq{g:lower}{\boxed{\Psi=\Delta(z)^{p-1}P,\qquad P\ \text{holomorphic},\quad P\ \text{symmetric},\qquad(\Ord_3P,\Ord_4P,\Ord_5P)\ge(2,6,11).}}
 A zero of order at least $p-1$ for every pair allows simultaneous division by all pair factors. The pair diagonals are distinct irreducible divisors, and the boundary conditions provide all lattice translates of their zeros. Since $p-1$ is odd, $P$ is symmetric. Fermi statistics already gives the pair condition for $p=2$.
+The restrictions below act on the quotient $P$. Near a diagonal take $x_s=0$ and let the last electron be the center $u$. Grade the holomorphic expansion in the remaining relative coordinates by total degree. The first degree with a coefficient not identically zero is $\Ord_sP$, with value $+\infty$ for the zero function. Cancellation on a special approach can only raise its order.\par
 
 With $z'$ denoting spectators, divide holomorphically before making each substitution. Define
 \toruseq{g:ops}{\begin{aligned} C_uP(z')&=P(u,u,z'),\\ A_uP(z')&=\left.\frac{C_uP(x,z')}{E(x-u)^2}\right|_{x=u},\qquad B_uP(z')=\left.\frac{A_uP(y,z')}{E(y-u)^4}\right|_{y=u}.\end{aligned}}
@@ -195,6 +211,9 @@ Restrict to $z=z^0+v x$ with integral $v$ and write $Q(v)$ for the one-variable 
 Integrating the logarithmic derivative around a fundamental cell shows that a nonzero holomorphic section has as many zeros, counted with multiplicity, as its degree. A single negative direction forces the entire section to vanish. On a degree-zero line one zero forces vanishing along the whole line.
 
 For all functions here the two period multipliers in direction $e_i$ are a constant and a constant times $e^{-\pi i(\tau M_{ii}+2(Mz)_i)}$, where $M$ is the degree matrix. If the form depends only on sums that extend to an integral invertible change of coordinates, both multipliers in each remaining direction are constant. Fourier expansion along the first period then leaves at most one frequency compatible with the second. Up to a fixed nowhere-zero exponential the function depends only on the sums. For positive definite integral $M$ the dimension is $\det M$. The second periods relate coefficients within each frequency coset modulo $M\ZZ^d$, leaving one free number per coset. Symmetry of $M$ ensures consistency, and positivity gives Gaussian decay and local uniform convergence.
+Explicitly, remove a linear exponential to make the real periods trivial and absorb the remaining constant multipliers into $\xi$. Comparing coefficients of $f(z)=\sum_\nu c_\nu e^{2\pi i\nu^{\mathsf T}z}$ gives\par
+\paperformula{c_{\nu+Mm}=\exp\!\big(\pi i\tau m^{\mathsf T}Mm+2\pi i\tau m^{\mathsf T}\nu+2\pi i m^{\mathsf T}\xi\big)c_\nu,\qquad m\in\ZZ^d.}
+This is the frequency-coset count used below. If $M$ has null directions one must first check their flat multipliers and only then count the remaining positive definite part.\par
 
 \subsection*{\large\color{sea}5\quad Triples, pairs and singles}
 Take $r$ triples, $\ell$ pairs and $v$ singles at positions $u,w,y$. Each triple starts by merging a pair, so $k$ pairs are merged in total. Put
@@ -304,13 +323,18 @@ On the common kernel in \eqref{g:lower} we can take the six-body measurement to 
 \toruseq{g:measure}{\boxed{(12t-8)B_*-4(t-1)E_*+t^2 C_* .}}
 To verify this, put $\delta_6(x)=\prod_{i<j\le6}(x_j-x_i)$ for the local ordinary Vandermonde. Temporarily omit the spectator factor common to the leading six-body term and compute $a_{il}$ from $\delta_6^{p-1}R$, where $R$ is the degree-18 part in Section 2. Write
 \paperformula{r_{il}=[0,0,2+i,4-i,5+l,7-l]R .}
-The first two and the first four exponents each attain the local lower bound on their sum. Hence every difference in $\delta_6^{p-1}$ crossing from one pair to another can supply powers only to the later pair. Within each pair the smaller exponent is at most one step above its minimum. Thus the two indices of $r$ each transform by $(r_0,r_1)\mapsto(r_0,r_1-(p-1)r_0)$ to give $a$. Consequently
+The first two and the first four exponents each attain the local lower bound on their sum. Hence every difference in $\delta_6^{p-1}$ crossing from one pair to another can supply powers only to the later pair. Within each pair the smaller exponent is at most one step above its minimum. Thus the two indices of $r$ each transform by $(r_0,r_1)\mapsto(r_0,r_1-(p-1)r_0)$ to give $a$.
+\paperformula{\begin{pmatrix}a_{00}&a_{01}\\a_{10}&a_{11}\end{pmatrix}
+=U\begin{pmatrix}r_{00}&r_{01}\\r_{10}&r_{11}\end{pmatrix}U^{\mathsf T},\qquad
+U=\begin{pmatrix}1&0\\1-p&1\end{pmatrix},\qquad
+\begin{pmatrix}1&0\\p+1&1\end{pmatrix}U=\begin{pmatrix}1&0\\2&1\end{pmatrix}.}
+Left multiplication selects the second pair of exponents and right multiplication by the transpose selects the third. Combining both as in \eqref{g:coeff} gives\par
 \toruseq{g:three}{\begin{aligned}
  B_*&=2r_{00}+r_{01}=\alpha+\beta/4,\\
  E_*&=2r_{00}+r_{10}=\beta,\qquad
  C_*=4r_{00}+2r_{01}+2r_{10}+r_{11}=c .
 \end{aligned}}
-For the last equalities, extract $[v^{12}x^2y^4]$ and $[v^6x^5y^7]$ from $R(0,0,v,v,x,y)$ in \eqref{g:shape}, then set $y=x$ and extract $[v^6x^{12}]$. The orders for three and five particles are at least two and eleven. Thus a pair of total degree six contributes only the splits $(2,4),(3,3),(4,2)$, and the last pair of total degree twelve only $(5,7),(6,6),(7,5)$. Substitution into \eqref{g:measure} gives $(12t-8)\alpha+(2-t)\beta+t^2c$, exactly the left side of \eqref{g:six}. Restoring the spectator factor leaves the vanishing condition unchanged. By Paper II, (B.19) and (B.20), we may also use $E_*=-4a_{00}$ to eliminate $a_{10}$. Multiplication by $p^2$ then gives Paper I, (22).\par
+For the last equalities, extract $[v^{12}x^2y^4]$ and $[v^6x^5y^7]$ from $R(0,0,v,v,x,y)$ in \eqref{g:shape}, then set $y=x$ and extract $[v^6x^{12}]$. The orders for three and five particles are at least two and eleven. Thus a pair of total degree six contributes only the splits $(2,4),(3,3),(4,2)$, and the last pair of total degree twelve only $(5,7),(6,6),(7,5)$. Substitution into \eqref{g:measure} gives $(12t-8)\alpha+(2-t)\beta+t^2c$, exactly the left side of \eqref{g:six}. Restoring the spectator factor leaves the vanishing condition unchanged.\par
 
 \textbf{Two leading six-particle terms after projection.} At $s=6$ in \eqref{g:localorder}, precisely $j=3,4$ attain order eighteen. Fix the grouping of the exterior electrons. At equality every internal derivative acts on an internal difference. The other factors are evaluated at the common center and depend on the internal grouping only through the two occupation counts. Summing over internal assignments with their signs gives a linear combination of the following two local determinants, with absent assignments contributing zero. Write $e_i=x^i$, $d_i=x^i\partial_x/p-\lambda i x^{i-1}$ and $d_0=\partial_x/p$. Then
 \toruseq{g:localdet}{R_j=\delta_6^{1-p}
@@ -318,6 +342,20 @@ For the last equalities, extract $[v^{12}x^2y^4]$ and $[v^6x^5y^7]$ from $R(0,0,
 One determinant index runs through the six coordinates and the other through the displayed operators. The derivatives act only on $\delta_6^p$ to the right. The term $-\lambda i x^{i-1}$ comes from differentiating an ordinary monomial of $D_B$ in \eqref{g:group}. The same subcluster order bounds show that $R_j$ satisfies the lower-body conditions of Section 2.\par
 
 \textbf{Direct calculation of the three coefficients.} Reorder the operators in \eqref{g:localdet} as $d_0,e_0,d_1,e_1,d_2$ and a last column $e_2$ or $d_3$. The respective signs are $+,-$. Use $e_0,e_1$ to remove the multiplication terms of $d_1,d_2$. The shifts of the input powers are now $-1,0,0,1,1,2$. In \eqref{g:coeff} the first two and the first four variables simultaneously reach their minimum total degrees. Thus each Vandermonde in $\delta_6^p$ assigns $\{0,1\},\{2,3\},\{4,5\}$ to the three successive pairs, and the column shifts must be grouped in the displayed order. Columns of equal shift still require an alternating sum.\par
+More explicitly, regard $e_j,d_j$ as columns with six electronic components. The last column $L$ is $e_2$ or $d_3$ respectively. The two column additions are\par
+\paperformula{\begin{aligned}
+ [d_0\ e_0\ d_1\ e_1\ d_2\ L]
+\begin{pmatrix}
+ 1&0&0&0&0&0\\
+ 0&1&\lambda&0&0&0\\
+ 0&0&1&0&0&0\\
+ 0&0&0&1&2\lambda&0\\
+ 0&0&0&0&1&0\\
+ 0&0&0&0&0&1
+\end{pmatrix}
+&=[d_0\ e_0\ x\partial_x/p\ e_1\ x^2\partial_x/p\ L].
+\end{aligned}}
+For each copy of $\delta_6$ the exponent sum in the first $k$ rows is at least $\binom k2$. With shifts $s_i$ in increasing order the sum in any surviving term is at least $p\binom k2+\sum_{i=1}^k s_i$. At $k=2,4$ the bounds are $p-1,6p$. The target attains both, so no excess from a Vandermonde or a choice of shifts can be offset elsewhere.\par
 
 The first pair has output $(0,p-1)$. With $d_0$ in the first position the input power is one, so its coefficient $-p$ times the derivative weight $1/p$ gives $-1$. In the second position the input power is $p$, again giving $-1$ after the exchange sign. The other column receives input powers $p-1,0$, respectively. Its weight is affine in the input power, so we may extract $-2$ and replace the input by its mean $(p-1)/2$.\par
 
@@ -433,6 +471,7 @@ Returning to the physical range $b\ge3$, the readings in \eqref{g:spanread} have
 \subsection*{\large\color{sea}Separating the two local conditions}
 Fix $h\ge1$ distinct sites, $b\ge\max(3,h+1)$ and the flux in \eqref{g:flux}. Impose $H(u)\mid C_uP$ at all sites. In \eqref{g:ops}, start with a generic third coordinate, divide by the second power of the difference and take the limit. This gives $H(u)\mid A_uP$. Impose $A'_{\eta_a}P=0$ as well for $a\in J\subseteq\{1,\ldots,h\}$. Denote the kernel by $\Z_J$. We prove
 \toruseq{i:dim}{\boxed{\dim\Z_J=D\,2^{h-|J|}.}}
+For the upper bound we use only electronic contact conditions. For the lower bound we start with Slater determinants of specified vacancy levels and cancel the residual pair amplitude after projection at each site.\par
 \subsection*{\large\color{sea}A lower bound on the maximal pair count}
 \textbf{Lemma B1.} The pair pins and the bulk conditions alone force the maximal pair count of a nonzero solution to satisfy $k\ge b$.
 
@@ -458,7 +497,8 @@ This is impossible for $v<2a$. Otherwise $r_B\ge a$, so $2r_B+r_S+v=2a+h$ gives 
 
 \subsection*{\large\color{sea}An upper bound for each level}
 Use $T_{k,r}$ of \eqref{g:T} and group the evaluations by $k+r$. Set
-\toruseq{i:fil}{\mathcal L_i=\{P\in\Z_J:T_{k,r}=0\ \text{if }k\ge b,\ k+r>b+i\}.}
+\toruseq{i:fil}{\mathcal L_i=\{P:\Delta^{p-1}P\in\Z_J,\quad T_{k,r}(P)=0\ \text{if }k\ge b,\ k+r>b+i\}.}
+We identify the electronic kernel with its symmetric quotients via $\Psi=\Delta^{p-1}P$ for dimension counts. Inner products are always taken on the electronic states.\par
 Lemma B1 gives $\mathcal L_{-1}=0$. In $\mathcal L_i$, take $k+r=b+i$. Adding a pair or converting a pair to a triple gives zero, so \eqref{g:max} applies. In \eqref{g:quot}, change $H^2$ to $H$ for each triple, leaving all else unchanged. Call the quotient $\Phi_r$. With $j=h-i$ we obtain
 \toruseq{i:level}{\begin{aligned}k&=b+i-r,\quad \ell=b+i-2r,\quad v=h-2i+r,\quad r\le i,\\ Q_{\Phi_r}&=j\sum_\alpha u_\alpha^2+i\sum_\gamma y_\gamma^2+Q_K(L+2R,L+R+Y).\end{aligned}}
 If maximal $k+r$ had $i>h$, then $r\ge2i-h\ge2$ and two triples moving oppositely would give negative degree. Thus $\mathcal L_h=\Z_J$.
@@ -492,6 +532,13 @@ For several sites retain derivatives of the coefficients. Put $D_\varnothing=1$.
 \toruseq{i:rec}{[D_L]_{\ni i}=D_{L\setminus\{i\}}\circ\big(r_i((S\setminus L)\cup\{i\})\partial_i\big),\qquad W_S=\sum_{L\subseteq S}D_LP_{S\setminus L}.}
 The part containing both derivatives $i,j$ may be computed in either order. For $R=(S\setminus L)\cup\{i,j\}$ both routes compose $D_{L\setminus\{i,j\}}$ with the same multiplier below and $\partial_i\partial_j$, proving consistency.
 \toruseq{i:compat}{r_j(R) r_i(R\setminus\{j\})=r_i(R) r_j(R\setminus\{i\})=-E(\eta_i-\eta_j)^2 r_i(R) r_j(R).}
+For instance, moving derivatives to the right of their coefficients for $L=\{i,j\}$ gives\par
+\paperformula{\begin{aligned}
+D_{\{i,j\}}={}&r_j(S)r_i(S\setminus\{j\})\partial_j\partial_i\\
+&+r_j(S)(\partial_jr_i(S\setminus\{j\}))\partial_i+
+r_i(S)(\partial_ir_j(S\setminus\{i\}))\partial_j .
+\end{aligned}}
+The coefficient of the double derivative agrees in either order. For general $L$, every term contains a derivative and \eqref{i:compat} reconciles any two choices of index. Thus \eqref{i:rec} fixes every coefficient.\par
 For $i\in S$, pair the term with $i\notin L$ with that for $L\cup\{i\}$. The part of the latter without $\partial_i$ vanishes under $C_i$. The rest combines to
 \toruseq{i:cancel}{D_L C_i\big(P_{S\setminus L}+r_i(S\setminus L)\partial_i P_{S\setminus(L\cup\{i\})}\big)=0.}
 Here $D_L$ commutes with $C_i$. For $i\notin S$, no derivative acts at that site and both pins survive.\qend
@@ -515,6 +562,10 @@ In this parallel orbital frame, use slow time $s$ and $\hbar=1$. Write $i\ve\dot
 \toruseq{i:adiab}{\begin{aligned}\psi_1&=iR_H\dot\psi_0+\chi,\qquad \Pi\chi=\chi,\quad \Pi\dot\chi=-i\Pi\partial_s(R_H\dot\psi_0),\quad \chi(0)=0,\\ \psi_2&=iR_H\dot\psi_1,\qquad \psi_{\rm app}=\psi_0+\ve\psi_1+\ve^2\psi_2.\end{aligned}}
 Integrating in a parallel frame fixes $\chi$. Since $\Pi\dot\psi_0=\Pi\dot\psi_1=0$, the residual is $i\ve^3\dot\psi_2$ and the initial error is $O(\ve^2)$. Integrating the residual with unitary evolution and dividing by $\ve$ gives error $O(\ve^2)$ throughout. Differentiating $\Pi H=0$ yields
 \toruseq{i:dc}{\begin{aligned}\Pi\partial_{\varphi_1}H\,\Pi&=0,\qquad\Pi\partial_{\varphi_1}H\,R_H=-(\partial_{\varphi_1}\Pi)(1-\Pi),\\ -\ve^{-1}\langle\psi,\partial_{\varphi_1}H\,\psi\rangle&=2\Img\langle\dot\psi_0,(\partial_{\varphi_1}\Pi)\psi_0\rangle+O(\ve).\end{aligned}}
+In detail, write $A=\langle\dot\psi_0,(\partial_{\varphi_1}\Pi)\psi_0\rangle$. The sum of the two first-order matrix elements of the twist derivative is\par
+\paperformula{2\operatorname{Re}\langle\psi_0,(\partial_{\varphi_1}H)iR_H\dot\psi_0\rangle
+=2\operatorname{Re}(-i\bar A)=-2\operatorname{Im} A .}
+The current contributes the opposite sign. Integrating with $ds/(2\pi)$ gives the $s,\varphi_1$ component of curvature in the pump.\par
 The second line is the first-order cross term from \eqref{i:adiab}. The kernel component $\chi$ drops out. Integrate in $ds$ and take the limit to obtain \eqref{i:pump}. Error constants may depend on size and path.
 
 \subsection*{\large\color{sea}From position multipliers to the mean charge}
@@ -572,6 +623,12 @@ This is a phased permutation matrix times the displayed factor, so its operator 
 
 Fix $p,h,\tau$. Vary relative positions through one holomorphic coordinate $s$ at fixed center. Write $P_\sigma$ for the block projections of Lemma D1 and $\langle\cdot\rangle$ for center averaging. Set
 \toruseq{i:avg}{\begin{aligned}G&=wV^\dagger V,\qquad A=\langle G\rangle=\sum_\sigma a_\sigma P_\sigma,\qquad a_\sigma>0,\\ J_s&=\partial_s V-VA^{-1}\partial_s A,\quad k_\sigma=\partial_{\bar s}\partial_s\log a_\sigma,\quad K_s=\sum_\sigma k_\sigma P_\sigma,\\ B&=wV^\dagger J_s,\quad C=wJ_s^\dagger J_s,\quad \langle B\rangle=0,\quad\langle C\rangle=A K_s .\end{aligned}}
+Since $w$ is independent of $s$, $\partial_{\bar s}\partial_s A=\langle w(\partial_s V)^\dagger\partial_s V\rangle$. Expanding the product gives\par
+\paperformula{\begin{aligned}
+\langle C\rangle&=\partial_{\bar s}\partial_s A-(\partial_{\bar s} A)A^{-1}(\partial_s A)\\
+&=\sum_\sigma\left(\partial_{\bar s}\partial_s a_\sigma-
+\frac{|\partial_s a_\sigma|^2}{a_\sigma}\right)P_\sigma=A K_s .
+\end{aligned}}
 For the last line expand the square using $\partial_s A=\langle wV^\dagger\partial_sV\rangle$. In particular $k_\sigma\ge0$. Write $\widetilde X=A^{-1/2}XA^{-1/2}$ and $u_s=\max_\sigma\sqrt{k_\sigma}$. For $\epsilon=C_0 e^{-c\FP}$ with constants depending only on the fixed parameters, we have
 \toruseq{i:bounds}{\begin{aligned}\|\widetilde G-I_R\|&\le\epsilon,\quad \|\partial_Z\widetilde G\|+\|\partial_{\bar Z}\widetilde G\|\le\FP\epsilon,\quad \|\partial_{\bar Z}\partial_Z\widetilde G\|\le\FP^2\epsilon,\\ \|\widetilde B\|&\le\epsilon u_s,\qquad\|\partial_{\bar Z}\widetilde B\|\le\FP\epsilon u_s,\qquad\|\widetilde C-K_s\|\le\epsilon u_s^2.\end{aligned}}
 Indeed the integrated norms of $VA^{-1/2}v$ and $J_s A^{-1/2}v$ for any unit vector $v$ are $1$ and at most $u_s$. They obey the same scalar boundary conditions, and $A$ commutes with $U_i$. Applying \eqref{i:fourier} to two unit directions gives the suppression at frequency $\FP(n_1,n_2)$
@@ -620,6 +677,8 @@ Follow $\partial\mathcal D$ counterclockwise from a corner to its opposite. Nega
 Extend one orthonormal basis by parallel transport along rays from the origin. Opposite rays have identical projectors and hence identical frames at the endpoints of the half circuit. Parametrize the swept region $\mathcal D_+$ by $s\rho(t)$ with $0\le s\le1$. In radial gauge $\ha_s=0$, and $\ha_t=0$ at the origin. By \eqref{i:curv},
 \toruseq{i:radial}{\ha_t(1,t)=\int_0^1\hf_{st}(s,t)\,ds,\qquad \int_{\mathcal D_+} f\,dx\,dy=b/4.}
 Compare the transport $W$ with the transport $W_0$ given by scalar curvature $2\pi i f I_D$. Differentiate $W_0^\dagger W$. The unitaries on the two sides preserve norm, so integration gives
+\paperformula{\frac d{dt}(W_0^\dagger W)=-W_0^\dagger\big(\ha_t-\ha_t^{(0)}\big)W,\qquad
+\ha_t^{(0)}=2\pi i I_D\int_0^1 f(\rho)\frac{\partial(x,y)}{\partial(s,t)}\,ds .}
 \toruseq{i:half}{\|W_{\rm ex}-e^{-2\pi i b/4}I_D\|\le \int_{\mathcal D_+}\|\hf_{xy}-2\pi i f I_D\|\,dx\,dy\le\frac{\pi b\epsilon}{(1-\epsilon)^2}.}
 This argument keeps path ordering. Joining the physical trajectories gives a parallelogram with half the side lengths. Subtract the uniform phase for charge magnitude $e/D$ and use $\cm-b=2g$ to obtain
 \toruseq{i:ex}{\boxed{\left\|e^{2\pi i\cm/4}W_{\rm ex}-e^{i\pi g}I_D\right\|_{\op}\le C\FP e^{-c\FP}.}}
@@ -633,6 +692,10 @@ The constants are uniform in disk center, twists and upper-hole positions. The n
 \subsection*{\large\color{sea}Translation selection for particle matrices}
 Define $\Gamma_k(\sigma)=\binom Nk\tr_{k+1,\ldots,N}\sigma$, extended by zero on the $k$-fold LLL tensor product. Restrict both arguments to $B^k$ to obtain $\Gamma_{k,B}$. Let $X,Y$ be unitary one-electron magnetic translations by $1/\FP$ of the two cycles, with $XY=e^{2\pi i/\FP}YX$. The matrices $W_{a,b}=X^aY^b$, indexed modulo $\FP$, form an orthogonal basis. Each nontrivial translation acquires a phase different from one under conjugation by $X$ or $Y$, so its trace vanishes. Hence
 \toruseq{i:weyl}{\delta\Gamma_k:=\Gamma_k(\sigma)-\Gamma_k(\sigma')=\FP^{-k}\sum_{\mathbf a,\mathbf b} c_{\mathbf a,\mathbf b}\bigotimes_{j=1}^k W_{a_j,b_j},\qquad |c_{\mathbf a,\mathbf b}|\le 2\binom Nk .}
+Let $\mathsf R_B$ restrict a one-particle function to the disk, with adjoint given by extension by zero. The difference of the restricted matrices is\par
+\paperformula{\delta\Gamma_{k,B}=\FP^{-k}\sum_{\mathbf a,\mathbf b} c_{\mathbf a,\mathbf b}
+ \bigotimes_{j=1}^k(\mathsf R_B W_{a_j,b_j}\Pi_{\LLL}\mathsf R_B^\dagger).}
+This separates two estimates. For small total displacement translation symmetry controls the coefficients. For large displacement we estimate the one-body kernels themselves.\par
 The coefficients are expectation differences of the inverse translations times $\binom Nk$. Extend a tensor by identities on the remaining electrons to obtain $O$. Conjugation by the two collective translations acts by $e^{2\pi i m_i/\FP}$, where $m_i$ are the signed, interchanged sums $\sum a_j,\sum b_j$ reduced to representatives of least absolute value.
 
 At a closed shell the collective translations act irreducibly on the $D$-dimensional kernel because their commutation phase is a primitive $D$th root. Their $D$th powers are scalar there, so $O$ compresses to zero if either $Dm_i$ fails to be a multiple of $\FP$. When $m_1=m_2=0$ the compression commutes with both translations, making it scalar and giving zero difference as well. Remaining terms have some $|m_i|\ge\FP/D$. Only the collective translations must preserve antisymmetry. Individual tensors may be defined on the entire tensor product before compression.
@@ -701,6 +764,9 @@ All $v=0$ evaluations thus vanish. Given vanishing for $v-1$, we can further div
 \subsection*{\large\color{sea}Step 2 · Determining all electronic states}
 Only $d=0,\ m'=a=k$ remains. Every nonzero solution admits exactly $k$ pairs, so this evaluation is injective. Relative single motions have degree zero, leaving dependence on the singles only through $Z_0$. If two centers coincide, move one single there and compensate with another to keep the sum fixed. The five-body bound gives zero. Symmetry permits division by $\Delta(w)^2$. Only two sums remain, with degree matrix
 \toruseq{i:pairM}{\begin{aligned} Q_{T/\Delta(w)^2}&=\mathcal B_1(W,Z_0)+2W^2=(W,W+Z_0)M_{\rm p}(W,W+Z_0)^{\mathsf T},\\M_{\rm p}&=\begin{pmatrix}p+5&p-1\\p-1&p+1\end{pmatrix},\qquad\det M_{\rm p}=4D .\end{aligned}}
+Substituting $U_A=W,\ U_B=W+Z_0$ verifies the reduction explicitly,\par
+\paperformula{(p+5)W^2+2(p-1)W(W+Z_0)+(p+1)(W+Z_0)^2
+=(4p+4)W^2+4pWZ_0+(p+1)Z_0^2.}
 The flat multipliers cancel along relative directions, and both sums extend to a unimodular change of variables, giving dimension at most $4D$. At zero twist replace $K,e_B$ in \eqref{g:theta} by $M_{\rm p},e_A$ to define $\Theta_j^{\rm p}$. Since $e_A^{\mathsf T}M_{\rm p}^{-1}e_A=(p+1)/(4D)$ is reduced, $j e_A$ visits all $4D$ cosets. Let $A$ be a subset of $k$ electrons and $B$ its complement, with respective coordinate sums $U_A,U_B$. Form
 \toruseq{i:pairV}{V_j=\Delta(z)^{p-1}\sum_{|A|=k}\Delta(z_A)^6\Delta(z_B)^2 \prod_{i\in A}H(z_i)\,\Theta_j^{\rm p}((U_A,U_B);\Xi e_A),\qquad \Xi=\eta_1+\eta_2 .}
 First-period electron signs are positive since $N-1$ and the powers contributed by the extra differences are even. In the second period the individual square coefficients are $(p-1)N+6k+2$ and $(p-1)N+2(3k+1)$, both equal to $\FP$. The remaining quadratic form $-(p-1)(U_A+U_B)^2-6U_A^2-2U_B^2$ is cancelled by $M_{\rm p}$. The linear position term is cancelled by $\Xi e_A$. Thus every term has the required electronic boundary.
@@ -712,6 +778,180 @@ The factor $2^k$ counts two equal-sign assignments per pair. Both sums can vary 
 \subsection*{\large\color{sea}Step 3 · Returning to the physical electronic metric}
 Increasing the first position by one gives $(-1)^k$ from the $k$ factors $E$ and $e^{2\pi i\gamma j}$ from the theta column. Adding $\tau$ gives $(-1)^k e^{-\pi i k\tau-2\pi i k\eta_1+2\pi i U_A}$ from the differences. Shifting the theta summation index by $e_A$ contributes $e^{-\pi i\gamma\tau-2\pi i(U_A+\gamma\Xi)}$ and sends $j$ to $j+1$. The electronic exponentials cancel. The other position behaves identically, giving the second set of data in \eqref{i:bc} with $c_0=0$. The same electronic translations preserve these local equations, verifying all hypotheses of Appendix D. Equation \eqref{i:fixed} with $L=2D$ now gives \eqref{i:pairresult}. This did not assume that the four blocks gave mutually orthogonal states in the original electronic inner product.\qend
 
+\papersection{TwistProof}{Appendix H · Three-level contacts and twist Chern number}
+\paperhead{Definition H1 · Electronic amplitudes being tested}
+Use \eqref{g:bc} and \eqref{g:prime}. At any center expand $k$ electrons simultaneously in local holomorphic coordinates $w_i$ and keep total degree $t$. Put $\partial_i=\partial/\partial w_i$ and $V_k=\prod_{i<j}(w_j-w_i)$. The allowed alternating homogeneous polynomials form the space\par
+\paperformula[H.1]{D_{k,t}=\spann\left\{\det_{ij}(w_j^{a_i}\partial_j^{r_i})V_k^2\
+\middle|\ \begin{gathered}a_i\ge0,\ r_i\in\{0,1,2\},\ (a_i,r_i)\text{ distinct},\\ \sum_i(a_i-r_i)=t-k(k-1)\end{gathered}\right\}.}
+For each $t\le T$, $C(k,T)$ projects the amplitude onto the orthogonal complement of $D_{k,t}$, squares its norm, sums over subsets and integrates over centers. Use the planar normalization $w^a/\sqrt{a!}$, keeping the spectator inner product. A zero mode must pass each test pointwise. Terms involving more electrons than present vanish.\par
+\paperformula[H.2]{\begin{aligned}
+ H_{10}&=C(10,95),\qquad H_{9+10}=H_{10}+C(9,72),\\
+ H_{\rm jet}&=\sum_{k=4}^{10} C(k,T_k),\qquad (T_4,\ldots,T_{10})=(8,17,28,41,57,75,95).
+\end{aligned}}
+\paperhead{Lemma H2 · Response fixed by a common translation}
+Suppose the rank-$R$ space at zero twist is invariant under both elementary magnetic translations and common translations generate the other fibers. Write $S=\sum z_i$ and $\rho=\tau\varphi_1-\varphi_2$. For a basis $f_a$ at zero twist use the frame\par
+\paperformula[I05.2]{F_a(z;\varphi)=e^{2\pi i\varphi_1 S} f_a(z_1+\rho/\FP,\ldots,z_N+\rho/\FP).}
+In \eqref{g:bc} the new phase on the second cycle is set by $\tau\varphi_1-\rho=\varphi_2$. At zero twist put\par
+\paperformula{T_1f(z)=f(z+\one/\FP),\quad
+T_2f(z)=e^{\pi i N\tau/\FP+2\pi i S}f(z+\tau\one/\FP).}
+Let $U_i$ be the constant matrices of $T_i$ in this basis. Substitution in the frame $\mathscr F$ with columns $F_a$ gives\par
+\paperformula{\mathscr F(\varphi_1,\varphi_2+1)=\mathscr F U_1^{-1},\quad
+\mathscr F(\varphi_1+1,\varphi_2)=e^{-\pi iN(\tau+2\rho)/\FP}\mathscr F U_2.}
+In the determinant of the second transition the scalar phase increases by $2\pi RN/\FP$ as $\varphi_2$ increases by one. The first transition has no winding. The boundary integral of \eqref{i:chern} gives $|C_{\rm tw}|=RN/\FP$. Integrality also follows by taking determinants in $T_1T_2=e^{2\pi iN/\FP}T_2T_1$.\par
+The tests in (H.2) run over all centers. Translation changes the center and local frame. Each homogeneous part of a common symmetric analytic factor is a sum of symmetrized monomials, which distribute among the rows of (H.1). The tests through every lower degree are therefore preserved. The Jain family is covariant because projection commutes with magnetic translations. The only closed-shell input from N01 of Paper VII is the pair of ranks $7,77$. Substitution of $N/\FP=3/7$ proves (I05.1). A fixed pin breaks this covariance and requires a separate calculation.\par
+\paperhead{Definition H3 · Vacancy column and projection}
+From now on $N=3n-1$. Choose $n$ holomorphic orbitals $f_j$ at flux $n$. In the filled determinant rows are $(r,j)$ with $r=0,1,2$. Electronic columns contain $(\nabla_n^r f_j)(z_i)$ with $\nabla$ as in the derivation of \eqref{g:project}. For a vacancy at level $h$, append the column $\mathbf1_{r=h} f_j(\xi)$. Raise only the actual electronic columns. Multiply by two filled determinants at flux $N$ and project the entire product orthogonally into the electronic LLL. Denote the resulting family by $\Psi_h(b,c,\xi)$, where $b,c$ are the two center parameters of the filled factors.\par
+\paperformula[H.3]{\mathcal C_{\ge h}=\spann_{j\ge h,b,c,\xi}\{\Psi_j(b,c,\xi)\},\qquad
+ \mathcal C_{\ge3}=0,\quad \mathcal C=\mathcal C_{\ge0},\quad V_\eta=\spann_{b,c}\{\Psi_2(b,c,\eta)\}.}
+A linear combination of orbitals vanishing at every $\xi$ is zero. Thus the evaluation columns span all vacant orbitals. Expand the three levels by assigning columns to colors $A,B,C$, in the order $r=0,1,2$, of sizes $n-\mathbf1_{r=h}$. Let $U_r$ be the coordinate sum in that color and $S=\sum U_r$. By the filled-level factorization in Section 7 of Appendix A the product before raising, up to constants and a common electronic exponential, is\par
+\paperformula[H.4]{\begin{aligned}
+&\Delta(z)^2\prod_r\Delta(z_r)\prod_{x\in z_h}E(x-\xi)
+ \prod_r\theta(U_r+\alpha+\mathbf1_{r=h}\xi)\,\theta(S+b)\theta(S+c),\\
+&\theta(u)=\sum_{j\in\ZZ}e^{\pi i\tau j^2+2\pi iju},\qquad
+\alpha=r_{\rm tw}-b-c,\quad r_{\rm tw}=\tau(\varphi_1-\kappa)-(\varphi_2-\kappa),\quad \kappa=(n-1)/2 .
+\end{aligned}}
+Here $z_r$ lists the electrons in color $r$. The same-color and vacancy factors contribute the sign $(-1)^{n-1}$ for every electron, so the common exponential $e^{2\pi i(\varphi_1-\kappa)S}$ restores \eqref{g:bc}. Redistributing this exponential among factors mixes lower rows into raised rows. We handle the mixing in successive quotients.\par
+For one electron put $a=n$, $b'=2N$, let $f,g$ be the two holomorphic factors and set $A(z)=\pi(z-\bar z)/\operatorname{Im}\tau$. At the second raising a constant term must be retained.\par
+\paperformula[H.5]{\begin{aligned}
+\nabla_a^{(u)}&=\frac a{\FP}(\nabla_a^{(u)}+\nabla_{b'}^{(v)})+
+  \frac{b'\nabla_a^{(u)}-a\nabla_{b'}^{(v)}}{\FP},\\
+\PP_{\LLL}[(\nabla_a^r f)g]&=\left.\left(\frac{b'\partial_u-a\partial_v}{\FP}\right)^r f(u)g(v)\right|_{u=v=z}
+  +\mathbf1_{r=2}\frac{ab'}{\FP}(\partial A)fg,\qquad r=0,1,2 .
+\end{aligned}}
+The two parts commute. On the diagonal the first is a multiple of the total raising operator, so projection kills all terms containing it. The connection of the second part, $ab'(A(u)-A(v))/\FP$, vanishes on the diagonal. Only one more differentiation can leave the displayed constant. Expand along the spectator columns. The cluster input is $V_k^2$ times a symmetric analytic factor. The product rule leaves rows of differential order at most two. Distributing each symmetric power among the rows as in (H.1) gives zero for any repeated row. Thus $\mathcal C\subseteq Z_{\rm free}$.\par
+\papersection{Vacancies}{Appendix H · Ranks of projected vacancies}
+\paperhead{Lemma H4 · One magnetic multiplet per level}
+Put $\mathcal Q_h=\mathcal C_{\ge h}/\mathcal C_{\ge h+1}$. Then $\dim\mathcal Q_h=\FP$ for each $h=0,1,2$. For the upper bound consider changing the imaginary periods of $b,c$ or redistributing the common exponential. The rows transform by\par
+\paperformula{\begin{pmatrix}1\\\nabla\\\nabla^2\end{pmatrix}(e^{\lambda z}f)
+=e^{\lambda z}\begin{pmatrix}1&0&0\\\lambda&1&0\\\lambda^2&2\lambda&1\end{pmatrix}
+\begin{pmatrix}f\\\nabla f\\\nabla^2 f\end{pmatrix}.}
+Undo this matrix on the electronic columns. Its inverse acting on the vacancy column at level $h$ adds components only at $r>h$. These disappear in $\mathcal Q_h$ after projection. Hence (H.4) determines all quotient multipliers. For the auxiliary variables $b,c,\xi$ the sum of squared shifts of the theta arguments is\par
+\paperformula[H.6]{\begin{aligned}
+2(b+c)^2+(\xi-b-c)^2+b^2+c^2+(n-1)\xi^2
+&=(b,c,\xi)G_n(b,c,\xi)^{\mathsf T},\\
+G_n&=\begin{pmatrix}4&3&-1\\3&4&-1\\-1&-1&n\end{pmatrix},\qquad\det G_n=7n-2 .
+\end{aligned}}
+All mixed terms with the electrons cancel. Each of $b,c$ gives $-S$ from the colors and $S$ from a filled level. The $\xi$ terms are $U_h$ from the deficient center and $-U_h$ from the vacancy factors. Expand along real periods. Imaginary periods relate Fourier coefficients at indices differing by $G_n\ell$, $\ell\in\ZZ^3$, by a nonzero scalar. Each coset thus contributes at most one vector, giving the bound $\det G_n$. At fixed $\xi$ the leading two-by-two block gives at most seven.\par
+\paperhead{Lower bound from five electrons left after triple coincidences}
+In $P=\Psi/\Delta$ first coalesce $n-2$ triples at $y_i$ and set $W=\sum_i y_i$. Bring the last five electrons near $v$. Each triple needs at least three internal derivatives to reduce the squared differences from degree six to the alternating degree three. Out of $3n-h$ derivatives at most $6-h$ remain. The last five start with degree twenty, have at least two further same-color differences and lose ten on division by the alternating factor. Thus their order is at least\par
+\paperformula{20+2-10-(6-h)=6+h.}
+At equality every triple uses one electron of each color, with $\det(1,\partial,\partial^2)_{\rm rows}V_3^2=132V_3$. The last five contain $2-\mathbf1_{r=h}$ electrons of each respective color. Keep the highest derivative terms of (H.5), normalizing the derivative on the squared differences to coefficient one. For the local orbital power $w^m$ use $m^{\underline j}=m(m-1)\cdots(m-j+1)$, with empty product one. Then\par
+\paperformula[H.7]{R_*=\frac{2N}{n},\quad
+L_{r,m}=\sum_{j=0}^{\min(r,m)}\binom rj(-R_*)^j m^{\underline j}w^{m-j}\partial_w^{r-j},
+\quad B_h=\det[L_{r,m}^{(i)}]\,V_5^2,\quad 0\le m<2-\mathbf1_{r=h}.}
+The alternating shape is $B_h$, and the symmetric shape is $B_h/V_5$. The surviving powers between triples are $18+3-9=12$, and those between a triple and the five are $30+5-15=20$. Divide out $\Delta(y)^{12}\prod_i E(v-y_i)^{20}$ and the electronic exponential. In (H.4), $S=3W+5v$, the deficient sum is $W+v$ and the other two sums are $W+2v$. Up to a fixed nonzero constant, the external coefficient is therefore\par
+\paperformula[H.8]{\begin{aligned}
+B_n^{\rm ext}(y,v;b,c,\xi)
+&=E(v-\xi)\prod_i E(y_i-\xi)\,\theta(W+v+\xi+\alpha)\\
+&\qquad{}\times\theta(W+2v+\alpha)^2\theta(3W+5v+b)\theta(3W+5v+c).
+\end{aligned}}
+Here and in the next lemma only two labeled coefficients are needed. Order rows by increasing $(r,m)$ and write $[0,1,2,i,j]B_h$ for the coefficient of these successive powers of the five coordinates. The final column follows the order of the middle column.\par
+\paperformula[H.9]{\begin{array}{c|cc|rr}
+h&\multicolumn{2}{c|}{(i,j)}&\multicolumn{2}{c}{[0,1,2,i,j] B_h}\\\hline
+0&(5,8)&(6,7)&22392&-87552\\
+1&(5,9)&(6,8)&-3240&9360\\
+2&(6,9)&(7,8)&684&-2580
+\end{array}}
+To evaluate the table let $a,b'$ run over permutations of $0,\ldots,4$, $u_l=a_l+b'_l$ and $d_l=u_l+m_l-r_l$. Discard contributions whose sorted $d$ differs from the target. Otherwise sum the following expression with sorting permutation $\sigma_d$. The first two signs are from $V_5^2$ and the third antisymmetrizes the outer determinant.\par
+\paperformula{\operatorname{sgn}(a)\operatorname{sgn}(b')\operatorname{sgn}(\sigma_d)
+\prod_{l=1}^5\sum_{j=0}^{\min(m_l,r_l)}\binom{r_l}j(-R_*)^j m_l^{\underline j}u_l^{\underline{r_l-j}}.}
+The product (H.8) is not identically zero and (H.9) proves the shape is nonzero. Higher vacancies have strictly higher order, so the restriction is nonzero and well defined on $\mathcal Q_h$. Common translations preserve each vacancy family and the kernel of the restriction. Since $3\FP-7N=1$, $T_2$ moves a $T_1$ eigenvalue through $\FP$ distinct values. Thus the nonzero quotient has dimension at least $\FP$, attains the upper bound and has no proper nonzero invariant subspace. Hence (H.8) is injective on the quotient. This argument also holds for $n=2$ with no outside triples.\par
+\paperhead{Lemma H5 · Excluding the two lower vacancies}
+If $\Psi\in\mathcal C_{\ge h}\cap K_\eta$, its image in $\mathcal Q_h$ has a representative with $\xi=\eta$. First put one outer triple at $\eta$. Direct substitution into (H.8) gives\par
+\paperformula[H.10]{\begin{aligned}
+B_n^{\rm ext}((\eta,y'),v;b,c,\xi)
+&=E(\eta-\xi)B_{n-1}^{\rm ext}(y',v;b+3\eta,c+3\eta,\xi),\\
+r'_{\rm tw}&=r_{\rm tw}+7\eta,\qquad \alpha'=\alpha+\eta .
+\end{aligned}}
+The scalar factor, nonzero on an open dense set of parameters, does not change the span. Lemma H4 gives restriction rank $\FP-7$, leaving at most seven dimensions. To see that $\xi=\eta$ supplies all seven, first treat the three sums $U=(U_0,U_1,U_2)^{\mathsf T}$ as independent. Define\par
+\paperformula[I06.2]{\mathbf t=(1,1,1)^{\mathsf T},\quad\mathbf v=(0,0,1)^{\mathsf T},\quad K=I_3+2\mathbf t\mathbf t^{\mathsf T},\quad \det K=7,\quad K^{-1}=I_3-\tfrac27\mathbf t\mathbf t^{\mathsf T}.}
+\paperformula[H.11]{\Theta_j(U;\beta)=\sum_{\substack{p\in\ZZ^3\\\mathbf t^{\mathsf T}p\equiv j\ (7)}}
+ e^{\pi i\tau p^{\mathsf T}K^{-1}p+2\pi i p^{\mathsf T}(U+K^{-1}\beta)},\quad
+ \beta=r_{\rm tw}\mathbf t+\eta e_h,\quad j=0,\ldots,6.}
+Here $e_h$ denotes the unit vector for color $h$ and $e_2=\mathbf v$. Since $K\ZZ^3=\{p:\mathbf t^{\mathsf T}p\equiv0\bmod 7\}$, each of the seven cosets yields one Fourier recursion. Assign indices $a_0,a_1,a_2,q_1,q_2$ to the five level-one theta factors in (H.4). With $s=\sum_r a_r$ the frequencies in $b,c$ and in $U$ satisfy\par
+\paperformula{\ell_i=q_i-s,\quad p_r=a_r+q_1+q_2,\qquad
+\mathbf t^{\mathsf T}p=7s+3(\ell_1+\ell_2).}
+At fixed $\ell_i,p$ one recovers $s$, then $q_i,a_r$, so no frequency cancels. Varying $\ell_i$ yields all seven cosets. In (H.8) the two other sums agree, and $W+v,W+2v$ vary independently. A combination vanishing identically on this diagonal would be divisible by $E(U_i-U_j)$. Along $e_i-e_j$ its degree would fall from $2$ to $2-4=-2$. Thus the combination vanishes everywhere. This proves the seven-dimensional statement for a fixed vacancy column.\par
+\paperhead{Second restriction · Ruling out cancellation across levels}
+For $h=0$ or $1$, write the state as such a representative plus a member of $\mathcal C_{\ge h+1}$. Bring the five to $\eta$ and extract $[0,1,2]$ in three of them at $\eta$. This coefficient must vanish because the lowest internal factor of $\Delta$ is $V_3$. The deficient color supplies $E(v-\eta)$, raising the input degree by one. Its sole row in (H.7) therefore changes from $m=0$ to $m=1$. Derivatives on this very zero are included in $L_{h,1}$. A vacancy at level $h+1$ may contribute its ordinary leading term at the same degree.\par
+To check for other contributions, one additional derivative spent outside can only change a single triple from $012$ to $112$ or $022$. The remaining five then have counts\par
+\paperformula{\begin{array}{c|cc}
+h&112&022\\\hline
+0&(2,1,2)&(1,3,1)\\
+1&(3,0,2)&(2,2,1)
+\end{array}}
+When the deficient color is present it supplies a further vacancy zero. In the sole case with that color absent, $(3,0,2)$ already has four same-color differences instead of two. Neither case contributes. Losing two derivatives or using the constant in (H.5) costs still more. If all triples stay $012$, the internal vacancy zero leaves no further derivative to spare. This exhausts the adjacent degree.\par
+Take the powers of row $h+1$ in (H.9) and use the same permutation sum. The first column is the modified shape, the second the ordinary $B_{h+1}$. The vector of the two external coefficients lies in the kernel of the corresponding matrix,\par
+\paperformula[H.12]{\begin{aligned}
+M_0&=\begin{pmatrix}72(45R_*-49)&-3240\\-720(13R_*-14)&9360\end{pmatrix},\qquad\det M_0=-362880,\\
+M_1&=\begin{pmatrix}-72(19R_*-11)&684\\24(215R_*-123)&-2580\end{pmatrix},\quad\det M_1=-24192 .
+\end{aligned}}
+The external coefficient of the first column must vanish. It is (H.8) divided by $E(v-\eta)$ at $v=\eta$, where the three sums $U_r+\eta\mathbf1_{r=h}$ all equal $W+2\eta$. Restriction to this line is injective. Indeed magnetic translations along $\mathbf t/7,\tau\mathbf t/7$ preserve it. By $K\mathbf t=7\mathbf t$ they multiply the columns by $e^{2\pi ij/7}$ and shift $j$ to $j+3$, respectively, up to a common frame. An invariant kernel is zero or the full space. The nonzero product in (H.8) as a function of the free $W$ excludes the latter. Applying $M_0,M_1$ in order removes the bottom and middle vacancies.\par
+Finally take $h=2$. At $\xi=\eta$ choose occupied top orbitals vanishing at $\eta$. Their minimum degree shift $m-r$ is $-1$. For the other levels the minima are $0,-1$. Only $(r,m)=(1,0),(2,1)$ have shift $-1$, and rows cannot repeat. The squared triple differences of degree six lose at most two degrees and stay above three. All seven columns pass the pin, so (H.10) gives $\mathcal C\cap K_\eta=V_\eta$.\par
+\papersection{Unpinned}{Appendix H · Additional electronic zero modes}
+\paperhead{Lemma H6 · Independent solutions under the same pin}
+We construct four families outside $\mathcal C$. The first three pass the ordinary pin at every position and each has at least $2\FP$ dimensions. The fourth contributes at least $2\FP$ dimensions before pinning and fourteen at a specified pin. Only lower bounds are needed.\par
+Use color sizes $n,n,n-1$ and sums $U$. Sum over all labeled colorings and bijections $\pi:A\to B$. Let $\xi$ be a free position, $\delta,\gamma$ complex parameters and $d=(1,-1,0)^{\mathsf T}$. Start with the symmetric quotient\par
+\paperformula[H.13]{\begin{aligned}
+G&=\Delta(A)^2\Delta(B)^2\Delta(C)^2
+\prod_{a,b} E(b-a)\prod_{a,c} E(c-a)\prod_{b,c}E(c-b),\qquad D_\delta(z)=\frac{E(z+\delta)}{E(z)},\\
+P_0&=\sum_{A,B,C,\pi}G\prod_{c\in C}E(c-\xi)\,\Theta_j(U;r_{\rm tw}\mathbf t+\delta d+\xi\mathbf v)
+  \prod_{a\in A}D_\delta(\pi(a)-a).
+\end{aligned}}
+Restore $\Delta(z)$ and the exponential of (H.4). Same-color cubic and cross-color quadratic differences give each $A,B$ electron $3(n-1)+2(2n-1)=7n-5$ powers. For $C$ the count is $3(n-2)+4n+1=7n-5$ including the vacancy zero. The diagonal of $K$ adds three and its off-diagonal entries cancel the other coordinates. Matched edges give $e^{\pm2\pi i\delta}$ under the respective imaginary translations of $A,B$. The vacancy gives $e^{2\pi i\xi}$. The theta parameters cancel these multipliers, giving the required electronic boundaries.\par
+Modify a summand before summing to produce three more families. For $P_A,P_C$ multiply by $\sum_{a<a'}\wp(a-a')$ or $\sum_{c<c'}\wp(c-c')$, respectively, with the Weierstrass function of periods $1,\tau$ and principal part $z^{-2}$. For $P_\triangle$ mark one matched edge $a\to b$ and $c\in C$ and replace\par
+\paperformula{D_\delta(b-a)\ \longmapsto\ D_{\delta+\gamma}(b-a)D_\gamma(c-b)D_\gamma(a-c).}
+Sum over marks. Each triangle vertex has one incoming and one outgoing edge, so new phases cancel. The factors of $G$ remove all poles. With cluster counts $a,b,c$ one starts with $\binom k2+\binom a2+\binom b2+\binom c2$ differences. Matching removes at most $\min(a,b)$, with at most two further losses for the other families. Minimizing over $a+b+c=k$ gives symmetric orders\par
+\paperformula{(\Ord_4,\ldots,\Ord_{10})\ \ge\ (4,8,14,22,30,40,52).}
+Adding back $\binom k2$ strictly exceeds each cutoff in (H.2). All four families lie in $Z_{\rm free}$. In $P_0$ only matched $AB$ pairs can coincide. The extra same-color pair allowed in $P_A,P_C$ still leaves an uncanceled difference in any triple. Only the marked triangle in $P_\triangle$ can form a coincident triple. Thus at most one triple survives and at $\xi=\eta$ it contains $E(\eta-\xi)$, passing the pin as well.\par
+\paperhead{Dimension of the pair restriction}
+Coalesce $n$ pairs in $P_0$ at $w_1,\ldots,w_n$, leaving $s=n-1$ single electrons $x_i$. Put $Y=\sum w_i$, $X=\sum x_i$. Each pair must be matched and both assignments give the same $E(\delta)$. The powers between pairs, between singles and between a pair and a single are six, two and two, respectively. Dividing out these factors and nonzero constants gives\par
+\paperformula[H.14]{E(\delta)^n\prod_{i=1}^s E(x_i-\xi)\,
+\Theta_j((Y,Y,X)^{\mathsf T};r_{\rm tw}\mathbf t+\delta d+\xi\mathbf v).}
+In (H.11) put $u=p_0+p_1,\ v=p_0-p_1,\ w=p_2$. Direct substitution gives\par
+\paperformula{\begin{gathered}
+p^{\mathsf T}K^{-1}p=(u,w)M^{-1}(u,w)^{\mathsf T}+v^2/2,\qquad
+M=\begin{pmatrix}10&4\\4&3\end{pmatrix},\quad\det M=14,\\
+u+w\equiv j\pmod7,\qquad v\equiv u\pmod2 .
+\end{gathered}}
+The series in $\delta$ have disjoint even and odd frequencies $v$, each nonzero. The common $E(\delta)^n$ does not change the span. The index $j$ and parity of $u$ label the fourteen cosets of $M\ZZ^2$. Thus for $s\ge1$ fixed $\xi$ already gives all fourteen two-variable theta columns with parameter $r_{\rm tw}(2,1)^{\mathsf T}+\xi(0,1)^{\mathsf T}$.\par
+Now vary $\xi$ and allow an arbitrary additional constant shift of the parameter. For $s=0$ put $X=0$ and extract the $\xi$ frequency $(-4u+10w)/14$ in each coset. Indices within it differ by $M(a,b)^{\mathsf T}$, so their frequencies differ by $b$. At equal frequency the difference in $u$ is $10a$. Every residue modulo ten occurs, and equal frequency and equal $u$ fix $w$, yielding ten independent columns. For $s\ge1$ set $x_s=\xi_0$. This gives the preceding restriction with $s-1$ singles, a parameter shift $(4,3)^{\mathsf T}\xi_0$ and scalar $E(\xi_0-\xi)$. It still spans the full preceding image. Taking $\xi=\xi_0$ adds a fourteen-dimensional kernel. Induction gives\par
+\paperformula{\dim\spann\{\text{(H.14)}\}\ge10+14s=2\FP\qquad(s=n-1).}
+\paperhead{Separating the four families}
+Coalesce one triple at $u$. Only $P_\triangle$ remains. Next coalesce $n-1$ pairs, leaving $n-2$ single electrons. Divide out four differences per spectator with the triangle and the previous pair factors. This gives\par
+\paperformula{\begin{aligned}
+&\mathrm{const}\ E(\delta+\gamma)E(\gamma)^2 E(\delta)^{n-1}E(u-\xi)\prod_i E(x_i-\xi)\\
+&\qquad{}\times\Theta_j((Y+u,Y+u,X+u)^{\mathsf T}; r_{\rm tw}\mathbf t+\delta d+\xi\mathbf v).
+\end{aligned}}
+All internal assignments have the same sign, so the constant is nonzero. Count $u$ as another single and vary $Y+u$ freely to recover (H.14). This gives at least $2\FP$ dimensions, including fourteen at fixed $\xi=\eta$.\par
+Of the remaining three families only $P_C$ allows $n+1$ pairs. One is a $CC$ pair with center $w_l$, and $n-3$ singles remain. Remove four powers between all pairs, two between singles and two between singles and pairs. The remainder is proportional to\par
+\paperformula{\prod_i E(x_i-\xi)\sum_l
+ \Delta(w_{\widehat l})^2\prod_i E(x_i-w_l)^2 E(w_l-\xi)^2
+ \Theta_j^*(Y-w_l,X+2w_l).}
+Here $\Theta_j^*(Y,X)$ is the theta factor in (H.14), with fixed sector $j$ independent of the product indices. Put $w_1=w_2=w$. Only two equal terms survive. Stripping common differences gives the restriction of (H.14) with two singles coincident at $w$, still free in the first coordinate $Y-w$. This restriction is injective. If it vanished identically, symmetry would allow division by the square of all single differences. Move two singles in opposite directions at fixed $X$. The degree is two, but division by $\Delta(x)^2$ removes $4s$, a contradiction even for $s=2$.\par
+Finally coalesce $n$ pairs. For $P_A$ a coincident $AA$ pair would leave at most $n-2$ further pairs, so this restriction is (H.14) multiplied by $\sum_{i<l}\wp(w_i-w_l)$. Extract the double-pole coefficient at $w_1=w_2$ while retaining free $Y$ to separate $P_A$, then read $P_0$ itself. These three families each supply at least $2\FP$ independent states unaffected by pin position.\par
+\paperhead{Trivial intersection with the ordinary CF holes}
+The four families have five-electron order at least eight. Successively extracting degrees six and seven in (H.8) removes the bottom and middle components of any intersection with $\mathcal C$. For a top vacancy coalesce $n-1$ triples and one pair at $y_i,x$ with $W=\sum_i y_i$. The required $3(n-1)+1$ derivatives exhaust the budget. Each triple uses $0,1,2$ and the pair uses $0,1$, giving $(\partial_2-\partial_1)(z_2-z_1)^2=4(z_2-z_1)$. A triple and pair leave $12+2-6=8$ differences. Thus up to a nonzero constant and the common electronic exponential,\par
+\paperformula[H.15]{\begin{aligned}
+\frac{P(y^{[3]},x,x)}{\Delta(y)^{12}\prod_i E(x-y_i)^8}
+&=\prod_i E(y_i-\xi)\,\theta(W+x+\alpha)^2\theta(W+\xi+\alpha)\\
+&\qquad{}\times\theta(3W+2x+b)\theta(3W+2x+c).
+\end{aligned}}
+The restriction is nonzero with translation-invariant kernel and hence injective on the top level by H4. The four families allow at most one triple and $n-1\ge2$, so (H.15) kills them all. We can therefore add the dimensions of the constructed contributions,\par
+\paperformula{\dim Z_{\rm free}\ge3\FP+4(2\FP),\qquad
+\dim(Z_{\rm free}\cap K_\eta)\ge7+14+3(2\FP).}
+These counts need only the independent solutions constructed above. They do not assume these families exhaust the kernel.\par
+\paperhead{Proposition H7 · Charge of the moving seven-dimensional branch}
+Set $\xi=\eta$ in (H.15). The sums are $U=(W+x,W+x,W)^{\mathsf T}$ and $\mathbf t^{\mathsf T}U=S$. The seven theta columns are independent by H5. This restriction gives an isomorphism of bundles of equal rank. Their Chern numbers depend on transition determinants and require no isometry. At fixed $\varphi_2$ move $\eta=\eta_0+s$ around the first cycle. Put $\beta=r_{\rm tw}\mathbf t+\eta\mathbf v$. For any integer representative $\ell$ of sector $j$, shifting indices in (H.11) gives\par
+\paperformula{\begin{aligned}
+\Theta_j(U;\beta+\mathbf v)&=e^{2\pi i\ell^{\mathsf T}K^{-1}\mathbf v}\Theta_j(U;\beta),\\
+\Theta_j(U;\beta+\tau\mathbf t)&=
+ e^{-\pi i\tau\mathbf t^{\mathsf T}K^{-1}\mathbf t-2\pi i\mathbf t^{\mathsf T}(U+K^{-1}\beta)}
+ \Theta_{j+3}(U;\beta).
+\end{aligned}}
+When $\eta$ increases by one the external differences supply only a constant sign. When $\varphi_1$ increases by one the electronic exponential cancels $e^{-2\pi iS}$. The remaining $s$ dependence is $e^{-2\pi i s\mathbf t^{\mathsf T}K^{-1}\mathbf v}$. For varying $\varphi_2$ the corresponding exponent is $2\pi i\varphi_2\mathbf t^{\mathsf T}K^{-1}\mathbf t$. Taking determinants and windings gives\par
+\paperformula[I06.3]{|C_{\rm mix}|=7|\mathbf t^{\mathsf T}K^{-1}\mathbf v|=1,\qquad |C_{\rm tw}|=7\mathbf t^{\mathsf T}K^{-1}\mathbf t=3 .}
+If an additional selection isolates $V_\eta$ for adiabatic evolution, taking the normalized trace in \eqref{i:pump} and averaging over the twist gives charge magnitude $e/7$. The original Hamiltonian $H(\eta)$ also has at least $6\FP$ independent states $\psi$ satisfying $H(\eta)\psi=0$ for every $\eta$. At fixed twist the constant vector $\psi(s)=\psi$ solves the time-dependent equation along any pin trajectory. For each $s$ the nonnegative function $\langle\psi,H(\eta(s);\varphi_1)\psi\rangle$ vanishes at the chosen twist, hence its twist derivative is zero there. By the current definition in Appendix C these states carry exactly zero current.\par
 \papersection{Credits}{Contributions and acknowledgments}
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
 ChatGPT contributed to the mathematical constructions, proofs, literature checks, and writing. See AI contributions and Verification for the division of work and scope of verification.\par

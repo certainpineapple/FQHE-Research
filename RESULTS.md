@@ -1,12 +1,12 @@
 # Results · 成果索引
 
-[Overview · 总览](README.md) · [Verification · 复算](VERIFICATION.md) · [Lean](lean/COVERAGE.md)
+[Overview · 总览](README.md) · [Verification · 复算](VERIFICATION.md) · [Review · 审查记录](supplement/REVIEW.md) · [Lean](lean/COVERAGE.md)
 
-54 indexed statements in eight papers. Each ID follows the result across revisions. The two titles link to the corresponding derivations.
+76 indexed statements in ten papers. Each ID follows the result across revisions. Follow a title to the statement. A separate proof link appears when the argument starts in a different section.
 
-八篇稿件按物理问题组织，共 54 项。编号跟随结论，点击中英文标题可跳至相应论证。有限体系的计算不能替代一般命题。
+十篇稿件按物理问题组织，共 76 项。编号跟随结论，标题直达原文。若命题与证明分节，另列证明入口。有限体系的计算不能替代一般命题。
 
-## I · Local parent Hamiltonian for fully projected Jain states · 完全投影 Jain 态的局域母哈密顿量
+## I · Exact local parent Hamiltonians for fully projected two-level Jain states · 完全投影两层 Jain 态的精确局域母哈密顿量
 
 ### A01
 
@@ -60,11 +60,11 @@ For any p,q ≥ 1 and n ≥ 3, two 2 × 2 matrices give all root-normalized R,S 
 
 **[Six-body minimality at fixed cutoff](papers/01-jain.en.md#minimality)**
 
-Fix an integer p ≥ 1 and a relative angular momentum cutoff T. On every sufficiently large closed shell, any rotationally invariant interaction of order at most five having the projected Jain state as an eigenstate gives the same energy to all ⌊(N+2)/4⌋ singlets of A02. The coefficients may have either sign and vary independently with size. With a common cutoff, six bodies suffice to make the target a nondegenerate eigenstate for T ≥ 15p+3. Below that value no body order suffices.
+Fix an integer p ≥ 1 and a relative angular momentum cutoff T. Use the same rotational scalar on all groups of each size. On every sufficiently large closed shell, any rotationally invariant interaction of order at most five having the projected Jain state as an eigenstate gives the same energy to all ⌊(N+2)/4⌋ singlets of A02. The coefficients may have either sign and vary independently with size. With a common cutoff, six bodies suffice to make the target a nondegenerate eigenstate for T ≥ 15p+3. Below that value no body order suffices.
 
 **[固定截断下六体最小性](papers/01-jain.md#minimality)**
 
-固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，若旋转不变、最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。各体数共同截断时，T ≥ 15p+3 时用六体即可使目标态成为非简并本征态。低于该值时任何体数都不够。
+固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，对相同体数各组施加同一旋转标量。若最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。各体数共同截断时，T ≥ 15p+3 时用六体即可使目标态成为非简并本征态。低于该值时任何体数都不够。
 
 ### A06
 
@@ -110,13 +110,75 @@ One test collects all coefficients at the chosen degree and can penalize many mu
 
 **[Six-body minimality for growing cutoffs](papers/01-jain.en.md#growing)**
 
-Fix even p ≥ 2 on a sphere. For rotational scalars of orders two through five with limsup T<sub>N</sub>/N < 1/2 in relative angular momentum, eigenstate status of the projected closed shell forces degeneracy with the full lower-body clustering kernel at large size. Signed size-dependent terms are allowed.
+Fix even p ≥ 2 on a sphere with a common interaction on all groups of each size. For rotational scalars of orders two through five with limsup T<sub>N</sub>/N < 1/2 in relative angular momentum, eigenstate status of the projected closed shell forces degeneracy with the full lower-body clustering kernel at large size. Signed size-dependent terms are allowed.
 
 **[增长截断下的六体最小性](papers/01-jain.md#growing)**
 
-球面正偶数 p 固定。二至五体旋转标量的相对角动量截断满足 limsup T<sub>N</sub>/N < 1/2 时，即使允许正负项随尺寸变化，只要闭壳投影 Jain 态是本征态，充分大时整个低体聚类核都与它同能。
+球面正偶数 p 固定，同体数各组取相同作用。二至五体旋转标量的相对角动量截断满足 limsup T<sub>N</sub>/N < 1/2 时，即使允许正负项随尺寸变化，只要闭壳投影 Jain 态是本征态，充分大时整个低体聚类核都与它同能。
 
-## II · Composite fermions in the extra quasihole zero modes · 额外准空穴零模的复合费米子构型
+## II · Three-level Jain parents and their minimum interaction order · 三层 Jain 母哈密顿量与最小体数
+
+### K01
+
+**[Ten-body parent at 3/7](papers/jain-three.en.md#sphere)** · [Proof](papers/jain-three.en.md#projection)
+
+On the sphere at N = 3n and Nφ = 7n−5, B(10,95) has just the projected Jain line for n ≥ 4. Adding B(9,72) covers n ≥ 3. The pole slice has total degree 95.
+
+**[3/7 闭壳的十体母模型](papers/jain-three.md#sphere)** · [证明](papers/jain-three.md#projection)
+
+球面 N = 3n、Nφ = 7n−5。n ≥ 4 时 B(10,95) 的全核为完全投影 Jain 态一条线。加上 B(9,72) 后统一覆盖 n ≥ 3。95 是极点总次数。
+
+[Derivation and certificates · 技术附录](supplement/README.md#k01)
+
+### K02
+
+**[Interaction order and ten-body cutoff at 3/7](papers/jain-three.en.md#minimum)** · [Proof](papers/jain-three.en.md#separation)
+
+For identical rotationally scalar group interactions in the spherical LLL at fixed finite relative cutoff, sufficiently large shells require order ten even with size-dependent Hermitian blocks and cancellations. At order at most ten the ten-body cutoff must reach 95.
+
+**[3/7 的体数和十体截止](papers/jain-three.md#minimum)** · [证明](papers/jain-three.md#separation)
+
+球面 LLL 中每组用同一旋转标量赝势。统一有限相对角动量截止下，充分大闭壳需要十体。允许各重数块为随尺寸变化的厄米矩阵并允许相消。限至十体时十体截止至少 95。
+
+[Derivation and certificates · 技术附录](supplement/README.md#k02)
+
+### K03
+
+**[Six-body parents from p = 3 on](papers/jain-three.en.md#vortices)** · [Proof](papers/jain-three.en.md#orders)
+
+Fix the actual Jastrow exponent p ≥ 3. For N = 3n, n ≥ 3 and Nφ = p(N−1)+n−3, B(6,15p−1) selects the projected state alone. For identical rotationally scalar group terms at uniform finite cutoff, sufficiently large shells require order six and, at that order, cutoff at least 15p−1, allowing cancellations.
+
+**[三层序列从 p = 3 起的六体模型](papers/jain-three.md#vortices)** · [证明](papers/jain-three.md#orders)
+
+固定实际 Jastrow 指数 p ≥ 3。球面 N = 3n、n ≥ 3、Nφ = p(N−1)+n−3，B(6,15p−1) 唯一选出完全投影态。每组用同一旋转标量赝势，截止统一有限时，充分大闭壳需要六体。限至六体时六体截止至少 15p−1，允许相消。
+
+[Derivation and certificates · 技术附录](supplement/README.md#k03)
+
+### K04
+
+**[Densest bosonic zero mode at 3/4](papers/jain-three.en.md#bosons)** · [Proof](papers/jain-three.en.md#bosonproof)
+
+For N = 3n, n ≥ 3, determinant slices of orders nine (0 through 39) and ten (0 through 48) select a unique state at Nφ = 4n−4 with no lower-flux kernel. Necessity of ten and 48 is restricted to that family covering all shells.
+
+**[玻色 3/4 的最密零模](papers/jain-three.md#bosons)** · [证明](papers/jain-three.md#bosonproof)
+
+N = 3n、n ≥ 3。九体 0 至 39、十体 0 至 48 的行列式切片在 Nφ = 4n−4 唯一且更低磁通无核。十体和 48 的必要性限于同时覆盖全部闭壳的指定切片族。
+
+[Derivation and certificates · 技术附录](supplement/README.md#k04)
+
+### K05
+
+**[Sparse multiplet realizations at 3/7](papers/jain-three.en.md#channels)** · [Proof](papers/jain-three.en.md#recovery)
+
+At 3/7, 56 lines suffice for n ≥ 4 and 59 for all n ≥ 3. Preserving the full four- through ten-body contact kernel simultaneously at every particle number for Nφ ≥ 21 requires exactly 129 positive multiplet projectors.
+
+**[3/7 的少数多重态实现](papers/jain-three.md#channels)** · [证明](papers/jain-three.md#recovery)
+
+闭壳 n ≥ 4 用 56 条线足够，统一覆盖 n ≥ 3 用 59 条足够。对 Nφ ≥ 21，要求所有人数同时保持四至十体逐阶模型的核，正多重态投影最少为 129。
+
+[Derivation and certificates · 技术附录](supplement/README.md#k05)
+
+## III · Charged sectors and composite fermions in Jain parent models · Jain 母模型的带电激发与复合费米子构型
 
 ### B01
 
@@ -224,11 +286,11 @@ For N = 8, p = 2 and N<sub>φ</sub> = 17 on a sphere the two-level image has dim
 
 **[Third branch of a free torus quasihole](papers/02-charged.en.md#freetorushole)**
 
-For even p ≥ 2, N = 2n+1 ≥ 9 and N<sub>φ</sub> = pN+n+1 at any shape and common electronic twist, the projected two-level image has dimension 2N<sub>φ</sub> and the unpinned local kernel has dimension 3N<sub>φ</sub>. Include all compatible internal twists and overall magnetic translations.
+For even p ≥ 2, N = 2n+1 ≥ 9 and N<sub>φ</sub> = pN+n+1 at any shape and common electronic twist, the projected two-level image has dimension 2N<sub>φ</sub> and the unpinned local kernel has dimension 3N<sub>φ</sub>. Include all compatible internal twists and overall magnetic translations. The p filled-level determinants in the multiplier share a twist. Upper-level deletions span Nφ dimensions. Lower-level deletions add Nφ in the quotient.
 
 **[环面自由单空穴的第三支](papers/02-charged.md#freetorushole)**
 
-正偶数 p，N = 2n+1 ≥ 9，N<sub>φ</sub> = pN+n+1。任意形状及共同电子扭转下，两层投影像有 2N<sub>φ</sub> 维，未钉扎局域核有 3N<sub>φ</sub> 维。允许所有相容的内部扭转与整体磁平移。
+正偶数 p，N = 2n+1 ≥ 9，N<sub>φ</sub> = pN+n+1。任意形状及共同电子扭转下，两层投影像有 2N<sub>φ</sub> 维，未钉扎局域核有 3N<sub>φ</sub> 维。允许所有相容的内部扭转与整体磁平移。乘子的 p 份满层行列式取同一扭转。上层删轨张成 Nφ 维，下层删轨在商中再贡献 Nφ 维。
 
 ### G03
 
@@ -260,7 +322,67 @@ Assume rotation invariance and fixed body and relative angular momentum cutoffs.
 
 旋转不变，体数与相对角动量截断固定。除标量外，每个局域矩阵元在固定最高权基下沿同一磁通代数函数分支，不另依赖 N。若所有充分大的闭壳态都是本征态，则充分大时单、双空穴各至少有 3n、(9n²−11n+8)/2 个态同能。此能量未必最低。
 
-## III · Locality and the cost of selecting a projected space · 完全投影后的局域性与选态代价
+### B10
+
+**[Highest level needed by a single exciton](papers/02-charged.en.md#levelcost)** · [Proof](papers/02-charged.en.md#promotionproof)
+
+For two holes at 2/5 with N = 2n, Nφ = 5n−3 and n ≥ 12, at most one promotion gives 4n²−n−6 zero modes. The smallest level ceiling for this span is n−4 counting from zero. The last (n−4)(n−5)/2 directions require two promotions.
+
+**[两层单激子所需的最高层号](papers/02-charged.md#levelcost)** · [证明](papers/02-charged.md#promotionproof)
+
+2/5 双空穴 N = 2n、Nφ = 5n−3、n ≥ 12。至多一人升层的累计零模有 4n²−n−6 维。张满它的最小最高层号为 n−4（从零起）。余下 (n−4)(n−5)/2 维要升两人。
+
+[Derivation and certificates · 技术附录](supplement/README.md#b10)
+
+### L01
+
+**[Fourth single-hole branch at 3/7](papers/02-charged.en.md#fourth)** · [Proof](papers/02-charged.en.md#characters)
+
+At N = 3m−1, Nφ = 7m−7 and m ≥ 4, the ten-body kernel has dimension 4m−2 versus 3m for ordinary holes. A coherent combination at occupations (m−2,m,m,1) adds a fourth spin-(m−3)/2 branch.
+
+**[3/7 单空穴的第四支](papers/02-charged.md#fourth)** · [证明](papers/02-charged.md#characters)
+
+球面 N = 3m−1、Nφ = 7m−7、m ≥ 4。十体模型零模 4m−2 维，前三层单洞有 3m 维。第四支自旋 (m−3)/2 来自占据 (m−2,m,m,1) 的相干组合。
+
+[Derivation and certificates · 技术附录](supplement/README.md#l01)
+
+### L02
+
+**[Fixed-hole counts at 3/7](papers/02-charged.en.md#many)** · [Proof](papers/02-charged.en.md#holecharacters)
+
+For fixed h, N = 3m−h and Nφ = 7m−2h−5, the lowest branch, ordinary image and ten-body kernel approach the dimension ratio 1 ∶ 3ʰ ∶ 4ʰ. Full spin characters are given for h = 2, 3 and sufficiently large m.
+
+**[3/7 固定空穴数的计数](papers/02-charged.md#many)** · [证明](papers/02-charged.md#holecharacters)
+
+固定 h，N = 3m−h、Nφ = 7m−2h−5。最低分支、三层投影像、十体核的维数比趋于 1 ∶ 3ʰ ∶ 4ʰ。h = 2,3 时给出充分大 m 的完整自旋分解。
+
+[Derivation and certificates · 技术附录](supplement/README.md#l02)
+
+### L03
+
+**[One quasiparticle at 3/7](papers/02-charged.en.md#particle)** · [Proof](papers/02-charged.en.md#particleproof)
+
+At N = 3m+1, Nφ = 7m−3 and m ≥ 3, the combined nine- and ten-body kernel is empty. Projection preserves the lowest CF spin (m+3)/2. The ten-body term by itself suffices for m ≥ 4.
+
+**[3/7 的单准粒子](papers/02-charged.md#particle)** · [证明](papers/02-charged.md#particleproof)
+
+N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投影后保留完整自旋 (m+3)/2。十体单项的无核结论从 m = 4 起。
+
+[Derivation and certificates · 技术附录](supplement/README.md#l03)
+
+### L04
+
+**[Spectral weight of the quasiparticle trial state](papers/02-charged.en.md#spectral)** · [Proof](papers/02-charged.en.md#moments)
+
+With both terms of L03 in the labelled coefficient norm scaled by Nφ to the power −104, for each fixed r a positive weight stays outside any r sufficiently narrow energy windows at large size. Width and bound can depend on r. No practical overlap bound is inferred.
+
+**[单准粒子试探态的谱权重](papers/02-charged.md#spectral)** · [证明](papers/02-charged.md#moments)
+
+在 L03 中按标号单项式系数范数定义两项并同乘 Nφ 的负 104 次幂。固定任意正整数 r，充分大时任意 r 个等宽小能窗外仍有正的尺寸一致权重，窗宽和下界可依赖 r。未给实用数值。
+
+[Derivation and certificates · 技术附录](supplement/README.md#l04)
+
+## IV · The locality cost of exact Landau-level projection · 完全投影与局域相互作用的代价
 
 ### F04
 
@@ -316,43 +438,135 @@ At fixed particle number five, normalizing the planar pair pseudopotential V<sub
 
 **[Long-range four- and five-body widths](papers/03-schur.en.md#plane)**
 
-The connected planar five-body spectral width has limit inferior at least δₚ > 0. For p ≥ 3 the four-body widths also have strictly positive limit inferior. At p = 2 the five-body width exceeds 0.05787 for every m ≥ 200.
+The connected planar five-body spectral width has limit inferior at least δₚ > 0. For p ≥ 3 the four-body widths also have strictly positive limit inferior. At p = 2 the five-body width exceeds 0.05787 for every M ≥ 200.
 
 **[四体和五体的长程谱宽](papers/03-schur.md#plane)**
 
-平面不可约五体块谱宽的下极限至少为 δₚ > 0。p ≥ 3 时不可约四体的谱宽下极限也严格为正。p = 2 的五体谱宽在所有 m ≥ 200 大于 0.05787。
+平面不可约五体块谱宽的下极限至少为 δₚ > 0。p ≥ 3 时不可约四体的谱宽下极限也严格为正。p = 2 的五体谱宽在所有 M ≥ 200 大于 0.05787。
 
 ### D05
 
 **[First persistent spectral width](papers/03-schur.en.md#threshold)**
 
-The connected three-body term vanishes at m ≥ 3p+8. Four-body terms decay exponentially at p = 1, 2. The first persistent width after static elimination occurs at order five for p = 1, 2 and at order four for p ≥ 3.
+The connected three-body term vanishes at M ≥ 3p+8. Four-body terms decay exponentially at p = 1, 2. The first persistent width after static elimination occurs at order five for p = 1, 2 and at order four for p ≥ 3.
 
 **[首次不衰减的体数](papers/03-schur.md#threshold)**
 
-三体不可约项在 m ≥ 3p+8 恒为零。p = 1、2 时四体项指数衰减。故静态消元后谱宽不衰减的最低体数在 p = 1、2 时为五，p ≥ 3 时为四。
+三体不可约项在 M ≥ 3p+8 恒为零。p = 1、2 时四体项指数衰减。故静态消元后谱宽不衰减的最低体数在 p = 1、2 时为五，p ≥ 3 时为四。
 
 ### D06
 
 **[Even and odd four-body limits](papers/03-schur.en.md#widths)**
 
-For the contacts (D.2) at every p ≥ 3, finite pair matrices determine both limits. At fermionic 2/9 the four-body spectral width tends to 19684/39429 for even m and 5453/217646 for odd m.
+For the contacts (D.2) at every p ≥ 3, finite pair matrices determine both limits. At fermionic 2/9 the four-body spectral width tends to 19684/39429 for even M and 5453/217646 for odd M.
 
 **[四体谱宽的两个极限](papers/03-schur.md#widths)**
 
-对式 (D.2) 和每个 p ≥ 3，两个极限都由有限对矩阵给出。在费米 2/9，偶数 m 的四体谱宽趋于 19684/39429，奇数 m 时趋于 5453/217646。
+对式 (D.2) 和每个 p ≥ 3，两个极限都由有限对矩阵给出。在费米 2/9，偶数 M 的四体谱宽趋于 19684/39429，奇数 M 时趋于 5453/217646。
 
 ### D07
 
 **[Finite thresholds for width bounds](papers/03-schur.en.md#envelopes)**
 
-The bounds in (D.47) give computable sufficient thresholds for the widths to exceed half the respective cluster differences. They apply to five bodies for p ≥ 1 and four for p ≥ 3. At 2/9 these are m = 130 for four bodies and m = 253 for five. The thresholds need not be optimal.
+The bounds in (D.47) give computable sufficient thresholds for the widths to exceed half the respective cluster differences. They apply to five bodies for p ≥ 1 and four for p ≥ 3. At 2/9 these are M = 130 for four bodies and M = 253 for five. The thresholds need not be optimal.
 
 **[谱宽正下界的有限起点](papers/03-schur.md#envelopes)**
 
-式 (D.47) 给出谱宽超过对应分簇能量差一半的充分阈值。五体适用于 p ≥ 1，四体适用于 p ≥ 3。2/9 时四体从 m = 130、五体从 m = 253 起成立。阈值未必最优。
+式 (D.47) 给出谱宽超过对应分簇能量差一半的充分阈值。五体适用于 p ≥ 1，四体适用于 p ≥ 3。2/9 时四体从 M = 130、五体从 M = 253 起成立。阈值未必最优。
 
-## IV · Torus pinning, charge transport and exchange · 环面上的钉扎、电荷泵与交换
+### M01
+
+**[Frustration-free selection of a 3/7 hole](papers/03-schur.en.md#selectioncost)** · [Proof](papers/03-schur.en.md#commonslices)
+
+On the L01 sphere with m ≥ 2k+3, positive terms of order at most k annihilating the whole top branch also kill all 4m−2 modes. Exact frustration-free selection of the top branch costs order linear in N.
+
+**[3/7 单空穴的逐项选态下界](papers/03-schur.md#selectioncost)** · [证明](papers/03-schur.md#commonslices)
+
+在 L01 的球面上，m ≥ 2k+3 时，使最高层整支逐项零能的至多 k 体局部正项也湮灭全部 4m−2 个零模。单独选出最高层整支所需体数随 N 线性增长。
+
+[Derivation and certificates · 技术附录](supplement/README.md#m01)
+
+### M02
+
+**[Static elimination from three electronic Landau levels](papers/03-schur.en.md#static)** · [Proof](papers/03-schur.en.md#threeranks)
+
+For the stated two-body projector model on the sphere the static Schur kernel at nonnegative effective flux is the projected ordinary three-level CF image. At N = 3n, n ≥ 3 the dimensions at fluxes 7n−6, 7n−5 and 7n−4 are 0, 1 and C(3n+3,3).
+
+**[三条电子朗道能级的静态消元](papers/03-schur.md#static)** · [证明](papers/03-schur.md#threeranks)
+
+球面指定二体投影模型的静态 Schur 补在非负有效磁通的核为前三层普通 CF 投影像。闭壳 n ≥ 3 在 Nφ = 7n−6、7n−5、7n−4 的维数依次为 0、1、C(3n+3,3)。
+
+[Derivation and certificates · 技术附录](supplement/README.md#m02)
+
+### M03
+
+**[Spectral width at large separation](papers/03-schur.en.md#persistent)** · [Proof](papers/03-schur.en.md#threeclusters)
+
+In the plane and at large relative degree, the irreducible five-body width for M02 vanishes. Every fixed order from six on has positive lower limiting width. The two-level onset at 2/5 occurs at five.
+
+**[不可约项的远距谱宽](papers/03-schur.md#persistent)** · [证明](papers/03-schur.md#threeclusters)
+
+M02 的包含排除不可约项在平面固定大相对次数块中，五体谱宽趋零，每个固定六体及以上体数的谱宽下极限为正。两层 2/5 首次出现该现象的体数为五。
+
+[Derivation and certificates · 技术附录](supplement/README.md#m03)
+
+### M04
+
+**[Global cost of approximating the static operator](papers/03-schur.en.md#approximation)** · [Proof](papers/03-schur.en.md#globalproof)
+
+On the 3/7 closed shells exact representation of M02 costs Θ(N) bodies. For fixed k ≥ 2 the best operator-norm error through order k on the full electronic LLL is Θ(N) in units of the pair projector.
+
+**[闭壳静态算符的整体近似代价](papers/03-schur.md#approximation)** · [证明](papers/03-schur.md#globalproof)
+
+3/7 闭壳上精确表示 M02 需要 Θ(N) 体。固定 k ≥ 2，整个电子 LLL 上的最佳至多 k 体算符范数误差为 Θ(N)，二体投影本征值取 1。
+
+[Derivation and certificates · 技术附录](supplement/README.md#m04)
+
+## V · Edge zero modes and entanglement ranks of Jain states · Jain 态的边缘零模与纠缠秩
+
+### H03
+
+**[Paired contribution to low disk counts](papers/05-edge.en.md#diskbound)**
+
+For even p ≥ 2, finite nonzero t, fixed offset j and disk size m > 4j+2+5⌊1+√(1+4j)⌋, the regular count is the two-partition coefficient in (V.3). Only t = 2/3 adds the paired series. At even m this gives 3/2 of the regular count.
+
+**[圆盘低阶零模的配对分支](papers/05-edge.md#diskbound)**
+
+正偶数 p、有限非零 t、固定偏移 j，圆盘电子数 m > 4j+2+5⌊1+√(1+4j)⌋。普通分支的计数为 (V.3) 的双分拆级数系数。仅 t = 2/3 时另加配对级数。偶数 m 的完整计数在该点为普通计数的 3/2。
+
+### F07
+
+**[Low-order ranks for three entanglement cuts](papers/05-edge.en.md#schmidt)** · [Proof](papers/05-edge.en.md#cutsproof)
+
+For the regular spherical state with even p ≥ 2 and fixed finite nonzero t, at each fixed low offset j and with both sides large, the particle, polar-cap and polar-orbital ranks equal coefficient j of the regular series in (V.3). The orbital count h must differ from (2p+1)k/2 by a bounded amount for k retained particles.
+
+**[三种切割下的低阶纠缠秩](papers/05-edge.md#schmidt)** · [证明](papers/05-edge.md#cutsproof)
+
+球面正偶数 p，固定有限非零 t，普通闭壳态。固定低阶角动量偏移 j，两侧均足够大时，粒子、球冠和极区轨道切割的秩均为 (V.3) 中普通分支的第 j 项系数。轨道数 h 与 (2p+1)k/2 之差须有界，k 是保留人数。
+
+### F05
+
+**[Body-order lower bound in an orbital window](papers/05-edge.en.md#window)**
+
+On a sphere at even p ≥ 2, first take a sufficiently large Jain closed shell for each fixed polar window of ℓ orbitals. The minimum order of a common number-conserving Hamiltonian with kernel equal to the Schmidt support across all sectors satisfies liminf b<sub>ℓ</sub>/√ℓ ≥ 2, including signed terms.
+
+**[轨道窗内的体数下界](papers/05-edge.md#window)**
+
+正偶数 p 的球面闭壳 Jain 态。固定 ℓ 个极区轨道，先取足够大球面。一个守粒子数的哈密顿量同时在所有粒子数扇区以 Schmidt 支撑为核所需最低体数 b<sub>ℓ</sub> 满足 liminf b<sub>ℓ</sub>/√ℓ ≥ 2。允许正负抵消。
+
+### F08
+
+**[Low particle and orbital ranks at 3/7](papers/05-edge.en.md#threecuts)** · [Proof](papers/05-edge.en.md#threeproof)
+
+For the stated size and cut bounds on the 3/7 sphere, low PES and OES magnetic blocks have equal rank. Counts begin 1, 9, 27, 82, 207 for a multiple of three retained particles and 3, 12, 42, 111, 279 otherwise.
+
+**[三层的低阶粒子与轨道纠缠秩](papers/05-edge.md#threecuts)** · [证明](papers/05-edge.md#threeproof)
+
+球面 3/7 闭壳的两侧人数与轨道切口满足给定界时，低阶 PES 和 OES 的磁量子数块秩相同。保留人数模 3 为 0 时起始为 1、9、27、82、207，否则为 3、12、42、111、279。
+
+[Derivation and certificates · 技术附录](supplement/README.md#f08)
+
+## VI · Twist response, pinning and transport on the torus · 环面上的扭转响应、准空穴钉扎与输运
 
 ### G01
 
@@ -424,39 +638,93 @@ For two G04 upper-level holes at fixed center, move the relative coordinate coun
 
 G04 的两个上层空穴固定质心，相对坐标沿原点居中的基本平行四边形边界逆时针走半圈。先取有限尺寸绝热极限，扣除均匀磁场背景后交换矩阵以指数精度趋于 exp[iπ(p+1)/D] I<sub>D</sub>。未证明路径无关。
 
-## V · Disk edges and three entanglement cuts · 圆盘边缘与三种纠缠切割
+### I05
 
-### H03
+**[Equal mean Chern response at different ranks](papers/04-torus.en.md#twists)** · [Proof](papers/04-torus.en.md#twistproof)
 
-**[Paired contribution to low disk counts](papers/05-edge.en.md#diskbound)**
+On the 3/7 torus at n ≥ 4 the absolute twist Chern numbers of the Jain seven and the full 77 of N01 are 3 and 33. Each divided by its own rank gives 3/7.
 
-For even p ≥ 2, finite nonzero t, fixed offset j and disk size m > 4j+2+5⌊1+√(1+4j)⌋, the regular count is the two-partition coefficient in (V.3). Only t = 2/3 adds the paired series. At even m this gives 3/2 of the regular count.
+**[不同简并度给出相同平均陈数](papers/04-torus.md#twists)** · [证明](papers/04-torus.md#twistproof)
 
-**[圆盘低阶零模的配对分支](papers/05-edge.md#diskbound)**
+3/7 环面闭壳 n ≥ 4，Jain 七维与 N01 的完整 77 维扭转陈数绝对值为 3 和 33，除以各自维数同为 3/7。
 
-正偶数 p、有限非零 t、固定偏移 j，圆盘电子数 m > 4j+2+5⌊1+√(1+4j)⌋。普通分支的计数为 (V.3) 的双分拆级数系数。仅 t = 2/3 时另加配对级数。偶数 m 的完整计数在该点为普通计数的 3/2。
+[Derivation and certificates · 技术附录](supplement/README.md#i05)
 
-### F07
+### I06
 
-**[Low-order ranks for three entanglement cuts](papers/05-edge.en.md#schmidt)**
+**[Geometry and stationary modes of a pinned 3/7 hole](papers/04-torus.en.md#pinned)** · [Proof](papers/04-torus.en.md#vacancies)
 
-For the regular spherical state with even p ≥ 2 and fixed finite nonzero t, at each fixed low offset j and with both sides large, the particle, polar-cap and polar-orbital ranks equal coefficient j of the regular series in (V.3). The orbital count h must differ from (2p+1)k/2 by a bounded amount for k retained particles.
+On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin leaves seven top-level states in the ordinary projected image with absolute mixed Chern number one. The free kernel has dimension at least 11Nφ and the pinned one at least 6Nφ+21, with at least 6Nφ stationary directions common to all positions. A separate averaged e/7 pump for the top branch requires isolation.
 
-**[三种切割下的低阶纠缠秩](papers/05-edge.md#schmidt)**
+**[三层空穴的几何响应与不动分支](papers/04-torus.md#pinned)** · [证明](papers/04-torus.md#vacancies)
 
-球面正偶数 p，固定有限非零 t，普通闭壳态。固定低阶角动量偏移 j，两侧均足够大时，粒子、球冠和极区轨道切割的秩均为 (V.3) 中普通分支的第 j 项系数。轨道数 h 与 (2p+1)k/2 之差须有界，k 是保留人数。
+环面 N = 3n−1、Nφ = 7n−2、n ≥ 3。普通三人钉扎在投影普通空穴像中留下最高层七维，混合陈数绝对值为 1。未钉扎的核至少 11Nφ 维，钉扎后至少 6Nφ+21 维，其中至少 6Nφ 维对所有位置不动。单独解释最高层的 e/7 平均泵需要隔离该丛。
 
-### F05
+[Derivation and certificates · 技术附录](supplement/README.md#i06)
 
-**[Body-order lower bound in an orbital window](papers/05-edge.en.md#window)**
+## VII · Excess zero modes and gapless excitations at 3/7 · 3/7 母模型的额外零模与闭隙
 
-On a sphere at even p ≥ 2, first take a sufficiently large Jain closed shell for each fixed polar window of ℓ orbitals. The minimum order of a common number-conserving Hamiltonian with kernel equal to the Schmidt support across all sectors satisfies liminf b<sub>ℓ</sub>/√ℓ ≥ 2, including signed terms.
+### N01
 
-**[轨道窗内的体数下界](papers/05-edge.md#window)**
+**[Full kernels for three torus contact models](papers/torus-three.en.md#seventyseven)** · [Proof](papers/torus-three.en.md#ranks)
 
-正偶数 p 的球面闭壳 Jain 态。固定 ℓ 个极区轨道，先取足够大球面。一个守粒子数的哈密顿量同时在所有粒子数扇区以 Schmidt 支撑为核所需最低体数 b<sub>ℓ</sub> 满足 liminf b<sub>ℓ</sub>/√ℓ ≥ 2。允许正负抵消。
+At N = 3n, Nφ = 7n and n ≥ 4 the ten-body, combined and full contact kernels coincide at all shapes and twists. The 77 dimensions contain the Jain seven and a 70-dimensional algebraic complement with a paired 14. Lower flux has no zero modes.
 
-## VI · Pairing coexistence and bulk energy density · 配对共存和体能量密度
+**[三种环面接触模型的完整核](papers/torus-three.md#seventyseven)** · [证明](papers/torus-three.md#ranks)
+
+N = 3n、Nφ = 7n、n ≥ 4。任意形状与扭转，十体、九加十体及逐阶接触模型同有 77 维核，含 Jain 七维。更低磁通无零模。70 维代数补内含 14 维配对支。
+
+[Derivation and certificates · 技术附录](supplement/README.md#n01)
+
+### N02
+
+**[Three-electron local discrimination](papers/torus-three.en.md#distinguish)** · [Proof](papers/torus-three.en.md#distinctionproof)
+
+At fixed shape and magnetic length a three-body test in a fixed disk separates the Jain seven from their orthogonal complement in the kernel by a constant. For bounded disk tests of fixed body order, differences within the seven and matrix elements across sectors are O(exp(−cN)).
+
+**[三电子局域测量区分简并态](papers/torus-three.md#distinguish)** · [证明](papers/torus-three.md#distinctionproof)
+
+固定形状和磁长。Jain 七维与核内正交补可由固定物理盘中的三体实验以常数信号区分。对固定体数的有界盘内测量，七维内差异与跨支矩阵元均为 O(exp(−cN))。
+
+[Derivation and certificates · 技术附录](supplement/README.md#n02)
+
+### N03
+
+**[Long-wavelength low-energy states](papers/torus-three.en.md#waves)** · [Proof](papers/torus-three.en.md#density)
+
+At fixed shape, magnetic length and contact strengths the first positive energy above N01 is at most C/N² for the ten-body and combined models and C/N for the full contact model. Small nonzero momenta give quartic and quadratic variational bounds.
+
+**[原模型的低能长波态](papers/torus-three.md#waves)** · [证明](papers/torus-three.md#density)
+
+固定形状、磁长及局域强度。N01 的完整核以上，十体及九加十体第一正能量至多 C/N²，逐阶模型至多 C/N。小非零波矢给出四次、二次变分上界。
+
+[Derivation and certificates · 技术附录](supplement/README.md#n03)
+
+### N04
+
+**[Low-energy multiplicity bound](papers/torus-three.en.md#counting)** · [Proof](papers/torus-three.en.md#multiplicity)
+
+For the first two models in N03 and A/N² ≤ E ≤ bN, the logarithm of the number of states with total energy at most E including zeros and multiplicities is at least c(N²E)^(1/3).
+
+**[低能态数的下界](papers/torus-three.md#counting)** · [证明](papers/torus-three.md#multiplicity)
+
+对 N03 的前两个模型，A/N² ≤ E ≤ bN 时，含零模和重数的总能量不超过 E 的态数的对数满足下界 ≥ c(N²E)^(1/3)。
+
+[Derivation and certificates · 技术附录](supplement/README.md#n04)
+
+### N05
+
+**[A thirteen-body channel selects seven states](papers/torus-three.en.md#thirteen)** · [Proof](papers/torus-three.en.md#line)
+
+On sufficiently large closed shells of fixed shape a positive thirteen-electron channel of relative degree 174 selects just the Jain seven in N01. One center or a uniform integral suffices. The corrected bulk gap is open.
+
+**[十三体相对通道选出七维](papers/torus-three.md#thirteen)** · [证明](papers/torus-three.md#line)
+
+固定形状的充分大闭壳上，加一个正的十三电子相对次数 174 通道可将 N01 的全核缩至 Jain 七维。单点和均匀积分均可。修正模型的体能隙未定。
+
+[Derivation and certificates · 技术附录](supplement/README.md#n05)
+
+## VIII · Pairing coexistence and bulk energy under a six-body contact · 六体接触相互作用下的配对共存与体能量
 
 ### H01
 
@@ -498,29 +766,29 @@ For even p ≥ 2 at filling 2/(2p+1), fix a nonzero six-body direction (x,y,z) a
 
 正偶数 p，填充 2/(2p+1)，固定非零六体方向 (x,y,z) 及低体接触项。球面与固定形状环面的每电子基态能量趋于零当且仅当 z(x−3y/2)(xz−y²) = 0。
 
-## VII · First positive energy at two six-body endpoints · 两个六体端点的第一正能量
+## IX · Gap closure at two endpoints of a six-body Jain family · 两层 Jain 插值中两个六体端点的闭隙
 
 ### J01
 
-**[Gap closure at the pairing endpoint](papers/07-gap.en.md#gap)**
+**[Gap closure at the pairing endpoint](papers/07-gap.en.md#gap)** · [Proof](papers/07-gap.en.md#local)
 
 Fix even p ≥ 2 and D = 2p+1. At the pairing endpoint H(∞), the first positive energy is at most C(log N)²/N for all sufficiently large even N on a sphere at N<sub>φ</sub> = DN/2−p−2 and on a fixed-shape torus at N<sub>φ</sub> = DN/2. The bound also holds at total angular momentum zero for spherical N = 4k+2. Contact strengths are fixed in magnetic-length units.
 
-**[配对端点的闭隙](papers/07-gap.md#gap)**
+**[配对端点的闭隙](papers/07-gap.md#gap)** · [证明](papers/07-gap.md#local)
 
 固定正偶数 p，D = 2p+1，六体接触取配对端点 H(∞)。球面 N<sub>φ</sub> = DN/2−p−2、固定形状环面 N<sub>φ</sub> = DN/2，所有充分大偶数 N 的第一正能量至多为 C(log N)²/N。球面 N = 4k+2 在总角动量零扇区也成立。接触强度固定在磁长单位。
 
 ### J02
 
-**[Torus gap closure at the zero-parameter six-body endpoint](papers/07-gap.en.md#zero)**
+**[Torus gap closure at the zero-parameter six-body endpoint](papers/07-gap.en.md#zero)** · [Proof](papers/07-gap.en.md#triple)
 
 Fix even p ≥ 2 and D = 2p+1 on a fixed-shape torus with N<sub>φ</sub> = DN/2. At fixed contact strengths in magnetic-length units, the first positive energy of the six-body H(0) above all 3D zero modes is at most C(log N)²/N for all sufficiently large even N. The gaps at the three-body Gaffnian and physical Jain points remain open.
 
-**[六体零参数端点的环面闭隙](papers/07-gap.md#zero)**
+**[六体零参数端点的环面闭隙](papers/07-gap.md#zero)** · [证明](papers/07-gap.md#triple)
 
 固定正偶数 p，D = 2p+1，固定形状环面 N<sub>φ</sub> = DN/2。固定磁长单位下的接触强度，六体 H(0) 在全部 3D 个零模后的第一正能量对所有充分大偶数 N 至多为 C(log N)²/N。三体 Gaffnian 和物理 Jain 点的能隙仍未确定。
 
-## VIII · Orbital counting and minimum body order for Laughlin states · Laughlin 态的轨道纠缠计数和最低体数
+## X · Orbital entanglement counting and minimum interaction order for Laughlin states · Laughlin 态的轨道纠缠计数与最低相互作用体数
 
 ### E01
 

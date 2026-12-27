@@ -1,0 +1,666 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,graphicx,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{navy}{HTML}{19334E}
+\newcommand{\papertitle}{Excess zero modes and gapless excitations at 3/7}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}FQHE Research}
+\fancyhead[R]{\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.28em}
+\setlength{\emergencystretch}{3em}
+
+% Keep the first argument stable for links from the online edition.
+\newcommand{\papersection}[2]{%
+  \section*{\color{navy}#2}\markboth{#1}{}\pdfbookmark[1]{#2}{#1}}
+\newsavebox{\myeq}
+\newcommand{\fit}[1]{%
+  \sbox{\myeq}{#1}%
+  \ifdim\wd\myeq>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\myeq}}%
+  \else
+    \usebox{\myeq}%
+  \fi}
+\newcommand{\paperformula}[2][]{%
+  \par\smallskip
+  {\centering\fit{$\displaystyle #2\if\relax\detokenize{#1}\relax\else\qquad (#1)\fi$}\par}%
+  \smallskip}
+
+
+\newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
+\newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\begin{document}
+{\color{sea}\large FQHE Research \quad / \quad VII}\par\bigskip
+{\LARGE\bfseries\color{navy}\papertitle}\par
+{\large\color{sea}Local tests, density excitations and selection of seven states}\par\medskip
+{\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
+\paperhead{Seventy additional states at the same filling}
+The ten-body sphere model selects a unique fully projected Jain state at the $3/7$ closed shell. On a flat torus the same local differential conditions leave seventy zero modes in addition to seven center-of-mass translates. The count is exact for $N=3n$, $N_\phi=7n$, $n\ge4$, at every boundary twist.\par
+The twist Chern number divided by rank is $3/7$ in magnitude for both the seven and the full kernel. Yet joint occupation of three orbitals on a fixed disk distinguishes the seven from their orthogonal complement in the kernel.\par
+\paperformula{\begin{array}{c|c|c} H&\dim\ker H&\Delta_N\\\hline H_{10},\,H_{9+10}&77&\le C/N^2\\H_{\rm jet}&77&\le C/N\end{array}}
+Here $\Delta_N$ is the first energy above all 77 zeros. Deforming paired zero modes at long wavelengths gives the large-size bounds at fixed shape, magnetic length and local strengths. Simultaneous deformations in separated regions give at least $\exp(cN^{2/3})$ states below fixed positive total energy for the first two models.\par
+\paperhead{Selecting the seven}
+One thirteen-electron channel retains the seven. The splitting concerns the correction compressed to the original kernel. The thermodynamic gap of the corrected model is unknown.\par
+\vfill{\footnotesize\color{sea}FQHE Research \quad N01--N05}\par
+\clearpage
+\papersection{SeventySeven}{N01 · Electronic space and full kernel}
+\paperhead{Definition 1 · Electronic Hilbert space}
+Take spin-polarized fermions on periods $L,L\tau$, $\operatorname{Im}\tau>0$, with $L^2\operatorname{Im}\tau=2\pi N_\phi\ell_B^2$ and magnetic length $\ell_B$. In the global coordinate $z=(x+iy)/L$ the one-electron lowest Landau level (LLL) consists of holomorphic functions with the following boundary law. The metric factor in the physical inner product is $e^{-2\pi N_\phi(\operatorname{Im}z)^2/\operatorname{Im}\tau}$. Take the $N$th exterior power for the electronic space.\par
+\paperformula[VII.0]{f(z+1)=e^{2\pi i\varphi_1}f(z),\qquad f(z+\tau)=e^{2\pi i\varphi_2-\pi iN_\phi(\tau+2z)}f(z),\quad \varphi_i\in\mathbb R/\mathbb Z.}
+\paperhead{Definition 2 · Amplitudes tested at contact}
+Around $u$ use $w=((x-x_u)+i(y-y_u))/(\sqrt2\ell_B)$, $d\mu=d^2w/\pi$, $\int d\mu=N_\phi$. In a magnetic frame expand one orbital as $e^{-|w|^2/2}\sum_a f_a w^a/\sqrt{a!}$. Write $a_{a,u}$ for the fermionic annihilation operator associated with the functional $f\mapsto f_a$. These are planar normalizations. Different Taylor functionals need not be orthogonal on the torus.\par
+Use the planar orthonormal Slater basis of alternating homogeneous polynomials of degree $t$ in $k$ variables, and set $V_k(w)=\prod_{i<j}(w_j-w_i)$. Allow the subspace\par
+\paperformula[VII.D]{D_{k,t}=\operatorname{span}\left\{\det_{ij}(w_j^{a_i}\partial_j^{r_i})V_k^2\ \middle|\ \begin{gathered}a_i\ge0,\quad r_i=0,1,2,\quad (a_i,r_i)\text{ distinct},\\ \sum_i(a_i-r_i)=t-k(k-1)\end{gathered}\right\}.}
+For each row in an orthonormal basis of the complement, replace Slater coordinate functionals by the corresponding products of $k$ annihilators to get $L_{k,t,\alpha}(u)$. Integrate over centers. We use unit couplings. Fixed strictly positive weights only change constants in the estimates.\par
+\paperformula[VII.1]{\begin{aligned}C(k,T)&=\sum_{t\le T,\alpha}\int L_{k,t,\alpha}(u)^\dagger L_{k,t,\alpha}(u)\,d\mu(u),\\H_{10}&=C(10,95),\qquad H_{9+10}=H_{10}+C(9,72),\\H_{\rm jet}&=\sum_{k=4}^{10} C(k,T_k),\quad (T_4,\ldots,T_{10})=(8,17,28,41,57,75,95).\end{aligned}}
+Each contact tests every center and all degrees through its cutoff. The spherical construction averages a single pole slice over rotations. Lower-order consequences require separate proofs on the two geometries.\par
+{\par\medskip\bfseries\color{sea}Theorem · All twists, $n\ge4$\par\smallskip}
+Let $E(z)=\vartheta_1(z|\tau)/\vartheta'_1(0|\tau)$, $\Delta(X)=\prod_{i<j} E(x_j-x_i)$ and $\Psi=\Delta P$. Since $E$ is odd with simple lattice zeros, $P$ is symmetric and holomorphic. Define $p_k$ as the least total degree in $w$ of $P(v+w_1,\ldots,v+w_k,\ldots)$ at generic center $v$ and spectators. Let $Z=\ker H_{10}$ and let $\mathcal J$ be the span of magnetic translates of (A.1) below. All three kernels equal $Z$, with\par
+\paperformula[VII.2]{\begin{gathered}Z=\mathcal J\oplus\mathcal V,\qquad\mathcal V=\{\Delta P:p_{10}\ge51\},\qquad (\dim\mathcal J,\dim\mathcal V)=(7,70),\\\mathcal B=\{\Delta P:p_3\ge2,\ p_4\ge5\}\subset\mathcal V,\quad\dim\mathcal B=14,\qquad Q=Z\ominus\mathcal J.\end{gathered}}
+The algebraic complement is $\mathcal V$. Physical measurements use the orthogonal complement $Q$. No lower flux supports a zero at this particle number. Paper VI computes the twist Chern numbers of $\mathcal J$ and $Z$.\par
+\papersection{Distinguish}{N02 · Distinguishing the sectors on a fixed disk}
+Set $A_u=a_{2,u}a_{1,u}a_{0,u}$. On sufficiently large tori of fixed shape the three-body contact compressed to $Z$ has the following block form in operator norm.\par
+\paperformula[VII.3]{P_Z A_u^\dagger A_u P_Z=\begin{pmatrix}j_N I_7+O(e^{-cN})&O(e^{-cN})\\ O(e^{-cN})&O(N^{-1})\end{pmatrix}_{\mathcal J,Q},\qquad j_N\ge c_0>0 .}
+Here $P_X$ is physical orthogonal projection onto $X$. Set $B=\int A_v^\dagger A_v\,d\mu(v)$ and $j_N=N_\phi^{-1}\langle\psi,B\psi\rangle$ for any unit Jain vector. Irreducibility under magnetic translations makes this independent of the vector. Restrict the first three plane orbitals to a disk of fixed radius $R>0$ and normalize. Angular integration selects one Taylor coefficient per orbital with overlap $\sqrt{h_a}$, $h_a=\int_0^{R^2}t^ae^{-t}\,dt/a!$. The joint occupation projector therefore compresses to $h_0h_1h_2 A_u^\dagger A_u$ in the LLL, retaining a positive contrast.\par
+More generally take a uniformly bounded kernel of fixed body order on a fixed physical disk before projection. Both its nonscalar part on the seven and its matrix elements from the seven to $Q$ are $O(e^{-cN})$. This gives no indistinguishability assertion within $Q$.\par
+\papersection{Waves}{N03 · Long-wavelength excitations above the full kernel}
+Let $E^+_{j,N}$ be the $j$-th strictly positive eigenvalue, counted with multiplicity. Every sufficiently small nonzero reciprocal vector $q$ gives at least fourteen low states in its translation sector. For fixed shape there are size-independent $c,C>0$ such that for $1\le m\le cN$\par
+\paperformula[VII.4]{E^+_{14m,N}\le\begin{cases} C(m/N)^2&H_{10},H_{9+10},\\ C m/N&H_{\rm jet}.\end{cases}}
+These bounds constrain accessible energies. The leading power of the true dispersion remains open. The construction uses local zeros of $\mathcal B$ and gives no gap conclusion at the physical two-level $2/5$ point.\par
+\papersection{Counting}{N04 · States in a total-energy window}
+For the first two models let $\mathcal N(E)=\operatorname{Tr}\mathbf1_{[0,E]}(H)$, including the kernel and all multiplicities. There exist positive constants $a,b,c$ such that for all sufficiently large systems,\par
+\paperformula[VII.5]{aN^{-2}\le E\le bN\qquad\Longrightarrow\qquad \log\mathcal N(E)\ge c(N^2 E)^{1/3}.}
+At fixed positive total energy the count grows at least as $\exp(c_E N^{2/3})$. This requires a multiple-region trial space beyond single density waves.\par
+\papersection{Thirteen}{N05 · Selecting seven states by a thirteen-electron channel}
+For any of the original models $H_0$ there is a unit annihilation row $L_u$ of relative degree 174. Put $U_u=L_u^\dagger L_u$. At large size, for any center and $\lambda>0$,\par
+\paperformula[VII.6]{\ker(H_0+\lambda U_u)=\ker\left(H_0+\lambda\int U_u\,d\mu(u)\right)=\mathcal J .}
+This gives a sufficient interaction order. Put $U=U_u$ or $U=\int U_u\,d\mu(u)$, respectively. On $Z$ all eigenvalues of $\lambda P_Z U P_Z$ outside the seven-dimensional kernel are $\Theta(\lambda)$ or $\Theta(\lambda N)$, respectively. Compression removes mixing with $Z^\perp$, so its positive spectral lower bound gives no such lower bound for the full corrected Hamiltonian.\par
+\papersection{Ranks}{Appendix A · From local constraints to triple fusion}
+We first construct seven physical solutions in $Z$, then five independent families of fourteen additional solutions each. For the upper bound we start with the weakest, ten-body test and determine the increments from zero, one and all surviving triples.\par
+\paperhead{Lemma A1 · Exact projection and local differential rows}
+Let $\Phi_s^{(a)}$ fill the lowest $s$ Landau levels at flux $a$. Factor twists add to the electronic twist and $N_\phi^*=N_\phi-2N=n$. Project the entire product orthogonally.\par
+\paperformula[A.1]{\Psi_J=\mathcal P_{\rm LLL}^{(7n)}\left[\Phi_3^{(n)}\Phi_1^{(N,b)}\Phi_1^{(N,c)}\right].}
+This state is nonzero and obeys the allowed conditions at every $k,t$. Its translates span seven dimensions, on which restricting $P$ to $n$ triples at distinct centers is injective.\par
+\paperhead{Proof}
+For one electron split the flux as $a+b'=N_\phi$, $a,b'>0$. Write the raising derivative in a holomorphic frame as $\nabla_a=\partial+aA$, $A=\pi(z-\bar z)/\operatorname{Im}\tau$. For holomorphic factors $f,g$ in variables $u,v$ split\par
+\paperformula[A.2]{\begin{aligned}
+\nabla_a&=\tfrac a{N_\phi}(\nabla_a+\nabla_{b'})+(b'\nabla_a-a\nabla_{b'})/N_\phi,\\
+\mathcal P_{\rm LLL}[(\nabla_a^r f)g]&=\left.\left(\tfrac{b'\partial_u-a\partial_v}{N_\phi}\right)^r f(u)g(v)\right|_{u=v=z}
++\mathbf1_{r=2}\tfrac{ab'}{N_\phi}(\partial A)fg,\qquad 0\le r\le2.
+\end{aligned}}
+The parts commute. On the diagonal the first becomes a total raising derivative whose adjoint kills the LLL. The second has connection $ab'(A(u)-A(v))/N_\phi$ which contributes only when differentiated once more. For $a=n$ that constant repeats an occupied zeroth-order row. Expand in the spectator columns first. The internal input is $V_k^2$ times a symmetric analytic factor. Leibniz expansion leaves at most two derivatives in each column. Distributing each symmetrized monomial among rows gives (VII.D). Multiplication by symmetric analytic units and their inverses thus preserves the successive tests.\par
+Let $\theta$ be the degree-one theta function of zero characteristic. After division by $\Delta$, a filled-level determinant is constant along directions of fixed sum, leaving $\theta(\sum z+\alpha)$ up to an exponential frame. Take $\varphi_1=\varphi_2=(N-1)/2\bmod1$ and center parameters $\alpha+b+c=0$. The map $f\mapsto e^{2\pi i\mu\sum z_i}f(z_i+\lambda)$ changes the twists by $\mu,\mu\tau-N_\phi\lambda$, reaching arbitrary twists.\par
+The squared difference inside a triple has degree six, whereas the alternating leading term has degree three. Each triple consumes at least three internal derivatives, exhausting all $3n$. Repeating a color would cost another difference, so each triple uses orders $0,1,2$. Write $y^{[3]}$ for centers each repeated three times and $W=\sum_a y_a$. Expanding the three rows and counting $18+3-9=12$ powers between triples gives\par
+\paperformula[A.3]{\det(1,\partial,\partial^2)_{\rm rows} V_3^2=132V_3,\qquad
+\frac{(\Psi_J/\Delta)(y^{[3]})}{\Delta(y)^{12}}=\mathrm{const}\ \theta(W+\alpha)^3\theta(3W+b)\theta(3W+c)\not\equiv0.}
+To bound the number of columns vary $b,c$ with $\alpha=-b-c$. Real periods act trivially. Under $b\mapsto b+\tau$, raised rows mix with lower rows of the same orbital, removable because the lower levels are full. Coordinate exponentials cancel, leaving $e^{-\pi i(4\tau+2(4b+3c))}$ and the analogous law for $c$. The polarization matrix $\left(\begin{smallmatrix}4&3\\3&4\end{smallmatrix}\right)$ has determinant seven. For a positive integral matrix $K$ the imaginary periods relate Fourier coefficients along $K\mathbb Z^d$, leaving at most one coefficient per coset. This gives at most seven columns.\par
+The collective magnetic translations $T_1,T_2$ by $1/N_\phi$ of the periods preserve this family and satisfy $T_1T_2=e^{2\pi i3/7}T_2T_1$. Each $T_1$ eigenvalue cycles through seven distinct values under $T_2$. The nonzero family is therefore irreducible of dimension seven. The kernel of fusion is invariant, so (A.3) forces it to vanish.\par
+\paperhead{Lemma A2 · Available zeros along relative translations}
+Move $z_i=z_i^0+v_i s$ with integral velocities $v_i$. Integrating the logarithmic derivative with the boundary law counts zeros minus poles by a quadratic degree form. One $E(z_i-z_j)$ contributes $(v_i-v_j)^2$. Lower coefficients vanish at a leading term, so its multipliers simply fuse. Thus\par
+\paperformula[A.4]{Q_P(v)=N_\phi\sum_i v_i^2-\sum_{i<j}(v_i-v_j)^2
+=\tfrac43\sum_{i<j}(v_i-v_j)^2+\tfrac73(\sum_i v_i)^2,\qquad p_{k+1}-p_k\le\lfloor4k/3\rfloor.}
+For the last inequality take the leading coefficient for $k$ particles. Move its center at unit speed relative to the rest and subtract the mean speed to fix the sum. Clearing rational denominators multiplies both counts by the same square. Each spectator costs at least $p_{k+1}-p_k$ zeros out of $4k(N-k)/3$. More generally if two leading coefficients remove orders $a,b$ from a joint order at least $c$, their centers meet to order at least $c-a-b$. Take the two internal scales much smaller than the intercenter distance and then scale all three lengths together to compare terms.\par
+When $k=3l$ and the increment is $4l$, divide out the $4l$ differences per spectator. The remaining section has zero degree and no pole at fixed sum and fixed spectator differences. It is constant along this direction. Any nonzero coefficient for $b$ spectators can be tested at the center, so its order is at least $p_{k+b}-p_k-4lb$. We use this implication whenever the degree bound is saturated.\par
+\papersection{Families}{Appendix A · Five explicit families and the paired space}
+\paperhead{Lemma A3 · Image of the pair restriction}
+Assume $p_3\ge2,p_4\ge5$. Fuse a maximal number of disjoint pairs on which $P$ survives, obtaining $c$ pairs $w$ and $s$ singles $x$, $2c+s=3n$. Pair interchange raises order five to six. Further fusion of singles vanishes and symmetry gives order two. Hence\par
+\paperformula[A.5]{\begin{gathered}
+P(w^{[2]},x)=\Delta(w)^6\Delta(x)^2\prod_{i,j}E(x_j-w_i)^2\,T,\\
+6(c-1)+2s\le\tfrac83(N-2),\qquad 2c+2(s-1)\le\tfrac43(N-1).
+\end{gathered}}
+Move a pair and a single in turn. If either type is missing the other inequality excludes the configuration. Thus $|s-c|\le1$ and $3\mid s-c$, giving $s=c=n$. Use $Y=\sum w_i,X=\sum x_i$ also for velocity sums. Subtracting the differences leaves\par
+\paperformula[A.6]{Q_T=10Y^2+8YX+3X^2,\qquad K_2=\begin{pmatrix}10&4\\4&3\end{pmatrix},\qquad\det K_2=14.}
+Same-type differences are flat. Only the two sums remain, giving the upper bound fourteen. Previously saturated triples shift both sums by their center sum without changing the matrix. Taking order two as each single meets a pair is still injective. Otherwise $T$ vanishes along $Y=X$ and division by $E(Y-X)$ leaves the matrix $\left(\begin{smallmatrix}9&5\\5&2\end{smallmatrix}\right)$ of negative determinant. Negative degree along a direction precludes a nonzero holomorphic section.\par
+\paperhead{Construction A4 · Two parities and seven center-of-mass sectors}
+At the reference twist of A1 split the particles into colors $A,B,C$ of size $n$. Set $U=(\sum A,\sum B,\sum C)^{\mathsf T}$, $\mathbf t=(1,1,1)^{\mathsf T}$, $K=I+2\mathbf t\mathbf t^{\mathsf T}$ and $d=(1,-1,0)^{\mathsf T}$. Sum over labeled colorings and bijections $\pi:A\to B$. Put\par
+\paperformula[A.7]{\begin{aligned}
+\Theta_j(U;b)&=\sum_{p\in\mathbb Z^3,\ \mathbf t^{\mathsf T}p\equiv j\ (7)}
+e^{\pi i\tau p^{\mathsf T}K^{-1}p+2\pi i p^{\mathsf T}(U+K^{-1}b)},\qquad D_\delta(z)=E(z+\delta)/E(z),\\
+G&=\Delta(A)^2\Delta(B)^2\Delta(C)^2
+\prod_{a,b} E(b-a)\prod_{a,c} E(c-a)\prod_{b,c}E(c-b),\\
+P_0&=\sum_{A,B,C,\pi}G\Theta_j(U;\delta d)\prod_{a} D_\delta(\pi(a)-a).
+\end{aligned}}
+Each denominator cancels one edge of unlike colors. Restoring $\Delta$ gives three powers within a color and two across colors. The center factor $K$ completes flux $7n$ per electron. Moving one $A$ or $B$ electron by $\tau$ adds $e^{\pm2\pi i\delta}$ on its matched edge, canceled by the theta parameter. Internal color counts $a,b,c$ lose at most $\min(a,b)$ edges, giving\par
+\paperformula[A.8]{\begin{aligned}
+p_k(P_0)&\ge b_k:=\min_{a+b+c=k}\left\{\tbinom k2+\tbinom a2+\tbinom b2+\tbinom c2-\min(a,b)\right\},\\
+(b_3,\ldots,b_{14})&=(2,6,10,16,24,32,42,54,66,80,96,112).
+\end{aligned}}
+Only matched edges survive fusion of $n$ pairs. Both orientations contribute the same $E(\delta)$ and pairs give a common sign. The quotient in (A.5) is proportional to $E(\delta)^n\Theta_j((Y,Y,X)^{\mathsf T};\delta d)$. Write $u=p_1+p_2,v=p_1-p_2,w=p_3$. Then\par
+\paperformula{p^{\mathsf T}K^{-1}p=(u,w)K_2^{-1}(u,w)^{\mathsf T}+v^2/2,\qquad
+u+w\equiv j\pmod7,\quad v\equiv u\pmod2.}
+The two parities of $u$ give nonzero series in $\delta$ with disjoint even and odd frequencies. Multiplication by the same $E(\delta)^n$ preserves independence. The seven $j$ have disjoint supports, saturating A3 with fourteen vectors. Consequently (A.8) holds on all of $\mathcal B$.\par
+\paperhead{Lemma A5 · Four further sets of fourteen}
+Modify summands before summing in (A.7). For $P_A,P_C$ multiply by $\sum_{a<a'}\wp(a-a')$ or $\sum_{c<c'}\wp(c-c')$ respectively, where $\wp$ has principal part $1/z^2$. Alternatively mark a matched edge $a\to b$ and $c\in C$ and replace that edge by\par
+\paperformula[A.9]{D_{\delta+\gamma}(b-a)\,D_{\gamma-\epsilon}(c-b)\,D_{\gamma+\epsilon}(a-c).}
+Also multiply by $\prod_{r\ne a,b,c}D_{\epsilon l_r}(r-c)$ and change the theta parameter to $\delta d-\epsilon l$ with $l=(1,1,-2)^{\mathsf T}$ and $l_r$ the color component. Sum over marks and take the value and first derivative at $\epsilon=0$ to obtain $P_\triangle,P_*$. Original differences remove every pole. The $\gamma$ contributions cancel around the cycle, external weights sum to zero, and the added incoming minus outgoing weights at the vertices are $(1,1,-2)$, preserving the boundary law.\par
+Apply the following tests in order to a linear relation. First fuse a triple. Only the marked triangle survives. Even one extra edge cannot complete another triangle among the disjoint matching edges. Divide out fourth powers between its center $y$ and the remaining electrons, and take $n-1$ pairs as in (A.5). For $P_\triangle$ this gives\par
+\paperformula{\mathrm{const}\ E(\delta+\gamma)E(\gamma)^2 E(\delta)^{n-1}
+\Theta_j((Y+y,Y+y,X+y)^{\mathsf T};\delta d).}
+The constant is nonzero since triangle orientations have the same sign. Differentiating external edges for $P_*$ adds $2\sum_i E'(w_i-y)/E(w_i-y)-2\sum_j E'(x_j-y)/E(x_j-y)$. Other derivatives are regular at $y=w_1$. Taking that residue and then the undifferentiated restriction separates fourteen columns each of $P_*,P_\triangle$, since both sums can still vary independently.\par
+Of the three remaining families only $P_C$ can reach $n+1$ pairs. Label the $CC$ pair by $w_l$. Divide as in (A.5) but use only fourth powers between pairs. Up to common factors the result is\par
+\paperformula{\sum_{l=1}^{n+1}\Delta(w_{\widehat l})^2\prod_j E(x_j-w_l)^2
+\Theta_j^*(Y-w_l,X+2w_l),\qquad\Theta_j^*(U,V)=\Theta_j((U,U,V)^{\mathsf T};\delta d).}
+Here the theta index is the fixed sector label, independent of the dummy product index. At $w_1=w_2$ two equal terms remain, separating fourteen columns. Finally fuse $n$ pairs. Relative to $P_0$, $P_A$ carries $\sum\wp(w_i-w_j)$. Its double pole and the remaining regular value separate fourteen columns each. This gives $42$ columns vanishing at a triple and $28$ further columns detectable after one fusion.\par
+\paperhead{Local amplitudes of the marked derivative}
+The first three modifications lose at most two powers from (A.8) and the derivative at most one more. Thus all have $p_{10}\ge51$. Restore $\binom k2$ powers of the electronic Vandermonde and use antisymmetry alone through three particles. This gives the electronic bounds $s_i$ for the state built from $P_*$. Comparing with (VII.1), only five, six, eight and nine particles can reach the top degree tested. At these four degrees only $P_*$ needs checking.\par
+\paperformula{(s_i)_{i=1}^9=(0,1,3,9,17,28,42,57,75),\qquad
+(s'_i)_{i=1}^9=(0,1,3,8,16,26,39,54,71).}
+The second list applies to every differential column of (VII.D). For any $i$ electrons the squared internal Vandermonde supplies $i(i-1)$ powers. Selecting $i$ distinct rows adds at least the sum of the $i$ smallest shifts $a-r$. Taking the larger of this bound and the antisymmetric minimum $\binom i2$ gives $s'_i$.\par
+Fix $t=s_k$. Let $\mathcal A$ contain all strictly increasing nonnegative $k$-tuples of sum $t$. Set $S_i(a)=\sum_{m=1}^i a_m$, $b=s_k-s_{k-1}$ and $\bar a_m=b-a_{k+1-m}$. Use $G$ for the rows of the differential columns and $B$ for the candidate amplitudes,\par
+\paperformula{\begin{aligned}
+G&=\{a\in\mathcal A:S_i(a)\ge s'_i\ (1\le i<k)\},\\
+B&=\{a\in\mathcal A:a_k\le b,\quad S_i(a),\,S_i(\bar a)\ge s_i\ (1\le i<k)\}\subseteq G.
+\end{aligned}}
+Shrinking any $i$ coordinates at the origin gives the forward prefix bounds monomial by monomial. In particular $G$ implies only $a_k\le t-s'_{k-1}$. The electronic leading term $f$ obeys the tighter cap $a_k\le b$, so $\prod_m w_m^b f(1/w_1,\ldots,1/w_k)$ is polynomial. Near nonzero coordinates inversion has nonvanishing derivative and its prefactor is a unit, preserving all subcluster orders. The lower Taylor coefficients are polynomial in the center and vanish away from zero, hence also at zero. The forward bounds on this polynomial give the reversed bounds in $B$.\par
+The leading term is translation invariant since adding a common offset shifts the expansion center by an infinitesimal amount under scaling. Write $e_a=\det(w_j^{a_i})$ and $\mathcal D=\sum_m\partial_{w_m}$. Using unnormalized Slater determinants, differentiation row by row gives\par
+\paperformula{\mathcal D e_a=\sum_{m:\,a_m>0}a_m e_{a-\mathbf e_m},\qquad
+L_k=\ker\!\left(\mathcal D|_{\operatorname{span}\{e_a:a\in B\}}\right).}
+Here $\mathbf e_m$ is the $m$th unit vector and repeated powers give zero. Expand the two permutation sums in $V_k^2$. Each differential row sends a power $h$ to $(h)_{\underline r}w^{h-r+a}$. Sum with determinant signs and collect coefficients of increasing powers into the integer matrix $X$ on rows $G$. Put $C=\binom{X_{G\setminus B}}{\mathcal D X}$. The difference of the last two ranks below meets the modular upper bound.\par
+\paperformula[A.10]{\begin{array}{c|rrrr}
+ k&5&6&8&9\\\hline
+ t&17&28&57&75\\
+ t-s'_{k-1}&9&12&18&21\\
+ |G|&11&49&950&4110\\
+ \#\operatorname{cols}X&11&24&100&189\\\hline
+ b&8&11&15&18\\
+ \#\{a\in\mathcal A:a_k\le b\}&9&42&499&2630\\
+ |B|&9&39&470&2016\\
+ \dim\ker_{\mathbb F_{65521}}\mathcal D|_B&1&2&6&13\\\hline
+ \operatorname{rank}_{\mathbb Q}X&4&12&78&168\\
+ \operatorname{rank}_{\mathbb Q}C&3&10&72&155
+\end{array}}
+Indeed $X$ maps $\ker C$ onto $D_{k,t}\cap L_k$ with kernel $\ker X$. The modular rank of an integer matrix cannot exceed its rational rank, so\par
+\paperformula{\operatorname{rank}_{\mathbb Q}X-\operatorname{rank}_{\mathbb Q}C
+=\dim(D_{k,t}\cap L_k)\le\dim L_k\le\dim\ker_{\mathbb F_{65521}}\mathcal D|_B .}
+Equality at both ends gives $L_k\subseteq D_{k,t}$, so all seventy columns pass the strongest model. In \texttt{supplement/checks/torus}, function \texttt{exact\_matrix} of \texttt{derivative\_jet.py} generates $G,X$. Its \texttt{raw} uses \texttt{rank/blocks.py} separately for $B$ and the modular derivative kernel. Only the last two rows use rational ranks.\par
+\papersection{Cuts}{Appendix A · Bounds by number of surviving triples}
+Assume just the ten-body condition. Write $Z_h\subseteq Z$ for the space where $P$ vanishes upon simultaneous fusion of any $h+1$ disjoint triples, with $Z_n=Z$. Our target is\par
+\paperformula[VII.7]{\dim Z_0=42,\quad \dim(Z_1/Z_0)=28,\quad Z_1=Z_{n-1},\quad\dim(Z/Z_{n-1})=7.}
+\paperhead{Lemma A6 · Descending from ten particles}
+Divide $D_{k,t}$ by $V_k$ and write $a=t-\binom k2$. At the first failing degree $r$ of a lower order test, take a nonzero component annihilating the allowed space. Lower degrees all pass, so only the fused multiplier survives a change of frame. Extracting coefficients of the last variable preserves allowance at one fewer particle. Expand in the last column, take external derivatives on the cross differences first and distribute remaining multipliers by Leibniz. Division by cross differences uses their inverse series at infinity in the last variable. As any spectator approaches the center the failing component vanishes to order at least $a_{k+1}+1-r$. A2 bounds this by $4k/3$, contradicted by the table.\par
+\paperformula[A.11]{\begin{array}{c|rrrrrrr}k&4&5&6&7&8&9&10\\\hline
+a_k&0&5&11&19&28&38&50\\
+a_{k+1}+1-a_k&6&7&9&10&11&13&-\\
+\min t\text{ from shifts}&8&16&26&39&54&71&91
+\end{array}}
+The last row adds the $k$ smallest shifts $-2,-1,-1,0,0,0,1,1,1,\ldots$ to $k(k-1)$. In particular $p_4\ge2$ by symmetry of the leading term, and $p_6\ge11,p_7\ge18,p_{10}\ge46$.\par
+\paperhead{Definition A7 · Joint orders after fusion}
+Take $h$ triple centers $y$ and $s=N-3h$ free particles $x$. Set $S=\sum x_i+3\sum y_a$. Symmetry raises order eleven between centers to twelve. Removing center factors gives\par
+\paperformula[A.12]{R_h=\frac{P(x,y^{[3]})}{\Delta(y)^{12}\prod_{i,a} E(y_a-x_i)^4},\qquad
+Q_{R_h}=\tfrac43\sum_{i<j\le s}(x_i-x_j)^2+\tfrac73 S^2.}
+Poles occur only at $y_a=x_i$. One particle meeting one, two or three centers has orders at least $2-4,18-20,46-48$. Thus in each Laurent monomial the sum of absolute negative powers at any electron is at most two. A violation would already occur on a subset of at most three centers. Let $q_{k,j}$ be the least joint order under common scaling of $k$ particles and $j$ centers, and $q_k=\min_{0\le j\le h}q_{k,j}$. At a minimizing center the leading coefficient has no poles against remaining centers. Hence\par
+\paperformula[A.13]{(s-k)(q_{k+1,j}-q_{k,j})\le\tfrac43 k(s-k),\qquad
+q_{k+1}-q_k\le\lfloor4k/3\rfloor\quad(k<s).}
+The first inequality also applies when $q_{k,j+1}\ge q_{k,j}$. If spectators exhaust the available degree, there can be no further zero at unused centers. At each step take a leading coefficient at generic positions and minimize again over unused variables. The two-group comparison of A2 still applies.\par
+\paperhead{Finite lemma A8 · Matrices for joint orders}
+Let $g$ be alternating homogeneous in $\ell=k+3j$ particles, subject on every subcluster to the applicable degrees of (A.11). Write $E_jg$ for fusion after division by each internal triple Vandermonde. A nonzero leading joint term of order $r$ has the form\par
+\paperformula[A.14]{H=\frac{E_jg}{V_k(x)V_j(y)^{21}\prod_{i,a}(y_a-x_i)^7},
+\qquad t=\deg g=r+\tbinom{\ell}2+4kj+12\tbinom j2.}
+Take the homogeneous term before fusion, removing analytic spectator units by A1. Each internal fusion removes degree three. A common shift of offsets only displaces the original center infinitesimally, giving translation invariance of the leading term. If $h$ is maximal and $k\ge3$ then $E_{j+1}g=0$. When $q_{k,j}<q_{k,j-1}$ the leading power at infinity in one center is at most $q_{k,j}-q_{k,j-1}<0$. We call this case decaying.\par
+The following finite tests can be reconstructed over the rationals. Only needed entries are shown. Parentheses give bounds with decay, and a dash marks an unused entry.\par
+\paperformula[A.15]{\begin{array}{c|rrrrr}
+ k\backslash j&0&1&2&3&4\\\hline
+2&0&-2&-2&-2(-1)&-2(-1)\\
+3&2&-1&-1(0)&-1(2)&-\\
+4&4&2&2(3)&2(5)&-\\
+5&-&7&8(9)&8(9)&-(9)\\
+6&-&14&15&15&-\\
+7&-&21&22&-&-\\
+8&28&30&31&-&-\\
+9&39&40&-&-&-\\
+10&51&-&-&-&-
+\end{array}}
+Here are explicit column operations for the tests. Use $e_\lambda=\det z_b^{\lambda_a}$ over strictly increasing nonnegative $\ell$-tuples of sum $t$. Fix spectator exponents outside a subset of size $l$ and write the internal variables as $u+w$. The matrix entry at local row $\eta$ is\par
+\paperformula[A.16]{Y_{\eta,\lambda}=\operatorname{sgn}(\pi)\det_{a,b\le l}\binom{\lambda_{\pi(a)}}{\eta_b}\,
+u^{\sum_{a\le l}\lambda_{\pi(a)}-\sum_b\eta_b},\qquad
+E_1(e_{a,b,c})=\tfrac12(b-a)(c-a)(c-b)y^{a+b+c-3}.}
+The permutation $\pi$ places internal indices first, in increasing order. For multiple fusions sum over ordered allocations with permutation signs. For a rational column basis $X$ of differential columns as in (A.10), let $J$ be pivot rows. Stack $Y-X X_J^{-1}Y_J$ coefficientwise for all subgroup degrees to form the system $B$. Use $Y$ itself if $X$ is empty. Append $E_{j+1}$ when applicable and zero total derivative of $H$ after clearing denominators. For decay append all rows of $E_j$ with any center exponent at least $21(j-1)+7k$.\par
+Convert each bound in (A.15) to an electronic degree by (A.14). From $\binom\ell2$ on, test each $t$ strictly below that degree. The target is $\ker B\subseteq\ker E_j$. Over the rationals take independent rows $B_0$ spanning the row space of $B$ and equally many pivot columns $I$. A row-by-row test is\par
+\paperformula{E_j-(E_j)_{:,I}(B_{0,:,I})^{-1} B_0=0 .}
+Here $B_{0,:,I}$ denotes columns $I$ of $B_0$. If the equation holds, each row follows from the constraints. Conversely, the residual is already zero in columns $I$. A nonzero entry elsewhere gives a counterexample by setting its free coordinate to one, other free coordinates to zero and solving for the pivot coordinates. This is equivalent to testing equality of ranks over the rationals before and after adjoining $E_j$.\par
+We compress this calculation using nonzero minors modulo $65521$. A modular rank gives only a lower bound on the rational rank. Equal modular ranks alone do not imply the displayed identity. For a prescribed image use integer column relations to bound its dimension above, then a nonzero minor attaining that bound. For unknown coefficients retain necessary equations and eliminate with pivots nonzero modulo the prime. If a final test has rank $m$ on the remaining $m$ coordinates, the joint system has trivial kernel over the rationals as well. Intermediate modular kernels need not lift.\par
+Certificate paths below are relative to \texttt{supplement/checks}. Let $V_{\ell,t}$ denote the alternating homogeneous space satisfying the subgroup tests. The table gives its first electronic degree $t_{\min}$ and the inclusive thresholds through which $E_j$ is injective on $V_{\ell,t}$.\par
+\paperformula{\begin{array}{c|rrrrrrr}
+l&8&9&10&11&12&13&14\\\hline
+t_{\min}&54&71&91&113&137&164&193\\
+E_1&55&74&95&-&-&-&-\\
+E_2&54&73&93&116&140&-&-\\
+E_3&-&-&-&114&140&167&197
+\end{array}}
+\paperhead{Minimum degrees and reconstruction from high powers}
+Take the first nonzero degree in $V_{\ell,t}$ or in the kernel of $E_j$ there. The total derivative preserves the subgroup tests and commutes with fusion into the total derivative on the remaining variables. Thus $\mathcal Dg=0$ at the first degree. If the corresponding lower bound for one fewer electron is $a$, extracting the highest power $b$ of an outside electron gives $b\le t-a$ (for $E_j$ require $\ell-1\ge3j$). Under individual caps $b_i$ make monomials orthogonal with squared norm $\prod_i\binom{b_i}{a_i}^{-1}$ for powers $a_i$. Put\par
+\paperformula{\mathcal U=\sum_i(b_i z_i-z_i^2\partial_i),\quad C_b=\sum_i b_i,\quad
+ \mathcal D^\dagger=\mathcal U,\qquad
+ [\mathcal D,\mathcal U]|_t=C_b-2t .}
+The adjoint relation follows by comparing consecutive binomial weights. For common cap $b$, $0\le\|\mathcal U g\|^2=(\ell b-2t)\|g\|^2$, so $t\ge\lceil\ell a/(\ell-2)\rceil$. Near equality enumerate only indices satisfying both prefix bounds from the known subgroup orders as in (A.10).\par
+For example at ten particles and degree 95 first select the rows of \texttt{torus/rank/test\_rows.csv}. On these rows \texttt{d1095\_null.csv} supplies 15 independent integer relations among 261 differential columns. The modular rank 246 proves that the restricted image has dimension exactly 246. Membership on those rows is a necessary test. The first dimension row below takes the total derivative kernel and imposes the nine-body degree 74 test and applicable ten-body degree 95 tests. At twelve particles and degree 140 also impose degrees 26, 39, 54 through 56 and 71 through 73 for six through nine electrons. The second row cumulates upper bounds because $\mathcal D$ maps each degree into the preceding one.\par
+\paperformula{\begin{array}{c|rrr|rrrr}
+ \ell&11&11&11&12&12&12&12\\
+ t&113&114&115&137&138&139&140\\\hline
+ \dim(V_{\ell,t}\cap\ker\mathcal D)\le&3&9&30&1&8&18&55\\
+ \dim V_{\ell,t}\le&3&12&42&1&9&27&82
+\end{array}}
+The same initial test excludes degrees 112 and 136. The modular rank of $E_2D_{\ell,t}$ by (A.16) attains each cumulative bound, proving $V_{\ell,t}=D_{\ell,t}$ there. At eleven particles and degree 116 the 76 translation-invariant candidates give full rank under $E_2$. At twelve particles and degree 140 suppose $E_3g=0$. Fuse one triple. A sum of its exponents at least 67 leaves nine particles at degree at most 73 in the kernel of $E_2$, so that output must vanish. This reduces 55 columns to 29 and $E_3=0$ then reduces 29 to zero. See \texttt{base.py}, \texttt{check11.py}, \texttt{check12.py} and \texttt{prepare.py} in \texttt{torus/rank}.\par
+For $(9,1)$ one must also exclude degree 141 for twelve particles with $E_2g=0$, which implies $E_3g=0$. With cap $141-113=28$, impose successively the derivative, lower-body, ten-body, vanishing of outputs of triple sum at least 68, and $E_3=0$,\par
+\paperformula{238500\longrightarrow1227\longrightarrow289\longrightarrow153
+ \longrightarrow126\longrightarrow65 .}
+Evaluate $E_2$ at $0,1$. Only $0,1,2$ can occupy the first triple, leaving 8993 rows. Choose three of the other nine indices, multiply by the Vandermonde in (A.16) and permutation sign, and collect by the remaining six indices into 65108 rows. Omitting the common $1/2$, the specified 65 rows give determinant 18025 modulo the prime. Inputs come from \texttt{torus/rank/check141.py}. The rows and contraction are in \texttt{torus/extra141\_rows.csv} and \texttt{torus/extra141.py}.\par
+\paperhead{Thirteen-electron inputs}
+The twelve-particle bounds start thirteen particles at degree 162 with $E_3$ injective through 166. If $t=162$, the individual cap is 25. For $(k,j)=(4,3)$ in (A.14), $r=0$ and the highest electron power is at most $25-3-21=1$. Removing a center leaves order at least $91-45-32-12=2$ by the ten-particle bound, so each highest center power is at most $-2$. Clear denominators by $\prod_{i,a}(y_a-x_i)^2$, apply the adjoint inequality and cancel the added powers. This gives $0\le4-6$, impossible.\par
+For translation-invariant candidates at $t=163,\ldots,166$ write $u_p=[X^p]g$ with $X$ the last electron. Then $u_{26}\in V_{12,t-26}$ and $u_{p+1}=-\mathcal D u_p/(p+1)$. Thus the part $A$ containing any power at least 26 is determined by the twelve-particle input. Set repeated powers to zero and enforce the alternating signs among permutations. The remaining polynomial $Z$ has all caps 25 with $C_b=325<2t$, so $\mathcal DZ=-\mathcal DA$ has at most one solution.\par
+Put $f=\mathcal DA$ and first set every term beyond the caps to zero. Let $h=C_b-2(t-1)$, $c_0=1$, $c_i=c_{i-1}/[i(h-i-1)]$. Nilpotence of $\mathcal U$ makes the sums finite. Compute\par
+\paperformula{\begin{aligned}
+ P f&=\sum_{i\ge0}c_i\mathcal D^i\mathcal U^i f=f+\mathcal D Z,\quad
+ Z=\sum_{i\ge1}c_i\mathcal D^{i-1}\mathcal U^i f,\\
+ \mathcal U\mathcal D^i\mathcal U^i f
+ &=\mathcal D^i\mathcal U^{i+1}f-i(h-i-1)\mathcal D^{i-1}\mathcal U^i f\quad(i\ge1).
+\end{aligned}}
+In the second equation commute $\mathcal U$ past one derivative at a time. Consecutive terms cancel in the sum, giving $\mathcal UP f=0$. If completion is possible, $f\in\operatorname{im}\mathcal D$, so $P f$ belongs both to this image and to its orthogonal complement. Conversely, $P f=0$ gives the completion. Extracting coefficients in this order gives\par
+\paperformula{\begin{array}{c|rrrr}
+ t&163&164&165&166\\\hline
+ u_{26}&1&9&27&82\\
+ \text{alternation}&1&9&24&70\\
+ P f=0&1&3&9&30\\
+ \text{subgroup tests}&0&3&9&30
+\end{array}}
+The last row uses the nine-particle degree 74 slice at degree 163. Adding the preceding degrees back under $\mathcal D$ bounds the last three full spaces by $3,12,42$, attained by minors of $E_3D_{13,t}$ of those ranks. The reconstruction is in \texttt{test.py}, \texttt{lall.py}, \texttt{t163.py} and \texttt{build.py} under \texttt{torus/rank}.\par
+\paperhead{Matching bounds at fourteen particles and degree 193}
+The thirteen-electron minimum 164 gives a fourteen-electron minimum of at least $\lceil14\cdot164/12\rceil=192$. Test the first translation-invariant degree at $t=192$ and then 193 with cap $t-164\le29$. If all powers were at most 27, $2t>14\cdot27$ would violate the adjoint bound. Again using the last electron $X$, set\par
+\paperformula{w=[X^{28}]g,\qquad w_{29}=[X^{29}]g=-\mathcal D w/29,\qquad
+ w\in V_{13,t-28},\quad \deg_iw\le27.}
+The cap follows from $t-28-137\le28$ and exclusion of the repeated power 28. If $w=0$ then $w_{29}=0$, so $w$ determines $g$ uniquely. Write $e_i=z^i$ and $\wedge$ for adjoining a power row and alternating. In $\mathcal D(e_{28}\wedge w+e_{29}\wedge w_{29})$ the terms containing 28 cancel and the term containing 29 vanishes since $\mathcal D w_{29}=0$. Completion by the low powers thus requires, within cap 27,\par
+\paperformula{e_{27}\wedge w\in\operatorname{im}\mathcal D .}
+At $t=192$, $w$ lies in the three columns of degree 164. At $t=193$ write $v=\mathcal D w/23$ and $z_0=w-\mathcal U v$ with cap 27 on thirteen electrons. The degree-164 vector $v$ satisfies $\mathcal Dv=0$. Hence $\mathcal D\mathcal U v=(13\cdot27-328)v=23v$ and $\mathcal Dz_0=0$. The vector $\mathcal U v$ passes the tests because $v\in D_{13,164}$ and\par
+\paperformula{\begin{aligned}
+ [z^2\partial,z^a\partial^r]&=(a-2r)z^{a+1}\partial^r-r(r-1)z^a\partial^{r-1},\\
+ \left(\sum_i z_i^2\partial_i\right)V_\ell^2&=2(\ell-1)\left(\sum_i z_i\right)V_\ell^2 .
+\end{aligned}}
+The first identity leaves allowed rows. In the second distribute the symmetric multiplier among the rows. Thus $z_0$ lies in the translation-invariant degree-165 space. Killing rows containing 28 on the nine columns leaves an upper bound of eight. This gives at most $8+3$ columns for $w$.\par
+For a direct test of completion let $v'$ be one of the translation-invariant thirteen-electron columns and set $R=13\cdot27-2\deg v'$. Use $s=0,1$ for the components $v'$ and $\mathcal Uv'$ in $w$. Define\par
+\paperformula{\begin{aligned}
+ J(v',s)&=\sum_{i=0}^{R-s}\frac{(-1)^i}{i!}e_{27-i}\wedge\mathcal U^{i+s}v',\\
+ c(R,s)&=\sum_{i=0}^{R-s}\binom{i+s}{s}\binom{R-s}{i}/\binom{27}{i}.
+\end{aligned}}
+The commutator gives $\mathcal D\mathcal U^i v'=i(R-i+1)\mathcal U^{i-1}v'$. At $i=R+1$ the adjoint identity gives $\mathcal U^{R+1}v'=0$. Since $\mathcal Ue_{27-i}=i e_{28-i}$, neighboring terms cancel and $\mathcal UJ=0$. On the other hand differentiation of $e_{28-i}\wedge\mathcal U^{i+s}v'$ modulo $\operatorname{im}\mathcal D$ gives\par
+\paperformula{e_{27-i}\wedge\mathcal U^{i+s}v'
+ \equiv-\frac{(i+s)(R-i-s+1)}{28-i}e_{28-i}\wedge\mathcal U^{i+s-1}v'\quad (i\ge1).}
+Iteration gives $J(v',s)\equiv c(R,s)e_{27}\wedge\mathcal U^s v'$. Thus $J/c$ is the orthogonal projection of the corresponding column to $\ker\mathcal U$. The combination of these projections must vanish. The factors $c(23,0)=28/5$, $c(21,0)=4$, $c(23,1)=58/3$ are all units modulo the prime. Extracting Slater coefficients on increasing fourteen-tuples gives ranks unaffected by these rescalings,\par
+\paperformula{\begin{array}{c|ccc}
+ t&\#\text{ inputs}&\operatorname{rank}_{65521} J\ \text{on selected rows}&\dim_{\max}\\\hline
+ 192&3&3&0\\193&8+3&8&3
+ \end{array}}
+Use the power arrays and column matrices in \texttt{p164.npz} and \texttt{p165.npz} generated by \texttt{torus/rank/build.py}. Row selection and exterior powers are in \texttt{hole/cert/base14.py} and \texttt{spin.cpp}. Every selected row has cap 27 and sum $t-1$. Nonzero minors suffice, excluding degree 192 and leaving at most three dimensions at 193.\par
+Conversely order the rows of (VII.D) lexicographically by $(a-r,r)$. Use all twelve with shift below 3, then two at shift 3 with derivative pairs $(0,1),(0,2),(1,2)$ in this order. Apply (A.16) to these three columns using\par
+\paperformula{\begin{aligned}
+ &[x_1^5x_2^b y_1^0y_2^{43-b}y_3^{56}y_4^{77}]E_4g,\qquad b=8,9,10,\\
+ &M\equiv\begin{pmatrix}1515&4291&24195\\25779&53385&30266\\10074&37959&1940\end{pmatrix},
+ \qquad\det M\equiv1072\pmod{65521}.
+\end{aligned}}
+The matrix follows directly from \texttt{mat(4)} in \texttt{sphere/audit\_direct.py}. Thus the three independent columns exhaust $V_{14,193}$. For decaying $(2,4)$ every center supplies one simple pole and each electron carries two. In partial fractions the assignments have equal coefficients by symmetry, so the $y_4^{-1}$ coefficient is nonzero and the three-center bound gives $r+1\ge-1$. Equality $r=-2$ corresponds to $t=193$. Decay requires the degree of $y_4$ in $E_4g$ to be below $3\cdot21+2\cdot7=77$. All three rows would vanish, contradicting injectivity.\par
+\paperhead{The two thresholds for fusion of three triples}
+For the $E_3$ thresholds 167 and 197 first suppose a thirteen-electron kernel vector starts at degree 167. The twelve-electron kernel starts no earlier than 141, giving cap 26, and $2t>13\cdot25$. Extract the nonzero $u_{26}$ at degree 141 on twelve electrons with cap 25 in $\ker E_3\cap\ker\mathcal D$. Using the same elimination order as for cap 28 gives\par
+\paperformula{145845\longrightarrow627\longrightarrow222\longrightarrow111
+ \longrightarrow84\longrightarrow53 .}
+Differentiating the high terms leaves only $26e_{25}\wedge u_{26}$ within cap 25. The matrix of $P f=0$ above has rank 53 on these columns. Thus the thirteen-electron kernel starts no earlier than 168 and the degree inequality gives 196 for fourteen. At $t=196,197$ the top powers $p$ must be 28 and 29 respectively. Extract $w=[X^p]g$. It is translation invariant at degree 168 on thirteen electrons with $E_3w=0$ and cap $168-141=27$.\par
+Fuse one triple at sum $p+27+26$. The other eleven particles at degree 115 are in the kernel of $E_2$, hence give zero. Three powers omitting $p$ cannot attain that sum. With $p$ only the pair $27,26$ is possible. By (A.16) no row of $w$ can contain both. Writing $w_i$ for the power-$i$ coefficient of its last electron gives\par
+\paperformula{\deg w_{27}=141,\quad\mathcal D w_{27}=0,\qquad
+ \deg w_{26}=142,\quad\mathcal D w_{26}=-27w_{27}.}
+Both have cap 25. Since $\mathcal D\mathcal U w_{27}=18w_{27}$, $w_{26}$ belongs to the sum of the translation-invariant space and the $\mathcal U$ image of the 53 columns. Apply subgroup, ten-particle, vanishing at triple sums at least 69 and $E_3=0$ tests to this upper space,\par
+\paperformula{717+53\longrightarrow417\longrightarrow330\longrightarrow303\longrightarrow255.}
+Only $26e_{25}\wedge w_{26}$ remains after differentiation. The completion test has rank 255, forcing $w_{26}=w_{27}=0$. This contradicts $2\cdot168>13\cdot25$. See \texttt{check13.py}, \texttt{u26.py}, \texttt{lift\_extra.py} and \texttt{cross.py} in \texttt{torus/rank}.\par
+\paperhead{Center powers and decay tests}
+Expand at infinity in one center $Y$. With $Z'$ denoting all electrons outside that triple, define the coefficient map on the original electronic polynomial by\par
+\paperformula{\Gamma_i g=[Y^{-i}]\frac{E_1g(Z';Y)}{\prod_{z\in Z'}(Y-z)^7}.}
+Expansion of the inverse factor contributes symmetric polynomials and preserves the remaining tests. By (A.14) the coefficient $[Y^{-i}]H$ is given by the same formula on $\Gamma_i g$ with one fewer center. Decay requires $E_{j-1}\Gamma_0g=0$. Impose also $E_{j+1}g=0$ when applicable. The table gives the orders $r$ to exclude and the number of input columns. Integer column relations account for any rank deficiency. The last two $(4,3)$ tests also allow lower inputs multiplied by symmetric free-electron polynomials of degrees one and two.\par
+\paperformula{\begin{array}{c|rrrrrrrr}
+ (k,j)&(2,3)&(3,2)&(4,2)&(4,3)&(4,3)&(4,3)&(5,2)&(7,1)\\
+ r&-2&-1&2&2&3&4&8&21\\
+ \#\text{cols}&3&1&3&3&15&60&42&108\\
+ \text{rank}&3&1&3&3&15&60&42&105
+\end{array}}
+For $(3,3)$, $\Gamma_0$ at twelve-particle degrees 137 through 139 is square of ranks $1,9,27$ and is followed by the injective nine-electron $E_2$. These tests use \texttt{torus/rank/base.py}. In general put\par
+\paperformula{G_{k,j}=V_k(x)\prod_{i,a}(y_a-x_i)^2H,\qquad
+ \deg G_{k,j}=r+\tbinom k2+2kj .}
+This clears all poles. Under decay the center powers are bounded by $2k-1$. Below we use (A.17) of A9, which uses only leading power extraction and the degree inequality. The needed three- and four-electron bounds follow first using only the entries already proved.\par
+For $(5,3)$ a nondecaying center gives $r\ge8$ by taking its top power and using $(5,2)$. If all decay, (A.17) gives $3r\ge10+3\max(1,9-r)$, hence $r\ge7$. Test $r=7,8,9$ at electronic degree $t=187+r$. Since $E_3$ is injective through 197 and $\mathcal D E_3 g=0$, one has $\mathcal Dg=0$. Put $a=r+21$ and $u_p=[x_5^p]g$. Then $u_a\in V_{13,166}$ has 42 columns and $u_{p+1}=-\mathcal Du_p/(p+1)$. Expanding the denominator in (A.14) at infinity in $X=x_5$ gives the powers at least $a-15$ of $G_{5,3}$ from the same powers of the following expression, up to a global sign,\par
+\paperformula{\sum_{p\ge a}X^{p-15} W(u_p)\prod_{c=1}^3(1-y_c/X)^{-5},
+ \quad W(u)=\frac{E_3u}{V_3(y)^{21}\prod_{i=1}^4\prod_{c=1}^3(y_c-x_i)^5}.}
+Alternation fixes the other high electron powers. The remaining electron cap is $r+5$. Write $b$ for the center cap. Completion by $P f=0$ gives\par
+\paperformula{\begin{array}{c|rrrr}
+ (r,b)&(7,9)&(8,9)&(8,10)&(9,9)\\\hline
+ \text{cap and symmetry}&30&38&41&39\\
+ \text{completion}&0&0&41&39
+\end{array}}
+The first two columns exclude the critical decaying orders. For general $r=8$ take $b=10$ and require vanishing on fusion of three free electrons, setting the coefficients on powers $0,1,2$ to zero. This leaves 27 columns. See \texttt{get.py}, \texttt{tail.py} and \texttt{plus.py} in \texttt{torus/rank}.\par
+\paperhead{The joint test for six electrons and three centers}
+Suppose $r\le14$ at $(6,3)$. Removing an electron or a center uses the bounds for five electrons with three centers or six with two. The highest electron power satisfies $\alpha\le r-8$ and the highest center power is at most $r-15$. Hence $2r\le6(r-8)+3(r-15)$, leaving only $r=14,\alpha=6$. Put $Q'=V_3(y)G_{6,3}$. Then\par
+\paperformula{\deg Q'=68,\qquad\deg_{x_i}Q'\le17,\qquad\deg_{y_a}Q'\le13.}
+The coefficient $[x_6^{17}]Q'$ comes from the 27 columns above multiplied by $V_3(y)$. Include each distinct permutation of the center powers once before summing the determinant signs. The remaining sum of caps is $6\cdot16+3\cdot13=135<136$, so each column has at most one completion $Q_i$. Conversely $[y_3^{-1}]H$ comes from twelve particles at degree 141 with $E_3=0$, translation invariant because lower degrees have no such kernel. These are the 65 candidate columns $v_s$ above. At $y_1=0,y_2=1$ take the coefficient of $y_3^{13}$ and cancel common factors by (A.14). Compatibility requires\par
+\paperformula{\sum_{i=1}^{27}\lambda_i\prod_{\nu=1}^6(1-x_\nu)^5
+ [Y^{13}]Q_i(x;0,1,Y)
+ =\sum_{s=1}^{65}\mu_s\frac{(E_2v_s)(x;0,1)}{\prod_{\nu=1}^6 x_\nu^5}.}
+Take coefficients on the 92 increasing six-tuples $c$ in \texttt{torus/rank/certificate6.csv}. On the left multiply each Slater index $a$ by $\det_{i,j}[(-1)^{c_j-a_i}\binom5{c_j-a_i}]$, with out-of-range entries zero. On the right use (A.16) leaving free powers $c+(5,\ldots,5)$. With right columns first, the matrix in \texttt{matrix92.csv} has modular determinant 57546, forcing $\lambda=0$ and excluding $r=14$. The script \texttt{check92.py} reconstructs both sides. The shorter \texttt{quick.py} tests only the supplied square.\par
+To reproduce the determinant, the first 65 columns follow \texttt{check92.py} and omit the common factor $1/2$ at the second triple center. Keeping it gives $57546\cdot 2^{-65}\equiv24089\pmod{65521}$. Both normalizations give full rank.\par
+\paperhead{The five-electron four-center boundary}
+If all four centers decay, (A.17) gives $3r\ge15+4\max(1,9-r)$, leaving only $r=8$ to exclude. Since $16\le5\alpha-4$ and $\alpha\le8-3$, either $\alpha=4$ or 5.\par
+For $\alpha=5$ the top electron coefficient gives order three for four electrons and four centers. Every center is bounded. Otherwise take the positive leading power and remove at most one further nondecaying center. The remaining order is below three, violating the four-electron decay bounds for two through four centers. The general three-electron four-center bound $-1$ caps each electron at four. The corresponding $G'=G_{4,4}$ has degree 41 and caps 15 and 8. On increasing electron indices $a$ and nondecreasing center indices $b$ impose\par
+\paperformula{\sum_{\nu\le i}a_\nu+\sum_{\nu\le j}b_\nu\ge\tbinom i2+2ij+c_{ij},\quad
+ (c_{ij})_{\substack{1\le i\le4\\0\le j\le4}}=
+ \begin{pmatrix}0&-2&-2&-2&-2\\0&-2&-2&-2&-2\\2&-1&-1&-1&-1\\4&2&2&2&3\end{pmatrix}.}
+The entries use the established subgroup bounds, with the degree of this term in the last slot. The derivative test reduces 23438 indices to 127 columns. Write $A_p=[y_4^p]G'$ and take the first two terms of $\prod_i(1-x_i/y_4)^{-2}$. Applying $\Gamma_0,\Gamma_1$ requires successively\par
+\paperformula{A_8\in W(V_{13,165}),\quad A_7+2\left(\sum_i x_i\right)A_8\in W(V_{13,166}),
+ \qquad 127\to41\to0 .}
+For $\alpha=4$, $G_{5,4}$ has degree 58 and caps 16 and 9 summing to 116, so $\mathcal U G_{5,4}=0$. Now write $A_p=[y_4^p]G_{5,4}$ and let $\mathcal U'$ omit $y_4$. Equating coefficients gives $(10-p)A_{p-1}=-\mathcal U'A_p$, so $A_9\ne0$. It comes from the 39 columns at $(r,b)=(9,9)$ above, reduced to 36 by electron cap 16. Interchanging $y_3,y_4$ requires\par
+\paperformula{[y_3^9](-\mathcal U'A_9)=[y_3^8]A_9 .}
+This equation has modular rank 36, a contradiction. The two branches are calculated by \texttt{mixed.py}, \texttt{top.py} and \texttt{sing.py} in \texttt{torus/rank}. The file \texttt{run.py} there lists the dependency order.\par
+\paperhead{Corollary A9 · Arbitrarily many centers}
+Partial fractions in the decaying centers require $j\le2k$ since each electron bears at most two inverse powers. Let the highest powers be $\alpha$ in an electron and $-\beta$ in a center. Clear denominators by $\prod(y_a-x_i)^2$. Twice the degree of a translation-invariant polynomial is at most the sum of individual caps. Indeed $\mathcal D=\sum\partial_i,\ \mathcal U=\sum(b_i z_i-z_i^2\partial_i)$ are adjoints for binomial weights at caps $b_i$. If $\mathcal D f=0$, then $\|\mathcal U f\|^2=(\sum b_i-2\deg f)\|f\|^2$. Canceling denominator contributions gives $2r\le k\alpha-j\beta$.\par
+Write $L_{k,j}$ for decay bounds, using ordinary bounds at $j=0$. Removing a leading center power preserves decay in the others. Taking a leading electron power can free at most two centers from decay. Removing their nonnegative leading powers cannot increase degree. With $m$ a lower bound on the remainder, $\alpha\le r-m$ gives\par
+\paperformula[A.17]{(k-2)r\ge km+j\max(1,L_{k,j-1}-r),\qquad
+m=\min_{\max(0,j-2)\le l\le\min(j,2k-2)}L_{k-1,l}.}
+One can also use a known joint bound for $q_{k-1,j}$ directly. Substitution gives $1,2,3$ for $k=3$, $j=4,5,6$ and $4,5,\ldots,5$ for $k=4$, $j=4,5,\ldots,8$. It gives nine for $k=5$, $j\ge5$, fifteen for $k=6$, $j\ge4$, and twenty-two for $k=7$, $j\ge3$ (use $m=15$ at $j=3$). The first fall below an established bound must be decaying. Thus $q_{6,j}\ge15,q_{7,j}\ge22$ for every $j\ge2$.\par
+\papersection{Poles}{Appendix A · Excluding intermediate fusion layers}
+\paperhead{Lemma A10 · Improving the joint orders}
+Let $h\ge2$ be maximal and $s=N-3h\ge6$. We show that $R_h$ is holomorphic with triple and quartet orders at least two and five among the free electrons. For $s\ge9$, (A.15) gives $q_{9,1}\ge40$. If $q_{9,0}=39$, each spectator costs twelve powers, exhausting (A.13), yet each center costs at least one more. At $s=9$ the available degree is already zero. Descend at $j=0$ using the first-center bounds to prevent poles. The last two entries of the lower row and $q_{10,1}$ use $(k-2)r\ge kq_{k-1,j}+j$ from (A.17) whenever the order falls.\par
+\paperformula{\begin{array}{c|rrrr}k&7&8&9&10\\\hline j=0,1&21&30&40&51\\j=2&22&31&40&51\end{array}}
+Hence $q_7\ge21$ and $q_6\ge13$. An order-thirteen six-particle term without centers vanishes when any triple fuses. With three pairs it leaves a symmetric translation-invariant linear polynomial after fourth powers between pairs, hence zero. With at most two pairs, pair-pair order four, four pair-single orders two and single-single order two already require fourteen powers. Thus $q_6\ge14,q_5\ge8,q_4\ge3$.\par
+If $q_7=21$, choose the largest realizing $j\le1$. Each remaining electron costs at least nine powers and each center at least one. Exhaust triples of order at most one ($b$ groups), then pairs of nonpositive order ($c$), leaving $u$ singles. Contacts of the seven with these types cost at least $29,19,9$. For a triple with at most one center use $51-21-1$, otherwise $27+2$. For a pair with no center use $40-21$, otherwise $18+1$. A single costs at least two against each other small group by $q_4\ge3$ and exhaustion. Put $l=s-7$.\par
+\paperformula[A.18]{\begin{aligned}
+l&=3b+2c+u,\qquad 9l+2b+c\le\tfrac{28}3l,\\
+9+2(b+c+u-1)&\le\tfrac43(s-1)\quad\Longrightarrow\quad l/3-1/2\le2b+c\le l/3 .
+\end{aligned}}
+The first line forces $u>0$, enabling the single count. Since $l\equiv2\bmod3$, the interval contains no integer. Thus $q_7\ge22$ and $6r\ge8\cdot22+j$ excludes the first fall below thirty at eight. If $q_6=14$ at most one center is used and eight powers per spectator leave no room for another center. At $s=6$ choose maximal $j$ realizing any $q_6<15$ using (A.15). Zero available degree gives the same contradiction. Consequently\par
+\paperformula{q_6\ge15,\qquad q_5\ge9,\qquad q_4\ge4,\qquad q_3\ge0.}
+If $q_3=0$, four powers per spectator saturate the bound. Transfer by A2 gives triple order at least $15-12=3$ in the remainder. A pole gives $q'_1\le-1$ and increments one and two force $q'_3\le2$. Without poles a fused pair costs three per spectator against the available $8/3$, and if none fuses each pair costs two against $4/3$. Hence $q_3\ge1$.\par
+Exhaust quartets of order four ($a$), triples of order one ($b$), pairs of nonpositive order ($c$) and singles ($u$). If $a,b>0$, counting a triple gives $17a+13(b-1)+8c+4u\le4(s-3)$, or $a+b\le1$. Thus $a>0$ forces $b=0$. Quartet and single counts give\par
+\paperformula{\begin{aligned}
+22(a-1)+11c+5u&\le\tfrac{16}3(s-4)&\Longrightarrow&& u&\ge2a+c-2,\\
+5a+2c+2(u-1)&\le\tfrac43(s-1)&\Longrightarrow&& 2u&\le a+2c+2.
+\end{aligned}}
+The first inequality and $s\ge6$ ensure a single exists. The only options are $a=1,u=c,c+1$ or $a=2,u=c+2$, all violating $3\mid s$. Thus $q_4\ge5$.\par
+\paperhead{Lemma A11 · Elimination of simple residues}
+If $q_3\ge2$ and there is a pole, (A.13) forces $q_1=-1,q_2=0$. Take that pole, then exhaust order-zero pairs $c$ and singles $u$. The pole costs three against a pair and one against a single. Remaining singles cost two against pairs and one another. Counting the pole and a single gives\par
+\paperformula[A.19]{3c+u\le\tfrac43(s-1),\qquad 1+2c+2(u-1)\le\tfrac43(s-1),\qquad s=1+2c+u.}
+The first forces $u\ge c$ and the second $u\le c+1$, both options violating divisibility. If $q_3=1$, take that coefficient and transfer by A2. Remaining triple and quartet orders are at least $15-1-12=2,22-1-16=5$. The preceding count excludes poles in the remainder. Conversely taking an independent negative single or pair first leaves triple order at least two since extractions at separated centers commute. For $q_1=-2$, $q_2\ge-1$, and contacts with pairs and singles still cost $1+2=3,-1+2=1$, contradicting (A.19).\par
+Only simple poles remain possible. To exclude products exhaust negative pairs, then negative singles $a$, then order-zero pairs and ordinary singles $b$. Let $c$ count all pairs and $u=a+b$. In the presence of a negative pair or at least two negative singles, a negative single costs three against any pair, one against an ordinary single and two against another negative single by simultaneous interchange of centers and electrons. For $a>0$,\par
+\paperformula{3c+b+2(a-1)\le\tfrac43(s-1),\quad 2c+a+2(b-1)\le\tfrac43(s-1)
+\quad\Longrightarrow\quad 3a-2\le u-c\le(3a+2)/2.}
+The first inequality forces $b>0$. Together they allow only $a=1,2$ with no multiple of three in the interval. If $a=0$, pairs cost at least six against each other, so (A.5) gives $c=u$. The remaining degree per pair is $2/3$, whereas two negative pairs need a seventh power. At most one negative pair survives and no negative single can accompany it. If two independent negative singles existed, fix them first. No negative pair then remains, and the same inequalities exclude them. Thus double residues vanish.\par
+Put $T_i=[(y_a-x_i)^{-1}]R_h$. Distinct centers and electrons have zero double residue, and shared electrons or centers are covered by $q_1,q_2\ge-1$. Thus $T_i$ is holomorphic. At fixed $S$ and electron differences the remaining center directions are flat. Move $x_i,y_{b\ne a}$ by $-3v$ and $y_a$ by $(N-3)v$. This fixes the sum and gives an elliptic function of $v$. Each electron has $N^2$ copies with the same slope and residue because a second center compensates period shifts. Thus $\sum_iT_i=0$.\par
+For a triple containing $i$, exchange of the other two gives the quadratic term $F_i=\alpha[(x_j-x_i)^2+(x_k-x_i)^2]+\beta(x_j-x_i)(x_k-x_i)$. If all vanish, removing the simple poles leaves order at least two, contradicting $q_3=1$. Take order two in each free triple and divide out twelfth powers between centers. In one triple $\sum_i F_i=(2\alpha+\beta/2)\sum_{i<j}(x_i-x_j)^2$. By saturated transfer the remaining coefficients belong to A3 and at fixed $S$ do not depend on the removed center. This gives\par
+\paperformula[A.20]{\sum_{a=1}^{s/3}D(S;u_1,\ldots,\widehat u_a,\ldots,u_{s/3})=0\quad\Longrightarrow\quad D=0\quad\Longrightarrow\quad 4\alpha+\beta=0.}
+For the first implication subtract two evaluations of the last variable. The difference satisfies the same identity in one fewer variable, so induction makes $D$ constant, then zero. For the second use injectivity of A3 at order two. For two centers and three particles the only possible order-one term is now $\sum_i F_i\sum_{a=1}^2(y_a-x_i)^{-1}$. This corresponds to nine particles of degree 73 by (A.14). Set $y_1=0,y_2=1$. The 27 differential columns yield at most 18 after imposing zero total derivative. Fusion by (A.16) has rank 18, rising to 19 upon appending the target $\alpha=1,\beta=-4$ times the denominator of (A.14), a contradiction.\par
+Thus $R_h$ is holomorphic and the vanishing at a free triple has order at least two by symmetry. If $h\ge3$, move three centers onto a nonzero quadratic triple coefficient at fixed $S$ and electron differences. The resulting quadratic is center independent, at twelve particles and degree 140. Put centers at $0,1,Y$. In the numerator of (A.14) each $x_i$ has power at least seven. Setting coefficients with $x_1$ power below seven to zero by (A.16) has rank 55 on the 55 candidates remaining from translation and subgroup equations. Thus at most two triples survive for $s\ge6$.\par
+This step uses \texttt{torus/extra140.py} with the first 55 columns of \texttt{v140.npz} from \texttt{rank/prepare.py}. Take the triple $0,1,2$. From the nine remaining indices choose three for $x$ with smallest power below seven, then assign the other two triples to $1,Y$ by (A.16). Stack rows by power of $Y$. With the smallest power capped at five instead of six this test gives only rank 39, hence the use of the seventh power guaranteed by holomorphy.\par
+\papersection{TwoResidues}{Appendix A · Deriving forty-two and twenty-eight}
+\paperhead{Lemma A12 · A restriction on nine-particle leading terms}
+Suppose $p_9=d,\ p_{10}\ge d+12$. Set the nine coordinates to $u+\epsilon t_i$ with $\sum t_i=0$. For $a=d,d+1$ take the coefficients divided by twelfth powers against spectators,\par
+\paperformula{G_a=\frac{[\epsilon^a]P(u+\epsilon t,x)}{\prod_i E(x_i-u)^{12}},\qquad
+Q_G=\tfrac43\sum_{i<j}(x_i-x_j)^2+\tfrac73(9u+\sum x_i)^2.}
+The first section is holomorphic, the second has at most simple poles. Their multipliers agree since the linear correction is proportional to $\sum t_i$. Along $u\mapsto u+(N-9)v,\ x_i\mapsto x_i-9v$ the first is constant and the second has zero total residue. At all collisions $x_i=u$ average the order $d+12$ ten-particle terms after division by spectator factors, writing $H(t,z)=z^{12}A(t)+z^{11}B(t)+\cdots$. Slopes are all $-N$, so $A=G_d$ and $B=0$ on $\sum t_i=0$. Translating $t_i\mapsto t_i+c$ sends $B\mapsto B-12cA$. Restoring the electronic difference gives\par
+\paperformula[A.21]{9B+12e_1(t)A=0,\qquad
+f=V_{10}H,\qquad 9[z^{20}]f+21e_1(t)[z^{21}]f=0,\quad e_1(t)=\sum_{i=1}^9 t_i .}
+\paperhead{Proposition A13 · At most forty-two when every triple vanishes}
+If every triple vanishes, injectivity of $E_1$ through ten-body degree 95 gives $p_{10}\ge51$. A2 yields $p_9\ge39,p_8\ge29,p_7\ge20$. At $p_7=20$ take a maximum of $c$ pairs and $u$ singles among $l=N-7=2c+u$ spectators. A pair costs at least nineteen against the seven, a single at least nine. Thus $9l+c\le28l/3$, leaving a single, and $9+2(c+u-1)\le4(N-1)/3$ gives the same empty integer interval as (A.18). Hence $p_7\ge21$, and the six-particle count in A10 gives $p_6\ge14,p_5\ge8,p_4\ge4$.\par
+First prove the upper bound for $p_9\ge40$. Now $p_8\ge30$ and (A.18) excludes $p_7=21$ using only pairs and singles. Thus $p_7\ge22$. At order fourteen in six particles there are at most two shapes. Three pairs leave a translation-invariant symmetric quadratic in three centers after twelve powers, at most one dimension. In its kernel two pairs cost $4+8+2=14$, at most one further dimension. One pair already costs $8+12=20$. Each shape saturates with eight powers per spectator. The remainder has triple order at least two and quartet order at least $51-14-32=5$. A3 bounds the image by $2\cdot14$. In the kernel $p_6\ge15$, so the quartet count at the end of A10 gives $p_4\ge5$, leaving at most fourteen. The sum $42$ is attained by $P_0,P_A,P_C$ of A5. This also works at nine electrons with $p_9\ge40$, since only three spectators remain after extracting six and no ten-particle bound is needed.\par
+Now exclude $d=39$. In (A.21) the polynomial $f$ has degree 96, cap 21 and forward and reversed prefix bounds $(0,1,5,10,18,29,42,57,75)$. Use three scalar rows as in (A.16),\par
+\paperformula{\begin{aligned}
+J_8&=[z^{(0,1,4,5,8,11,13,15,18,21)}],\\
+J_{63}&=[z_{1:6}^{(0,1,4,5,8,11)}(z_{7:9}-1)^{(0,1,4)}z_{10}^{21}],\\
+J_{44}&=[z_{1:4}^{(0,1,4,5)}(z_{5:8}-1)^{(0,1,4,5)}z_9^{17}z_{10}^{21}].
+\end{aligned}}
+Brackets denote multivariate coefficient extraction at the indicated centers. On 8899 columns form $\mathcal D$ by lowering one exponent with its old value as weight and discarding repetitions. Its rank modulo $65521$ is $8891$, then $8898$ after adding (A.21), and $8899$ after any one of the three rows. Thus if $G_{39}\ne0$ then $G_{39}=A_*(t)g(u,x)$ with all three measurements nonzero on the fixed shape. They test order 29 in eight, joint orders fourteen and two in six and three, and order four in two quartets. A quartet of order four is detected on two pairs since just one pair would require at least six powers. Thus the third measurement ensures four pairs survive among the nine.\par
+Suppose at most $c$ pairs survive in $g$ on the remaining $3r=N-9$ particles. Read eight first with $J_8$. Taking order ten in one more electron restores the indicated pairs, so $10(3r+1)+2c\le32(3r+1)/3$, giving $c\le r$. Each single costs two against every other single and pair, hence $2(3r-c-1)\le4(3r-1)/3$ and $c=r$. With only fourth powers between pairs in (A.5), (A.6) acquires $2\sum_{i<j}(w_i-w_j)^2$. Single differences remain flat and simultaneous motion of all pairs leaves the negative determinant test in A3 unchanged. Thus taking order two in all $r$ triples gives a nonzero coefficient.\par
+A second nine-particle term of order 39 in $g$ is impossible. Extractions at separated centers commute, so the second shape is also $A_*$ and admits four pairs. The remaining $3(r-3)$ particles allow at least $r-3$ pairs by the single count, exceeding $r$ in total. For $r\ge3$ at fixed $u$, the established $p_9\ge40$ result therefore spans $g$. Since $P_C$ admits $r+1$ pairs, only $P_0,P_A$ remain.\par
+Finally take the six-particle order-fourteen and the $m=r+1$ triple quadratic coefficients $L$ of the original quotient with the shapes of $J_{63}$. Form\par
+\paperformula{D(u,y)=\frac{L}{\Delta(y)^{12}\prod_{a=1}^m E(y_a-u)^{24}},\quad
+S=6u+3\sum_a y_a,\qquad Q_D=7S^2/3.}
+Along $u\mapsto u+mv,\ y_a\mapsto y_a-2v$ poles occur only at $y_a=u$ and are at most simple since $39-14-2=23$. The residue is a nonzero constant from $J_{63}$ times the remaining quadratic triple coefficients of $g$ divided by $\Delta(y_{\widehat a})^{12}$, written $B(S;y_{\widehat a})$. Cross powers cancel by $12\cdot3=24+12$. At fixed $S$ this is invariant under common translation of the remaining centers. Period shifts with sum divisible by three lattice units are compensated by the nine-particle center. If $3\nmid r$, subtracting a common shift gives separate periodicity. If $3\mid r$, the preceding paragraph and A5 express $B$ as a combination of $1,\sum\wp(y_i-y_j)$ with coefficients depending only on $S$ since common translation varies the remaining center sum freely. Again it is separately periodic. Collision copies have a common slope, so zero total residue gives the deletion identity (A.20), forcing $B=0$ against the nonzero measurement. Thus $\dim Z_0=42$.\par
+\paperhead{Proposition A14 · The second fusion vanishes and the first adds twenty-eight dimensions}
+Take a vector in $Z_2$ surviving one fusion and use only $R_1$ of (A.12) initially. If a second fusion survives, A10 and A11 make $R_2$ holomorphic with free electrons in A3. Thus\par
+\paperformula{R_1(x',t^{[3]};y)=\prod_i E(x'_i-t)^4 R_2(x';t,y),\qquad
+(4(k-3)+b_{k-3})_{k=3}^{10}=(0,4,8,14,22,30,40,52).}
+Set $b_0=b_1=b_2=0$. Below the displayed bound an additional internal triple fusion kills the leading term, so A8 still applies. The argument up through (A.18) in A10 therefore works at $j\le1$, giving $q_7\ge22,q_6\ge14,q_5\ge8,q_4\ge3$. At $q_{4,0}=3$ vanishing on an internal triple would require order four. At $q_{4,1}=3$ no external triple can survive extraction either, since $R_2$ has quartet order at least six. Maximal pairing on the remaining particles gives $11c+5u\le16(s-4)/3$ and $5+2(c+u-1)\le4(s-1)/3$, so $c\le u\le c+1$, incompatible with $3\mid4+2c+u$. Thus $q_4\ge4$.\par
+Fuse the original leading terms once, using four powers per spectator and A8 injectivity of $E_1$ (the unique six-body column at 26 is direct). This gives $(p_4,\ldots,p_{10})\ge(2,6,12,19,28,38,50)$, taking the seven bound from eight. Exclude $d=38$ by (A.21). The electronic degree is 95 with cap 21 and prefix bounds $(0,1,3,8,16,27,40,56,74,95)$. At centers $0,1$ in $E_2 f$, rows with a remaining power below seven vanish by holomorphy of $R_2$, four quotient powers plus three alternating powers. Elimination by (A.16) modulo $65521$ gives successive upper bounds\par
+\paperformula{\begin{array}{c|rrrrrrr}&\#\text{ indices}&\mathcal D&(A.21)&D_{9,74}&D_{8,56}&D_{10,95}&E_2\\\hline
+\dim&10430&135&59&45&45&17&0\end{array}}
+Hence $p_9\ge39$. If $R_2$ survives, the quadratic triple test of A3 remains nonzero somewhere with both centers coincident by flatness at fixed sum and electron differences. This gives order $12+24+2=38$ in nine, a contradiction. Thus $Z_2=Z_1$. Also $q_{6,1}\ge39-24=15$. At $q_{6,0}=14$ the eight powers per spectator already exhaust the degree yet a center zero is needed. Hence $q_6\ge15$. Repeat saturated transfer and the quartet count of A10 to get $q_3\ge1,q_4\ge5$.\par
+As in A11 poles are at most simple, and a pole requires $q_{3,1}=1$. Now there is only one center. Write $x_i=u+t_i,\sum t_i=0,y=u+v$, fixing $S=Nu+3v$. Average over the $n^2$ basic period copies in $v$ to apply the residue theorem. This preserves the order-one measurement because after saturated transfer the two shape coefficients in A3 depend on $(Y+2w,X+2w)$, where $w$ is the collision of three and the center. Increasing $v$ by $\tau$ translates all by $-\tau/n$ and the original center by an extra $\tau$. The multipliers are\par
+\paperformula{e^{-21\pi i\tau+14\pi i S},\qquad e^{-21\pi i\tau-14\pi i(S-3\tau)}.}
+They cancel and the real multipliers are one. Thus (A.20) still forces $4\alpha+\beta=0$, leaving one shape with at most fourteen coefficients. Its kernel has no pole, hence at most fourteen further dimensions by A3. The two families in A5 attain this, proving $\dim(Z_1/Z_0)=28$.\par
+\papersection{LastTriple}{Appendix A · The last triple and maximal density}
+\paperhead{Lemma A15 · Periods with three remaining electrons}
+Take $h=n-1\ge3$ without yet imposing vanishing on the last triple. Set $x_i=u+t_i,\ \sum t_i=0,\ y_a=u+v_a$ at fixed $S=Nu+3\sum v_a$. Lattice shifts of the $v_a$ whose sum lies in the $n$-fold lattice move all electrons by integral periods with multiplier one in (A.12). The residual group is $(\mathbb Z/n)^2$, with the same character on every center. Each character projection still comes from a zero mode. A period $\lambda$ on one center gives a common translation by $-\lambda/n$ followed by restoring that center by an integral period. After full fusion and division by $\Delta(y)^{12}$ only the sum of centers remains, so a nontrivial component vanishes on fusion of the last three.\par
+A nonzero such component must have a pole in every $v_a$, since a holomorphic function on the $n$-fold torus is constant and cannot carry a nontrivial character. Taking a negative power successively preserves the remaining character, so one can exhaust the centers. Choose a nonzero coefficient of largest total pole order $l\ge h$ with orders $\rho_i\le2$ per electron. Maximality leaves only constant parts of analytic multipliers. Each pair uses at most four centers, so (A.15) gives order at least $\rho_i+\rho_j-2$ on its diagonal. For $h\le4$ the joint triple order is at least $-1$, giving at least $l-1$ for the coefficient at a triple. To fix the total sum subtract a common velocity.\par
+For $l\ge4$ all pair orders are nonnegative. Pattern $(2,2,2)$ needs order two per pair against $4/3$ in (A.12). Pattern $(2,2,1)$ needs orders $2,1,1$, costing ten for opposite motion of the first two against eight available. For $(2,2,0)$ division by $E(x_1-x_2)^2$ leaves a zero at triple coincidence and degree\par
+\paperformula{\tfrac23 D^2+\tfrac73 S^2,\qquad D=x_1+x_2-2x_3.}
+On the flat fiber with $S,D=0$ fixed one can reach equality of the three particles, so division by $E(D)$ gives negative degree. For $(2,1,1)$ division by two single differences still leaves a triple zero. On $x_2=x_3$ only $8/3-2<1$ powers remain, forcing vanishing. Interchange of the last two and their centers is symmetric, hence costs at least two, reproducing the impossible pattern $2,1,1$. Only $h=l=3$ remains, with all poles simple.\par
+Let $d=\min_jq_{3,j}$. At a minimum the remaining centers are flat and pole free and can be brought in without changing the order. For $h=3$ candidates with $-1\le d\le1$ in (A.14) have twelve-body degrees $137,138,139$. Take centers $0,1,Y$, $A_p=[Y^p]E_3g$. The first row below bounds the kernel dimension after the subgroup and total derivative tests (A.16). Simple poles require $x_1$ power at least six in $E_3g$. The second row gives the rank of this additional test.\par
+\paperformula[A.22]{\begin{array}{c|rrr}t&137&138&139\\\hline
+\dim_{\max}&1&8&18\\
+\operatorname{rank}([x_1^{<6}]E_3)&1&8&18\\\hline
+\dim(A_{p>63}=0)&1&7&10\\
+\dim(+A_{62}+(21+7\sum x_i)A_{63}=0)&0&1&0\\
+\dim(+E_1 A_{63}=0)&0&0&0
+\end{array}}
+The two tests start separately from the first row. The second row addresses simple poles here. The three rows below the rule are imposed successively in A16 for basic periods. They are computed by \texttt{torus/simple3.py} and \texttt{torus/small3.py}, respectively. Use the first $1,8,18$ columns of \texttt{v137.npz}, \texttt{v138.npz}, \texttt{v139.npz} from \texttt{rank/prepare.py}, the translation-invariant candidates. Fix $0,1,2$ for the first center. Extract the powers of the three free electrons, then assign the remaining six indices to $1,Y$ with the factors of (A.16). Multiplication by $\sum_i x_i$ raises each free power in turn, dropping repetitions. The final $E_1$ fuses just these three electrons.\par
+At degree 138 even the following single coefficient polynomial suffices to exclude the simple-pole candidates,\par
+\paperformula{[x_1^5(x_2-1)^6]\,E_3g(x_1,x_2,x_3;0,1,Y).}
+Center zero and $x_1$ fix the first four powers $0,1,2,5$, leaving 856 increasing labels in the input. Choose $a_1<\cdots<a_4$ from the remaining eight powers for center one and $x_2$ and put $\nu=(0,1,2,6)$. Of the last four choose $b<c<d$ for $Y$, leaving $u$ for $x_3$. Each assignment contributes to its output row with factor\par
+\paperformula{\operatorname{sgn}(\pi)\det_{i,j\le4}\binom{a_i}{\nu_j}\,
+ \frac{(c-b)(d-b)(d-c)}{2}\,x_3^u Y^{b+c+d-3}.}
+Here $\pi$ reorders the powers as above, up to a common sign. Grouping by $(u,b+c+d-3)$ gives 602 rows of modular rank eight on the eight columns, as in \texttt{torus/full3.py}. The second row of (A.22) excludes all three degrees. Thus a nontrivial component has $q_3\ge2$, and (A.19) excludes poles, a contradiction. Hence $R_{n-1}$ has the basic elliptic periods in every $v_a$.\par
+\paperhead{Proposition A16 · Rank of full fusion}
+First suppose the last triple always vanishes. If $d\le1$ is first attained at $j\ge4$ the term decays and each center has vanishing $Y^{-1}$ coefficient. Indeed shrink the three poles into one small circle. The elliptic residue sum vanishes, hence so does the leading scaled coefficient. The degree estimate before (A.17) gives $2d\le3(d+2)-2j$, impossible. Thus three centers suffice. In (A.14) the denominator has degree $63$ in $Y$, with subleading to leading ratio $-21-7\sum x_i$. Boundedness, zero residue and vanishing of the last triple give the final three rows of (A.22). Thus $q_3\ge2$, (A.19) excludes poles, and the center-independent quadratic violates the 55-column test at the end of A11. Hence $Z_{n-1}=Z_{n-2}=Z_1$.\par
+Allow a nonzero final fusion. For two or three electrons with up to three centers the bounds $-2,-1$ still follow from (A.11) and the first allowed eleven- and twelve-particle degrees. Denote a double pole at one electron by $2$, two single poles there by $11$. Patterns $(2,2)$ and $(2,11)$ on different electrons are impossible. An additional double pole at the third would cost two on every pair, exceeding the degree. An unused center then has at most a single simple pole at the third, eliminated by zero total residue. The first two have at least a double zero between them and the $D$ argument of A15 excludes this.\par
+Take $C=[(y_2-x_2)^{-1}][(y_1-x_1)^{-2}]R_{n-1}$. After the double pole the second center has only opposite residues at $x_2,x_3$. Using either expression with the two excluded patterns eliminates all remaining center poles. Each of the last two electrons gives a zero against $x_1$. A possible simple pole on $x_2=x_3$ would require order $-1+3+1=3$ at triple coincidence for its residue, exceeding $8/3$. Thus there is no pole and opposite residues give a zero. Put $W=x_1+x_2+\sum_{a>2}y_a$. Then\par
+\paperformula{U_i=x_i+W,\qquad Q_{C/\Delta(x)}=\tfrac13\sum_{i<j}(x_i-x_j)^2+\tfrac73 S^2=U^{\mathsf T} K U.}
+Keep $W$ and all unused centers but one. Inverting for the three electrons and the last center is integral, so the image has dimension at most seven. If full fusion survives, order $-1$ at three particles and three centers is excluded by the residue row of (A.22). Order zero must survive since the fully fused quotient depends only on the sum. At degree 138 apply $[x_1^5(x_2-1)^6]E_3g(x;0,1,Y)$ to the eight candidates. The 602 rows in $x_3,Y$ from (A.16) have modular rank eight. This coefficient takes a double then a simple pole from the seventh powers, so $C$ cannot vanish identically. Full fusion has rank at most seven, attained in A1.\par
+\paperhead{Conclusion of N01 and exclusion at lower flux}
+If $p_{10}\ge51$, A2 gives $p_9\ge39$. When three fused centers meet, division has removed only $36$ powers. Thus the full quotient must vanish there and, depending only on the sum, vanishes identically. Hence $\mathcal V\subseteq Z_1$. A5 supplies seventy columns and A13 and A14 bound them by seventy. A16 adds seven. Since $\ker H_{\rm jet}\subseteq\ker H_{9+10}\subseteq Z$ and all constructions pass the strongest test, (VII.2) follows.\par
+For the reference twists translate by $1/n,\tau/n$. In (A.7), $U$ shifts by $\mathbf t,\tau\mathbf t$. Since $K\mathbf t=7\mathbf t$ and $\mathbf t^{\mathsf T}b=0$, the holomorphic multipliers are $1,e^{-21\pi i\tau-14\pi i\sum z_i}$ for all five families, unchanged by parameter differentiation. In (A.3), shifting $W$ by $1,\tau$ gives the same multipliers and injectivity carries them back to $\mathcal J$. Restoring the magnetic frame and translating to any twists shows $T_i^7$ are scalars on all of $Z$.\par
+Suppose a zero mode existed at flux $7n-d$, $d>0$. Multiply each coordinate by the same nonzero one-particle theta section of degree $d$. The product is symmetric and preserves the local conditions by A1, producing a nonzero vector in $Z$ at some twists. The section has a zero, so each electron coordinate vanishes at that fixed point. Scalar large translations force vanishing at its full orbit of $n^2$ points in each coordinate. Removing those $n^2$ simple theta factors per particle leaves a holomorphic symmetric quotient. The degree in any relative direction of zero total velocity is now\par
+\paperformula{(7n-3n-n^2)\sum v_i^2=n(4-n)\sum v_i^2.}
+For $n>4$ the degree is negative. At $n=4$ the degree on each fixed-sum fiber is zero and a nonzero section cannot have zeros. Yet a generic quartet coincidence still has $p_4\ge2$ and can be reached by successive integral relative directions. Both cases are impossible.\par
+\papersection{Line}{Appendix B · Local certificates and the thirteen-electron row}
+We prove N02 and N05 together. We first isolate conditions incompatible for Jain and paired states on a finite cluster. We then show the distinction must occur at positive density. Only ordinary polynomials enter the finite tests.\par
+\paperhead{Lemma B1 · Pairing bound and its lowest term}
+Let $\mathscr B_m$ consist of alternating polynomials $g=V_m f$ with $p_3(f)\ge2,p_4(f)\ge5$. Fuse a maximal $c$ pairs with $s=m-2c$ singles as in (A.5), now with an ordinary polynomial remainder $T$. Degree counting gives\par
+\paperformula[B.1]{\begin{aligned}
+\deg g&=\tbinom m2+6\tbinom c2+2cs+2\tbinom s2+\deg T\ \ge L(m),\\
+L(m)&=\tbinom m2+\min_c\{3c^2-(2m+1)c+m(m-1)\}\\
+&=\tfrac76m^2-\tfrac{11}6m+\tfrac23\mathbf1_{m\equiv1\ (3)} .
+\end{aligned}}
+This applies to homogeneous components and integer $0\le c\le m/2$. At $m=14$ the unique minimizer is $c=5$, $L(14)=203$. Take ordinary differences in (A.7), color sizes $5,5,4$, omit the matched edges and theta factor, and multiply by $V_{14}$. Terms add with the same sign on the five-pair restriction, giving a nonzero lowest shape. Every such nonzero $g$ has nonzero constant remainder $T$.\par
+Remove the internal electronic linear difference of each pair and fuse. The result is proportional to $V_5(w)^{10}V_4(x)^3\prod(w_i-x_j)^4$. Order $w_1,x_1,w_2,x_2,\ldots,w_5$ and take the later variable from every difference. The resulting nonzero extremal powers are $14i,7i+4$ starting at $i=0$. Before fusion the pair powers $p<q$ satisfy $p+q-1=14i$. The preceding $3i$ particles already use $L(3i)$, so $p\ge L(3i+1)-L(3i)=7i$, forcing $7i,7i+1$. Hence\par
+\paperformula[B.2]{\xi=(0,1,4,7,8,11,14,15,18,21,22,25,28),\qquad
+[z^\xi z_{14}^{29}]g\ne0,\qquad L(13)=174.}
+\paperhead{Finite lemma B2 · Two eliminations on the allowed spaces}
+Replace $z^a\partial^r$ by $\partial^r\circ z^a$, a unit triangular change at fixed $a-r$ in increasing $r$. Enumerate all row sets of (VII.D), ordered first by $r=0,1,2$ then by strictly increasing $a$ within each color. For power $x$ in the last variable $w$ choose row $j=(r,a)$ in the column expansion and multiply by $(-1)^{k-j}(x+r)!/x!$. Apply the following matrix to the remaining rows and recurse, with empty determinant one.\par
+\paperformula[B.3]{[v^{\,2(k-1)+a-r-x}]\bigwedge^{k-1}\big((1-vS)^2\big),\qquad S(r,a)=(r,a+1).}
+This expands $V_k^2=V_{k-1}^2 w^{2(k-1)}\prod(1-z_i/w)^2$, placing the remaining multipliers inside the derivatives. Twice raise each row by zero or one with a minus sign for raising and discard repeats. Denote coefficient rows on the formal columns by $r_x$. For eleven at degree 119 use prefixes $012$ and $013$. For thirteen at degree 174 use rows violating at least one prefix bound $L(m)$. The two exact eliminations are\par
+\paperformula{\begin{array}{c|r|r|r|r}
+(k,t)&\#\text{ columns}&\text{minor rank mod }65521&\#\text{ independent relations}&\text{extra}\\\hline
+(11,119)&1196&1077&119&0\\
+(13,174)&15312&12943&2331&38
+\end{array}}
+The 1077 eleven-particle rows comprise 729 and 348 of the two prefix types. Generate the relations by Leibniz expansion. For color assignment $\rho$ let $A_\rho$ denote the signed product of within-color monomial determinants, $\Lambda=V_k^2$, $v(t)=t^b\prod_{\rho_i=2}(t-z_i)$ and $M_v=2\sum_{i<j}(v(z_i)-v(z_j))/(z_i-z_j)$. Substituting $\sum v(z_i)\partial_i\Lambda=M_v\Lambda$ gives\par
+\paperformula{\sum_{\rho,\rho_i<2}\partial^{\rho+e_i}(A_\rho v(z_i)\Lambda)
+-\sum_\rho\partial^\rho\left[\left(M_v A_\rho+
+\sum_{\rho_i<2}\partial_i(A_\rho v(z_i))\right)\Lambda\right]=0.}
+For each starting column of excess $e$ over minimum degree, take $b=t-t_{\min}-e-\#\{\rho_i=2\}+1\ge0$. At eleven these relations exhaust the remaining columns. Thus every vector with $p_3\ge2$ in $D_{11,119}$ vanishes, since that triple order forbids all chosen prefixes. A lower-degree counterexample could be raised to 119 by a power of the coordinate sum.\par
+At thirteen we need independent forbidden rows $R$ whose span contains $r_\xi$. One can enumerate forbidden rows by (B.3), test inclusion by rational elimination and take independent rows and pivot columns $J$. The compact certificate $\texttt{cert14/h13\_test.npz}$ specifies the indices. A modular minor proves invertibility of the square restriction. Restricting the above relations to the complement of $J$ gives rank 2331. Adding the 38 vectors in $\texttt{extra13.txt.gz}$ gives rank 2369. The last 38 relations need only hold on $R,r_\xi$ and give zero by integer multiplication using (B.3). For coefficient bound $H$ the absolute bound is $(13!)^3\,15312H(200/13)^{26}$ by $\sum(x_i+2)=200$. Integer reconstruction with modulus greater than twice that bound suffices. Modular rank alone would not prove dependence. Hence\par
+\paperformula[VII.14]{\operatorname{rank}_{\mathbb Q}R_J=\operatorname{rank}_{\mathbb Q}\binom R{r_\xi}=12943,\qquad a=(r_\xi)_J R_J^{-1}.}
+\paperhead{Corollary B3 · Domain and nonvanishing of the relative row}
+On the full space of thirteen-particle alternating forms of degree 174 define\par
+\paperformula{\ell(g)=[z^\xi]g-\sum_{x\in R}a_x[z^x]g,\qquad
+\ell_{\rm rel}(g)=\ell(g(z_1-z_{\rm cm},\ldots,z_{13}-z_{\rm cm})),\quad z_{\rm cm}=\tfrac1{13}\sum_i z_i.}
+Here $x\in R$ denotes the chosen row labels. By (VII.14), $\ell$ kills $D_{13,174}$. Centering expands into total derivatives and symmetric multipliers, so $\ell_{\rm rel}$ does too. In B1 take $h=[z_{14}^{29}]g$ from a lowest fourteen-body shape. Then $h\in\mathscr B_{13}$ has degree 174. Its total derivative still obeys the pairing constraints below minimum degree and therefore vanishes. Thus $\ell_{\rm rel}(h)=[z^\xi]h\ne0$. Normalize this row in the planar metric, denote its annihilator by $L_u$, and put $H_U=\int L_u^\dagger L_u\,d\mu$. A1 gives $L_u\mathcal J=0$. On paired forms killed everywhere by this row the fourteen-particle term of degree 203 must vanish, by taking degree 174 in the thirteen and power 29 in the last variable. This does not require the entire thirteen-particle minimal space to be one dimensional.\par
+\papersection{DensityCost}{Appendix B · From degree to a signal at positive density}
+\paperhead{Lemma B4 · Three strict density losses}
+First impose vanishing of degree 203 in every fourteen particles on $\mathscr B_m$. Then $\deg g\ge(7/6+\eta)m^2-O(m+1)$ for some $\eta>0$. If $|c-(2m+1)/6|\ge m/24$, completing the square in (B.1) already gives a quadratic increase. Otherwise $c,s\ge m/5$ at large $m$. For any five pairs and four singles the explicit factors exhaust the minimum degree, forcing $T$ to vanish when these nine coordinates coincide. Fuse a maximal $j$ additional pairs $w_i=x_i=y_i$ preserving nonvanishing. If $j<m/10$, every remaining unlike pair contributes a difference, costing $(c-j)(s-j)\ge m^2/100$. Otherwise partition the $y$ into as few equal groups as possible while retaining nonvanishing. Each has size at most four and merging any two gives zero, adding at least $\binom{\lceil j/4\rceil}2$ powers.\par
+Second, increasing triple order to three costs at least three powers per pair-single contact, changing (B.1) to\par
+\paperformula{\deg g\ge\tbinom m2+6\tbinom c2+3cs+2\tbinom s2
+=\tfrac32m^2-mc+c^2-O(m)\ge\tfrac54m^2-O(m).}
+Third, impose only $p_3\ge2,C(11,119),C(14,203)$. By B2, $p_{11}\ge120-55=65$. Applying A9 in the form $2p_k\le k(p_k-p_{k-1})$ gives $p_{12},p_{13},p_{14}$ at least $78,93,109$. Successively exhaust groups of the following sizes with orders up to the stated caps. Remaining particles inherit all applicable subcluster conditions since extraction at generic spectator centers preserves the equations.\par
+\paperformula{\begin{array}{c|rrrr} k&10&9&8&7\\\hline
+r_{\max}&51&39&29&20\\
+p_{k+1}\ge&65&52&40&30\\
+p_{k+1}-r_{\max}&14&13&11&10
+\end{array}}
+Each extracted group costs more than the baseline $4k/3$ against every later electron. Their mutual excess for $H$ such electrons is at least $c_0H^2-O(m)$. Next exhaust $(k,r_{\max})=(7,21),(6,14),(5,8),(4,4),(2,0)$ and count remaining singles. Denote the counts by $(a,b,d,e,c,s)$. Between groups use the stronger available bound from $p_{k+l}-r-r'$ and $(p_{k+1}-r)l$. Pair symmetry raises five to six. This yields\par
+\paperformula{\begin{array}{c|rrrrrr}k\backslash l&7&6&5&4&2&1\\\hline
+7&67&58&49&40&19&9\\
+6&&50&43&34&16&8\\
+5&&&36&28&14&7\\
+4&&&&22&11&5\\
+2&&&&&6&2\\
+1&&&&&&2
+\end{array}}
+Subtract $4kl/3$ entrywise and sum over groups. Dropping nonnegative cross terms bounds the excess below by\par
+\paperformula{c_1(b^2+d^2)+\tfrac13\big\{(a+(c-s)/2)^2+(e+(c-s)/2)^2+(c-s)^2/2\big\}-O(m).}
+If $H+7a+6b+5d+4e\ge\delta m$, restoring the baseline and statistical differences gives a strictly increased coefficient $7/6+\eta$. Otherwise return to just before pairing. The remaining $m'>(1-\delta)m$ particles obey pairing and $C(14,203)$. Last-column expansion puts the power-29 coefficient of $D_{14,203}$ in $D_{13,174}$, so B3 and (B.2) exclude the lowest fourteen-particle shape. The first case bounds the remaining symmetric degree below by $(2/3+\eta')(m')^2-O(m')$. Fix $\delta$ small enough that $(2/3+\eta')(1-\delta)^2>2/3$.\par
+\paperhead{Lemma B5 · Thermodynamic normalization}
+Let $H_4$ integrate the squares of all four-particle electronic rows below degree eleven, $H_a=C(11,119)+C(14,203)$ and $H_c=B+H_4$. Write $C_u$ for the unit annihilator of the three-body relative shape $V_3\sum_i(w_i-w_{\rm cm})^2$ of degree five. For large systems,\par
+\paperformula[B.4]{H_c+H_U\ge cN_\phi I,\qquad B+H_a\ge cN_\phi I,\qquad
+\int\|C_u\beta\|^2d\mu\ge cN_\phi\|\beta\|^2\quad(\beta\in\mathcal B).}
+All three follow by contradiction. Periodizing the planar LLL projector $e^{z\bar w-(|z|^2+|w|^2)/2}$ with magnetic phases gives the torus kernel. Unfolding the integral and angular averaging proves reproduction, and both boundary laws hold. Thus fixed-order field anticommutators satisfy uniformly\par
+\paperformula[B.5]{|\{a_{i,u},a_{j,v}^\dagger\}|\le C_{ij}e^{-c\,{\rm dist}(u,v)^2}.}
+If any bound fails, take unit vectors with the corresponding energy per area tending to zero. Average the origin uniformly. Anticommutator matrices of finite Taylor windows approach identity since nonzero periods have length at least $c\sqrt N$. Orthogonalize by their inverse square roots and take a diagonal subsequence to obtain a positive state on planar fermionic fields. Approximate finite displacements in the same windows. Anticommutators give the error, whose planar Gaussian tail vanishes on taking large tori first and then enlarging the windows. The limit is translation invariant. Integrated point density is particle number, and matching coefficients of density times $e^{|z|^2}$ gives $\langle c_j^\dagger c_i\rangle=\nu\delta_{ij}$, $\nu=3/7$.\par
+Each tested annihilator has zero norm on the cyclic vector $\omega$ of this state. Append spectator annihilators and scale all coordinates and centers together to obtain homogeneous components\par
+\paperformula{g_{m,K}=\sum_{\sum i_a=K}\frac{z_1^{i_1}\cdots z_m^{i_m}}{\sqrt{i_1!\cdots i_m!}}c_{i_m}\cdots c_{i_1}\omega.}
+Every scalar component satisfies the corresponding equations. The relative thirteen-body row is tested at the first possible degree by (B.1), so frame changes cannot mix in lower terms. At degree five the triple shape is unique because relative symmetric quadratics form one dimension. Apply the three cases of B4 to the first, third and second inequalities respectively. Each positive-probability pattern on the first $M$ orbitals has nonzero annihilation product on the occupied modes, so its count $m$ and index sum $K$ imply $g_{m,K}\ne0$. Taking expectations and applying Jensen gives\par
+\paperformula{\tfrac12\nu M(M-1)\ge(7/6+\eta)(\nu M)^2-C(\nu M+1),}
+The quadratic coefficients contradict each other. With (B.1) alone this argument gives $\nu\le3/7$. With the stronger triple order it gives $\nu\le2/5$, as used below.\par
+\papersection{DistinctionProof}{Appendix B · Orthogonal complements, local matrices and exact selection}
+\paperhead{Lemma B6 · Dependence on position}
+Transport a bounded $k$-body test on a fixed radius $R$ disk to $u$ in magnetic frames and call it $O_u$. By A16, $P_ZO_uP_Z$ has periods $1/n$ of the original periods in each direction. Thus nonzero physical Fourier vectors have length at least $c\sqrt N$. To bound coefficients continue the real center $(x,y)$ in planar magnetic units to $(x,y)+ih$, $h\in\mathbb R^2$, with $u_\pm=x\pm iy$ continued in the same way. The annihilation field in this frame is\par
+\paperformula{b_u(z)=e^{-|z|^2/2-u_+u_-/2-u_-z}\,a(u_++z),}
+Here $a$ is the holomorphic field with Gaussian removed. Comparing with the Gaussian of a physical point field bounds the log norm by a constant plus $|h|^2+2R|h|+\operatorname{Re}(\bar u\,i(h_x+ih_y))$. The last term changes sign for creation fields and cancels at equal counts. Taking disk $L^2$ norms of the $k$ fields on each side and applying the kernel norm gives\par
+\paperformula{\|P_Z O_{u+ih}P_Z\|\le C_{k,R}e^{2k|h|^2+4kR|h|},\qquad
+\|\widehat O_Z(q)\|\le C_{k,R}e^{-|q|^2/(8k)+R|q|}.}
+The second estimate shifts the Fourier contour by $-iq/(4k)$. Summation gives\par
+\paperformula[B.6]{P_Z O_u P_Z=N_\phi^{-1} P_Z\left(\int O_v\,d\mu(v)\right)P_Z+O(e^{-cN}).}
+The average commutes with magnetic translations and hence compresses to a scalar on $\mathcal J$. Truncated orbitals implement the local Taylor rows as above, so the estimate applies to them.\par
+\paperhead{Lemma B7 · Physical norms on the additional branch}
+Denote the annihilators of $H_c$ by $D_{\alpha,u}$. Term by term the five families of A5 obey $D_{\alpha,u}D_{\beta,v}\mathcal V=0$. The underlying matching passes every row. A violation from $\wp$ requires the same marked edge. Additional losses from the triangle or its derivative require the same vertex $c$. Two disjoint subsets therefore cannot both violate the tests. Start with distinct centers and continue. Reordering fields in $H_c^2$ kills the uncontracted term. Each other term has at least one contraction (B.5) with bounded row integral. By $2ab\le a^2+b^2$,\par
+\paperformula{\|H_cv\|^2\le C\sum_\alpha\int\|D_{\alpha,u}v\|^2d\mu(u)=C\langle v,H_cv\rangle,\qquad
+\|H_cP_{\mathcal V}\|\le C.}
+The same holds for $B$ alone. To replace $\mathcal V$ by the physical orthogonal complement first bound short-time conjugation. For any fixed-length field product $X$ the iterated commutators satisfy\par
+\paperformula{\|{\rm ad}_B^p X\|\le C_X C_1^p p!.}
+Moving past an even monomial extracts a cross contraction, with at most $6(\deg X+4r)$ choices at step $r$. Integrate new centers in reverse order by (B.5). The conjugation series converges absolutely on a size-independent short interval. For bounded disk tests conjugate individual fields and use the squared-integral bound in B6.\par
+For unit $\psi\in\mathcal J$ let $\phi(t)=e^{-tB}\psi/\|e^{-tB}\psi\|$. Each $H_a$ row $X$ kills $\psi$, so $e^{-tB}Xe^{tB}$ kills $\phi(t)$, implying $\|X\phi(t)\|\le Ct$. For fixed sufficiently small $t_0$, (B.4) gives\par
+\paperformula{\tfrac d{dt}\log\|e^{-tB}\psi\|=-\langle B\rangle_{\phi(t)}
+\le-(c-Ct^2)N_\phi\le-cN_\phi/2,\quad 0\le t\le t_0.}
+For unit $v\in\mathcal V$, $BA_uv=0$ implies $B^{p+1}v=\int({\rm ad}_B^p A_u^\dagger)A_uv\,d\mu(u)$. The short-time bound gives $\|e^{t_0B}v\|\le1+CN_\phi$. Thus for $X=I$ or a fixed-order disk test,\par
+\paperformula{|\langle v,X\psi\rangle|\le\|e^{t_0B}v\|\,\|e^{-t_0B}Xe^{t_0B}\|\,\|e^{-t_0B}\psi\|\le C_Xe^{-c'N}.}
+At $X=I$ each $v$ differs exponentially little from its projection onto $Q$. The equal-dimensional injection $P_Q:\mathcal V\to Q$ has inverse norm at most $1+O(e^{-c'N})$. The mixed bound thus transfers to $Q$. The compression of $B$ on $Q$ is $O(1)$ whereas (B.4) and $H_a\mathcal J=0$ give at least $cN_\phi$ on $\mathcal J$. Divide by area and apply (B.6) to prove (VII.3).\par
+\paperhead{Proof of N05}
+Write a unit $q\in Q$ as $q=j+v$ with $j\in\mathcal J,v\in\mathcal V$. Since $q=P_Qv$, $\|v\|\ge1$. Using $L_uj=0$ and (B.4),\par
+\paperformula{\langle q,H_Uq\rangle=\langle v,H_Uv\rangle\ge(cN_\phi-C)\|v\|^2,\qquad
+\langle q,U_u q\rangle\ge c-C/N_\phi-O(e^{-c'N}).}
+The second inequality uses (B.6). The fixed row is uniformly bounded, giving compressed splittings $\Theta(\lambda N),\Theta(\lambda)$ respectively. Positivity reduces the kernel of a sum to an intersection, proving (VII.6) without any gap assumption on $Z^\perp$.\par
+\papersection{Density}{Appendix C · Energy and norm of long-wavelength trials}
+\paperhead{Proof of N03}
+Use magnetic units and physical reciprocal vectors $q$. Take any unit $\beta\in\mathcal B$, let $f_q(y)=e^{iq\cdot y}$ and $\partial_{\bar y}f_q=b_q f_q$, $|b_q|=|q|/2$. Use the LLL-compressed electronic density\par
+\paperformula{\rho_q=\int f_q(y)a_{0,y}^\dagger a_{0,y}\,d\mu(y).}
+Adding the statistical Vandermonde to (A.8) bounds the electronic degrees below by\par
+\paperformula[VII.8]{\begin{array}{c|rrrrrrrr}k&3&4&5&6&7&8&9&10\\\hline
+\ell_k&5&12&20&31&45&60&78&99\end{array}}
+For a row $D_u$ of degree $t<\ell_k$ in $k$ electrons, $D_u\rho_q\beta=[D_u,\rho_q]\beta$. Unfold the integral using the periodized kernel in (B.5). Each contraction replaces just one field. In the planar inner product a monomial $w^a\bar w^b$ acts by multiplication by $w^a$ followed by $b$ derivatives and therefore reads input degree $t+b-a$. A nonzero term requires $a+b\ge b-a\ge\ell_k-t$. Gaussian moments bound the Taylor remainder uniformly in operator norm. Let $\mathcal I(H)$ be the pairs $(k,T)$ actually present in (VII.1). Then\par
+\paperformula[VII.9]{\|D_u\rho_q\beta\|\le C|q|^{\ell_k-t},\qquad
+\langle\rho_q\beta,H\rho_q\beta\rangle\le C N_\phi|q|^{2d},\qquad d=\min_{(k,T)\in\mathcal I(H)}(\ell_k-T).}
+The margins are four for ten particles, six for the added nine-body term and at least three for the full model. For the lowest triple row $A_u$ the first possible quadratic contribution comes solely from $\bar w^2$. Set $\sigma_2=\sum_i(w_i-w_{\rm cm})^2$. Leibniz gives\par
+\paperformula[VII.10]{\begin{aligned}
+\sum_i\partial_i^2(V_3\sigma_2)
+&=V_3\left(\sum_i\partial_i^2+2\sum_{i<j}\frac{\partial_i-\partial_j}{w_i-w_j}\right)\sigma_2=16V_3,\\
+A_u\rho_q\beta&=\gamma b_q^2 f_q(u)C_u\beta+O_{\rm norm}(|q|^3),\qquad\gamma\ne0.
+\end{aligned}}
+The energy estimate must be divided by the squared trial norm. Take\par
+\paperformula[VII.11]{v_q=\int f_q(u)A_u^\dagger C_u\beta\,d\mu(u).}
+In $\|v_q\|^2$ move $A_v$ past $A_u^\dagger$. The uncontracted term vanishes by $A_v C_u\beta=0$. All remaining terms have an integrable Gaussian, so only one area factor remains. By (B.4), (VII.10) and Cauchy,\par
+\paperformula[VII.12]{\begin{aligned}
+\|v_q\|^2&\le CN_\phi,\qquad
+|\langle v_q,\rho_q\beta\rangle|\ge|\gamma||b_q|^2\int\|C_u\beta\|^2d\mu-CN_\phi|q|^3\ge cN_\phi|q|^2,\\
+\|\rho_q\beta\|^2&\ge c'N_\phi |q|^4 .
+\end{aligned}}
+The estimate is uniform on the fourteen-dimensional space. Its image for small nonzero $q$ thus still has dimension fourteen with Rayleigh quotient at most $C|q|^{2d-4}$. By A16 the large translations are scalar on $Z$. The density wave multiplies the characters by $e^{\pm2\pi i j_a/n}$ for reciprocal indices $j_a$. The nearest $m$ nonzero vectors satisfy $|q|^2\le Cm/N$. For sufficiently small $c$ and $m\le cN$ the characters are distinct modulo $n$ and different from the kernel. The images are orthogonal with no Hamiltonian cross terms. Min-max gives (VII.4).\par
+\papersection{Multiplicity}{Appendix D · Separated deformations and counting at fixed particle number}
+For N04 we need control of every linear combination in an exponentially large trial space. Let $H_0=H_{10}$ or $H_{9+10}$ and $R^2=N_\phi/m$ for $m_0\le m\le b'N_\phi$. Choose $m_0$ large and $b'$ small so disks of radius $20R$ embed and $R$ is sufficiently large. Take a maximal $12R$-separated family $x_1,\ldots,x_M$. Disjoint $6R$ disks and covering $12R$ disks give $M\asymp m$.\par
+\paperhead{Lemma D1 · Strictly separated local operators}
+Temporarily allow physical orbitals outside the LLL. Denote the one-particle LLL projection by $\Pi$, and set $Q_1=1-\Pi$. Use a real smooth cutoff $\chi$ equal to one on the unit disk and zero outside radius two. Put\par
+\paperformula[D.1]{h_j(y)=(w^2+\bar w^2)\chi(w/R),\quad w=y-x_j,\qquad g_j^0=\Pi h_j\Pi,\quad U_j=\{|w|<3R\}.}
+Cut both sides to $U_j$, with error $O(R^2e^{-cR^2})$ by the Gaussian kernel tail. Next project both sides to the first $\lceil BR^2\rceil$ truncated disk monomials. Removing the Gaussian from a unit LLL input bounds its modulus on the circle of radius $4R$ by $Ce^{8R^2}$. Cauchy's formula bounds the remainder on the $3R$ disk by $4Ce^{8R^2}(3/4)^{BR^2}$. For large fixed $B$ the resulting self-adjoint operators satisfy\par
+\paperformula{g_j=\mathbf1_{U_j}g_j\mathbf1_{U_j},\qquad \operatorname{rank}g_j,\ \|g_j\|\le CR^2,\qquad
+\|g_j-g_j^0\|\le Ce^{-cR^2}.}
+Let $G_j={\rm d}\Gamma(g_j)$ sum over electrons. Disjoint supports imply commutation. Fix a unit $\beta\in\mathcal B$. For a polynomial $u$ of individual degree at most one define\par
+\paperformula[D.2]{\Phi=\Phi(u)=u(G_1,\ldots,G_M)\beta,\qquad
+\Phi_j=\Phi(\partial_{t_j}u),\qquad
+\Phi=\Phi^{(0j)}+G_j\Phi_j.}
+Both coefficient vectors on the right omit $G_j$. Let $T_y$ denote any row below the degrees (VII.8), or the degree-five triple row for the Vandermonde times the squared center coordinate. They all kill $\beta$. Truncate each field on a disk of radius $R/10$ and divide by $h_a(R/10)$ of the main text to obtain physical rows $\widetilde T_y$. Their LLL projection is exact. The single-particle squared norms are $1/h_a=1+O(e^{-cR^2})$ before and $1+O(e^{-cN})$ after projection, so row differences have norm at most $Ce^{-cR^2}$.\par
+At distance at most $2R$ two physical rows meet at most one $G_j$. Move all other operators past them. A commutator replaces only one field, leaving at least one intact row to move to the right and kill $\beta$. Thus\par
+\paperformula{\widetilde T_y\widetilde T'_z\Phi=0\quad({\rm dist}(y,z)\le2R),\qquad
+\widetilde T_y\Phi_j=\widetilde T_y\Phi^{(0j)}=0\quad(|y-x_j|\le4R).}
+On any disk $D$ of radius $R$ use the second-moment argument of B7. Physical contractions are bounded by overlaps of truncated Gaussians, giving $\int_D\|\widetilde T_y\Phi\|^2d\mu\le C\|\Phi\|^2$. This bounds the whole vector with no factor counting its summands.\par
+\paperhead{Lemma D2 · The degree-five signal and the coefficient space}
+Define commuting positive operators\par
+\paperformula[D.3]{W_j=R^{-2}\int_{|y-x_j|\le R/2}\widetilde C_y^\dagger\widetilde C_y\,d\mu(y),\qquad
+0\le W_j\le B_0 I,\qquad
+\sum_j\langle\Phi,W_j\Phi\rangle\ge b_0 M\|\Phi\|^2 .}
+For the last inequality suppose unit counterexamples exist with $R\to\infty$. Each $G_j$ transfers at most one particle outside the LLL, so at most $M=o(N_\phi)$ lie outside. Average origins separately over the union of radius $R/2$ disks and its complement. Both have positive area fractions and fixed shifts lose only $O(1/R)$ at boundaries. Taking planar limits as in B5 gives weighted mean filling $3/7$. Only $O(M)$ disks are needed for the D1 estimate, so the forbidden triple and quartet intensities per area vanish in both limits. By (B.1) both fillings are at most $3/7$, forcing equality. Failure of the last inequality would also kill $C_y$ in the disk union, bounding filling by $2/5$ by the second case of B4, a contradiction.\par
+No uniform lower bound for each $W_j$ was assumed. Restrict the coefficients using a subspace $S_0\subset\mathbb C^M$ of dimension at least $\gamma M$ such that, for $s\in S_0$ and $0\le w_j\le B_0$,\par
+\paperformula[D.4]{\sum_jw_j|s_j|^2\ge\kappa\left(M^{-1}\sum_j w_j-b_0/2\right)\|s\|^2.}
+A positive right side requires at least $pM$ weights at least $b_0/4$, $p=b_0/(4B_0)$. Take an $M\times d$ independent complex Gaussian matrix $U$ of variance $1/M$ with $d=\lfloor\gamma'M\rfloor$. For fixed unit $z$, $M|(Uz)_j|^2$ are independent exponentials of mean one. Positive and negative exponential moments give\par
+\paperformula{\Pr(\|Uz\|\ge2)\le2^M e^{-2M},\qquad
+\Pr(\|(Uz)_I\|\le t)\le (e t^2/p)^{pM},\quad |I|\ge pM,\quad t^2<p/e.}
+A volume comparison gives an $r$-net of size at most $(1+2/r)^{2d}$. Use a $1/4$-net for $\|U\|\le4$, then a $t/8$-net and a union bound over at most $2^M$ subsets. Choose small $t$ followed by small $\gamma'$ so total failure probability is less than one. Thus $\|(Uz)_I\|\ge t/2$ for all unit $z$ and $S_0=\operatorname{im}U$ gives (D.4).\par
+Let $\mathcal U$ consist of $u(t)=q(U^{\mathsf T}t)$ with $\partial_{t_j}^2u=0$ for all $j$. It is derivative closed and gradients lie in $S_0$. Put $\ell_j(x)=\sum_iU_{ji}x_i$. Under the degreewise nondegenerate pairing $[p(\partial)q](0)$, $\mathcal U$ is dual to $\mathbb C[x_1,\ldots,x_d]/(\ell_1^2,\ldots,\ell_M^2)$. Each quadratic relation loses at most the previous degree-$r-2$ dimension in degree $r$. Weighting by $a^r$ for sufficiently small fixed $0<a<1$ gives\par
+\paperformula{\dim\mathcal U\ge (1-a)^{-d}(1-a^2)^M\ge e^{cM}.}
+For $(\Phi_j)_j\in S_0\otimes\mathcal H$, with $\mathcal H$ the physical $N$-particle space, apply (D.4) on the joint spectrum of the $W_j$ and then (D.3) to each $\Phi_j$. Thus\par
+\paperformula{\sum_j\langle\Phi_j,W_j\Phi_j\rangle\ge
+\kappa\sum_j\langle\Phi_j,(M^{-1}\sum_iW_i-b_0/2)\Phi_j\rangle
+\ge\tfrac12\kappa b_0\sum_j\|\Phi_j\|^2.}
+\paperhead{Lemma D3 · Norms, energy and leakage}
+On $|y-x_j|\le R/2$, D1 gives $\widetilde A_y\Phi=[\widetilde A_y,G_j]\Phi_j$. Only one single-particle leg changes in the commutator, so replacing by $g_j^0$ and LLL rows costs at most $Ce^{-cR^2}\|\Phi_j\|$. Near the center $h_j$ is exactly quadratic and the outside error is a Gaussian tail. By (VII.10) constant and linear terms read only below degree five. Quadratics read a nonzero multiple of the relative row and a forbidden center term. Return to the physical rows and use D1 to kill forbidden terms. Hence\par
+\paperformula[D.5]{\begin{aligned}
+\|\widetilde A_y\Phi-a_0\widetilde C_y\Phi_j\|&\le Ce^{-cR^2}\|\Phi_j\|,\qquad a_0\ne0,\\
+cR^2\sum_j\|\Phi_j\|^2&\le CM\|\Phi\|^2+CR^2e^{-cR^2}\sum_j\|\Phi_j\|^2 .
+\end{aligned}}
+The second line integrates squares over the disks and uses D1 and D2. Hence $\sum_j\|\Phi_j\|^2\le CMR^{-2}\|\Phi\|^2$. If $\Phi=0$, derivative closure permits repeated deletion, forcing each highest coefficient times $\beta$ to vanish, so $u=0$. This proves injectivity.\par
+For each original forbidden row $L_y$ use the same commutator in the $4R$ disk. With a margin of at least four, the cubic Taylor polynomial of $h_j$ gives only forbidden rows. The remainder is bounded by $\|\nabla^4 h_j\|_\infty\le CR^{-2}$. Outside the disks commutation is exact. Returning to LLL rows costs a pointwise error times only $\|\Phi\|$. Thus\par
+\paperformula{\langle\Phi,H_0\Phi\rangle\le CR^{-2}\sum_j\|\Phi_j\|^2+CN_\phi e^{-cR^2}\|\Phi\|^2
+\le CMR^{-4}\|\Phi\|^2 .}
+For a complete physical one-body basis $e_i$, move the annihilator through the $G_j$. Since $g_jg_k=0$ for distinct indices no second replacement survives. Therefore\par
+\paperformula{\begin{aligned}
+a(Q_1e_i)\Phi&=\sum_j a(g_jQ_1e_i)\Phi_j,\\
+\langle\Phi,{\rm d}\Gamma(Q_1)\Phi\rangle
+&\le\sum_{j,k}\|g_jQ_1g_k\|_1\|\Phi_j\|\|\Phi_k\|
+\le CMe^{-cR^2}\|\Phi\|^2 .
+\end{aligned}}
+The first inequality uses a one-body singular value decomposition and norm at most one for a normalized field. Diagonal trace norms are exponentially small by $Q_1g_j^0=0$ and the rank bound. Off diagonal use $g_jQ_1g_k=-g_j\Pi g_k$ and the Gaussian kernel. Summation in annuli bounds each row by $Ce^{-cR^2}$, giving the second estimate. All exterior one-body legs lie in $\sum_j\operatorname{im}(Q_1g_j)$ of dimension at most $D=\lceil CMR^2\rceil$.\par
+\paperhead{Proof of N04 · Restoring the particle number}
+Apply min-max on the $N$th exterior power of this finite extension. Let $\mathcal N_r(E)$ count states at or below $E$ in the $r$-particle LLL at the same flux. The operator $H_0+{\rm d}\Gamma(Q_1)$ splits by outside count $l$ and its Rayleigh quotient is at most $E_*=CMR^{-4}$ on the trial space. Thus\par
+\paperformula{e^{c_1M}\le\sum_{0\le l\le\min(D,N,E_*)}\binom Dl\mathcal N_{N-l}(E_*-l).}
+If $E_*<1$ only zero is possible. Otherwise set $a=E_*/D<1$ and use the binomial expansion,\par
+\paperformula[VII.13]{\sum_{l\le E_*}\binom Dl\le a^{-E_*}(1+a)^D\le
+\exp(E_*\log(eD/E_*))=\exp(O(MR^{-4}\log R)).}
+Fix a sufficiently large lower bound on $R$ so this is at most $e^{c_1M/2}$. At least one LLL sector then contains $e^{c_1M/2}$ states. Start with their uniform mixture and add particles for $r<N$ in orthonormal LLL modes $a_i$ using\par
+\paperformula{\rho^+=\frac{\sum_i a_i^\dagger\rho a_i}{N_\phi-r},\qquad
+\operatorname{Tr}\rho^+=1,\qquad \|\rho^+\|\le\frac{r+1}{N_\phi-r}\|\rho\|\le\|\rho\| .}
+The first bounds use $\sum a_i a_i^\dagger=N_\phi-r$ and $\sum a_i^\dagger a_i=r+1$ on the output sector. The last uses $N=3N_\phi/7$. For a $k$-body row $L$ put $D_i=La_i^\dagger-(-1)^k a_i^\dagger L$. Contracting at each position gives $\sum_i a_iD_i=(-1)^{k-1}kL$. Expanding the square and combining cross terms yields\par
+\paperformula{\sum_i a_iL^\dagger La_i^\dagger=(N_\phi-r-k)L^\dagger L+\sum_iD_i^\dagger D_i.}
+Each row is a fixed finite sum of wave-packet products, so Parseval gives $\sum_i\|D_i\|^2\le C$. Integrating and dividing by $N_\phi-r$ adds at most $CN_\phi/(N_\phi-r)=O(1)$ in mean energy per step. After restoring $l\le E_*$ particles the mean is $\bar E\le C'E_*$ and the norm stays below $e^{-c_1M/2}$. For $\Pi_*=\mathbf1_{[0,2C'E_*]}(H_0)$,\par
+\paperformula{\tfrac12\le1-\bar E/(2C'E_*)\le\operatorname{Tr}(\Pi_*\rho_N)
+\le\operatorname{rank}\Pi_*\,e^{-c_1M/2}.}
+Since $E_*=O(m^3/N_\phi^2)$ take $m=\lfloor\delta(N_\phi^2 E)^{1/3}\rfloor$. First choose small $\delta$ so $2C'E_*\le E$, then take the lower endpoint constant in (VII.5) large and the upper one small so $m$ lies in the range of D1. Finally $M\asymp m$ and $N_\phi=7N/3$ give (VII.5).\par
+\papersection{Credits}{Contributions and acknowledgments}
+prepared by Xiang-Jian Hou with advice from Ying-Hai Wu\par
+ChatGPT contributed to the mathematical constructions, proofs, literature checks, and writing. See AI contributions and Verification for the division of work and scope of verification.\par
+
+\end{document}

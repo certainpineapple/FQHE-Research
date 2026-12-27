@@ -1,0 +1,8 @@
+r 3 level -3 dim 83 aug False
+r 3 level -2 dim 82 aug False
+r 3 level -1 dim 72 aug False
+r 3 level 0 dim 63 aug False
+r 3 level 1 dim 49 aug False
+r 3 level 2 dim 31 aug False
+r 3 level 3 dim 13 aug False
+final 3 0 True

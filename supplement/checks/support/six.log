@@ -1,0 +1,5 @@
+six centered ambient [1, 0, 1, 1, 2, 2, 4, 3, 6, 6, 9, 9, 14, 13, 19, 20, 26, 27]
+rank of five-body conditions [1, 0, 1, 1, 2, 2, 4, 3, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10]
+degree 32, 66 x 66 determinant mod 65521 41998
+F 12 t 36 central rank mod 65521 53 target 53
+F 13 t 39 central rank mod 65521 100 target 100

@@ -1,0 +1,1 @@
+{"k": 9, "total_degree": 71, "coordinate_rows": 1253, "columns": 1, "rank_over_Q": 1, "file": "disk_9_71.csv", "sha256": "421c8e7b3abd87c880f2ff497972bf4891f44f83ec69717b547472012cfc3b3c", "operator_lists": [[[-2, 2], [-1, 1], [-1, 2], [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]]], "right_kernel_as_rows": []}

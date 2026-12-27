@@ -4,13 +4,15 @@
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-球面上，二至五体条件在闭壳磁通留下 ⌊(N+2)/4⌋ 个单态。再排斥一个六体方向，完全投影 Jain 态成为唯一最密零模。费米序列上，即使允许二至五体赝势有正负号、截断随 N 增长且 limsup T<sub>N</sub>/N < 1/2，仍无法单独选出它。
+球面两层 2/(2p+1) 序列取整数 p ≥ 1。闭壳磁通下，二至五体条件留下 ⌊(N+2)/4⌋ 个单态。再排斥一个六体方向，完全投影 Jain 态成为唯一最密零模。费米序列上，同体数各组施加相同旋转标量。若至多五体、保持该态为本征态且 limsup T<sub>N</sub>/N < 1/2，则充分大时所有这些单态同能。
+
+[Review scope · 审查范围](../supplement/REVIEW.md)
 
 在 2/5，新增的六体投影是相对角动量 33 下的一条线性约束。系数的定义见式 (I.3)。
 
 > 49 a₁₁ + 283 a₀₁ − 20 a₀₀ = 0
 
-[A01](#parent) · [A02](#clustering) · [A03](#geometry) · [A04](#transfer) · [A05](#minimality) · [A06](#reduction) · [A07](#contact) · [A08](#squeezing) · [A09](#rotation) · [A10](#growing)
+证明入口　[A01](#parent) · [A02](#clustering) · [A03](#geometry) · [A04](#transfer) · [A05](#minimality) · [A06](#reduction) · [A07](#contact) · [A08](#squeezing) · [A09](#rotation) · [A10](#growing)
 
 <details><summary>精确命题、适用范围与证明入口</summary>
 
@@ -32,7 +34,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 **[A05 · 固定截断下六体最小性](#minimality)**
 
-固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，若旋转不变、最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。各体数共同截断时，T ≥ 15p+3 时用六体即可使目标态成为非简并本征态。低于该值时任何体数都不够。
+固定正整数 p 和相对角动量上限 T。对每个充分大的闭壳层，对相同体数各组施加同一旋转标量。若最高五体的相互作用以投影 Jain 态为本征态，同能空间必包含 A02 的全部 ⌊(N+2)/4⌋ 个单态。允许正负抵消和逐尺寸选取系数。各体数共同截断时，T ≥ 15p+3 时用六体即可使目标态成为非简并本征态。低于该值时任何体数都不够。
 
 **[A06 · 等核模型的最少项数](#reduction)**
 
@@ -52,7 +54,7 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 **[A10 · 增长截断下的六体最小性](#growing)**
 
-球面正偶数 p 固定。二至五体旋转标量的相对角动量截断满足 limsup T<sub>N</sub>/N < 1/2 时，即使允许正负项随尺寸变化，只要闭壳投影 Jain 态是本征态，充分大时整个低体聚类核都与它同能。
+球面正偶数 p 固定，同体数各组取相同作用。二至五体旋转标量的相对角动量截断满足 limsup T<sub>N</sub>/N < 1/2 时，即使允许正负项随尺寸变化，只要闭壳投影 Jain 态是本征态，充分大时整个低体聚类核都与它同能。
 
 </details>
 
@@ -82,13 +84,13 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 7 页](../pages/01-jain/07.png)
 
-## Clustering
-
-**附录 · A02 · 全空间上界和竞争态的完备性**
-
 ![第 8 页](../pages/01-jain/08.png)
 
 [Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
+
+## Clustering
+
+**附录 · A02 · 全空间上界和竞争态的完备性**
 
 ![第 9 页](../pages/01-jain/09.png)
 
@@ -98,11 +100,11 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 10 页](../pages/01-jain/10.png)
 
+![第 11 页](../pages/01-jain/11.png)
+
 ## Parent
 
 **附录 · A01 · 唯一性与最密性**
-
-![第 11 页](../pages/01-jain/11.png)
 
 ![第 12 页](../pages/01-jain/12.png)
 
@@ -112,6 +114,8 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 14 页](../pages/01-jain/14.png)
 
+![第 15 页](../pages/01-jain/15.png)
+
 ## Transfer
 
 **附录 · A04 · 两个传递矩阵与指定构型的振幅**
@@ -119,8 +123,6 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 ## Minimality
 
 **附录 · A05 · 固定赝势截断下的最小体数**
-
-![第 15 页](../pages/01-jain/15.png)
 
 ![第 16 页](../pages/01-jain/16.png)
 
@@ -142,21 +144,21 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 23 页](../pages/01-jain/23.png)
 
-## Reduction
-
-**附录 · A06 · 四个禁戒多重态与等核精简**
-
 ![第 24 页](../pages/01-jain/24.png)
 
 [Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
+## Reduction
+
+**附录 · A06 · 四个禁戒多重态与等核精简**
+
 ![第 25 页](../pages/01-jain/25.png)
+
+![第 26 页](../pages/01-jain/26.png)
 
 ## Contact
 
 **附录 · A07 · 接触积分与正交投影的算符恒等式**
-
-![第 26 页](../pages/01-jain/26.png)
 
 ![第 27 页](../pages/01-jain/27.png)
 
@@ -176,11 +178,11 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 33 页](../pages/01-jain/33.png)
 
+![第 34 页](../pages/01-jain/34.png)
+
 ## Squeezing
 
 **附录 · A08 · Jain 根构型下的受挤压单态**
-
-![第 34 页](../pages/01-jain/34.png)
 
 ![第 35 页](../pages/01-jain/35.png)
 
@@ -200,11 +202,11 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 ![第 41 页](../pages/01-jain/41.png)
 
+![第 42 页](../pages/01-jain/42.png)
+
 ## Rotation
 
 **附录 · A09 · 固定总次数的旋转平均**
-
-![第 42 页](../pages/01-jain/42.png)
 
 ![第 43 页](../pages/01-jain/43.png)
 
@@ -212,14 +214,16 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 [Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)
 
+![第 45 页](../pages/01-jain/45.png)
+
 ## Growing
 
 **附录 A10 · 允许赝势截断随粒子数增长**
 
-![第 45 页](../pages/01-jain/45.png)
-
 ![第 46 页](../pages/01-jain/46.png)
 
 ![第 47 页](../pages/01-jain/47.png)
+
+![第 48 页](../pages/01-jain/48.png)
 
 [Overview](../README.md) · [English](01-jain.en.md) · [PDF](../pdf/01-jain.pdf) · [LaTeX](01-jain/zh.tex) · [Index](../RESULTS.md)

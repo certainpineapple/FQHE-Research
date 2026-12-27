@@ -1,0 +1,7 @@
+dmin(2) = -4
+exact 7
+difference 7
+dmin(2) = -3
+exact 9
+difference 10
+The old equal-rank step cannot be used. No source files were changed.

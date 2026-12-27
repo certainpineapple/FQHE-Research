@@ -1,0 +1,15 @@
+before both projections 7 1 [(0, 3)] rank 135 ambient 135
+before both projections 7 1 [(1, 4)] rank 135 ambient 135
+before both projections 7 1 [(2, 5)] rank 135 ambient 135
+before both projections 7 1 [(2, 8)] rank 134 ambient 135
+before both projections 8 1 [(0, 2), (1, 4), (2, 6)] rank 144 ambient 144
+before both projections 4 2 [(2, 3)] rank 2145 ambient 2145
+before both projections 4 2 [(2, 5)] rank 2080 ambient 2145
+before both projections 4 2 [(2, 2), (2, 3)] rank 1770 ambient 1770
+only inside projected 4 3 [(2, 5)] rank 1539 ambient 1540 last-column-nonzero False
+only inside projected 4 3 [(2, 3)] rank 1540 ambient 1540 last-column-nonzero True
+before both projections 4 2 [(2, ((2, 3), (5, -7)))] rank 2144 ambient 2145
+before both projections 4 2 [(2, ((2, 3), (5, -7), (7, 11)))] rank 2145 ambient 2145
+only inside projected 4 3 [(2, ((2, 3), (5, -7)))] rank 1540 ambient 1540 last-column-nonzero True
+only inside projected 4 3 [(2, 1)] rank 1540 ambient 1540 last-column-nonzero True
+Direct low-particle slice checks passed.

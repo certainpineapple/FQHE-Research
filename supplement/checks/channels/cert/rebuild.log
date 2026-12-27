@@ -1,0 +1,49 @@
+Stage 1. Base sources and the 64-row intermediate model.
+Start rows
+PASS rows 210.11s
+Start original
+PASS original 216.5s
+Start contacts
+PASS contacts 2.48s
+Start active
+PASS active 45.42s
+Start choose
+PASS choose 12.94s
+Start nine
+PASS nine 6.88s
+Start ladder
+PASS ladder 55.3s
+Start columns
+PASS columns 68.44s
+Start gram
+PASS gram 6.06s
+Start blocks
+PASS blocks 33.48s
+Start nested
+PASS nested 22.28s
+Start old_contact
+PASS old_contact 3.47s
+Start charged
+PASS charged 8.77s
+Start reference
+PASS reference 1971.03s
+Start high6
+PASS high6 5.88s
+Start closed
+PASS closed 279.33s
+Start polynomial
+PASS polynomial 0.66s
+Start arithmetic
+PASS arithmetic 0.62s
+PASS all selected checks
+
+Stage 2. Extension from the freshly rebuilt base. Final arithmetic check supersedes Stage 1 arithmetic.
+Start restore
+PASS restore 49.2s
+Start restore6
+PASS restore6 49.25s
+Start shell
+PASS shell 37.59s
+Start arithmetic
+PASS arithmetic 0.38s
+PASS all selected checks

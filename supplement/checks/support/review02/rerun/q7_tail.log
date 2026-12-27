@@ -1,0 +1,14 @@
+high 7 (42, 30)
+7 der 0
+slack -5 4913
+7 lift (30, 0)
+high 8 (42, 38)
+8 der 0
+slack -2 6026
+8 lift (38, 0)
+high 8 (42, 41)
+8 der 0
+slack 1 6678
+8 lift (41, 41)
+convolution 39299
+all derivative equations checked 188321

@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [Build and audit · 编译与核验](README.md) · [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) · [B01](#b01)
 
-Complete Lean proofs cover five of the 54 indexed results. All five concern the sphere. A01–A04 concern closed shells. B01 also covers open shells and odd particle numbers. The audit checks the Lean declarations and their proof dependencies. The links below connect each formal statement to the [result index](../RESULTS.md).
+Complete Lean proofs cover five of the 76 indexed results. All five concern the sphere. A01–A04 concern closed shells. B01 also covers open shells and odd particle numbers. The audit checks the Lean declarations and their proof dependencies. The links below connect each formal statement to the [result index](../RESULTS.md).
 
-已收录的 54 项中有五项公开了完整的 Lean 证明，均为球面上的一般性定理。A01–A04 讨论闭壳层，B01 还覆盖开壳层和奇数粒子。公理检查覆盖 Lean 声明及其证明依赖。下表给出物理命题与形式化对象的对应，便于对照[成果索引](../RESULTS.md)逐项复核。
+已收录的 76 项中有五项公开了完整的 Lean 证明，均为球面上的一般性定理。A01–A04 讨论闭壳层，B01 还覆盖开壳层和奇数粒子。公理检查覆盖 Lean 声明及其证明依赖。下表给出物理命题与形式化对象的对应，便于对照[成果索引](../RESULTS.md)逐项复核。
 
 ## A01–A03 conventions · A01–A03 的约定
 
@@ -123,7 +123,7 @@ Exported under `FQHEResearch.Results.A04` · 已纳入默认构建与公理检�
 
 **Injectivity on two levels · 两层投影的单射性**
 
-[Lean · B01](FQHEResearch/Results/B01.lean) · [Paper II](../papers/02-charged.en.md#injection) · [第二篇](../papers/02-charged.md#injection)
+[Lean · B01](FQHEResearch/Results/B01.lean) · [Paper III](../papers/02-charged.en.md#injection) · [第三篇](../papers/02-charged.md#injection)
 
 At fixed p ≥ 1, effective flux N<sub>φ</sub><sup>∗</sup> ≥ 0 and N ≥ N<sub>φ</sub><sup>∗</sup>+4, multiplication by Δᵖ followed by exact projection is injective on the full two-level CF space for either parity of N.
 

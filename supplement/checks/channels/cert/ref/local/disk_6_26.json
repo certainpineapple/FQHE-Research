@@ -1,0 +1,1 @@
+{"k": 6, "total_degree": 26, "coordinate_rows": 24, "columns": 1, "rank_over_Q": 1, "file": "disk_6_26.csv", "sha256": "3bf56ff8250e038c3a7c94c9d2aa7461ea524dd6a4ab85691b17aa220cdacffd", "operator_lists": [[[-2, 2], [-1, 1], [-1, 2], [0, 0], [0, 1], [0, 2]]], "right_kernel_as_rows": []}

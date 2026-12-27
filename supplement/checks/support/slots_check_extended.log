@@ -1,0 +1,11 @@
+Single-chart inverse polynomial evaluations 192
+Compatible derivative systems and midpoint parameters 128
+Lift bounds, diagonal colors, and grouped symbols 77530 39710 39710
+B^2 T^d, k a d, weights, source columns, rank, target columns 1 0 2 21 270 57 57
+B^2 T^d, k a d, weights, source columns, rank, target columns 1 1 2 19 444 144 19
+B^2 T^d, k a d, weights, source columns, rank, target columns 1 1 4 35 4944 452 99
+B^2 T^d, k a d, weights, source columns, rank, target columns 2 1 2 37 2850 1305 190
+B^2 T^d, k a d, weights, source columns, rank, target columns 2 0 4 3 3389 141 141
+B^2 T^d, k a d, weights, source columns, rank, target columns 2 1 4 3 4549 360 85
+B^2 T^d, k a d, weights, source columns, rank, target columns 2 2 4 3 5793 650 28
+All checks passed.

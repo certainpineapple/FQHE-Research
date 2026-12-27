@@ -1,0 +1,11 @@
+Cut degree 0 outer states 1 balanced rank 1 det mod 65521 1
+Cut degree 1 outer states 9 balanced rank 3 det mod 65521 7
+Cut degree 2 outer states 27 balanced rank 9 det mod 65521 16807
+Cut degree 3 outer states 82 balanced rank 22 det mod 65521 58015
+Cut degree 4 outer states 207 balanced rank 51 det mod 65521 35059
+Below leading degree, nonzero entries 1338
+Direct Vandermonde and cross-product checks 40
+Size identities checked through s=399
+Hermite and joint order checks 540
+Subspace size bounds 8229
+All checks passed.

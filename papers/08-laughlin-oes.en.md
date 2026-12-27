@@ -6,7 +6,9 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 For spherical fermionic Laughlin states at ν = 1/(2r−1), retain 2 ≤ ℓ ≤ N−1 consecutive polar orbitals. Rectangle partitions give every block rank. At ℓ ≥ r(r−1), selecting the Schmidt support across all particle sectors requires order r. For 1/5, pair terms cease to suffice at six orbitals.
 
-[E01](#bound) · [E02](#bosons) · [E03](#fermions) · [E04](#oddranks) · [E05](#oddorder)
+[Review scope · 审查范围](../supplement/REVIEW.md)
+
+Proofs　[E01](#bound) · [E02](#bosons) · [E03](#fermions) · [E04](#oddranks) · [E05](#oddorder)
 
 <details><summary>Statements, scope and proof links</summary>
 
@@ -38,15 +40,11 @@ In E04, use one positive semidefinite number-conserving Hamiltonian with the Sch
 
 ![Page 2](../pages/08-laughlin-oes.en/02.png)
 
+![Page 3](../pages/08-laughlin-oes.en/03.png)
+
 ## Support
 
 **Interaction order in a polar orbital window**
-
-![Page 3](../pages/08-laughlin-oes.en/03.png)
-
-## Bound
-
-**Appendix A · Counting bound for all exponents**
 
 ![Page 4](../pages/08-laughlin-oes.en/04.png)
 
@@ -54,25 +52,25 @@ In E04, use one positive semidefinite number-conserving Hamiltonian with the Sch
 
 ![Page 5](../pages/08-laughlin-oes.en/05.png)
 
-## Bosons
+## Bound
 
-**Appendix B · Exact counting at bosonic one half**
+**Appendix A · Counting bound for all exponents**
 
 ![Page 6](../pages/08-laughlin-oes.en/06.png)
 
-## Fermions
-
-**Appendix C · Reducing cuts at fermionic one third**
-
 ![Page 7](../pages/08-laughlin-oes.en/07.png)
+
+## Bosons
+
+**Appendix B · Exact counting at bosonic one half**
 
 ![Page 8](../pages/08-laughlin-oes.en/08.png)
 
 [Overview](../README.md) · [中文](08-laughlin-oes.md) · [PDF](../pdf/08-laughlin-oes.en.pdf) · [LaTeX](08-laughlin-oes/en.tex) · [Index](../RESULTS.md)
 
-## Quotient
+## Fermions
 
-**Appendix D · The quotient ring and the Jack kernel**
+**Appendix C · Reducing cuts at fermionic one third**
 
 ![Page 9](../pages/08-laughlin-oes.en/09.png)
 
@@ -80,9 +78,9 @@ In E04, use one positive semidefinite number-conserving Hamiltonian with the Sch
 
 ![Page 11](../pages/08-laughlin-oes.en/11.png)
 
-## Rank
+## Quotient
 
-**Appendix E · Total and block ranks at one third**
+**Appendix D · The quotient ring and the Jack kernel**
 
 ![Page 12](../pages/08-laughlin-oes.en/12.png)
 
@@ -92,9 +90,9 @@ In E04, use one positive semidefinite number-conserving Hamiltonian with the Sch
 
 ![Page 14](../pages/08-laughlin-oes.en/14.png)
 
-## OddRanks
+## Rank
 
-**Appendix F · Exact polar ranks at odd denominators**
+**Appendix E · Total and block ranks at one third**
 
 ![Page 15](../pages/08-laughlin-oes.en/15.png)
 
@@ -102,15 +100,19 @@ In E04, use one positive semidefinite number-conserving Hamiltonian with the Sch
 
 [Overview](../README.md) · [中文](08-laughlin-oes.md) · [PDF](../pdf/08-laughlin-oes.en.pdf) · [LaTeX](08-laughlin-oes/en.tex) · [Index](../RESULTS.md)
 
-## OddOrder
-
-**Appendix G · Minimum order for the orbital support**
-
 ![Page 17](../pages/08-laughlin-oes.en/17.png)
+
+## OddRanks
+
+**Appendix F · Exact polar ranks at odd denominators**
 
 ![Page 18](../pages/08-laughlin-oes.en/18.png)
 
 ![Page 19](../pages/08-laughlin-oes.en/19.png)
+
+## OddOrder
+
+**Appendix G · Minimum order for the orbital support**
 
 ![Page 20](../pages/08-laughlin-oes.en/20.png)
 
@@ -120,12 +122,22 @@ In E04, use one positive semidefinite number-conserving Hamiltonian with the Sch
 
 ![Page 22](../pages/08-laughlin-oes.en/22.png)
 
+![Page 23](../pages/08-laughlin-oes.en/23.png)
+
+![Page 24](../pages/08-laughlin-oes.en/24.png)
+
+[Overview](../README.md) · [中文](08-laughlin-oes.md) · [PDF](../pdf/08-laughlin-oes.en.pdf) · [LaTeX](08-laughlin-oes/en.tex) · [Index](../RESULTS.md)
+
+![Page 25](../pages/08-laughlin-oes.en/25.png)
+
+![Page 26](../pages/08-laughlin-oes.en/26.png)
+
 ## Checks
 
 **Appendix H · Independent checks**
 
-![Page 23](../pages/08-laughlin-oes.en/23.png)
+![Page 27](../pages/08-laughlin-oes.en/27.png)
 
-![Page 24](../pages/08-laughlin-oes.en/24.png)
+![Page 28](../pages/08-laughlin-oes.en/28.png)
 
 [Overview](../README.md) · [中文](08-laughlin-oes.md) · [PDF](../pdf/08-laughlin-oes.en.pdf) · [LaTeX](08-laughlin-oes/en.tex) · [Index](../RESULTS.md)

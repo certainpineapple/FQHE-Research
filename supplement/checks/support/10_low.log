@@ -1,0 +1,9 @@
+jets 10 46 3 of 3 products 0 sampled 3 seconds 27.5
+jets 10 47 9 of 9 products 0 sampled 9 seconds 33.92
+fields 48 rank 15 U 45 seconds 34.55
+jets 10 48 30 of 45 products 15 sampled 17 seconds 42.54
+fields 49 rank 48 U 88 seconds 43.33
+jets 10 49 63 of 88 products 48 sampled 21 seconds 50.48
+fields 50 rank 120 U 169 seconds 51.29
+jets 10 50 141 of 169 products 120 sampled 24 seconds 59.25
+ten verified lower ranks {46: 3, 47: 9, 48: 30, 49: 63, 50: 141} seconds 59.94

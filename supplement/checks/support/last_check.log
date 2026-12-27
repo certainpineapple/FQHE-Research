@@ -1,0 +1,10 @@
+Central degree windows verified: 2957
+Prime: 65521
+h m | rows cols | central blocks | rank per block: 0 13 | 39 1 | 1 | 1
+h m | rows cols | central blocks | rank per block: 1 14 | 861 42 | 16 | 42
+h m | rows cols | central blocks | rank per block: 2 16 | 13200 1128 | 33 | 1128
+h m | dim Y | quotient | top-only spin label d-N: 6 13 | 2600 | 6 | 0
+h m | dim Y | quotient | top-only spin label d-N: 7 15 | 27405 | 458 | 10
+h m | dim Y | quotient | top-only spin label d-N: 8 16 | 201376 | 7246 | 20
+h m | dim Y | quotient | top-only spin label d-N: 9 18 | 1947792 | 107986 | 33
+h m | dim Y | quotient | top-only spin label d-N: 10 19 | 12620256 | 979179 | 44

@@ -1,0 +1,74 @@
+Verified identical source/input files for reused stages: 52
+RUN build_q7
+RESUME build_q7
+RUN q7_base
+RESUME q7_base
+REUSE FROM 01 disk_verify
+RUN q7_pair
+RESUME q7_pair
+REUSE FROM 01 check11
+REUSE FROM 01 check12
+REUSE FROM 01 check13
+RUN q7_check141
+RESUME q7_check141
+REUSE FROM 01 u26
+REUSE FROM 01 lift_extra
+REUSE FROM 01 cross
+REUSE FROM 01 prepare
+REUSE FROM 01 test
+REUSE FROM 01 lall
+REUSE FROM 01 t163
+REUSE FROM 01 build
+RUN q7_get
+RESUME q7_get
+RUN q7_tail
+RESUME q7_tail
+RUN q7_check92
+RESUME q7_check92
+RUN q7_mixed
+RESUME q7_mixed
+RUN q7_top
+RESUME q7_top
+RUN q7_extra9
+RESUME q7_extra9
+RUN q7_audit
+RESUME q7_audit
+q7 22 stages: new 10 reused 12
+RUN nine
+RESUME nine
+RUN pair_order
+RESUME pair_order
+RUN packets
+RESUME packets
+RUN fiber
+RESUME fiber
+RUN jets9
+RESUME jets9
+RUN ope
+RESUME ope
+RUN two_fields
+RESUME two_fields
+RUN polecost
+RESUME polecost
+RUN edge
+RESUME edge
+RUN constant_triple
+RESUME constant_triple
+RUN triple_direct
+RESUME triple_direct
+RUN triple_check
+RESUME triple_check
+RUN decay_certificate
+RESUME decay_certificate
+RUN build_modes
+RESUME build_modes
+RUN modes3
+RESUME modes3
+Matched stable dimensions and per-sector counts 0 11
+RUN modes3_high
+PASS modes3_high 548.19 h=3 e=13 n=88119 rows=135970 nz=5769506 build=1.02 rank=87336 dim=783 pivterms=35782974 ops=175178283157 time=462.91 0,0:19 0,1:56 0,2:49 0,3:12 
+Matched stable dimensions and per-sector counts 12 13
+RUN verify_results
+PASS verify_results 13.11 Requested checks passed.
+Program checks passed. The q7 pair step is diagnostic only.
+Use the 01 replacement in locality_bridge.md, not the 7=7 test.

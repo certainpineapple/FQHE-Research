@@ -1,0 +1,23 @@
+primary 11 112 cap 21 rows 15035 derivative 37 after 9/74 0
+primary 12 136 cap 23 rows 51963 derivative 43 after 9/74 0
+primary 11 113 cap 22 rows 21810 derivative 102 after 9/74 3
+8 1 [3, 12]
+8 2 [3]
+E 9 1 rank [1, 9, 27, 76] columns [1, 9, 27, 79] Ward [0, 0, 0, 3]
+E 9 2 rank [1, 9, 27] columns [1, 9, 27] Ward [0, 0, 0]
+E 10 1 rank [3, 12, 42, 105, 246] columns [3, 12, 42, 108, 261] Ward [0, 0, 0, 3, 15]
+E 10 2 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+E 11 2 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+E 11 3 rank [3, 12] columns [3, 12] Ward [0, 0]
+E 12 2 rank [1, 9, 27, 82] columns [1, 9, 27, 82] Ward [0, 0, 0, 0]
+E 12 3 rank [1, 9, 27] columns [1, 9, 27] Ward [0, 0, 0]
+E 13 3 rank [3, 12, 42] columns [3, 12, 42] Ward [0, 0, 0]
+Joint 2 3 0 multipliers 0 decay 1 rank E/constant/stack 0 3 3 columns/Ward 3 0
+Joint 3 2 0 multipliers 0 decay 1 rank E/constant/stack 0 1 1 columns/Ward 1 0
+Joint 4 2 0 multipliers 0 decay 1 rank E/constant/stack 2 3 3 columns/Ward 3 0
+Joint 4 3 0 multipliers 0 decay 1 rank E/constant/stack 2 3 3 columns/Ward 3 0
+Joint 4 3 1 multipliers 1 decay 1 rank E/constant/stack 5 15 15 columns/Ward 15 0
+Joint 4 3 2 multipliers 2 decay 1 rank E/constant/stack 17 60 60 columns/Ward 60 0
+Joint 5 2 2 multipliers 0 decay 1 rank E/constant/stack 24 38 42 columns/Ward 42 0
+Joint 7 1 3 multipliers 0 decay 1 rank E/constant/stack 98 48 105 columns/Ward 108 3
+Starting spaces, restrictions and joint ranks passed.

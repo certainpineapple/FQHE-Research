@@ -5,7 +5,7 @@
 \geometry{left=23mm,right=23mm,top=24mm,bottom=25mm,headheight=16pt}
 \definecolor{sea}{HTML}{00675F}
 \definecolor{navy}{HTML}{19334E}
-\newcommand{\papertitle}{Entanglement ranks and disk edge zero modes of projected Jain states}
+\newcommand{\papertitle}{Edge zero modes and entanglement ranks of Jain states}
 \hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={},pdftitle={\papertitle}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -36,36 +36,36 @@
 \newcommand{\paperhead}[1]{{\par\medskip\color{sea}\bfseries #1\par\smallskip}}
 \newcommand{\markproof}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \begin{document}
-{\color{sea}\large FQHE Research \quad / \quad 05}\par\bigskip
+{\color{sea}\large FQHE Research \quad / \quad V}\par\bigskip
 {\LARGE\bfseries\color{navy}\papertitle}\par
-{\large\color{sea}A common counting rule for three cuts and its limits}\par\medskip
+{\large\color{sea}The two-level disk and cuts on two spherical sequences}\par\medskip
 {\footnotesize prepared by Xiang-Jian Hou with advice from Ying-Hai Wu}\par\bigskip
-\paperhead{Testing a disk count with one state on the sphere}\par
-Consider fermionic Jain states at filling $2/(2p+1)$ with even $p\ge2$. Partition a closed shell on a sphere by particle number, by a polar cap, or by a string of orbitals near the pole. At fixed low excess angular momentum with both sides large and the orbital boundary placed as specified below, all three blocks have exactly the same rank. It equals the zero-mode count of the disk parent for the retained number of particles.\par
-\paperhead{A local deformation separating the counts}\par
-Rotate one six-body direction and keep the lower orders fixed. At $t_*=2/3$ the regular branch survives and an additional paired family appears on the disk. For an even number of retained electrons the first three counts are\par
-\paperformula{\begin{array}{l|rrr} j &0&1&2\\\hline \text{Jain point, disk and three cuts}&2&4&12\\ \text{Special point, three cuts of the regular state}&2&4&12\\ \text{Special point, full disk kernel}&3&6&18\end{array}}
-For even retained particle number this difference persists at each fixed low order. The paired branch adds no Schmidt rank to the regular state. The two families of edge states are linearly independent. The proof does not assume orthogonality.\par
-The observable here is the number of nonzero Schmidt values. In the absence of an edge confinement potential these integers determine neither an edge dispersion nor an entanglement-level spacing.\par
-
-\vfill{\footnotesize\color{sea}Research manuscript. ChatGPT assisted with derivations and writing. Scope and verification are recorded in the repository.}\par
+\paperhead{Independent states in an angular momentum block}
+Split a closed shell on the sphere into two parts. A particle cut lets the retained $k$ particles occupy any orbital. An orbital cut also confines them to a polar cap of orbitals and can remove independent states. For fully projected Jain states, the two counts agree in a low-degree window under the size and cut conditions below.\par
+In the table $k$ is a multiple of the number of filled composite-fermion levels. The offset $d$ starts at the lowest allowed sum of orbital indices. Each entry counts nonzero eigenvalues of the reduced density matrix with multiplicity.\par
+\paperformula{\begin{array}{c|rrr}d&0&1&2\\\hline 2/5&2&4&12\\3/7&1&9&27\end{array}}
+At $3/7$ the nine directions at $d=1$ have two origins. Three come from a degree-one partition in one color and six from transferring a particle between two colors. The unique state at $d=0$ lies in a different block.\par
+\paperhead{Disk zero modes and spherical entanglement}
+At coupling $t=2/3$ the two-level model has an extra paired branch. For even retained count it raises low-degree disk multiplicities by half while the regular closed shell keeps its cut ranks. Counting leaves the entanglement energies and gap undetermined. The three-level result concerns a pure state on the sphere.\par
+\vfill{\footnotesize\color{sea}Research manuscript. ChatGPT assisted with derivations and writing. The technical supplement indexes derivations and certificates by result ID.}\par
 \clearpage
 \papersection{Edge}{Edge angular momentum and level populations}
-Use the disk lowest Landau level (LLL) without an orbital cap. Here $m$ counts disk particles and total degree is angular momentum. Set $\epsilon_m=\mathbf1_{m\ {\rm odd}}/4$ and $D=2p+1$. Measure $j$ from the onset of the regular branch.\par
+For two levels take positive even $p$ at filling $2/(2p+1)$ and write $\Delta_m=\prod_{i<j}(z_j-z_i)$. On the disk the lowest Landau level (LLL) has no orbital cutoff. For $m$ particles the angular momentum $L$ in units of $\hbar$ is total degree. Put $\epsilon_m=\mathbf1_{m\ {\rm odd}}/4$ and $D=2p+1$. Use the following reference degree for the regular branch. It equals the minimum degree at sufficiently large particle number.\par
 \paperformula[V.1]{L_0(m)=(p-1)\binom m2+\tfrac34m(m-2)-\epsilon_m,\qquad j=L-L_0(m).}
+In particular $L_0(1)=-1$. The derivative of a constant vanishes for one particle, so the actual minimum degree is zero.\par
 Use composite-fermion (CF) populations $m/2-u,m/2+u$. Start each level in its lowest consecutive orbitals, then shift outward according to partitions $\lambda_0,\lambda_1$. Each antiholomorphic factor of the excited level costs one degree under full projection. Thus\par
 \paperformula[V.2]{j=u^2-u+\epsilon_m+|\lambda_0|+|\lambda_1|,\qquad u\in\mathbb Z-m/2 .}
-At fixed populations the two partitions give $1,2,5,10,20,\ldots$. Counting all populations requires summing over $u$. Write $(x)_a=\prod_{d=1}^a(1-x^d)$ and use formal power series\par
+At fixed populations, if both are at least the degree being counted, the two partitions have no length restriction at that degree and give $1,2,5,10,20,\ldots$. Counting all populations requires summing over $u$. Write $(x)_a=\prod_{d=1}^a(1-x^d)$ and use formal power series\par
 \paperformula[V.3]{\mathcal J_m(x)=\frac{\sum_{u\in\mathbb Z-m/2}x^{u^2-u+\epsilon_m}}{(x)_\infty^2},\qquad\mathcal P_m(x)=\frac{\sum_{u\in2\mathbb Z-m/2}x^{u^2-u+\epsilon_m}}{(x)_\infty^2}.}
 \subsection*{\large\color{sea}The disk kernel}
-Define the contact model $H(t)$ as follows. After division by $\Delta_m^{p-1}$ the symmetric quotient $P$ vanishes to orders at least $2,6,11$ at triple, quadruple and quintuple coincidence. For its degree-18 six-particle leading term $f$ let $c_0=(w+v)/2$. Use the two-pair evaluation of Paper IV to define $a,b,c$.\par
+Let $H(t)$ sum the positive projectors enforcing these local constraints. Require $\Psi=\Delta_m^{p-1}P$ with $P$ symmetric. At coincidences of three through six particles, all coefficients of total degree below $2,6,11,18$, respectively, in offsets from a common center vanish. Let $f$ be the degree-eighteen term for six particles, allowing zero. Put $c_0=(w+v)/2$, read $a,b,c$ at two paired coordinates and impose the last line.\par
 \paperformula[V.4]{\begin{aligned}\frac{f(w,w,v,v,X,Y)}{(w-v)^6\prod_{z=X,Y}(z-w)^2(z-v)^2}&=c\prod_{z=X,Y}(z-w)(z-v)\\&\quad+(X-Y)^2[a(w-v)^2+b(X-c_0)(Y-c_0)],\\ 4(3t-2)a+(2-t)b+t^2c&=0.\end{aligned}}
 The last line gives the Jain model at $t_J=3+1/p$. The parameter $t$ rotates the constrained direction at fixed relative angular momentum. The value $t_*=2/3$ denotes a coupling, independent of filling.\par
 Fix $R\ge0$, set $L_R=\lfloor1+\sqrt{1+4R}\rfloor$ and take $m>4R+2+5L_R$. For finite $t\ne0$ and $0\le j\le R$,\par
 \paperformula[V.5]{\dim\ker H(t)|_{L_0(m)+j}=[x^j](\mathcal J_m+\mathbf1_{t=t_*}\mathcal P_m).}
 The additional states allow only one parity of the neutral population. For even $m$, the map $u\mapsto1-u$ preserves the exponent and exchanges parities, so $\mathcal P_m=\mathcal J_m/2$.\par
 \papersection{Schmidt}{Three sphere cuts}
-Take $N=2n$ on the sphere with $N_\phi=p(N-1)+n-2$. In the regular shell defined below retain $k$ particles and trace out $l=N-k$. Particle cuts retain all orbitals. Real-space cuts use a nondegenerate polar cap. Orbital cuts retain indices $0,\ldots,h-1$ from the north pole. At interior orbital sum $L_0(k)+j$ write $M_j$ for the coefficient matrix in the two subsystem bases.\par
+Take $N=2n$ on the sphere with $N_\phi=p(N-1)+n-2$. Fix finite $t\ne0$ and restrict to $0\le j\le R$. In the regular shell defined below retain $k$ particles and trace out $l=N-k$. Particle cuts retain all orbitals. Real-space cuts use a nondegenerate polar cap. Orbital cuts retain indices $0,\ldots,h-1$ from the north pole. At interior orbital sum $L_0(k)+j$ write $M_j$ for the coefficient matrix in the two subsystem bases.\par
 \paperformula[V.6]{\operatorname{rank}\rho_{A,j}=\operatorname{rank}M_j=[x^j]\mathcal J_k(x).}
 For the first two cuts it suffices that $k,l>4R+2+5L_R$. For the orbital cut require bounded $|h-Dk/2|$ and sufficiently large sides. Compare (V.5) and (V.6) at the same $k$. At the Jain point they agree at each fixed low order. For the regular state at the special point the paired modes occur only in (V.5). Thus the complete edge count alone does not determine the rank for a chosen state.\par
 \subsection*{\large\color{sea}Body order in an orbital window}
@@ -75,6 +75,66 @@ Even cancellations between orders cannot remove every unwanted direction at boun
 
 \clearpage
 
+
+\papersection{ThreeCuts}{F08 · Two cuts of the three-level spherical state}
+For the $3/7$ shell take $N=3n$ and $N_\phi=7n-5$. The particle cut (PES) retains $k$ particles and traces out $l=N-k$. The orbital cut (OES) keeps the first $\ell$ polar orbitals in the sector of $k$ particles. Set\par
+\paperformula[F08.1]{\varepsilon_j=\tfrac13\mathbf1_{3\nmid j},\qquad s_j=\tfrac76j^2-\tfrac52j-1+\varepsilon_j,\qquad L_z=kN_\phi/2-s_k-d.}
+{\par\medskip\bfseries\color{sea}Theorem · Size and cut conditions\par\smallskip}
+Fix integers $R\ge0$ and $0\le d\le R$. Use the following sufficient conditions with $j=k,l$.\par
+\paperformula[F08.2]{\begin{gathered} b=\left\lceil1+\sqrt{4(R+1/3)/3}\right\rceil,\quad h_j=\left\lfloor(j/3-b-R)/3\right\rfloor,\quad w_j=2(j-1)+\lceil j/3\rceil-1+R,\\ \min(k,l)\ge21R+30b+63,\quad \ell\ge w_k-2h_k,\quad N_\phi+1-\ell\ge w_l-2h_l.\end{gathered}}
+Only the particle bound is needed for the PES. Both magnetic blocks have rank $[y^d]\mathcal E_k$. The PES multiplicity at spin $L=L_z$ is $[y^d](1-y)\mathcal E_k$.\par
+\paperformula[F08.3]{\mathcal E_k(y)=\frac{\displaystyle\sum_{\substack{c_i\in\mathbb Z-k/3\\c_0+c_1+c_2=0}}y^{\frac12\sum c_i^2-\varepsilon_k}}{\prod_{a\ge1}(1-y^a)^3},\qquad\begin{array}{c|rrrrrr}k\bmod3\ \backslash\ d&0&1&2&3&4&5\\\hline0&1&9&27&82&207&486\\1,2&3&12&42&111&279&630\end{array}}
+\papersection{ThreeProof}{Appendix · Three colors and electronic projection}
+\paperhead{Differential rows and the dimension before projection}
+For $j$ particles let $r=0,1,2$ denote differentiation order and $d$ the shift in degree. Take the exterior power of the row labels before applying the determinant to $\Delta_j^2$. Write $X_r$ for the coordinates of color $r$, $\rho_i$ for the color of particle $i$ and $\epsilon_\rho$ for the stable sorting sign.\par
+\paperformula[V.A]{\begin{aligned} B_{d,r}g&=\partial_z^r(z^{d+r}g),\quad d\ge-r,\\ \mathcal B_{\mathbf a}(S)&=\sum_{\rho:\ |X_r|=a_r}\epsilon_\rho\prod_i\partial_i^{\rho_i}\left[\Delta_j^2\prod_r\Delta(X_r) S(X_0,X_1,X_2)\right].\end{aligned}}
+Power determinants span the alternating polynomials of each color. Factoring their Vandermondes leaves a separately symmetric $S$. This changes the input basis. Independence after applying the derivatives remains to be proved.\par
+Let $a_r$ count rows of differential order $r=0,1,2$, with $\sum a_r=j$. Distinct powers in each color have minimum filling $0,\ldots,a_r-1$. With $c_r=a_r-j/3-(r-1)$, completing the square gives\par
+\paperformula[F08.4]{j(j-1)+\sum_r\left(\binom{a_r}2-ra_r\right)-s_j=\tfrac12\sum_r c_r^2-\varepsilon_j .}
+For left side at most $R$, $\sum c_r=0$ gives $\tfrac32 c_r^2\le2(R+1/3)$. Hence $a_r\ge j/3-b$. Each color has at least $R$ variables. Removing its own Vandermonde leaves an ordinary partition series to the required order.\par
+\paperhead{A nine-particle coefficient matrix}
+Write nine coordinates at a center $w$ as $w+\xi_i$. Translation mixes a power only with lower powers, so (V.A) still applies. The shifts begin at $-2,-1,-1,0,0,0,1,1,1,2,\ldots$. Adding the squared Vandermonde degree gives minima $71,91$ for nine and ten particles. At degree $72$ there are nine columns. Take all six rows with $d\le0$, two with $d=1$ and one with $d=2$, ordering both labels $(d,r)$ and selections lexicographically. The first column takes powers $0,1,2$ in each color.\par
+In each column take the nine coefficients $[\xi^\alpha]$ with common prefix $(2,3,4,5,6)$ and the following tails in row order.\par
+\paperformula[V.B]{\begin{array}{ccc}(7,12,15,18)&(7,12,16,17)&(7,13,14,18)\\(7,13,15,17)&(7,14,15,16)&(8,12,15,17)\\(9,10,15,18)&(9,10,16,17)&(9,11,15,17)\end{array}}
+Let $\pi,\tau$ permute two copies of $0,\ldots,8$ and let $\sigma$ permute the selected labels. Retain only triples with $\alpha_i=\pi_i+\tau_i+d_{\sigma_i}$ at every position. Expanding the three determinants gives a matrix $C$ with column index $J$.\par
+\paperformula[V.C]{C_{\alpha J}=\sum_{\pi,\tau,\sigma}^{\rm retained}\operatorname{sgn}(\pi)\operatorname{sgn}(\tau)\operatorname{sgn}(\sigma)\prod_{i=1}^9\prod_{q=1}^{r_{\sigma_i}}(\alpha_i+q).}
+Here is the matrix modulo $65521$. Elimination gives $\det C\equiv12128$, proving invertibility over the complex numbers. Define $\mathcal W_w$ by applying the first row of the inverse of the original integer matrix to the coefficients.\par
+\paperformula[V.D]{\left(\begin{array}{rrrrrrrrr}47301&46946&21626&6184&51975&56685&9667&52631&4284\\52230&5841&18457&28655&40331&21838&27553&46637&61898\\50545&43061&9447&36929&46441&11526&34176&59655&13722\\59433&28806&27371&20617&34933&32247&42975&6419&21445\\55235&49679&32840&6492&56390&17646&10124&2054&3336\\11949&48823&36888&1745&23788&13895&63725&15389&36470\\13980&3536&5199&6343&54996&51584&33625&49186&905\\48024&47178&41743&5242&33312&53827&63782&37566&49922\\22529&56986&36896&58915&5702&20436&45088&57211&26398\end{array}\right)}
+\paperhead{Recovering a nonzero input}
+Use this functional on $h=h_j$ disjoint groups of nine. First expand the input, including its factors coupling to external particles, in alternating bases for each color. The labels generated by multiplying degree 71 by a linear term occur among the nine degree-72 columns. The first row of the inverse kills those contributions. In the surviving $3+3+3$ column the color Vandermondes already fill the lowest three powers of each color, forcing the remaining factor to contribute its constant term. Each external particle gives $2\cdot9+3=21$ powers against a center and two centers give $2\cdot9^2+3\cdot3^2=189$. Write $W$ for the centers, $3W$ for three copies of each and $Y_r$ for the remaining coordinates of each color. Up to a fixed nonzero scalar and $\Delta(W)^{189}$ this gives\par
+\paperformula[V.E]{\begin{gathered}\sum_{\rho}\epsilon_\rho\prod_i\partial_i^{\rho_i}\left[J\Delta(z)^2\prod_r\Delta(Y_r)\ S(Y_0\sqcup3W,Y_1\sqcup3W,Y_2\sqcup3W)\right],\\ J=\prod_{i,\alpha}(z_i-w_\alpha)^{21},\qquad y_r=|Y_r|=a_r-3h\ge R.\end{gathered}}
+Rounding $h$ down and using (F08.2) gives\par
+\paperformula[V.F]{7h\ge7j/9-7(b+R)/3-7\ge2j/3+b\ge a_1+a_2,\qquad h\ge y_1+y_2.}
+Combine inputs with identical counts and choose a nonzero group of maximal $a_1+2a_2$. Assign its remaining first- and second-order variables to distinct centers. Divide (V.E) by $J$ and extract powers $-1,-2$ respectively in the assigned differences. Each derivative can supply at most one pole order. Saturation forces every derivative to hit its assigned factor, fixing the coloring coordinate by coordinate. The coefficients are $21$ and $21\cdot20$, and the other Vandermondes are generically nonzero.\par
+It remains to show that substitution preserves a nonzero $S$. Let $U$ consist of the unused centers, so $W=Y_1\sqcup Y_2\sqcup U$. For $p_i(Y)=\sum_{y\in Y}y^i$ the transformation at every $1\le i\le R$ is\par
+\paperformula[F08.5]{\begin{pmatrix}p_i(Y_0)\\p_i(Y_1)\\p_i(Y_2)\end{pmatrix}\longmapsto\begin{pmatrix}1&3&3\\0&4&3\\0&3&4\end{pmatrix}\begin{pmatrix}p_i(Y_0)\\p_i(Y_1)\\p_i(Y_2)\end{pmatrix}+3p_i(U)\begin{pmatrix}1\\1\\1\end{pmatrix}.}
+The determinant is seven. By Newton's identities, at least $R$ variables in a color make the first $R$ power sums algebraically independent and sufficient through degree $R$. An invertible affine substitution at fixed $U$ preserves $S\ne0$. Constants suffice for $R=0$. This proves full column rank on one side.\par
+\paperhead{Injectivity after removing orbitals}
+For a basis $v_1,\ldots,v_\lambda$ of the deleted orbitals set $D_v=v_1\wedge\cdots\wedge v_\lambda$. In an adapted exterior basis wedging with $D_v$ kills precisely the terms occupying deleted orbitals and leaves independent images for the remaining terms. Thus for an output $f$,\par
+\paperformula[V.G]{\pi_{\rm kept} f=0\quad\Longleftrightarrow\quad D_v\wedge f=0.}
+For $\lambda\le2h$ distribute the $\lambda$ new positions among the $h$ groups with increments $0,1,2$. Extract exponents $(0,\alpha)$ for ten and $(0,1,\alpha)$ for eleven. Ten particles from $f$ alone would require degree at least $91$, exceeding the totals $72,73$. Each group therefore needs at least its assigned increment from the wedge. The total forces equality throughout. The minimum nine-particle degree $71$ forces exponent $0$ in a ten-particle group and leaves only $(0,1)$ or $(0,2)$ for the added positions in an eleven-particle group.\par
+To cancel $(0,2)$ append $\alpha_*=(2,3,4,5,6,9,12,14,17)$ to (V.B). Since $\alpha_1=2$ throughout, the unwanted contribution is exactly the coefficient of the unique degree-$71$ column at $(1,\alpha_2,\ldots,\alpha_9)$. Compute this column $c_*$ on all ten tuples by (V.C) using the first nine row labels. If $C_+$ evaluates the original nine columns on all ten tuples, then\par
+\paperformula[V.H]{\det[C_+\ c_*]\equiv9076\pmod {65521},\quad e_1^{\mathsf T}[C_+\ c_*]^{-1}[C_+\ c_*]=(1,0,\ldots,0).}
+Using this row leaves only $(0,1)$. Both determinants can be recomputed with \nolinkurl{supplement/checks/support/readout.py}. Expanding the added positions gives, up to a fixed nonzero scalar,\par
+\paperformula[V.I]{\det\!\left[\,v_i(w_\alpha),\,v_i'(w_\alpha)\,\right]_{\rm selected}\ \prod_{\alpha=1}^{h}\mathcal W_{w_\alpha}f .}
+Each center contributes no column, evaluation alone or evaluation and derivative. Impose conditions center by center. If the current kernel contains independent $g_1,g_2$, then $g_1g_2'-g_1'g_2$ is nonzero since $g_2/g_1$ is nonconstant. A generic new center thus adds two independent conditions. For one condition use a generic value of a nonzero polynomial. The determinant and the second factor are both nonzero polynomials, so their product is nonzero.\par
+Removing one row leaves a sum of shifts at least the sum of the first $j-1$ shifts. The removed shift is at most $\lceil j/3\rceil-2+R$. Adding $2(j-1)$ bounds each output power by $w_j-1$. Under (F08.2) at most $2h$ relevant orbitals are deleted, so (V.G) applies.\par
+{\par\medskip\bfseries\color{sea}Proof · Pairing across the cut\par\smallskip}
+At effective flux $n-3$ the first three levels together have a basis of spinor monomials of holomorphic degree $n-1$ and antiholomorphic degree $2$. Each antiholomorphic color $r=0,1,2$ has $n$ rows. The determinant of these $3n$ rows times the squared spherical Vandermonde, orthogonally projected to the electronic LLL, defines the pure state here.\par
+In the southern chart on the outside the colors reverse. The chart transition absorbs the full holomorphic degree $2(N-1)+n-1=N_\phi+2$ per outside electron. Thus $a'_{2-r}=n-a_r$ and $c'_{2-r}=-c_r$. For variables $X_r$ inside and $Y_{2-r}$ outside, two common Vandermondes and one same-color Vandermonde give\par
+\paperformula[V.J]{\mathcal K=\prod_{r,s=0}^2\prod_{x\in X_r,\ w\in Y_{2-s}}(1-xw)^{2+\mathbf1_{r=s}}.}
+Let $P_i=(p_i(X_r))_r$ and $Q_i=(p_i(Y_{2-r}))_r$. Expanding $\log(1-xw)$ yields\par
+\paperformula[F08.6]{\mathcal K=\exp\left[-\sum_{i\ge1}\frac1i P_i^{\mathsf T}\begin{pmatrix}3&2&2\\2&3&2\\2&2&3\end{pmatrix}Q_i\right].}
+Write $K$ for the middle matrix, with eigenvalues $7,1,1$, and put $\widetilde Q_i=KQ_i$. Removing the offset in (F08.4) leaves $u=d-\frac12\sum c_r^2+\varepsilon_k$. Expanding the exponential gives\par
+\paperformula[V.K]{[\mathcal K]_{u,u}=\sum_{\sum i m_{ir}=u}\prod_{i,r}\frac{(-1/i)^{m_{ir}}}{m_{ir}!}\ P_{ir}^{m_{ir}}\widetilde Q_{ir}^{m_{ir}}.}
+All coefficients are nonzero and for $u\le R$ power-sum monomials on either side are independent. Count vectors pair bijectively, giving full rank on the formal inputs.\par
+Spherical projection replaces the two conjugate spinors by two derivatives with common factor $(N_\phi+1)!/(N_\phi+3)!$. At fixed shift, writing $w$ for output power, the weights in order $r=0,1,2$ are\par
+\paperformula[V.L]{\begin{pmatrix}(N_\phi-w+1)(N_\phi-w+2)\\(w+1)(N_\phi-w+1)\\(w+1)(w+2)\end{pmatrix}=\begin{pmatrix}(N_\phi+2)(N_\phi+3)&-2(N_\phi+3)&1\\0&N_\phi+3&-1\\0&0&1\end{pmatrix}\begin{pmatrix}1\\w+1\\(w+1)(w+2)\end{pmatrix}.}
+The last vector consists of the weights in (V.A). Shifts $-1,-2$ keep the trailing blocks of sizes two and one. \par
+We must also check that the input rows exist. Put $j'=3n-j$ and denote the row shift by $\sigma$. The deletion bound and $0\le r\le2$ give\par
+\paperformula[V.M]{\sigma+r\le\lceil j/3\rceil+R=n-\lfloor j'/3\rfloor+R\le n-1.}
+The last inequality uses (F08.2) on the opposite side, so no input row is lost at the upper end. The electron exponents after projection are controlled separately by $w_j-1\le N_\phi$.\par
+Exterior powers of the triangular change are invertible even when they mix colors. Applying the two injective maps and the orbital restrictions therefore preserves the rank (F08.3). The closed shell is a singlet, so the particle density matrix commutes with rotations. Each spin $L$ contributes once for every $L_z=-L,\ldots,L$, giving the spin multiplicity by subtraction of adjacent nonnegative weight ranks.\par
 \papersection{DiskBound}{Appendix · Bounding the disk kernel at fixed angular momentum}
 \subsection*{\large\color{sea}Pairing particles and marking centers}
 For a nonzero symmetric quotient $P$ merge the largest possible number $a$ of pairs with nonzero restriction, leaving $s=m-2a$ singles. Repeat each center twice in $w^{[2]}$. Two centers contribute order six and a center with a single contributes order two. Any further pair kills the restriction, so symmetry gives squared differences between singles. Distinct linear factors are coprime, hence\par
@@ -105,7 +165,7 @@ First take $\delta=t-3=1/Q$ for positive integer $Q$ and $\gamma=(1-\delta)/2$. 
 Here $M$ ranges over disjoint pairs in $I$ and $V(M)$ denotes their endpoints. Each derivative either hits an earlier logarithmic derivative, completing a pair, or contributes its own sum. Group columns into pure derivative and multiplier columns. Each group supplies its own Vandermonde. Together with the outer $\Delta_m$ this cancels double poles in a group, while poles across groups are at most simple. Polynomial continuation in $\delta$ is therefore valid.\par
 Among $r$ particles with $g$ derivative columns the lower bound is $\binom r2+\binom g2+\binom{r-g}2-g$, giving $2,6,11$ for three through five. At degree 18 for six particles only $g=3,4$ contribute, and every degree loss is internal. After removal of the two alternating factors only constants remain. For the internal calculation take $I\subset[6]$ of size $g$ and let $\sigma_I$ be the sign of ordering $I^c,I$. Denote the right side of (R.8) by $D_I$ and use\par
 \paperformula[R.9]{P_g=\Delta_6\sum_{|I|=g}\sigma_I\Delta_{I^c}\Delta_I D_I,\qquad \begin{pmatrix}a_3&b_3&c_3\\a_4&b_4&c_4\end{pmatrix}=\begin{pmatrix}t&4t&-8\\t(t-5)&-20t&-12(t-4)\end{pmatrix}.}
-At distinct coordinates use $D_I=J_iD_{I-i}+\sum_{j\in I-i}\delta D_{I-i-j}/(z_i-z_j)^2$, $J_i=\sum_{j\ne i}(z_i-z_j)^{-1}$, $D_\varnothing=1$. Merge two pairs and solve three independent evaluations of (V.4). Since the degree is at most two, three values of $t$ suffice. The rational calculation is in \texttt{checks/edge/local.py} at $\rho=0$. Both rows obey (V.4).\par
+At distinct coordinates use $D_I=J_iD_{I-i}+\sum_{j\in I-i}\delta D_{I-i-j}/(z_i-z_j)^2$, $J_i=\sum_{j\ne i}(z_i-z_j)^{-1}$, $D_\varnothing=1$. Merge two pairs and solve three independent evaluations of (V.4). Since the degree is at most two, three values of $t$ suffice. Equivalently, \texttt{checks/edge/local.py} solves in the three-dimensional basis at distinct points and then reads $a,b,c$. The code calls $\rho$ by the name $R$. The $R=0$ assertion in the second loop checks this formula. The default printed table uses $R=2$. Both rows obey (V.4).\par
 \subsection*{\large\color{sea}Realizing each summand without double marks}
 Take $b=0$, $a=A+l$. Lists $C,B$ of lengths $a+v,a+l$ encode the $U,V$ rows. Products of two monomial determinants form a basis of separately alternating inputs. Replace each product by its two lists of projected rows and extend linearly. For a partition $\lambda$ with at most $v$ parts, padded by zeros, put\par
 \paperformula[R.10]{\sum_{j\ge0}h_j(C-B)y^j=\frac{\prod_{\beta\in B}(1-\beta y)}{\prod_{\alpha\in C}(1-\alpha y)},\qquad L_\lambda=\det[h_{l+\lambda_i-i+j}(C-B)]_{i,j=1}^v .}
@@ -297,13 +357,63 @@ Now fix the Jain point. Here $Q=p$. Taking $\gamma=0$ in (U.1) and absorbing the
 \paperformula{\mathcal D_a=\operatorname{span}\left\{
  \det[f_i(z_j)+g_i(z_j)\partial_{z_j}]\,\Delta_a^p:
  f_i,g_i\in\mathbb C[z]\right\}.}
-Linearity in the two types of rows identifies this with the first-order row space of F06 in Paper III before imposing the output degree cap. Take the witness from (P.24) there, with $X$ the complement of $Y$ among $k$ particles.\par
+We impose no individual degree cap on the rows. To test whether lower orders can identify the whole support, take $X$ to be the complement of $Y$ in $k$ particles and define\par
 \paperformula[W.4]{\Omega_k=\Delta_k^{p-1}
  \sum_{|Y|=2}\Delta_X^2\Delta_Y^{2(k-3)},\qquad
  \deg\Omega_k=(p-1)\binom{k}{2}+2\binom{k-2}{2}+2(k-3)=T_k .}
-The proof of F06 gives, for each $i$ and $d\ge0$,\par
+For every coordinate $i$ and $d\ge0$ we will prove\par
 \paperformula[W.5]{\Omega_k\notin\mathcal D_k,\qquad [z_i^d]\Omega_k\in\mathcal D_{k-1}.}
-These are statements about the polynomials. For $k=3,4$ the triple or quartet order is too low. For $k\ge5$ the two-pair marked table in (P.25), (P.26) fails the divisibility test (F.8) of Paper II. Fixing one particle instead allows all layers to lift to the first-order row space. Equivalently use a sphere in Paper III large enough to contain the entire degree-$T_k$ block. Extracting a coefficient cannot increase the powers of any remaining variables, so the output cap does not affect either conclusion.\par
+\paperhead{Two tests for the witness}
+First prove the exclusion in (W.5). At $k=3$ removal of the statistical factor leaves a nonzero constant. At $k=4$ two pairs at $u,v$ give $4(v-u)^4$. These violate the triple and quartet bounds respectively. Take $k\ge5$. For any $m$ write $\Psi=\Delta_m^{p-1}G$ with $G$ symmetric. Write $R_aG$ for restriction to $a$ pairs at $w_1,\ldots,w_a$ with $b=m-2a$ free singles $y$. If one more pair gives zero, the triple and quartet bounds and exchange symmetry of the singles give\par
+\paperformula[W.A]{R_aG=\Delta_a(w)^6\prod_{\ell=1}^b Q(y_\ell)^2\Delta_b(y)^2 T(w;y),\qquad Q(z)=\prod_i(z-w_i).}
+In this pair calculation $Q$ denotes a monic polynomial, and $\gamma,\lambda$ denote the following local constants.\par
+\paperformula[W.B]{\beta=(p-1)/2,\qquad\gamma=2p-\beta,\qquad\lambda=p-\beta,\qquad c_j=\prod_{q=0}^{j-1}(\gamma+q\lambda).}
+\paperhead{The two columns at a coincidence}
+Write $D=A+B\partial$ and $U=A+\beta B'$, with capitals denoting columns over all rows. At $z_1=w,z_2=w+\eta$ the term without derivatives contains $\eta^p$. Single derivatives contribute $2pA\wedge B$ at order $p-1$. For two derivatives use $\partial_1\partial_2\eta^p=-p(p-1)\eta^{p-2}$ and $B(w)\wedge B(w+\eta)=\eta B\wedge B'+O(\eta^2)$. Suppressing a common spectator value gives\par
+\paperformula[W.C]{2pA\wedge B-p(p-1)B\wedge B'=2p\,U\wedge B .}
+Derivatives hitting external factors either leave an extra power of $\eta$ or add a multiple of $B$ to the first column. Among $b$ singles take $B$ on $S$ and $U$ elsewhere. Alternation of same-color columns gives the following factors in the ordinary determinant.\par
+\paperformula[W.D]{\Delta_a(w)^2\prod_{\ell=1}^b Q(y_\ell)\, H_S(w;y).}
+The $H_S$ alternate under simultaneous permutations of singles and their two color labels. Divide the left side of (W.A) by its displayed factors. Even when this quotient is only rational, it satisfies the following identity. Use $l,r$ to separate row coefficients from the Jastrow factor. The derivatives do not act on the displayed $Q_i=Q(y_i)$.\par
+\paperformula[W.E]{T=\frac{(2p)^a}{\Delta_b(y)^{p+1}}\sum_{S\subseteq[b]}
+ \Big(\prod_{i\notin S}Q_i\Big)
+ \left.\left[\prod_{i\in S}
+ \big\{\gamma Q'_i+Q_i(\partial_{r_i}-\beta\partial_{l_i})\big\}\right]
+ \left(H_S(w;l)\Delta_b(r)^p\right)\right|_{l=r=y}.}
+Here $Q'_i=Q'(y_i)$. The right derivative on the cross factor $Q_i^{2p}$ gives $2p Q'_i$, and the left derivative on the $Q_i$ in (W.D) gives $-\beta Q'_i$, resulting in $\gamma Q'_i$. The other powers cancel in the paired residues of $\Psi/\Delta_N^p=G/\Delta_N$.\par
+\paperhead{A necessary condition and its application}
+Set $j=b$, $\delta=v-u$ and $c=(v+u)/2$. The following average gives a direct test for a quotient independent of the singles.\par
+\textbf{First-order rows exclude the obstruction.} Take exactly two centers and $b=j$, so $Q(x)=(x-u)(x-v)$. For real $u<v$ let $\langle\cdot\rangle$ denote normalized averaging over $u<y_1<\cdots<y_j<v$ with density proportional to
+\paperformula{\Delta_j(y)^{p+1}\prod_i\rho(y_i),\qquad \rho(y)=|Q(y)|^{\gamma-1}.}
+Equation (W.E) implies
+\paperformula[W.F]{\langle T\rangle=(2p)^2
+ \left\langle \prod_i Q(y_i)\,
+ \frac{\sum_S(-1-\beta)^{|S|}\partial_S H_S(w;y)}{\Delta_j(y)}\right\rangle
+ \in\delta^{2j}\mathbb C[c,\delta],\qquad \partial_S=\prod_{i\in S}\partial_{y_i}.}
+Indeed the density cancels the denominator of (W.E). Integrating each right derivative by parts cancels the order-zero term by $(\rho Q)'=\gamma\rho Q'$, leaving $-(1+\beta)Q$ times the left derivative. At the endpoints $\rho Q=0$. On a collision boundary the derivative being transferred has yet to act on its variable, and the neighbor can remove at most one difference. At least one difference remains since $p\ge2$. All boundary terms vanish. The numerator after summation alternates, making the quotient by $\Delta_j$ polynomial. For $y_i=u+\delta t_i$ the normalized measure is independent of $u,v$, while each $Q$ supplies $\delta^2$. Divisibility thus holds as a polynomial identity.\par
+For $k\ge5$ three pairs force a pair in $X$, giving zero. For two pairs at $u,v$, one member of each must belong to $Y$, giving four assignments. Put $\delta=v-u$, $b=k-4$. Factoring the single-point and cross differences from $\Delta_X^2$ as in (W.A) leaves\par
+\paperformula[W.G]{T=4\delta^{2+2(k-3)-6}=4\delta^{2b-2}.}
+This is constant in $y$ and hence unchanged by averaging. Since $2b-2<2b$, it violates (W.F). Thus $\Omega_k$ lies outside the first-order image even before imposing a cutoff.\par
+\paperhead{A sufficient condition for the one-particle slices}
+We now prove the second part of (W.5). To construct a determinant image realizing $T$, take $a=1,2$ and put $j$ singles at centers $\sigma=(i_1,\ldots,i_j)$. Let $n_i$ count occurrences of $i$ and $x$ denote the remaining singles. Define\par
+\paperformula[W.H]{K_\sigma=\frac{T(w;w_{i_1},\ldots,w_{i_j},x)}{\prod_i c_{n_i}Q'(w_i)^{n_i}},\qquad P_\sigma^\circ=\frac{K_\sigma}{\prod_l Q(x_l)} .}
+Suppose for every $j$ the $K_\sigma$ interpolate in $\zeta_l=w_{i_l}$ with polynomial coefficients regular at colliding centers. For maximal nonzero $j$, placing any further free variable at a root gives zero. Reduce the interpolant modulo the monic $Q(\zeta_l)$ in each slot. Its values at distinct roots determine this remainder uniquely. Setting a free variable equal to a root makes every coefficient vanish, hence each contains $Q(x_l)$. Thus $P_\sigma^\circ$ has a polynomial interpolant $\Phi(w;x;\zeta)$, separately symmetric by averaging.\par
+\textbf{Realizing specified marks.} For fixed $j$ use in (W.E)
+\paperformula[W.I]{H_S=(2p)^{-a}\Delta_b(y)\,\Phi(w;y_{S^c};y_S)
+ \quad (|S|=j),\qquad H_S=0\quad (|S|\ne j),}
+Here $\Phi$ is symmetric in each group. To see that these data come from rows, collect all $U$ coordinates in $X$ and all $B$ coordinates in $Y$, of sizes $a+b-j,a+j$. A polynomial alternating in each group expands in products of two monomial determinants, realized by $(U,B)=(z^q,0),(0,z^q)$. Take the polynomial below with the overall sign and normalization fixed by the column order and (W.I).\par
+\paperformula[W.J]{\Delta(X)\Delta(Y)\!
+ \sum_{\substack{J\subseteq Y\\|J|=a}}
+ \Phi(J;X-J;Y\setminus J)
+ \prod_{t\in Y\setminus J}
+ \frac{\prod_{x\in X}(t-x)}{\prod_{v\in J}(t-v)} .}
+For $X-J$, express the second group of $\Phi$ in the first $b-j$ power sums and substitute $p_l(X)-p_l(J)$. Each denominator divides $\Delta(Y)$. With more than $a$ distinct common values every numerator vanishes. With exactly $a$ common values $w$, only $J=w$ survives, giving $\Delta(X)\Delta(Y)\prod_{t\in Y\setminus w,\,x\in X\setminus w}(t-x)$ times $\Phi$. Reordering columns yields precisely (W.D),(W.I). Higher pair restrictions thus vanish, and the quotient in (W.A) is polynomial.\par
+In this construction every singleton placed at a center must use $B$. Indeed (W.I) contains the full $\Delta_b$. Cancel the left and right Vandermonde factors involving the already placed coordinates. If $q$ of them are at $w_i$, the next $B$ column contributes
+\paperformula{\left.\left(\gamma Q'(z)+(p-\beta)q\,\frac{Q(z)}{z-w_i}\right)\right|_{z=w_i}
+ =(\gamma+q\lambda)Q'(w_i).}
+All regular corrections vanish with $Q(z)$. Keep the other singles generic at each step. A placed point $\zeta$ adds only $\lambda Q(z)/(z-\zeta)$ to the order-zero term in each remaining $B$ column, equivalently $\lambda(Q(z)-Q(\zeta))/(z-\zeta)$. Thus at $j$ marks $P^\circ_\sigma=\Phi(w;x;w_\sigma)$, and one more mark gives zero. With fewer marks we interpolate $K_\sigma$. Extra $B$ columns can still produce $Q^\prime$. Division by the factors $Q$ at the free points to obtain $P_\sigma^\circ$ is justified only after subtracting the constructed terms so that the current count is maximal among the nonzero ones. Interpolation for $K_\sigma$ follows as before. Its remainder in the marked variables has denominators only in differences of free points, while slotwise Lagrange interpolation allows only differences of centers. The two kinds are coprime. Descending from the largest $j$ to zero now realizes (W.H) successively and proves sufficiency.\par
+Fix one coordinate $x$. Removing the statistical factor on the other $k-1$ particles leaves a symmetric multiplier $\prod_i(x-z_i)^{p-1}$. If $x$ came from $Y$, at most one pair can merge with nonzero result. If it came from $X$, at most two can. Three of the remaining particles contain two of one color and give degree at least two. Four with three of one color give at least six, and a two-plus-two split gives $2+2(k-3)\ge6$. At $k=3,4$ test only existing subsets. A triple at $k=4$ still contains two of one color.\par
+The two-pair layer has $b'=k-5$ singles. Its quotient contains $\delta^{2b'}$ by (W.G), times polynomial factors including the differences from $x$. Marking $j\le b'$ points leaves a factor $\delta^{2b'-j}$ after division in (W.H). This cancels at most $j$ Lagrange denominators, giving regular interpolation for every table. One pair has no interpolation denominator. With no further pair possible the symmetric remainder contains a squared Vandermonde.\par
+Realize the highest pair layer and subtract the image just constructed. The difference retains the triple and quartet bounds and vanishes on an extra pair, so the procedure repeats at the next layer. At zero pairs $G=\Delta_{k-1}^2 S$ with $S$ symmetric. Expanding $\Delta_{k-1}S$ in power determinants realizes it by multiplication rows. Every evaluation in the fixed coordinate lies in $\mathcal D_{k-1}$ and finite polynomial interpolation puts every coefficient there. This proves (W.5).\par
 Truncation can in principle move an excluded state into the image. To rule this out take $G=\Omega_k$ or any homogeneous degree-$T_k$ vector in $\mathcal D_k$. Use (W.5) for the former and the slice lemma for the latter. Apply (U.13) to the remaining $k-1$ particles to obtain\par
 \paperformula{[z_i^d]G\ne0\quad\Longrightarrow\quad T_k-d\ge L_0(k-1)
  \quad\Longrightarrow\quad d\le L_{p,k}-1.}
@@ -324,6 +434,9 @@ On $\psi\in\bigwedge^m A$ the block vanishes when $a>m$. For $a\le m$ let $K$ in
 For the second identity expand $c_J\psi$ in $e_K$ and apply $c_I^\dagger$ to each $e_K$. In particular for $m=a$ the only $K$ is empty, so the block acts as the matrix $B_{r,a}$ itself.\par
 Suppose $H$ vanishes on every $S_m$. Induct from $a=0$ to show that each $B_{r,a}$ annihilates $S_a$. On the vacuum only $a=0$ acts, and separating the output numbers $r$ gives the base case. Suppose the claim is known below $a$. On $S_a$ the blocks with $a'>a$ vanish automatically. For $a'<a$, every slice lies in $S_{a'}$ by (W.3), so (W.8) and induction kill these blocks separately. The remaining $B_{r,a}$ map into orthogonal $r$-particle sectors and must vanish separately.\par
 If every term has $a<k$ annihilations, (W.6) and (W.8) now force $H\Omega_k=0$. The argument applies separately to every operator in a common set of constraints. In the number-conserving case $r=a$, proving the body-order bound in (W.1). The induction requires the same coefficients to annihilate the support at every particle number. Restricting attention to a single sector removes this argument against cancellation.\par
+This also proves independence of $b_\ell$ from orbital normalization. Suppose a number-conserving operator of order $b$ has precisely the support as its kernel. For $a\le b$ choose a basis $f_{a,\nu}$ of the annihilator of $S_a$ in the dual space and write\par
+\paperformula[W.9]{C_{a,\nu}=\sum_{|I|=a}f_{a,\nu}(e_I)c_I,\qquad H_b^+=\sum_{a\le b,\nu} C_{a,\nu}^{\dagger}C_{a,\nu}.}
+By (W.3) all slices of supported states pass these tests. Conversely, if all $C_{a,\nu}$ vanish, (W.8) places each $a$-particle slice in $S_a$. Blockwise annihilation just proved then kills the state under the original operator. Thus the kernels coincide. Orbital rescaling $D$ takes $S_a$ to $(\bigwedge^aD)S_a$ and replaces each test by $f_{a,\nu}\circ(\bigwedge^aD)^{-1}$. At fixed exterior index $K$ a slice only acquires an additional nonzero exterior scale factor, so all tests remain equivalent. Applying the same argument to $D^{-1}$ proves equality of the minimal orders.\par
 Finally (V.1) gives\par
 \paperformula{L_{p,k}=1+(p-1)(k-1)+\frac{k^2-9}{4}+\epsilon_{k-1}
  =\frac{k^2}{4}+O_p(k).}

@@ -1,0 +1,24 @@
+9,74 A: Y 76 x 79, kernel 3 x 79, both full row rank mod 65521
+Kernel checked over the integers. Coordinate 35 oriented sign 1
+Python recurrence n, row (0-based): 9 0
+Python recurrence n, row (0-based): 9 10
+Python recurrence n, row (0-based): 9 20
+Python recurrence n, row (0-based): 9 30
+Python recurrence n, row (0-based): 9 40
+Python recurrence n, row (0-based): 9 50
+Python recurrence n, row (0-based): 9 60
+Python recurrence n, row (0-based): 9 70
+All 6004 entries of Y reproduced from the three determinants.
+Group (1, 1, 3) coefficient at 16 first possible degree at n+1: 26
+Group (0, 3, 4) coefficient at 40 first possible degree at n+1: 54
+Group (0, 3, 5) coefficient at 56 first possible degree at n+1: 71
+Group (1, 2, 6) coefficient at 74 first possible degree at n+1: 91
+Single hole m, B, z, b, s, g: 8 10 1 5 16 2
+Single hole m, B, z, b, s, g: 9 11 1 5 17 2
+Single hole m, B, z, b, s, g: 10 12 2 4 18 2
+Single hole m, B, z, b, s, g: 11 13 2 6 21 3
+Single hole m, B, z, b, s, g: 12 14 2 6 22 3
+Single hole m, B, z, b, s, g: 13 15 3 5 23 3
+Single hole m, B, z, b, s, g: 14 16 2 7 25 3
+Single-hole arithmetic checked for 8 <= m <= 4000.
+Multi-hole arithmetic samples: 1215240

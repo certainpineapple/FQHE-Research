@@ -1,0 +1,6 @@
+All linear-in-Y relations, cases and columns 16 12534
+Full and U(0)=0 Wronskian columns 12 28274
+Restricted Wronskian columns with specified multiplicities 29 17122
+Marked powers without Wronskian reduction, cases and columns 6 2234
+Local Taylor bounds and size checks 17136 349
+All checks passed.

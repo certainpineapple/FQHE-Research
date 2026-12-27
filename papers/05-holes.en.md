@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Index](../RESULTS.md)
 
-Quasihole counting now appears in Paper II and the particle-support theorem in Paper III.
+See [Paper III](02-charged.en.md#manyholes) for quasihole counting and [Paper IV](03-schur.en.md#particlesupport) for the particle-support theorem.
 
 ## ManyHoles
 
