@@ -4,11 +4,13 @@
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-For fixed h on a sphere the lowest branch, ordinary image and local kernel approach 1 ∶ 2ʰ ∶ 3ʰ at two levels and 1 ∶ 3ʰ ∶ 4ʰ at 3/7. At 2/5 the promotion count and highest required level differ.
+Each added flux quantum at two filled levels produces two holes. JK, full projection and one-factor HC have the same asymptotic counting ratios, yet maximum overlaps of their full quasihole spaces decay exponentially for fixed added flux. The fully projected analysis also treats a single hole, a single quasiparticle, promotion costs and charged sectors at 3/7.
 
 [Technical supplement · 技术附录](../supplement/README.md) · [Review scope · 审查范围](../supplement/REVIEW.md)
 
-Proofs　[B01](#injection) · [B02](#inversion) · [B03](#singlehole) · [B04](#singleparticle) · [B05](#excitons) · [B06](#smallshells) · [B07](#twoholes) · [F03](#manyholes) · [B08](#filtration) · [B09](#eightcf) · [G02](#freetorushole) · [G03](#toruspromotion) · [C01](#support) · [C02](#locality) · [B10](#promotionproof) · [L01](#characters) · [L02](#holecharacters) · [L03](#particleproof) · [L04](#moments)
+[Jain–Kamilla and hard-core projection · 投影方法与母模型](../JK.md)
+
+Proofs　[B01](#injection) · [B02](#inversion) · [B03](#singlehole) · [B04](#singleparticle) · [B05](#excitons) · [B06](#smallshells) · [B07](#twoholes) · [F03](#manyholes) · [B08](#filtration) · [B09](#eightcf) · [G02](#freetorushole) · [G03](#toruspromotion) · [C01](#support) · [C02](#locality) · [B10](#promotionproof) · [L01](#characters) · [L02](#holecharacters) · [L03](#particleproof) · [L04](#moments) · [JK09](#fluxholesproof) · [JK10](#kernelanglesproof)
 
 <details><summary>Statements, scope and proof links</summary>
 
@@ -88,6 +90,14 @@ At N = 3m+1, Nφ = 7m−3 and m ≥ 3, the combined nine- and ten-body kernel is
 
 With both terms of L03 in the labelled coefficient norm scaled by Nφ to the power −104, for each fixed r a positive weight stays outside any r sufficiently narrow energy windows at large size. Width and bound can depend on r. No practical overlap bound is inferred.
 
+**[JK09 · Quasihole counting for three projection prescriptions](#fluxholes)** · [Proof](#fluxholesproof)
+
+For two filled levels on the sphere take N=2n≥4 and fixed positive even p, with limiting filling 2/(2p+1). Adding a fixed number δ<sub>φ</sub>≥1 of flux quanta gives h=2δ<sub>φ</sub> holes. For each of JK, full projection and one-factor HC, the dimensions of the lowest CF branch, the projected two-level hole space and the full kernel approach the ratio 1 ∶ 2<sup>h</sup> ∶ 3<sup>h</sup>. Angular momentum counts hold for every closed shell with one added flux quantum. For larger increments, n≥13δ<sub>φ</sub>−1 suffices for the counting formula.
+
+**[JK10 · Maximum overlap of complete quasihole spaces](#kernelangles)** · [Proof](#kernelanglesproof)
+
+For two filled levels on the sphere take N=2n and fix positive even p and 0&lt;ε&lt;1/10. The number of added flux quanta δ<sub>φ</sub> may vanish or grow with N, subject to 0≤δ<sub>φ</sub>/N≤1/10−ε. On sufficiently large shells and for t,u∈[3,4], the maximum overlap amplitude between the two full kernels is at most exp[−cN(t−u)²], with c&gt;0 independent of N, added flux and t,u. With one added flux quantum and N≥14 the kernels for distinct real t,u≥3 intersect trivially.
+
 </details>
 
 ## Vacancies
@@ -95,6 +105,24 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 **Counting mobile quasiholes**
 
 ![Page 2](../pages/02-charged.en/02.png)
+
+## FluxHoles
+
+**JK09 · Extra quasihole zero modes under three projections**
+
+![Page 3](../pages/02-charged.en/03.png)
+
+![Page 4](../pages/02-charged.en/04.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
+
+![Page 5](../pages/02-charged.en/05.png)
+
+## KernelAngles
+
+**JK10 · Maximum overlap of two full quasihole spaces**
+
+![Page 6](../pages/02-charged.en/06.png)
 
 ## Promotion
 
@@ -104,19 +132,19 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 **B10 · Promotion count and the highest level**
 
-![Page 3](../pages/02-charged.en/03.png)
+![Page 7](../pages/02-charged.en/07.png)
 
 ## GeometryChange
 
 **One hole on a sphere and on a torus**
 
+![Page 8](../pages/02-charged.en/08.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
+
 ## Fourth
 
 **L01 · One vacancy at three levels**
-
-![Page 4](../pages/02-charged.en/04.png)
-
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
 ## Many
 
@@ -126,7 +154,7 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 **L03 · Nonzero projected trial and empty kernel**
 
-![Page 5](../pages/02-charged.en/05.png)
+![Page 9](../pages/02-charged.en/09.png)
 
 ## Spectral
 
@@ -136,35 +164,13 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 **Appendix · B01 · Projection and flux counting**
 
-![Page 6](../pages/02-charged.en/06.png)
+![Page 10](../pages/02-charged.en/10.png)
 
-![Page 7](../pages/02-charged.en/07.png)
+![Page 11](../pages/02-charged.en/11.png)
 
 ## Inversion
 
 **Appendix · B02 · Recovering the lowest CF branches**
-
-![Page 8](../pages/02-charged.en/08.png)
-
-[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
-
-## Support
-
-**Appendix · C01 · Local zero modes beyond the two levels**
-
-![Page 9](../pages/02-charged.en/09.png)
-
-![Page 10](../pages/02-charged.en/10.png)
-
-## Excitons
-
-**Appendix · B05 · CF excitons representing the extra classes**
-
-![Page 11](../pages/02-charged.en/11.png)
-
-## SingleHole
-
-**Appendix · B03 · Exactly three single-hole multiplets**
 
 ![Page 12](../pages/02-charged.en/12.png)
 
@@ -172,17 +178,21 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 13](../pages/02-charged.en/13.png)
 
+## Support
+
+**Appendix · C01 · Local zero modes beyond the two levels**
+
 ![Page 14](../pages/02-charged.en/14.png)
 
-## SingleParticle
+## Excitons
 
-**Appendix · B04 · Projection of the single quasiparticle and exclusion of zero modes**
+**Appendix · B05 · CF excitons representing the extra classes**
 
 ![Page 15](../pages/02-charged.en/15.png)
 
-## SmallShells
+## SingleHole
 
-**Appendix · B06 · Exact counts at small sizes**
+**Appendix · B03 · Exactly three single-hole multiplets**
 
 ![Page 16](../pages/02-charged.en/16.png)
 
@@ -190,19 +200,27 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 17](../pages/02-charged.en/17.png)
 
-## TwoHoles
-
-**Appendix · B07 · Complete count at one extra flux**
-
 ![Page 18](../pages/02-charged.en/18.png)
 
+## SingleParticle
+
+**Appendix · B04 · Projection of the single quasiparticle and exclusion of zero modes**
+
 ![Page 19](../pages/02-charged.en/19.png)
+
+## SmallShells
+
+**Appendix · B06 · Exact counts at small sizes**
 
 ![Page 20](../pages/02-charged.en/20.png)
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
 ![Page 21](../pages/02-charged.en/21.png)
+
+## TwoHoles
+
+**Appendix · B07 · Complete count at one extra flux**
 
 ![Page 22](../pages/02-charged.en/22.png)
 
@@ -216,23 +234,19 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 26](../pages/02-charged.en/26.png)
 
-## Locality
-
-**Appendix · C02 · Degeneracy across fluxes**
-
 ![Page 27](../pages/02-charged.en/27.png)
 
 ![Page 28](../pages/02-charged.en/28.png)
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
-## CaseTwoInversion
-
-**Appendix · B02 · 2/5 · The lowest CF branches upon adding or removing flux**
-
 ![Page 29](../pages/02-charged.en/29.png)
 
 ![Page 30](../pages/02-charged.en/30.png)
+
+## Locality
+
+**Appendix · C02 · Degeneracy across fluxes**
 
 ![Page 31](../pages/02-charged.en/31.png)
 
@@ -240,17 +254,13 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
+## CaseTwoInversion
+
+**Appendix · B02 · 2/5 · The lowest CF branches upon adding or removing flux**
+
 ![Page 33](../pages/02-charged.en/33.png)
 
-## CaseTwoInjection
-
-**Appendix · B01 · 2/5 · Injectivity on all two-level states**
-
 ![Page 34](../pages/02-charged.en/34.png)
-
-## CaseTwoSupport
-
-**Appendix · C01 · 2/5 · Local support of closed shells and a lower bound on extra zero modes**
 
 ![Page 35](../pages/02-charged.en/35.png)
 
@@ -260,11 +270,15 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 37](../pages/02-charged.en/37.png)
 
+## CaseTwoInjection
+
+**Appendix · B01 · 2/5 · Injectivity on all two-level states**
+
 ![Page 38](../pages/02-charged.en/38.png)
 
-## CaseTwoSingleHole
+## CaseTwoSupport
 
-**Appendix · B03 · 2/5 · Exact classification of a single quasihole**
+**Appendix · C01 · 2/5 · Local support of closed shells and a lower bound on extra zero modes**
 
 ![Page 39](../pages/02-charged.en/39.png)
 
@@ -276,23 +290,19 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 42](../pages/02-charged.en/42.png)
 
+## CaseTwoSingleHole
+
+**Appendix · B03 · 2/5 · Exact classification of a single quasihole**
+
 ![Page 43](../pages/02-charged.en/43.png)
 
 ![Page 44](../pages/02-charged.en/44.png)
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
-## CaseTwoSingleParticle
-
-**Appendix · B04 · 2/5 · Projection of a single quasiparticle and exclusion of zero modes**
-
 ![Page 45](../pages/02-charged.en/45.png)
 
 ![Page 46](../pages/02-charged.en/46.png)
-
-## CaseTwoExcitons
-
-**Appendix · B05 · 2/5 · Exciton construction of the two extra multiplets**
 
 ![Page 47](../pages/02-charged.en/47.png)
 
@@ -300,13 +310,17 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
+## CaseTwoSingleParticle
+
+**Appendix · B04 · 2/5 · Projection of a single quasiparticle and exclusion of zero modes**
+
 ![Page 49](../pages/02-charged.en/49.png)
 
-## CaseTwoLocality
-
-**Appendix · C02 · 2/5 · Fixed local rules allowing cancellations between signs**
-
 ![Page 50](../pages/02-charged.en/50.png)
+
+## CaseTwoExcitons
+
+**Appendix · B05 · 2/5 · Exciton construction of the two extra multiplets**
 
 ![Page 51](../pages/02-charged.en/51.png)
 
@@ -316,11 +330,11 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 53](../pages/02-charged.en/53.png)
 
+## CaseTwoLocality
+
+**Appendix · C02 · 2/5 · Fixed local rules allowing cancellations between signs**
+
 ![Page 54](../pages/02-charged.en/54.png)
-
-## ManyHoles
-
-**Appendix · F03 · Counting all zero modes at fixed hole number**
 
 ![Page 55](../pages/02-charged.en/55.png)
 
@@ -331,6 +345,10 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 ![Page 57](../pages/02-charged.en/57.png)
 
 ![Page 58](../pages/02-charged.en/58.png)
+
+## ManyHoles
+
+**Appendix · F03 · Counting all zero modes at fixed hole number**
 
 ![Page 59](../pages/02-charged.en/59.png)
 
@@ -350,10 +368,6 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 65](../pages/02-charged.en/65.png)
 
-## Filtration
-
-**Appendix · B08 · Minimum number of promotions at fixed hole count**
-
 ![Page 66](../pages/02-charged.en/66.png)
 
 ![Page 67](../pages/02-charged.en/67.png)
@@ -364,6 +378,10 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 69](../pages/02-charged.en/69.png)
 
+## FluxHolesProof
+
+**Appendix · JK09 · Inverting two-level projections and counting the full kernel**
+
 ![Page 70](../pages/02-charged.en/70.png)
 
 ![Page 71](../pages/02-charged.en/71.png)
@@ -372,17 +390,9 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
-## EightCF
-
-**Appendix · B09 · Promotions for eight electrons with two holes**
-
 ![Page 73](../pages/02-charged.en/73.png)
 
 ![Page 74](../pages/02-charged.en/74.png)
-
-## FreeTorusHole
-
-**Appendix · G02 · All zero modes of one free quasihole on the torus**
 
 ![Page 75](../pages/02-charged.en/75.png)
 
@@ -402,13 +412,13 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 81](../pages/02-charged.en/81.png)
 
-## TorusPromotion
-
-**Appendix · G03 · Higher-level configurations for the torus branch**
-
 ![Page 82](../pages/02-charged.en/82.png)
 
 ![Page 83](../pages/02-charged.en/83.png)
+
+## KernelAnglesProof
+
+**Appendix · JK10 · Joint contacts and the angle between kernels**
 
 ![Page 84](../pages/02-charged.en/84.png)
 
@@ -426,11 +436,11 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 89](../pages/02-charged.en/89.png)
 
+## Filtration
+
+**Appendix · B08 · Minimum number of promotions at fixed hole count**
+
 ![Page 90](../pages/02-charged.en/90.png)
-
-## PromotionProof
-
-**Appendix · B10 · Angular momentum and level ceiling**
 
 ![Page 91](../pages/02-charged.en/91.png)
 
@@ -448,15 +458,19 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
+## EightCF
+
+**Appendix · B09 · Promotions for eight electrons with two holes**
+
 ![Page 97](../pages/02-charged.en/97.png)
 
 ![Page 98](../pages/02-charged.en/98.png)
 
+## FreeTorusHole
+
+**Appendix · G02 · All zero modes of one free quasihole on the torus**
+
 ![Page 99](../pages/02-charged.en/99.png)
-
-## Characters
-
-**Appendix · L01 · Four one-hole multiplets**
 
 ![Page 100](../pages/02-charged.en/100.png)
 
@@ -473,6 +487,10 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
 ![Page 105](../pages/02-charged.en/105.png)
+
+## TorusPromotion
+
+**Appendix · G03 · Higher-level configurations for the torus branch**
 
 ![Page 106](../pages/02-charged.en/106.png)
 
@@ -496,9 +514,9 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 ![Page 114](../pages/02-charged.en/114.png)
 
-## HoleCharacters
+## PromotionProof
 
-**Appendix · L02 · Multiplets at fixed hole number**
+**Appendix · B10 · Angular momentum and level ceiling**
 
 ![Page 115](../pages/02-charged.en/115.png)
 
@@ -521,6 +539,10 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 ![Page 122](../pages/02-charged.en/122.png)
 
 ![Page 123](../pages/02-charged.en/123.png)
+
+## Characters
+
+**Appendix · L01 · Four one-hole multiplets**
 
 ![Page 124](../pages/02-charged.en/124.png)
 
@@ -546,19 +568,11 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
 
-## ParticleProof
-
-**Appendix · L03 · A surviving trial and an empty kernel**
-
 ![Page 133](../pages/02-charged.en/133.png)
 
 ![Page 134](../pages/02-charged.en/134.png)
 
 ![Page 135](../pages/02-charged.en/135.png)
-
-## Moments
-
-**Appendix · L04 · The quasiparticle spectral measure**
 
 ![Page 136](../pages/02-charged.en/136.png)
 
@@ -567,6 +581,10 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 ![Page 137](../pages/02-charged.en/137.png)
 
 ![Page 138](../pages/02-charged.en/138.png)
+
+## HoleCharacters
+
+**Appendix · L02 · Multiplets at fixed hole number**
 
 ![Page 139](../pages/02-charged.en/139.png)
 
@@ -581,5 +599,73 @@ With both terms of L03 in the labelled coefficient norm scaled by Nφ to the pow
 ![Page 143](../pages/02-charged.en/143.png)
 
 ![Page 144](../pages/02-charged.en/144.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
+
+![Page 145](../pages/02-charged.en/145.png)
+
+![Page 146](../pages/02-charged.en/146.png)
+
+![Page 147](../pages/02-charged.en/147.png)
+
+![Page 148](../pages/02-charged.en/148.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
+
+![Page 149](../pages/02-charged.en/149.png)
+
+![Page 150](../pages/02-charged.en/150.png)
+
+![Page 151](../pages/02-charged.en/151.png)
+
+![Page 152](../pages/02-charged.en/152.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
+
+![Page 153](../pages/02-charged.en/153.png)
+
+![Page 154](../pages/02-charged.en/154.png)
+
+![Page 155](../pages/02-charged.en/155.png)
+
+![Page 156](../pages/02-charged.en/156.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
+
+## ParticleProof
+
+**Appendix · L03 · A surviving trial and an empty kernel**
+
+![Page 157](../pages/02-charged.en/157.png)
+
+![Page 158](../pages/02-charged.en/158.png)
+
+![Page 159](../pages/02-charged.en/159.png)
+
+## Moments
+
+**Appendix · L04 · The quasiparticle spectral measure**
+
+![Page 160](../pages/02-charged.en/160.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
+
+![Page 161](../pages/02-charged.en/161.png)
+
+![Page 162](../pages/02-charged.en/162.png)
+
+![Page 163](../pages/02-charged.en/163.png)
+
+![Page 164](../pages/02-charged.en/164.png)
+
+[Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)
+
+![Page 165](../pages/02-charged.en/165.png)
+
+![Page 166](../pages/02-charged.en/166.png)
+
+![Page 167](../pages/02-charged.en/167.png)
+
+![Page 168](../pages/02-charged.en/168.png)
 
 [Overview](../README.md) · [中文](02-charged.md) · [PDF](../pdf/02-charged.en.pdf) · [LaTeX](02-charged/en.tex) · [Index](../RESULTS.md)

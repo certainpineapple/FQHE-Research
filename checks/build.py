@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import sys
 
 import pymupdf as pdf
 from PIL import Image
@@ -55,6 +56,47 @@ def proof_key(k):
 def ids(i):
  return catalog[i][2].split()
 
+jk_locations = json.loads((base/'checks/jk/locations.json').read_text('utf8'))
+
+
+def check_locations():
+    series = {f'JK{n:02}' for n in range(1,19)}
+    if set(jk_locations) != series or series != {k for k in results if k.startswith('JK')}:
+        raise ValueError('Check the JK index against the two language editions')
+    seen = set()
+    for k, spec in jk_locations.items():
+        i = names.index(spec['paper'])
+        if k not in ids(i) or spec['body'] != results[k][0] or spec['proof'] != proof_key(k):
+            raise ValueError(f'{k}: inconsistent locations')
+        if not spec['locations'] or seen.intersection(spec['locations']):
+            raise ValueError(f'{k}: no source location or duplicate source')
+        seen.update(spec['locations'])
+    if len(seen) != 57:
+        raise ValueError('The 18 projection statements must account for all 57 source records')
+
+
+def proof_pages(src, work):
+    records = {key: spec['locations'] for key, spec in jk_locations.items()
+               if spec['paper'] == src.parent.name}
+    if not records:
+        return {}
+    aux = (work / src.with_suffix('.aux').name).read_text('utf8')
+    out = {}
+    for k, group in records.items():
+        out[k] = {}
+        for ref, key in group.items():
+            prefix = r'\newlabel{' + key + '}'
+            hits = [line for line in aux.splitlines() if line.startswith(prefix)]
+            if len(hits) != 1:
+                raise ValueError(f'{src}: missing or repeated label {key}')
+            fields = hits[0][len(prefix):].lstrip()
+            match = re.search(r'\}\{(\d+)\}(?=[{}])', fields)
+            if not match:
+                raise ValueError(f'{src}: no page in {hits[0][:130]}')
+            out[k][ref] = {'label': key, 'page': int(match[1])}
+    return out
+
+
 def compile_edition(src):
     """Build a single file in isolation so a downloaded .tex works on its own."""
     with tempfile.TemporaryDirectory(prefix=src.parent.name + '-') as tmp:
@@ -76,7 +118,7 @@ def compile_edition(src):
         if warnings:
             raise RuntimeError(f'{src.relative_to(base)}\n' + '\n'.join(warnings[:6]))
         print(f'{src.relative_to(base)} compiled cleanly', flush=True)
-        return (work / src.name).read_bytes(), (work / src.with_suffix('.pdf').name).read_bytes()
+        return src.read_bytes(), (work / src.with_suffix('.pdf').name).read_bytes(), proof_pages(src, work)
 
 
 def entry_link(page, target, i, chapter, offset=0, draw=False):
@@ -92,15 +134,23 @@ def entry_link(page, target, i, chapter, offset=0, draw=False):
             raise ValueError('The physical summary overlaps its proof links')
         page.draw_line((65, 688), (530, 688), width=0.5, color=(0.66, 0.80, 0.80))
         page.insert_text((65, 707), 'PROOFS', fontsize=8, fontname='hebo', color=(0.10, 0.20, 0.31))
-    for pos,k in enumerate(ids(i)):
-        x = 117 + pos * min(44, 416 / len(ids(i)))
+    # Reserve enough space for four-character IDs on the longest cover.
+    weights = [1.3 if len(k) > 3 else 1 for k in ids(i)]
+    step = min(44, 416 / sum(weights))
+    x = 117
+    for k, weight in zip(ids(i), weights):
+        width = step * weight
+        font_size = min(9, (width - 3) / pdf.get_text_length(k, fontname='hebo', fontsize=1))
+        if font_size < 7:
+            raise ValueError('Proof strip needs a second row')
         if draw:
-            page.insert_text((x, 707), k, fontsize=9, fontname='hebo', color=(0, 0.4, 0.37))
-        page.insert_link({'kind': pdf.LINK_GOTO, 'from': pdf.Rect(x-2, 694, x+min(21,416/len(ids(i))-3), 713),
+            page.insert_text((x, 707), k, fontsize=font_size, fontname='hebo', color=(0, 0.4, 0.37))
+        page.insert_link({'kind': pdf.LINK_GOTO, 'from': pdf.Rect(x-2, 694, x+min(28 if len(k)>3 else 21, width-3), 713),
                           'page': offset+chapter[proof_key(k)]-1, 'to': pdf.Point(0, 0)})
+        x += width
 
 
-def publish(i, en, source, raw):
+def publish(i, en, source, raw, locations):
     lang = ['zh', 'en'][en]
     stem = names[i] + ('.en' if en else '')
     with pdf.open(stream=raw, filetype='pdf') as d:
@@ -126,6 +176,10 @@ def publish(i, en, source, raw):
         info = {'name': names[i] + '-' + lang, 'source': hashlib.sha256(source).hexdigest(),
                 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data),
                 'pages': len(d), 'warnings': [], 'sections': chapter}
+        if locations:
+            if any(not 2 <= obj['page'] <= len(d) for group in locations.values() for obj in group.values()):
+                raise ValueError(f'{stem}: out-of-range label')
+            info['locations'] = locations
         (logs / (info['name'] + '-build.json')).write_text(
             json.dumps(info, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     return path, title, chapter
@@ -197,6 +251,8 @@ def web(i,en,stem,title,d,chapter,chapters):
         parts.append('[Technical supplement · 技术附录](../supplement/README.md) · [Review scope · 审查范围](../supplement/REVIEW.md)')
     else:
         parts.append('[Review scope · 审查范围](../supplement/REVIEW.md)')
+    if any(k in jk_locations for k in ids(i)):
+        parts.append('[Jain–Kamilla and hard-core projection · 投影方法与母模型](../JK.md)')
     if i == 0:
         parts.extend([['在 2/5，新增的六体投影是相对角动量 33 下的一条线性约束。系数的定义见式 (I.3)。',
                        'At 2/5 the additional six-body projection imposes one linear constraint at relative angular momentum 33. See (I.3) for the coefficients.'][en],
@@ -243,39 +299,73 @@ lean_results = {
  'A04': 'N = 2n ≥ 6, p, q ≥ 1',
  'A05': 'p ≥ 1, fixed T, sufficiently large N = 2n',
  'A06': 'p ≥ 1, all fluxes. Minimum for N = 2,…,6 at N<sub>φ</sub> ≥ 5p+1',
+ 'A07': 'p ≥ 1, all fluxes. Spectral example at p = 2, N = 4, N<sub>φ</sub> = 6',
  'A08': 'N = 2n ≥ 4, p ≥ 1',
+ 'A09': 'p ≥ 1, N = 2n ≥ 4. Extra flux h for n ≥ 4+5h',
  'A10': 'even p ≥ 2, limsup T<sub>N</sub>/N &lt; 1/2',
  'B01': 'p ≥ 1, N<sub>φ</sub><sup>∗</sup> ≥ 0, N ≥ N<sub>φ</sub><sup>∗</sup>+4',
  'B02': 'p ≥ 1, N = 2n, n ≥ 2. +d for 1 ≤ d ≤ n+1, −d for 1 ≤ d ≤ n/3',
+ 'B03': 'p ≥ 1, N = 2n+1, n ≥ 4, N<sub>φ</sub> = (2p+1)n−1',
  'B04': 'p ≥ 1, N = 2n+1, n ≥ 2, N<sub>φ</sub> = (2p+1)n−2',
+ 'B05': 'p ≥ 1, N = 2n ≥ 8, N<sub>φ</sub> = p(2n−1)+n−1',
+ 'B06': 'p ≥ 1, N = 7 at 6p+2 or N = 8 at 7p+3',
+ 'C01': 'p ≥ 1, two holes for n ≥ 4, or fixed hole number',
+ 'C02': 'p ≥ 1, fixed cutoffs and one algebraic branch, sufficiently large n',
  'D01': 'p ≥ 1, N<sub>φ</sub> ≥ 1 on the sphere, TK weights at p = 2',
+ 'D02': 'p ≥ 1, m = N<sub>φ</sub><sup>∗</sup> ≥ 0. Rank for N ≥ m+4',
+ 'D03': 'N = 5, p ≥ 1, V<sub>p−1</sub> = 1',
  'E01': 'm ≥ 1, A+B = m(N−1)+1',
+ 'E02': 'm = 2, A+B = 2(N−1)+1, d ∈ ℤ',
+ 'E03': 'm = 3, A+B = 3(N−1)+1, d ∈ ℤ',
  'E04': 'm = 2r−1 ≥ 3, 2 ≤ ℓ ≤ N−1',
+ 'E05': 'm = 2r−1 ≥ 3, 2 ≤ ℓ ≤ N−1',
  'H01': 'N = 2n ≥ 6, even p ≥ 2, t ∈ ℂ ∪ {∞}',
+ 'H04': 'even p ≥ 2, N = 4j+2 ≥ 10, t = 2/3, positive couplings',
 }
+
+def check_lean_coverage():
+    # Require agreement between the default target, the public audit and the guide.
+    src = base / 'lean'
+    root = (src / 'FQHEResearch.lean').read_text('utf8')
+    targets = re.findall(r'(?m)^import FQHEResearch\.Results\.(\w+)\s*$', root)
+    checks = (src / 'Audit.lean').read_text('utf8')
+    exports = set(re.findall(r'``FQHEResearch\.Results\.(\w+)\.', checks))
+    guide = (src / 'COVERAGE.md').read_text('utf8')
+    if sorted(targets) != sorted(lean_results) or exports != set(lean_results):
+        raise ValueError('Lean imports, exported declarations and result list disagree')
+    for key in targets:
+        if not (src / 'FQHEResearch' / 'Results' / (key + '.lean')).is_file():
+            raise ValueError('Missing Lean result module ' + key)
+        if 'FQHEResearch/Results/' + key + '.lean' not in guide:
+            raise ValueError('Incomplete Lean coverage table for ' + key)
+    if f'{len(targets)} of the {len(results)} [indexed results]' not in guide:
+        raise ValueError('Lean coverage counts are stale')
+
 
 def lean_coverage():
  count, total = len(lean_results), len(results)
  intro = (f'**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **{count} of {total} results**. '
-          f'本仓库列出的 **{total} 项成果**中，以下 **{count} 项**已公开完整的 Lean 证明。')
+          f'本仓库列出的 **{total} 项成果**中，以下 **{count} 项**有完整的 Lean 证明。')
  table = ['| ID | Result | 结论 | Scope · 适用范围 |', '|---|---|---|---|']
  for key, scope in lean_results.items():
   zh, en = results[key][1]
   table.append(f'| [{key}](lean/COVERAGE.md#{key.lower()}) | {en} | {zh} | {scope} |')
  return intro + '\n\n' + '\n'.join(table)
 
-new_ids = set('K01 K02 K03 K04 K05 B10 L01 L02 L03 L04 M01 M02 M03 M04 F08 I05 I06 N01 N02 N03 N04 N05'.split())
+new_ids = set('K01 K02 K03 K04 K05 B10 L01 L02 L03 L04 M01 M02 M03 M04 F08 I05 I06 N01 N02 N03 N04 N05'.split()) | set(jk_locations)
 
 def overview(titles):
     parts = ['# FQHE Research · 分数量子霍尔研究', credit,
              '[English guide](pdf/overview-en.pdf) · [中文导读](pdf/overview-zh.pdf) · '
              '[Collected papers](pdf/FQHE-en.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · '
-             '[Results by ID · 按编号查证明](RESULTS.md)',
+             '[Results by ID · 按编号查证明](RESULTS.md) · [JK & HC · 投影与母模型](JK.md)',
              f'**{len(names)} bilingual papers · {len(results)} results · [Lean 4 proofs for {len(lean_results)} results](lean/COVERAGE.md)**\n\n'
              f'**中英双语研究稿 {len(names)} 篇 · 共 {len(results)} 项结论 · [其中 {len(lean_results)} 项有完整 Lean 证明](lean/COVERAGE.md)**',
              '''## Overview
 
 **Exact local parent Hamiltonians for fully projected Jain states.** On the sphere the [two-level sequence](RESULTS.md#a01) at **ν = 2/(2p+1)**, including **2/5**, has a unique densest zero mode for every integer p ≥ 1. Six-body interactions suffice and are minimal. For the [three-level sequence](RESULTS.md#k01) at **ν = 3/(3p+1)** the minimum is ten at **3/7** and six for **p ≥ 3**. These minima apply on sufficiently large closed shells with a uniform finite relative angular momentum cutoff and the same rotational scalar on every group of a given size. At [bosonic 3/4](RESULTS.md#k04) the lower bound concerns the specified determinant family only.
+
+**How local terms distinguish different projections.** At ν = 2/(2p+1) with positive even p, [Jain–Kamilla (JK), full and one-factor hard-core (HC) projection](JK.md) have the same two- through five-electron constraints. A single six-body multiplet at M = 15p+3 selects a unique densest state at each point of a continuous family. Separate fixed points have exponentially small overlap in the thermodynamic limit. At [3/7](RESULTS.md#jk12), requiring a pole-free state in the specified two-parameter prescription leaves only three choices. More general continuous paths exist.
 
 **Degeneracy and gap bounds on the 3/7 torus.** For N = 3n with n ≥ 4, [three contact Hamiltonians](RESULTS.md#n01) each have **77 zero modes**. The seven Jain states and the full kernel have the same mean Chern response. A [local three-electron measurement](RESULTS.md#n02) distinguishes the seven from their orthogonal complement. At fixed shape, magnetic length and coupling strengths, the [first positive energy](RESULTS.md#n03) above all 77 modes is at most **C/N²** for the ten-body and combined nine- and ten-body models. An [added thirteen-body channel](RESULTS.md#n05) selects the seven at fixed shape on sufficiently large shells. The gap of that modified model and the gap at the physical two-level Jain point remain open.
 
@@ -283,13 +373,16 @@ def overview(titles):
 
 **完全投影 Jain 态的精确局域母哈密顿量。** 在球面上，[两层序列](RESULTS.md#a01) **ν = 2/(2p+1)** 对每个正整数 p 都有唯一最密零模，包含 **2/5**。选出该态所需的最小体数是六。[三层序列](RESULTS.md#k01) **ν = 3/(3p+1)** 在 **3/7** 需要十体，**p ≥ 3** 时降至六体。这些最小体数结论适用于充分大的闭壳，要求相对角动量截断统一有限，同一体数的各组施加相同的旋转标量相互作用。[玻色 3/4](RESULTS.md#k04) 的必要性结论限于指定的行列式切片族。
 
+**局域相互作用如何区分投影。** 在正偶数 p 的 ν = 2/(2p+1) 序列上，[Jain–Kamilla（JK）、完全投影和单幂硬核投影（HC）](JK.md)共用二至五体约束。改变 M = 15p+3 的一个六体多重态，就能沿连续曲线逐点选出唯一最密零模。曲线上不同固定点的重叠振幅随粒子数指数衰减。[3/7](RESULTS.md#jk12) 在指定的双参数投影下只有三个无极点的选择，放宽投影规则仍有连续路径。
+
 **3/7 环面上的简并与能隙。** 取 N = 3n、n ≥ 4，[三种接触模型](RESULTS.md#n01)各有 **77 个零模**。其中的 Jain 七维与完整核有相同的平均陈响应。[局域三电子测量](RESULTS.md#n02)可区分这七维与其在核内的正交补。固定环面形状、磁长和耦合强度，十体模型及九加十体模型在全部 77 个零模以上的[第一正能量](RESULTS.md#n03)至多为 **C/N²**。固定形状下，[加入十三体通道](RESULTS.md#n05)可在充分大的闭壳上选出 Jain 七维。修正模型的能隙和两层物理 Jain 点的能隙均未确定。''',
              '[Derivations · 技术附录](supplement/README.md) · [Finite checks · 有限矩阵复算](supplement/CHECKS.md) · '
              '[Internal review and scope · 交叉审查及适用范围](supplement/REVIEW.md)']
     topics = [('Exact parents and minimum interaction order · 母哈密顿量与最小体数', (0,1)),
               ('Charged sectors, locality and entanglement · 激发、局域性与纠缠', (2,3,4)),
               ('Response, degeneracy and gaps · 响应、简并与能隙', (5,6,7,8)),
-              ('Laughlin states · Laughlin 态', (9,))]
+              ('Laughlin states · Laughlin 态', (9,)),
+              ('Jain–Kamilla and hard-core projection · JK 与单幂硬核投影', (10,11))]
     guide = ['| Physics · 物理主题 | English | 中文 |','|---|---|---|']
     for label, group in topics:
         links = [' · '.join(f'[{numerals[i]}](papers/{names[i]}{suffix}.md)' for i in group) for suffix in ('.en','')]
@@ -304,10 +397,10 @@ def overview(titles):
         table.append(f"| {numerals[i]} | [{en}](pdf/{name}.en.pdf) | [{zh}](pdf/{name}.pdf) | [English](papers/{name}.en.md) · [中文](papers/{name}.md) | [EN](papers/{name}/en.tex) · [中文](papers/{name}/zh.tex) |")
     parts.append('\n'.join(table))
     parts.extend(['## Physical results · 物理结论',
-                  'Nφ counts flux quanta and Nφ<sup>∗</sup> denotes effective flux. On the sphere Nφ = 2Q. For k particles with total orbital angular momentum J the relative angular momentum is M = kQ − J. A magnetic component is written Jz or Mz. The exponent p is the power of the Jastrow factor. The two-level six-body coupling t has Jain value 3+1/p. A value t = 2/3 denotes a coupling. Roman numerals give reading order. File names preserve existing links.\n\nNφ 是磁通量子数，Nφ<sup>∗</sup> 是有效磁通。球面上 Nφ = 2Q，k 粒子组的总轨道角动量为 J，相对角动量为 M = kQ − J，磁量子数写作 Jz 或 Mz。p 为 Jastrow 实际指数。两层六体参数 t 在 Jain 点取 3+1/p，t = 2/3 表示耦合。罗马数字给出阅读次序，原文件名保留以维持链接。'])
+                  'Nφ counts flux quanta and Nφ<sup>∗</sup> denotes effective flux. On the sphere Nφ = 2Q. For k particles with total orbital angular momentum J the relative angular momentum is M = kQ − J. A magnetic component is written Jz or Mz. The exponent p is the power of the Jastrow factor. For positive even p, the two-level six-body parameter t takes the values 3, 3+1/p and 4 for JK, full projection and one-factor HC respectively. A value t = 2/3 denotes a coupling. Roman numerals give reading order. File names preserve existing links.\n\nNφ 是磁通量子数，Nφ<sup>∗</sup> 是有效磁通。球面上 Nφ = 2Q，k 粒子组的总轨道角动量为 J，相对角动量为 M = kQ − J，磁量子数写作 Jz 或 Mz。p 为 Jastrow 实际指数。p 为正偶数时，两层六体参数 t 在 JK、完全投影、单幂 HC 三点依次取 3、3+1/p、4，t = 2/3 表示耦合。罗马数字给出阅读次序，原文件名保留以维持链接。'])
     index = ['# Results · 成果索引',
              '[Overview · 总览](README.md) · [Verification · 复算](VERIFICATION.md) · [Review · 审查记录](supplement/REVIEW.md) · [Lean](lean/COVERAGE.md)',
-             f'{len(results)} indexed statements in ten papers. Each ID follows the result across revisions. Follow a title to the statement. A separate proof link appears when the argument starts in a different section.\n\n十篇稿件按物理问题组织，共 {len(results)} 项。编号跟随结论，标题直达原文。若命题与证明分节，另列证明入口。有限体系的计算不能替代一般命题。']
+             f'{len(results)} indexed statements in {len(names)} papers. Each ID follows the result across revisions. Follow a title to the statement. A separate proof link appears when the argument starts in a different section.\n\n{len(names)} 篇稿件按物理问题组织，共 {len(results)} 项。编号跟随结论，标题直达原文。若命题与证明分节，另列证明入口。有限体系的计算不能替代一般命题。']
     for i,(name,num,_,topic,summary) in enumerate(catalog):
         heading = f'{num} · {topic[1]} · {topic[0]}'
         parts.extend(['### '+heading, summary[1], summary[0]])
@@ -315,7 +408,6 @@ def overview(titles):
             parts.append('''| Sphere · 球面 | Lowest CF branch · 最低分支 | Two-level image · 两层像 | Local kernel · 局域核 |
 |---|---:|---:|---:|
 | [One hole · 单空穴](papers/02-charged.en.md#singlehole), N = 2n+1, n ≥ 4 | n+2 | 2n+2 | 3n |
-| [Two holes · 双空穴](papers/02-charged.md#eightcf), N = 8, p = 2 | 15 | 45 | 60 |
 | [Two holes · 双空穴](papers/02-charged.en.md#twoholes), N = 2n, n ≥ 8 | C(n+2,2) | C(2n+2,2) | (9n²−11n+8)/2 |''')
         parts.append(f'[Read · 阅读](papers/{name}.md) · [English](papers/{name}.en.md) · [Proofs · 命题与证明](RESULTS.md#{ids(i)[0].lower()})')
         index.append('## '+heading)
@@ -345,6 +437,8 @@ def main():
     unknown = set(args.papers) - set(names)
     if unknown:
         parser.error('unknown paper: ' + ', '.join(sorted(unknown)))
+    check_locations()
+    check_lean_coverage()
     assigned = [key for i in range(len(names)) for key in ids(i)]
     if not proof_sections.keys() <= results.keys() or len(results)*3 != len(rows) or sorted(assigned) != sorted(results) or not lean_results.keys() <= results.keys():
         raise ValueError('Malformed, duplicate or unassigned entry in checks/results.txt')
@@ -372,6 +466,8 @@ def main():
             if list(anchors[0]) != list(anchors[1]):
                 raise ValueError(f'{name}: different section order between the two editions')
         overview(titles)
+        subprocess.run([sys.executable, '-B', str(base / 'checks/jk/index.py')], check=True)
+        subprocess.run([sys.executable, '-B', str(base / 'supplement/refresh_reader.py')], check=True)
 
 
 if __name__ == '__main__':

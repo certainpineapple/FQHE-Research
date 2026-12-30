@@ -38,9 +38,9 @@ Xiang-Jian Hou requested a physics-led presentation with explicit distinctions b
 
 ## Lean 4
 
-ChatGPT 参与了 [15 项成果](lean/COVERAGE.md)的 Lean 证明编写、整理和公理检查。在 A01–A04 和 B01 的基础上，本次加入 A05、A06、A08、A10、B02、B04、D01、E01、E04 和 H01。对照表逐项列出假设、物理对象和 Lean 声明，便于核对形式化范围。
+ChatGPT 参与了 [28 项成果](lean/COVERAGE.md)的 Lean 证明编写、整理和公理检查。对照表逐项列出假设、物理对象和 Lean 声明，便于核对形式化范围。
 
-ChatGPT contributed to writing, organizing and auditing the Lean proofs of [15 results](lean/COVERAGE.md). This release adds A05, A06, A08, A10, B02, B04, D01, E01, E04 and H01 to A01–A04 and B01. The coverage table maps the assumptions and physical objects to the corresponding Lean declarations.
+ChatGPT contributed to writing, organizing and auditing the Lean proofs of [28 results](lean/COVERAGE.md). The coverage tables map the assumptions and physical objects to the corresponding Lean declarations.
 
 ## Three-level Jain results · 三层 Jain 结果
 
@@ -48,10 +48,16 @@ Xiang-Jian Hou 提出按物理问题比较两层与三层，要求区分精确�
 
 Xiang-Jian Hou requested a comparison organized around physical questions and separate claims for kernels, spectra and thermodynamic limits. ChatGPT contributed constructions, derivations, finite certificates, counterexample searches, reruns and writing. Internal ChatGPT checks found an incorrect rank equality in a two-particle contraction. The supplement supplies its replacement. These checks do not constitute independent peer review.
 
-## 十篇双语稿 · Ten bilingual manuscripts
+## 双语研究稿 · Bilingual manuscripts
 
 按 Xiang-Jian Hou 的要求，正文先交代物理问题、模型、结论和适用范围，证明集中在附录。ChatGPT 参与双语改写、补证、翻译与内部交叉审读。复审中发现的命题修订和本轮重算范围见[逐篇记录](supplement/REVIEW.md)。
 
 At Xiang-Jian Hou’s request, the main texts present the physical questions, models, results and limits of applicability. Proofs are collected in the appendices. ChatGPT assisted with revisions, completion of derivations, translation and internal cross-review. The [paper-by-paper record](supplement/REVIEW.md) identifies changes to the claims and the scope of the repeated calculations.
+
+## JK01–JK18 · 投影与母模型 · Projection and parent Hamiltonians
+
+Xiang-Jian Hou 提出比较 Jain–Kamilla 逐列投影、完全投影和单幂硬核投影，要求区分局域约束、波函数重叠、零模空间与能隙，并确定本专题范围。ChatGPT 参与数学构造、证明、计算复核、双语写作及分篇交叉审读。这里的交叉审读由不同 ChatGPT 会话完成。具体范围见[审查记录](supplement/REVIEW.md)。
+
+Xiang-Jian Hou proposed comparing Jain–Kamilla columnwise projection, full projection and one-factor hard-core projection, specified the scope and requested separate treatment of local constraints, overlaps, zero modes and gaps. ChatGPT contributed to the constructions, proofs, computational checks and bilingual writing. Separate ChatGPT sessions performed the [internal cross-review](supplement/REVIEW.md).
 
 [Overview](README.md)

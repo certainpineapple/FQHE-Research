@@ -2,6 +2,19 @@
 
 [逐项推导 · Proofs](README.md) · [复算与审查范围 · Review](REVIEW.md) · [全辑核验与 Lean · Verification](../VERIFICATION.md)
 
+## JK01–JK18
+
+[局部计算与适用范围 · Local calculations and scope](../checks/jk/README.md) · [命题与证明 · Projection guide](../JK.md)
+
+投影专题的精确局域检验在仓库根目录运行。与下列早期核对分开选择。 Run the exact local checks for the projection results separately from the earlier scripts below.
+
+~~~sh
+python -B checks/jk/verify.py --list
+python -B checks/jk/verify.py two holes torus
+~~~
+
+## 早期核验 · Earlier calculations
+
 本目录保留计算原件的换行和字节内容。只需复算下列九项时，在仓库根目录运行一条命令即可。大型矩阵的完整重建另列于后。
 
 The calculation archive preserves the original bytes and line endings. To run the nine selected checks, use the command below from the repository root with Python 3.12. The script copies its inputs to a temporary directory. Full matrix reconstruction is a separate calculation.

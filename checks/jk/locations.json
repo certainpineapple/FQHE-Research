@@ -1,0 +1,241 @@
+{
+  "JK01": {
+    "paper": "jk-two",
+    "body": "Microscopic",
+    "proof": "ProjectionProof",
+    "locations": {
+      "A1.01": "A1:matching",
+      "A1.02": "A1:aux",
+      "A1.03": "A1:transfer"
+    }
+  },
+  "JK02": {
+    "paper": "jk-two",
+    "body": "Parent",
+    "proof": "ParentProof",
+    "locations": {
+      "A1.04": "A1:space",
+      "A1.05": "A1:projector",
+      "A1.06": "A1:main"
+    }
+  },
+  "JK03": {
+    "paper": "jk-two",
+    "body": "Support",
+    "proof": "SupportProof",
+    "locations": {
+      "A1.07": "A1:min",
+      "A1.08": "A1:min",
+      "A1.09": "A1:planes",
+      "D.02": "D:planar"
+    }
+  },
+  "JK04": {
+    "paper": "jk-two",
+    "body": "Reduction",
+    "proof": "ReductionProof",
+    "locations": {
+      "A1.11": "A1:list"
+    }
+  },
+  "JK05": {
+    "paper": "jk-two",
+    "body": "Orthogonality",
+    "proof": "EnergyProof",
+    "locations": {
+      "A2.01": "A2:bounds",
+      "A2.02": "A2:cross",
+      "A2.03": "A2:overlap",
+      "A2.04": "A2:tail"
+    }
+  },
+  "JK06": {
+    "paper": "jk-two",
+    "body": "Pairs",
+    "proof": "PairProof",
+    "locations": {
+      "C.11": "C:exp",
+      "C.12": "C:openmap"
+    }
+  },
+  "JK07": {
+    "paper": "jk-two",
+    "body": "Cost",
+    "proof": "CostProof",
+    "locations": {
+      "C.13": "C:exact",
+      "C.14": "C:cost",
+      "C.15": "C:operator"
+    }
+  },
+  "JK08": {
+    "paper": "jk-two",
+    "body": "Density",
+    "proof": "DensityProof",
+    "locations": {
+      "C.20": "C:relation",
+      "C.20a": "C:34",
+      "C.22": "C:exceptions"
+    }
+  },
+  "JK09": {
+    "paper": "02-charged",
+    "body": "FluxHoles",
+    "proof": "FluxHolesProof",
+    "locations": {
+      "B.01": "qh:ordinary",
+      "B.02": "qh:oneformula",
+      "B.03": "qh:extra",
+      "B.04": "qh:rep",
+      "B.05": "qh:ratio"
+    }
+  },
+  "JK10": {
+    "paper": "02-charged",
+    "body": "KernelAngles",
+    "proof": "KernelAnglesProof",
+    "locations": {
+      "B.09": "qh:intersection",
+      "B.12": "qh:norm"
+    }
+  },
+  "JK11": {
+    "paper": "04-torus",
+    "body": "Densest",
+    "proof": "SeedProof",
+    "locations": {
+      "B.14": "B:PWJ",
+      "B.15": "B:torus",
+      "B.16": "B:torusHC"
+    }
+  },
+  "JK12": {
+    "paper": "jk-higher",
+    "body": "VortexRules",
+    "proof": "Paths",
+    "locations": {
+      "E1.02": "E1:regular",
+      "E1.04": "path:curve",
+      "E1.06": "E1:cutoff",
+      "E1.07": "E1:four"
+    },
+    "also": {
+      "Reduction": [
+        "归一化与参数反解",
+        "Normalization and inversion"
+      ],
+      "LevelCutoff": [
+        "逐电子截断",
+        "Level cutoff"
+      ]
+    }
+  },
+  "JK13": {
+    "paper": "jk-higher",
+    "body": "CommonSpan",
+    "proof": "ThreeBranches",
+    "locations": {
+      "E1.08": "E1:joint",
+      "E1.09": "E1:six",
+      "E1.10": "E1:five",
+      "E1.11": "E1:obstruction",
+      "E1.19": "density:common"
+    },
+    "also": {
+      "PositiveTerms": [
+        "正项与辅助幂",
+        "Positive terms"
+      ],
+      "LocalSupport": [
+        "局域支撑",
+        "Local support"
+      ]
+    }
+  },
+  "JK14": {
+    "paper": "jk-higher",
+    "body": "MinimumOrder",
+    "proof": "TenBody",
+    "locations": {
+      "E2.01": "E2:min",
+      "E2.02": "E2:marked",
+      "E2.04": "count:nine"
+    },
+    "also": {
+      "LocalSupport": [
+        "局域支撑",
+        "Local support"
+      ],
+      "ExtraSinglet": [
+        "额外单态",
+        "Extra singlet"
+      ],
+      "NineBodyCount": [
+        "九体核的计数",
+        "Nine-body count"
+      ]
+    }
+  },
+  "JK15": {
+    "paper": "jk-higher",
+    "body": "EndpointSwitch",
+    "proof": "TenBody",
+    "locations": {
+      "E2.05": "E2:switch",
+      "E2.06": "switch:necessary",
+      "E2.08": "E2:angle"
+    },
+    "also": {
+      "ContactAngle": [
+        "六体夹角",
+        "Six-body angle"
+      ]
+    }
+  },
+  "JK16": {
+    "paper": "jk-higher",
+    "body": "ContinuousControl",
+    "proof": "ArcParents",
+    "locations": {
+      "E1.12": "E1:dimension",
+      "E1.14": "E1:limit",
+      "E1.15": "E1:integers",
+      "E1.16": "E1:parent13",
+      "E1.18": "arc:ratio"
+    },
+    "also": {
+      "Reduction": [
+        "参数坐标",
+        "Parameters"
+      ],
+      "PositiveTerms": [
+        "单幂 HC 的构造",
+        "One-factor HC"
+      ]
+    }
+  },
+  "JK17": {
+    "paper": "jk-higher",
+    "body": "Regularity",
+    "proof": "PoleCriterion",
+    "locations": {
+      "E2.13": "E2:regular",
+      "E2.14": "E2:fourset"
+    },
+    "also": {
+      "Reduction": [
+        "投影与归一化",
+        "Projection and normalization"
+      ]
+    }
+  },
+  "JK18": {
+    "paper": "jk-higher",
+    "body": "FourLevels",
+    "proof": "Nonagon",
+    "locations": {
+      "E2.17": "E2:exp",
+      "E2.18": "competitor:nonagon"
+    }
+  }
+}

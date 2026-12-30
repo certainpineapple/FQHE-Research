@@ -1,6 +1,7 @@
 """Refresh the offline reader's data after rebuilding the papers. Python stdlib."""
 from pathlib import Path
 import json
+import html
 import re
 
 base = Path(__file__).resolve().parent
@@ -30,21 +31,31 @@ def data():
     catalog = json.loads(read(repo / "checks/papers.json"))
     results = read(repo / "checks/results.txt").splitlines()
     slots = {line.split("|")[0]: i for i,line in enumerate(results)
-             if re.match(r"^[A-Z]\d\d\|",line)}
+             if re.match(r"^[A-Z]+\d\d\|",line)}
+    proof = json.loads(read(repo / 'checks/proof_sections.json'))
+    projections = json.loads(read(repo / 'checks/jk/locations.json'))
     groups, rows = {}, {}
-    sections = re.split(r"(?m)^### ([A-Z]\d\d)\s*$", docs["README.md"])
+    sections = re.split(r"(?m)^### ([A-Z]+\d\d)\s*$", docs["README.md"])
     for key, body in zip(sections[1::2],sections[2::2]):
         pos = slots[key]
         _,anchor,zh,en = results[pos].split("|")
         slug,part,_,title,_ = next(r for r in catalog if key in r[2].split())
         groups[part] = title[0]
         sources = re.findall(r"\]\((proofs/[^)\n]+?\.md)\)",body)
-        if not sources or not all(p in docs for p in sources):
+        if (not sources and key not in projections) or not all(p in docs for p in sources):
             raise ValueError((key,sources))
-        summary = results[pos+1].replace("<sub>φ</sub>", "φ").replace("<sup>∗</sup>", "∗")
-        rows[key] = dict(name=zh, en=en, summary=re.sub("<[^>]+>","",summary),
+        summary = results[pos+1]
+        proof_anchor = proof.get(key,anchor)
+        supplementary = projections.get(key, {}).get('also', {})
+        additional = [dict(zh=names[0], en=names[1], zhPage=page(slug, ref), enPage=page(slug+'.en', ref))
+                      for ref, names in supplementary.items()]
+        rows[key] = dict(name=zh, en=en, related=additional, summary=html.unescape(summary),
+                         text_en=html.unescape(results[pos+2]),
+                         proof=page(slug,proof_anchor), proofEn=page(slug+".en",proof_anchor),
                          part=part, slug=slug, intro=body.strip().split("\n\n")[1],
                          sources=sources, page=page(slug,anchor), pageEn=page(slug+".en",anchor))
+    if not projections.keys() <= rows.keys():
+        raise ValueError("Projection statements missing from the reader")
     return dict(docs=docs, rows=rows, titles=titles, groups=groups)
 
 if __name__ == "__main__":

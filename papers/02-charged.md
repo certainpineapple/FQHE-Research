@@ -4,11 +4,13 @@
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-球面固定 h 个空穴，最低分支、普通投影像、局域零模的维数比在两层趋于 1 ∶ 2ʰ ∶ 3ʰ，在三层 3/7 趋于 1 ∶ 3ʰ ∶ 4ʰ。2/5 双空穴要区分升层人数和最高层号。
+两层闭壳每增加一个磁通产生两个空穴。JK、完全投影和单幂 HC 的计数遵从同一渐近比例，三者完整准空穴空间之间的最大重叠却指数衰减。另给出完全投影的单孔、单准粒子、升层代价和三层 3/7 的带电扇区。
 
 [Technical supplement · 技术附录](../supplement/README.md) · [Review scope · 审查范围](../supplement/REVIEW.md)
 
-证明入口　[B01](#injection) · [B02](#inversion) · [B03](#singlehole) · [B04](#singleparticle) · [B05](#excitons) · [B06](#smallshells) · [B07](#twoholes) · [F03](#manyholes) · [B08](#filtration) · [B09](#eightcf) · [G02](#freetorushole) · [G03](#toruspromotion) · [C01](#support) · [C02](#locality) · [B10](#promotionproof) · [L01](#characters) · [L02](#holecharacters) · [L03](#particleproof) · [L04](#moments)
+[Jain–Kamilla and hard-core projection · 投影方法与母模型](../JK.md)
+
+证明入口　[B01](#injection) · [B02](#inversion) · [B03](#singlehole) · [B04](#singleparticle) · [B05](#excitons) · [B06](#smallshells) · [B07](#twoholes) · [F03](#manyholes) · [B08](#filtration) · [B09](#eightcf) · [G02](#freetorushole) · [G03](#toruspromotion) · [C01](#support) · [C02](#locality) · [B10](#promotionproof) · [L01](#characters) · [L02](#holecharacters) · [L03](#particleproof) · [L04](#moments) · [JK09](#fluxholesproof) · [JK10](#kernelanglesproof)
 
 <details><summary>精确命题、适用范围与证明入口</summary>
 
@@ -88,6 +90,14 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 在 L03 中按标号单项式系数范数定义两项并同乘 Nφ 的负 104 次幂。固定任意正整数 r，充分大时任意 r 个等宽小能窗外仍有正的尺寸一致权重，窗宽和下界可依赖 r。未给实用数值。
 
+**[JK09 · 三种投影的准空穴计数](#fluxholes)** · [证明](#fluxholesproof)
+
+球面两层闭壳 N=2n≥4，固定正偶数 p，极限填充为 2/(2p+1)。固定增加的磁通数 δ<sub>φ</sub>≥1，空穴数 h=2δ<sub>φ</sub>。对 JK、完全投影和单幂 HC 中的每一种，最低 CF 支、两层留洞的投影像、完整零模空间的维数比各趋于 1 ∶ 2<sup>h</sup> ∶ 3<sup>h</sup>。增加一个磁通的角动量计数覆盖每个闭壳，增加两个或更多磁通时，n≥13δ<sub>φ</sub>−1 是计数公式的充分条件。
+
+**[JK10 · 完整准空穴空间的最大重叠](#kernelangles)** · [证明](#kernelanglesproof)
+
+球面两层闭壳 N=2n，固定正偶数 p 和 0&lt;ε&lt;1/10。增加的磁通数 δ<sub>φ</sub> 可为零，也可随 N 增长，要求 0≤δ<sub>φ</sub>/N≤1/10−ε。在充分大闭壳上，参数 t,u∈[3,4] 的两个完整零模空间之间，最大重叠振幅至多 exp[−cN(t−u)²]，c&gt;0 与 N、额外磁通及 t,u 无关。只增加一个磁通且 N≥14 时，不同实参数 t,u≥3 对应的两核交集为零。
+
 </details>
 
 ## Vacancies
@@ -96,15 +106,31 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 2 页](../pages/02-charged/02.png)
 
+## FluxHoles
+
+**JK09 · 三种投影下的额外准空穴零模**
+
+![第 3 页](../pages/02-charged/03.png)
+
+![第 4 页](../pages/02-charged/04.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+
+## KernelAngles
+
+**JK10 · 两个完整准空穴空间的最大重叠**
+
+![第 5 页](../pages/02-charged/05.png)
+
 ## Promotion
 
 **升层人数与零模数**
 
+![第 6 页](../pages/02-charged/06.png)
+
 ## LevelCost
 
 **B10 · 升层人数与最高层号**
-
-![第 3 页](../pages/02-charged/03.png)
 
 ## GeometryChange
 
@@ -114,13 +140,11 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 **L01 · 三层的单空穴**
 
+![第 7 页](../pages/02-charged/07.png)
+
 ## Many
 
 **L02 · 多空穴的完整计数与首项**
-
-![第 4 页](../pages/02-charged/04.png)
-
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
 
 ## Particle
 
@@ -130,25 +154,29 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 **L04 · 单准粒子试探态的谱权重**
 
+![第 8 页](../pages/02-charged/08.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+
 ## Injection
 
 **附录 · B01 · 两层投影与磁通计数**
 
-![第 5 页](../pages/02-charged/05.png)
+![第 9 页](../pages/02-charged/09.png)
 
 ## Inversion
 
 **附录 · B02 · 最低 CF 分支的反演**
 
-![第 6 页](../pages/02-charged/06.png)
+![第 10 页](../pages/02-charged/10.png)
 
-![第 7 页](../pages/02-charged/07.png)
+![第 11 页](../pages/02-charged/11.png)
 
 ## Support
 
 **附录 · C01 · 两层以外的局域零模**
 
-![第 8 页](../pages/02-charged/08.png)
+![第 12 页](../pages/02-charged/12.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
 
@@ -156,43 +184,33 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 **附录 · B05 · 额外态的 CF 激子表示**
 
-![第 9 页](../pages/02-charged/09.png)
+![第 13 页](../pages/02-charged/13.png)
 
 ## SingleHole
 
 **附录 · B03 · 单空穴恰有三个多重态**
 
-![第 10 页](../pages/02-charged/10.png)
+![第 14 页](../pages/02-charged/14.png)
 
-![第 11 页](../pages/02-charged/11.png)
-
-![第 12 页](../pages/02-charged/12.png)
-
-[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+![第 15 页](../pages/02-charged/15.png)
 
 ## SingleParticle
 
 **附录 · B04 · 单准粒子的投影和零模排除**
 
-## SmallShells
-
-**附录 · B06 · 小尺寸的逐自旋计数**
-
-![第 13 页](../pages/02-charged/13.png)
-
-## TwoHoles
-
-**附录 · B07 · 加一磁通的完整零模计数**
-
-![第 14 页](../pages/02-charged/14.png)
-
-![第 15 页](../pages/02-charged/15.png)
-
 ![第 16 页](../pages/02-charged/16.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
 
+## SmallShells
+
+**附录 · B06 · 小尺寸的逐自旋计数**
+
 ![第 17 页](../pages/02-charged/17.png)
+
+## TwoHoles
+
+**附录 · B07 · 加一磁通的完整零模计数**
 
 ![第 18 页](../pages/02-charged/18.png)
 
@@ -204,17 +222,9 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 21 页](../pages/02-charged/21.png)
 
-## Locality
-
-**附录 · C02 · 跨磁通的同能空间**
-
 ![第 22 页](../pages/02-charged/22.png)
 
 ![第 23 页](../pages/02-charged/23.png)
-
-## CaseTwoInversion
-
-**附录 · B02 · 2/5 · 加减磁通后的最低 CF 分支**
 
 ![第 24 页](../pages/02-charged/24.png)
 
@@ -222,17 +232,17 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 25 页](../pages/02-charged/25.png)
 
+## Locality
+
+**附录 · C02 · 跨磁通的同能空间**
+
 ![第 26 页](../pages/02-charged/26.png)
 
-## CaseTwoInjection
+## CaseTwoInversion
 
-**附录 · B01 · 2/5 · 全部两层态的单射性**
+**附录 · B02 · 2/5 · 加减磁通后的最低 CF 分支**
 
 ![第 27 页](../pages/02-charged/27.png)
-
-## CaseTwoSupport
-
-**附录 · C01 · 2/5 · 闭壳局部支撑与额外零模下界**
 
 ![第 28 页](../pages/02-charged/28.png)
 
@@ -242,11 +252,15 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 30 页](../pages/02-charged/30.png)
 
-## CaseTwoSingleHole
+## CaseTwoInjection
 
-**附录 · B03 · 2/5 · 单准空穴的精确分类**
+**附录 · B01 · 2/5 · 全部两层态的单射性**
 
 ![第 31 页](../pages/02-charged/31.png)
+
+## CaseTwoSupport
+
+**附录 · C01 · 2/5 · 闭壳局部支撑与额外零模下界**
 
 ![第 32 页](../pages/02-charged/32.png)
 
@@ -256,11 +270,11 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 34 页](../pages/02-charged/34.png)
 
+## CaseTwoSingleHole
+
+**附录 · B03 · 2/5 · 单准空穴的精确分类**
+
 ![第 35 页](../pages/02-charged/35.png)
-
-## CaseTwoSingleParticle
-
-**附录 · B04 · 2/5 · 单准粒子投影和零模排除**
 
 ![第 36 页](../pages/02-charged/36.png)
 
@@ -268,31 +282,31 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 37 页](../pages/02-charged/37.png)
 
-## CaseTwoExcitons
-
-**附录 · B05 · 2/5 · 两套额外多重态的激子构造**
-
 ![第 38 页](../pages/02-charged/38.png)
 
 ![第 39 页](../pages/02-charged/39.png)
 
-## CaseTwoLocality
+## CaseTwoSingleParticle
 
-**附录 · C02 · 2/5 · 允许正负抵消的固定局域规则**
+**附录 · B04 · 2/5 · 单准粒子投影和零模排除**
 
 ![第 40 页](../pages/02-charged/40.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
 
+## CaseTwoExcitons
+
+**附录 · B05 · 2/5 · 两套额外多重态的激子构造**
+
 ![第 41 页](../pages/02-charged/41.png)
 
 ![第 42 页](../pages/02-charged/42.png)
 
+## CaseTwoLocality
+
+**附录 · C02 · 2/5 · 允许正负抵消的固定局域规则**
+
 ![第 43 页](../pages/02-charged/43.png)
-
-## ManyHoles
-
-**附录 · F03 · 固定空穴数的完整零模计数**
 
 ![第 44 页](../pages/02-charged/44.png)
 
@@ -301,6 +315,10 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 ![第 45 页](../pages/02-charged/45.png)
 
 ![第 46 页](../pages/02-charged/46.png)
+
+## ManyHoles
+
+**附录 · F03 · 固定空穴数的完整零模计数**
 
 ![第 47 页](../pages/02-charged/47.png)
 
@@ -318,15 +336,15 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
 
-## Filtration
-
-**附录 · B08 · 固定空穴数下的最低升层人数**
-
 ![第 53 页](../pages/02-charged/53.png)
 
 ![第 54 页](../pages/02-charged/54.png)
 
 ![第 55 页](../pages/02-charged/55.png)
+
+## FluxHolesProof
+
+**附录 · JK09 · 两层投影的反演与完整核计数**
 
 ![第 56 页](../pages/02-charged/56.png)
 
@@ -334,17 +352,9 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 57 页](../pages/02-charged/57.png)
 
-## EightCF
-
-**附录 · B09 · 八电子双空穴的升层人数**
-
 ![第 58 页](../pages/02-charged/58.png)
 
 ![第 59 页](../pages/02-charged/59.png)
-
-## FreeTorusHole
-
-**附录 · G02 · 环面上单个自由准空穴的全部零模**
 
 ![第 60 页](../pages/02-charged/60.png)
 
@@ -362,11 +372,11 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 65 页](../pages/02-charged/65.png)
 
-## TorusPromotion
-
-**附录 · G03 · 环面第三支的高层构型**
-
 ![第 66 页](../pages/02-charged/66.png)
+
+## KernelAnglesProof
+
+**附录 · JK10 · 联合接触条件与两个核的夹角**
 
 ![第 67 页](../pages/02-charged/67.png)
 
@@ -380,13 +390,13 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 71 页](../pages/02-charged/71.png)
 
-## PromotionProof
-
-**附录 · B10 · 单激子的角动量和层号**
-
 ![第 72 页](../pages/02-charged/72.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+
+## Filtration
+
+**附录 · B08 · 固定空穴数下的最低升层人数**
 
 ![第 73 页](../pages/02-charged/73.png)
 
@@ -400,13 +410,17 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 77 页](../pages/02-charged/77.png)
 
+## EightCF
+
+**附录 · B09 · 八电子双空穴的升层人数**
+
 ![第 78 页](../pages/02-charged/78.png)
 
 ![第 79 页](../pages/02-charged/79.png)
 
-## Characters
+## FreeTorusHole
 
-**附录 · L01 · 单空穴的四个多重态**
+**附录 · G02 · 环面上单个自由准空穴的全部零模**
 
 ![第 80 页](../pages/02-charged/80.png)
 
@@ -424,6 +438,10 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 85 页](../pages/02-charged/85.png)
 
+## TorusPromotion
+
+**附录 · G03 · 环面第三支的高层构型**
+
 ![第 86 页](../pages/02-charged/86.png)
 
 ![第 87 页](../pages/02-charged/87.png)
@@ -438,9 +456,9 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 91 页](../pages/02-charged/91.png)
 
-## HoleCharacters
+## PromotionProof
 
-**附录 · L02 · 固定空穴数与多重态**
+**附录 · B10 · 单激子的角动量和层号**
 
 ![第 92 页](../pages/02-charged/92.png)
 
@@ -462,6 +480,10 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 99 页](../pages/02-charged/99.png)
 
+## Characters
+
+**附录 · L01 · 单空穴的四个多重态**
+
 ![第 100 页](../pages/02-charged/100.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
@@ -476,19 +498,11 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
 
-## ParticleProof
-
-**附录 · L03 · 单准粒子的非零投影与零模排除**
-
 ![第 105 页](../pages/02-charged/105.png)
 
 ![第 106 页](../pages/02-charged/106.png)
 
 ![第 107 页](../pages/02-charged/107.png)
-
-## Moments
-
-**附录 · L04 · 单准粒子的谱权重**
 
 ![第 108 页](../pages/02-charged/108.png)
 
@@ -500,6 +514,10 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 
 ![第 111 页](../pages/02-charged/111.png)
 
+## HoleCharacters
+
+**附录 · L02 · 固定空穴数与多重态**
+
 ![第 112 页](../pages/02-charged/112.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
@@ -507,5 +525,63 @@ N = 3m+1、Nφ = 7m−3、m ≥ 3。九加十体核为零。最低 CF 构型投�
 ![第 113 页](../pages/02-charged/113.png)
 
 ![第 114 页](../pages/02-charged/114.png)
+
+![第 115 页](../pages/02-charged/115.png)
+
+![第 116 页](../pages/02-charged/116.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+
+![第 117 页](../pages/02-charged/117.png)
+
+![第 118 页](../pages/02-charged/118.png)
+
+![第 119 页](../pages/02-charged/119.png)
+
+![第 120 页](../pages/02-charged/120.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+
+![第 121 页](../pages/02-charged/121.png)
+
+![第 122 页](../pages/02-charged/122.png)
+
+![第 123 页](../pages/02-charged/123.png)
+
+![第 124 页](../pages/02-charged/124.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+
+## ParticleProof
+
+**附录 · L03 · 单准粒子的非零投影与零模排除**
+
+![第 125 页](../pages/02-charged/125.png)
+
+![第 126 页](../pages/02-charged/126.png)
+
+![第 127 页](../pages/02-charged/127.png)
+
+## Moments
+
+**附录 · L04 · 单准粒子的谱权重**
+
+![第 128 页](../pages/02-charged/128.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+
+![第 129 页](../pages/02-charged/129.png)
+
+![第 130 页](../pages/02-charged/130.png)
+
+![第 131 页](../pages/02-charged/131.png)
+
+![第 132 页](../pages/02-charged/132.png)
+
+[Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)
+
+![第 133 页](../pages/02-charged/133.png)
+
+![第 134 页](../pages/02-charged/134.png)
 
 [Overview](../README.md) · [English](02-charged.en.md) · [PDF](../pdf/02-charged.pdf) · [LaTeX](02-charged/zh.tex) · [Index](../RESULTS.md)

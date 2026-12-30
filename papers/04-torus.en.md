@@ -4,11 +4,13 @@
 
 prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
-Full pinning at 2/5 gives an adiabatic twist-averaged pump of e/5. At 3/7 the rank-seven and rank-77 spaces have equal average twist response. The seven-dimensional pinned top-level hole branch has geometric ratio 1/7. A separate e/7 pump would require isolation of that bundle.
+Corrected columnwise projection, full projection and one-factor HC with center-of-mass factors each generate a (2p+1)-dimensional densest torus kernel. Separate results concern pinning, transport and twist response for fully projected parents, and the relation between degeneracy and the mean Chern number at three filled levels.
 
 [Technical supplement · 技术附录](../supplement/README.md) · [Review scope · 审查范围](../supplement/REVIEW.md)
 
-Proofs　[G01](#torus) · [G04](#pinning) · [G05](#layers) · [I01](#locality) · [I02](#pump) · [I03](#paired) · [I04](#exchange) · [I05](#twistproof) · [I06](#vacancies)
+[Jain–Kamilla and hard-core projection · 投影方法与母模型](../JK.md)
+
+Proofs　[G01](#torus) · [G04](#pinning) · [G05](#layers) · [I01](#locality) · [I02](#pump) · [I03](#paired) · [I04](#exchange) · [I05](#twistproof) · [I06](#vacancies) · [JK11](#seedproof)
 
 <details><summary>Statements, scope and proof links</summary>
 
@@ -48,49 +50,57 @@ On the 3/7 torus at n ≥ 4 the absolute twist Chern numbers of the Jain seven a
 
 On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin leaves seven top-level states in the ordinary projected image with absolute mixed Chern number one. The free kernel has dimension at least 11Nφ and the pinned one at least 6Nφ+21, with at least 6Nφ stationary directions common to all positions. A separate averaged e/7 pump for the top branch requires isolation.
 
+**[JK11 · Densest torus kernels for three projections](#densest)** · [Proof](#seedproof)
+
+Fix a torus and common electronic twists on both cycles. Let p be positive and even, N=2n≥6, N<sub>φ</sub><sup>∗</sup>=n and N<sub>φ</sub>=(2p+1)n. Retain all center-of-mass factors and choose any compatible split of the twists. For two filled Λ levels, corrected columnwise Pu–Wu–Jain projection, full projection and the specified one-factor HC prescription correspond to t=3, 3+1/p and 4, respectively. In each case the orbit of one seed under both elementary collective magnetic translations spans the full (2p+1)-dimensional densest zero-mode space of the corresponding local Hamiltonian. The first two spaces intersect trivially.
+
 </details>
+
+## Densest
+
+**JK11 · Projection and the densest two-level shell**
+
+![Page 2](../pages/04-torus.en/02.png)
 
 ## Response
 
 **Charge and exchange of quasiholes**
 
-![Page 2](../pages/04-torus.en/02.png)
+![Page 3](../pages/04-torus.en/03.png)
 
 ## Twists
 
-**I05 · Mean Hall response of three filled levels**
-
-![Page 3](../pages/04-torus.en/03.png)
-
-## Pinned
-
-**I06 · Moving and stationary branches of one hole**
+**I05 · Twist Chern numbers and ranks for three filled levels**
 
 ![Page 4](../pages/04-torus.en/04.png)
 
 [Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
 
+## Pinned
+
+**I06 · Moving and stationary branches of one hole**
+
+![Page 5](../pages/04-torus.en/05.png)
+
 ## Torus
 
 **Appendix A · G01 · Electronic boundaries, local interaction and densest zero modes**
 
-![Page 5](../pages/04-torus.en/05.png)
-
 ![Page 6](../pages/04-torus.en/06.png)
+
+![Page 7](../pages/04-torus.en/07.png)
 
 ## Pinning
 
 **G04 · Upper-level holes at prescribed positions**
 
-![Page 7](../pages/04-torus.en/07.png)
+![Page 8](../pages/04-torus.en/08.png)
+
+[Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
 
 ## Counting
 
 **Upper bounds from merged pairs**
-
-![Page 8](../pages/04-torus.en/08.png)
-
-[Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
 
 ![Page 9](../pages/04-torus.en/09.png)
 
@@ -102,11 +112,11 @@ On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin lea
 
 [Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
 
+![Page 13](../pages/04-torus.en/13.png)
+
 ## Projection
 
 **Full projection spans the pinned kernel**
-
-![Page 13](../pages/04-torus.en/13.png)
 
 ![Page 14](../pages/04-torus.en/14.png)
 
@@ -116,33 +126,29 @@ On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin lea
 
 [Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
 
+![Page 17](../pages/04-torus.en/17.png)
+
 ## Span
 
 **G04 · The linear span as the pin positions vary**
-
-![Page 17](../pages/04-torus.en/17.png)
 
 ![Page 18](../pages/04-torus.en/18.png)
 
 ![Page 19](../pages/04-torus.en/19.png)
 
-## Layers
-
-**Appendix B · G05 · Partially resolved pins**
-
 ![Page 20](../pages/04-torus.en/20.png)
 
 [Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
+
+## SeedProof
+
+**Appendix A · JK11 · Three projections and the full two-level kernels**
 
 ![Page 21](../pages/04-torus.en/21.png)
 
 ![Page 22](../pages/04-torus.en/22.png)
 
 ![Page 23](../pages/04-torus.en/23.png)
-
-## Pump
-
-**Appendix C · I02 · Twist response and geometric charge**
 
 ![Page 24](../pages/04-torus.en/24.png)
 
@@ -152,11 +158,11 @@ On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin lea
 
 ![Page 26](../pages/04-torus.en/26.png)
 
-## Metric
-
-**Appendix D · Physical inner product and state-resolved pumping**
-
 ![Page 27](../pages/04-torus.en/27.png)
+
+## Layers
+
+**Appendix B · G05 · Partially resolved pins**
 
 ![Page 28](../pages/04-torus.en/28.png)
 
@@ -166,29 +172,25 @@ On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin lea
 
 ![Page 30](../pages/04-torus.en/30.png)
 
-## Exchange
-
-**Appendix E · I04 · Exchange matrix of two holes**
-
 ![Page 31](../pages/04-torus.en/31.png)
-
-## Locality
-
-**Appendix F · I01 · Local indistinguishability**
 
 ![Page 32](../pages/04-torus.en/32.png)
 
 [Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
 
+## Pump
+
+**Appendix C · I02 · Twist response and geometric charge**
+
 ![Page 33](../pages/04-torus.en/33.png)
 
 ![Page 34](../pages/04-torus.en/34.png)
 
+## Metric
+
+**Appendix D · Physical inner product and state-resolved pumping**
+
 ![Page 35](../pages/04-torus.en/35.png)
-
-## Paired
-
-**Appendix G · I03 · Pumping one of two defects at the paired point**
 
 ![Page 36](../pages/04-torus.en/36.png)
 
@@ -196,17 +198,17 @@ On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin lea
 
 ![Page 37](../pages/04-torus.en/37.png)
 
-## TwistProof
-
-**Appendix H · Three-level contacts and twist Chern number**
-
 ![Page 38](../pages/04-torus.en/38.png)
+
+## Exchange
+
+**Appendix E · I04 · Exchange matrix of two holes**
 
 ![Page 39](../pages/04-torus.en/39.png)
 
-## Vacancies
+## Locality
 
-**Appendix H · Ranks of projected vacancies**
+**Appendix F · I01 · Local indistinguishability**
 
 ![Page 40](../pages/04-torus.en/40.png)
 
@@ -216,11 +218,11 @@ On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin lea
 
 ![Page 42](../pages/04-torus.en/42.png)
 
-## Unpinned
-
-**Appendix H · Additional electronic zero modes**
-
 ![Page 43](../pages/04-torus.en/43.png)
+
+## Paired
+
+**Appendix G · I03 · Pumping one of two defects at the paired point**
 
 ![Page 44](../pages/04-torus.en/44.png)
 
@@ -228,6 +230,40 @@ On the torus at N = 3n−1, Nφ = 7n−2 and n ≥ 3 the ordinary triple pin lea
 
 ![Page 45](../pages/04-torus.en/45.png)
 
+## TwistProof
+
+**Appendix H · Three-level contacts and twist Chern number**
+
 ![Page 46](../pages/04-torus.en/46.png)
+
+![Page 47](../pages/04-torus.en/47.png)
+
+![Page 48](../pages/04-torus.en/48.png)
+
+[Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
+
+## Vacancies
+
+**Appendix H · Ranks of projected vacancies**
+
+![Page 49](../pages/04-torus.en/49.png)
+
+![Page 50](../pages/04-torus.en/50.png)
+
+![Page 51](../pages/04-torus.en/51.png)
+
+## Unpinned
+
+**Appendix H · Additional electronic zero modes**
+
+![Page 52](../pages/04-torus.en/52.png)
+
+[Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)
+
+![Page 53](../pages/04-torus.en/53.png)
+
+![Page 54](../pages/04-torus.en/54.png)
+
+![Page 55](../pages/04-torus.en/55.png)
 
 [Overview](../README.md) · [中文](04-torus.md) · [PDF](../pdf/04-torus.en.pdf) · [LaTeX](04-torus/en.tex) · [Index](../RESULTS.md)

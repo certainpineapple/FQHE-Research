@@ -28,14 +28,14 @@
   [
     "02-charged",
     "III",
-    "B01 B02 B03 B04 B05 B06 B07 F03 B08 B09 G02 G03 C01 C02 B10 L01 L02 L03 L04",
+    "B01 B02 B03 B04 B05 B06 B07 F03 B08 B09 G02 G03 C01 C02 B10 L01 L02 L03 L04 JK09 JK10",
     [
       "Jain 母模型的带电激发与复合费米子构型",
       "Charged sectors and composite fermions in Jain parent models"
     ],
     [
-      "球面固定 h 个空穴，最低分支、普通投影像、局域零模的维数比在两层趋于 1 ∶ 2ʰ ∶ 3ʰ，在三层 3/7 趋于 1 ∶ 3ʰ ∶ 4ʰ。2/5 双空穴要区分升层人数和最高层号。",
-      "For fixed h on a sphere the lowest branch, ordinary image and local kernel approach 1 ∶ 2ʰ ∶ 3ʰ at two levels and 1 ∶ 3ʰ ∶ 4ʰ at 3/7. At 2/5 the promotion count and highest required level differ."
+      "两层闭壳每增加一个磁通产生两个空穴。JK、完全投影和单幂 HC 的计数遵从同一渐近比例，三者完整准空穴空间之间的最大重叠却指数衰减。另给出完全投影的单孔、单准粒子、升层代价和三层 3/7 的带电扇区。",
+      "Each added flux quantum at two filled levels produces two holes. JK, full projection and one-factor HC have the same asymptotic counting ratios, yet maximum overlaps of their full quasihole spaces decay exponentially for fixed added flux. The fully projected analysis also treats a single hole, a single quasiparticle, promotion costs and charged sectors at 3/7."
     ]
   ],
   [
@@ -67,14 +67,14 @@
   [
     "04-torus",
     "VI",
-    "G01 G04 G05 I01 I02 I03 I04 I05 I06",
+    "G01 G04 G05 I01 I02 I03 I04 I05 I06 JK11",
     [
       "环面上的扭转响应、准空穴钉扎与输运",
       "Twist response, pinning and transport on the torus"
     ],
     [
-      "2/5 全钉扎的绝热扭转平均泵送为 e/5。3/7 的七维和 77 维平均扭转响应相同。钉扎单空穴时，最高层七维分支的几何比值为 1/7。把它解释成独立的 e/7 泵还需要隔离该丛。",
-      "Full pinning at 2/5 gives an adiabatic twist-averaged pump of e/5. At 3/7 the rank-seven and rank-77 spaces have equal average twist response. The seven-dimensional pinned top-level hole branch has geometric ratio 1/7. A separate e/7 pump would require isolation of that bundle."
+      "环面上，修正的逐列投影、完全投影和保留质心因子的单幂 HC 各有 2p+1 维完整最密核。另研究完全投影母模型中的空穴钉扎、移动和扭转响应，以及三层的简并度与平均陈数。",
+      "Corrected columnwise projection, full projection and one-factor HC with center-of-mass factors each generate a (2p+1)-dimensional densest torus kernel. Separate results concern pinning, transport and twist response for fully projected parents, and the relation between degeneracy and the mean Chern number at three filled levels."
     ]
   ],
   [
@@ -127,6 +127,32 @@
     [
       "球面费米 Laughlin 态 ν = 1/(2r−1)，保留 2 ≤ ℓ ≤ N−1 个连续极区轨道，各块的秩由矩形分拆精确给出。ℓ ≥ r(r−1) 时，在所有粒子数上精确选出 Schmidt 支撑需要 r 体项。在 1/5，从六个轨道起二体条件就不够。",
       "For spherical fermionic Laughlin states at ν = 1/(2r−1), retain 2 ≤ ℓ ≤ N−1 consecutive polar orbitals. Rectangle partitions give every block rank. At ℓ ≥ r(r−1), selecting the Schmidt support across all particle sectors requires order r. For 1/5, pair terms cease to suffice at six orbitals."
+    ]
+  ],
+  [
+    "jk-two",
+    "XI",
+    "JK01 JK02 JK03 JK04 JK05 JK06 JK07 JK08",
+    [
+      "两层 Jain 态的投影、局域母哈密顿量与复合费米子激发",
+      "Local Parent Hamiltonians and Composite-Fermion Excitations of Jain–Kamilla and Hard-Core Projected States"
+    ],
+    [
+      "对 ν=2/(2p+1) 的正向费米序列，共用二至五体约束，只改变一个六体方向就能分别选出 JK、完全投影和单幂 HC 态。两两重叠振幅随系统大小指数衰减。用 JK 构型逼近完全投影态并保持固定正重叠，需要同时提升与粒子数同阶的复合费米子。",
+      "For the positive-field fermionic sequence at ν=2/(2p+1), changing a single six-body direction above common two- through five-body terms selects JK, full projection or one-factor HC. Pairwise overlap amplitudes decay exponentially with size. Keeping a fixed positive overlap with the fully projected state in a JK expansion requires promoting a number of composite fermions proportional to the particle number."
+    ]
+  ],
+  [
+    "jk-higher",
+    "XII",
+    "JK12 JK13 JK14 JK15 JK16 JK17 JK18",
+    [
+      "高层 Jain 态的投影与局域母哈密顿量",
+      "Projection Rules and Local Parent Hamiltonians for Higher-Level Jain States"
+    ],
+    [
+      "3/7 的三态共同模型可用一条局域方向选态。单独选出 JK 时，在逐组半正定、统一有限截止的旋转标量模型中，覆盖所有充分大闭壳至少需要十体。3/13 的指定路径上至多九体足够。4/9 则有指数多零模阻碍低体选态。",
+      "At 3/7 a common parent permits local selection among three projections. To select JK alone on every sufficiently large closed shell requires order ten for rotationally invariant positive terms on each group at uniform finite cutoffs. At 3/13 order nine suffices along specified arcs. At 4/9 an exponentially large competing family obstructs selection at lower order."
     ]
   ]
 ]

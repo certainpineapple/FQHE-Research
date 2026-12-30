@@ -2,13 +2,19 @@
 
 [Overview](README.md) · [贡献说明](AI_CONTRIBUTIONS.md)
 
-## 十篇双语稿 · Ten manuscripts in two languages
+## 双语稿与证明 · Manuscripts and proofs
 
-[逐篇交叉审查及处理](supplement/REVIEW.md) · [双语命题和证明入口](RESULTS.md) · [构建程序](checks/build.py)
+[分篇审查记录 · Review](supplement/REVIEW.md) · [命题与证明 · All results](RESULTS.md) · [JK 与 HC · Projection guide](JK.md)
 
-本轮从二十份独立 TeX 源码编译单篇，生成两份合订本、导读和网页预览。逐篇比对双语行间公式，核对适用范围、证明入口与有限证书的作用。各篇复审项目和复算边界见审查表。内容审查与形式化覆盖分开计算。该次稿件复审时 Lean 覆盖五项。当前范围见下文。
+十二篇中英文论文各自从独立的 TeX 文件编译。投影专题的 18 项结果分布在第 XI、III、VI 和 XII 篇。第 XI、XII 篇为独立稿，第 III、VI 篇分别增补准空穴和环面结论。第 VI 篇沿用 I05 编号，补足物理内积下正交归一标架的推导。各项的物理陈述与证明分别链接。
 
-The build starts from twenty standalone TeX sources and produces the articles, two collected volumes, guides and web previews. The cross-review compared displayed mathematics, assumptions and the role of the finite checks in each paper. The [review table](supplement/REVIEW.md) distinguishes this work from the previous matrix rebuild. Five results had Lean proofs at the time of the manuscript review. The current coverage is listed below.
+Each language edition of the twelve papers builds from a standalone TeX source. The 18 projection results appear in two new articles, XI and XII, and in the revised quasihole and torus articles, III and VI. The proof of I05 in VI makes the orthonormal frame in the physical inner product explicit. Each result links separately to the statement and proof.
+
+[局部计算及运行条件 · Local calculations](checks/jk/README.md) · [两种语言的章节及公式标签 · Section and label map](checks/jk/locations.json)
+
+构建会核对 JK01–JK18 对 57 个原始论证位置的覆盖，并在两版 LaTeX 辅助文件中解析相应页码。页码保存在各篇的 <code>logs/*-build.json</code> 中。局域矩阵与多项式计算只复核所列等式。电子空间上的完备性、对任意闭壳的推广和热力学估计依靠相应证明。
+
+The build checks the 57 source references assigned to JK01–JK18 and resolves their pages in each edition from the LaTeX auxiliary files. Per-paper records are written to <code>logs/*-build.json</code>. The executable checks verify the indicated polynomial and matrix calculations. Completeness in the electronic space, extension to all stated shells and thermodynamic estimates depend on the proofs.
 
 ## 上一轮新增 22 项的重建 · Earlier rebuild for the 22 additions
 
@@ -18,19 +24,29 @@ The build starts from twenty standalone TeX sources and produces the articles, t
 
 The technical index links 22 additions, including the two-level B10. That revision retained the 54 existing IDs and the five Lean proofs then available. The review records the source rebuild of the previously outstanding matrices, the shared calculations and the superseded historical test. The original working derivations are archived in Chinese. The revised manuscripts contain both English and Chinese accounts of the arguments and the scope of the computations.
 
-## Lean 4 · 15/76
+## Lean 4 · 28/94
 
 [逐项命题与源码 · Statements and sources](lean/COVERAGE.md) · [编译和公理检查 · Build and audit](lean/README.md)
 
-[A01](lean/COVERAGE.md#a01) · [A02](lean/COVERAGE.md#a02) · [A03](lean/COVERAGE.md#a03) · [A04](lean/COVERAGE.md#a04) · [A05](lean/COVERAGE.md#a05) · [A06](lean/COVERAGE.md#a06) · [A08](lean/COVERAGE.md#a08) · [A10](lean/COVERAGE.md#a10) · [B01](lean/COVERAGE.md#b01) · [B02](lean/COVERAGE.md#b02) · [B04](lean/COVERAGE.md#b04) · [D01](lean/COVERAGE.md#d01) · [E01](lean/COVERAGE.md#e01) · [E04](lean/COVERAGE.md#e04) · [H01](lean/COVERAGE.md#h01)
+[A01](lean/COVERAGE.md#a01) · [A02](lean/COVERAGE.md#a02) · [A03](lean/COVERAGE.md#a03) · [A04](lean/COVERAGE.md#a04) · [A05](lean/COVERAGE.md#a05) · [A06](lean/COVERAGE.md#a06) · [A07](lean/COVERAGE.md#a07) · [A08](lean/COVERAGE.md#a08) · [A09](lean/COVERAGE.md#a09) · [A10](lean/COVERAGE.md#a10) · [B01](lean/COVERAGE.md#b01) · [B02](lean/COVERAGE.md#b02) · [B03](lean/COVERAGE.md#b03) · [B04](lean/COVERAGE.md#b04) · [B05](lean/COVERAGE.md#b05) · [B06](lean/COVERAGE.md#b06) · [C01](lean/COVERAGE.md#c01) · [C02](lean/COVERAGE.md#c02) · [D01](lean/COVERAGE.md#d01) · [D02](lean/COVERAGE.md#d02) · [D03](lean/COVERAGE.md#d03) · [E01](lean/COVERAGE.md#e01) · [E02](lean/COVERAGE.md#e02) · [E03](lean/COVERAGE.md#e03) · [E04](lean/COVERAGE.md#e04) · [E05](lean/COVERAGE.md#e05) · [H01](lean/COVERAGE.md#h01) · [H04](lean/COVERAGE.md#h04)
 
-默认构建导入上列 15 项。各项的参数范围、物理模型与声明位置见对应链接。另行运行 [Audit.lean](lean/Audit.lean) 检查 221 个公开声明及所有导入的工程定理依赖的公理。较早的复算表记录各轮复算时的覆盖范围。
+默认构建导入上列 28 项。各项的参数范围、物理模型与声明位置见对应链接。另行运行 [Audit.lean](lean/Audit.lean) 检查 668 个公开声明及所有导入的工程定理依赖的公理。较早的复算表记录各轮复算时的覆盖范围。
 
-The default build imports the 15 results listed above. Each link gives the parameter range, physical model and source declarations. Run the separate [audit](lean/Audit.lean) to check the axiom dependencies of all 221 public declarations and every imported project theorem. The earlier verification tables describe the coverage at the time of those checks.
+The default build imports the 28 results listed above. Each link gives the parameter range, physical model and source declarations. Run the separate [audit](lean/Audit.lean) to check the axiom dependencies of all 668 public declarations and every imported project theorem. The earlier verification tables describe the coverage at the time of those checks.
 
-本批使用 Lean 4.19.0 复核。沿用源码及其依赖均未变化的 480 个本地编译模块，重新编译其余模块，在只含这 15 项及其依赖的目录中运行审计。审计遍历 10,459 条工程定理，用到的公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。221 个公开声明与工程定理的计数有重叠。形式化命题与物理定义的对应见[逐项说明](lean/COVERAGE.md)。
+Lean 4.19.0 联合审计遍历 18,568 条工程定理，使用的公理仅有 `propext`、`Classical.choice` 和 `Quot.sound`。公开声明与工程定理存在重叠。形式化命题与物理定义的对应见[逐项说明](lean/COVERAGE.md)。
 
-We checked this release with Lean 4.19.0. We reused 480 locally compiled modules after matching their sources and dependency fingerprints, rebuilt the remaining modules and ran the audit with only the 15 results and their dependencies present. The audit traversed 10,459 project theorems and found only `propext`, `Classical.choice` and `Quot.sound`. The public declaration count overlaps with the theorem count. The [coverage table](lean/COVERAGE.md) explains how the formal statements relate to the physical definitions.
+The joint audit in Lean 4.19.0 checked 18,568 project theorems. It found only `propext`, `Classical.choice` and `Quot.sound`. The two counts overlap because the public declarations include theorems. See the [coverage tables](lean/COVERAGE.md) for the correspondence with the physical definitions.
+
+本批增加的 13 个正式编号属于原主辑。JK01–JK18 的证明和计算复核另见[审查记录](supplement/REVIEW.md)。这 18 组未纳入 Lean。
+
+The 13 additions to the Lean audit cover earlier results. The [internal review](supplement/REVIEW.md) of JK01–JK18 is separate from the Lean audit.
+
+### I05 and N01 · 扭转陈数与零扭转秩
+
+[I05](RESULTS.md#i05) uses the zero-twist ranks from [N01](RESULTS.md#n01). The current Lean set excludes I05 until this input is also available. In Appendix H of Paper VI, (I05.2) is an unnormalized frame. The following normalization gives the physical Berry connection without changing the determinant winding. The values 3 and 33 are unchanged.
+
+第六篇附录 H 先用 [N01](RESULTS.md#n01) 给出的秩 7、77，再推得 [I05](RESULTS.md#i05) 的扭转陈数。当前 Lean 未覆盖秩的推导，故不计 I05。式 (I05.2) 是未归一化标架。附录补出物理 Berry 联络所用的归一化，行列式绕数和陈数 3、33 均不变。
 
 ## 核验与复算脚本 · Reproducible checks
 
@@ -447,9 +463,9 @@ Fix electronic twists and take even p ≥ 2, D = 2p+1, b ≥ 3 and h ≥ 0. Each
 
 [English guide](pdf/overview-en.pdf) · [中文导读](pdf/overview-zh.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [中文合订本](pdf/FQHE-zh.pdf)
 
-Both editions include the main physics and proof appendices. In a collected PDF, each of the ten opening pages links to a paper through its title and to individual derivations through the ID strip. The upper left header returns to the corresponding opening page. Printed page numbers remain local to each paper.
+Both editions include the main physics and proof appendices. In a collected PDF, each of the twelve opening pages links to a paper through its title and to individual derivations through the ID strip. The upper left header returns to the corresponding opening page. Printed page numbers remain local to each paper.
 
-合订本前十页是物理导读，点击标题进入该篇，点击下方编号进入相应证明。正文左上角返回本篇导读。页脚保留单篇页码。独立导读只含十页摘要，按编号查命题及证明请用[成果索引](RESULTS.md)。
+合订本前十二页是物理导读，点击标题进入该篇，点击下方编号进入相应证明。正文左上角返回本篇导读。页脚保留单篇页码。独立导读只含十二页摘要，按编号查命题及证明请用[成果索引](RESULTS.md)。
 
 | Paper | English LaTeX | 中文 LaTeX |
 |---|---|---|
@@ -463,14 +479,16 @@ Both editions include the main physics and proof appendices. In a collected PDF,
 | VIII | [Pairing coexistence and bulk energy under a six-body contact](papers/06-pairing/en.tex) | [六体接触相互作用下的配对共存与体能量](papers/06-pairing/zh.tex) |
 | IX | [Gap closure at two endpoints of a six-body Jain family](papers/07-gap/en.tex) | [两层 Jain 插值中两个六体端点的闭隙](papers/07-gap/zh.tex) |
 | X | [Orbital entanglement counting and minimum interaction order for Laughlin states](papers/08-laughlin-oes/en.tex) | [Laughlin 态的轨道纠缠计数与最低相互作用体数](papers/08-laughlin-oes/zh.tex) |
+| XI | [Local Parent Hamiltonians and Composite-Fermion Excitations of Jain–Kamilla and Hard-Core Projected States](papers/jk-two/en.tex) | [两层 Jain 态的投影、局域母哈密顿量与复合费米子激发](papers/jk-two/zh.tex) |
+| XII | [Projection Rules and Local Parent Hamiltonians for Higher-Level Jain States](papers/jk-higher/en.tex) | [高层 Jain 态的投影与局域母哈密顿量](papers/jk-higher/zh.tex) |
 
 Each LaTeX file builds independently. The new computational derivations are indexed in the [technical supplement](supplement/README.md). With XeLaTeX, ctex, amsmath, amsthm, mathtools, mathrsfs and Chinese fonts installed, run `xelatex en.tex` or `xelatex zh.tex` in the paper directory at least twice. Repeat until the cross-references stabilize. The [initial Markdown drafts](source/) of I–IV are historical snapshots. Edit the TeX sources above.
 
 每个文件都含完整的导言区、首页结论和正文。安装 XeLaTeX、ctex、amsmath、amsthm、mathtools、mathrsfs 和中文字体后，在单篇目录中运行 `xelatex zh.tex` 或 `xelatex en.tex`，至少编译两遍，直至交叉引用稳定。最初三篇的[原 Markdown 稿](source/)仅作存档，当前版本以 TeX 为准。
 
-The [build script](checks/build.py) adds links from the summary to the main text and proofs, remaps the equation links in the collected volumes, renders the online pages and records build details in `logs/`. Run it at the repository root. A full build also regenerates both guides, both collected volumes and the README and results index.
+The [build script](checks/build.py) adds links from the summary to the main text and proofs, remaps the equation links in the collected volumes, renders the online pages and records build details in `logs/`. Run it at the repository root. A full build also regenerates both guides, both collected volumes, the README, the results index, the projection guide and the offline reader.
 
-[编译脚本](checks/build.py) 给单篇 PDF 添加从结论到证明的跳转，按合订本页码重建已有的公式链接，生成在线正文和逐页预览，并将编译记录写入 `logs/`。在仓库根目录执行以下命令可全量重建，包括双语导读、合订本和仓库首页。
+[编译脚本](checks/build.py) 给单篇 PDF 添加从结论到证明的跳转，按合订本页码重建已有的公式链接，生成在线正文和逐页预览，并将编译记录写入 `logs/`。在仓库根目录执行以下命令可全量重建，包括双语导读、合订本、仓库首页、成果索引、投影导读和离线阅读页。
 
 ```sh
 python -m pip install pymupdf pillow
@@ -492,6 +510,6 @@ When revising a result, update both TeX files and the [online result index](chec
 
 ## Scope of checks
 
-Run the 43 Python checks above with assertions enabled. Some finite rank arguments in B06 and B07 use the exact certificates listed under [Series](#series). For I the scripts check the symbolic six-body normal, selected identities of the parameter curve and the local generators in A05, the reduced directions and the contact operators. [A08](#a08) compares two constructions of the squeezed singlets, checks their relation to the full kernel and tests the explicit graph basis. For III they also check the degree-18 coefficients, the spin counts and rational row constructions. For IV they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and check the long-range bounds and the two four-body limits. For X the checks compare orbital ranks, determinants and quotient-ring relations. For III, IV and VI see [Holes](#holes) and [Torus](#torus) for the exact scope of the tests. The CSV for IV samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
+For the earlier articles, run the 43 Python checks above with assertions enabled. Some finite rank arguments in B06 and B07 use the exact certificates listed under [Series](#series). For I the scripts check the symbolic six-body normal, selected identities of the parameter curve and the local generators in A05, the reduced directions and the contact operators. [A08](#a08) compares two constructions of the squeezed singlets, checks their relation to the full kernel and tests the explicit graph basis. For III they also check the degree-18 coefficients, the spin counts and rational row constructions. For IV they reconstruct the planar matrices, independently recover the exact contact value 54130344250743 / 935358180945625, and check the long-range bounds and the two four-body limits. For X the checks compare orbital ranks, determinants and quotient-ring relations. For III, IV and VI see [Holes](#holes) and [Torus](#torus) for the exact scope of the tests. The CSV for IV samples the envelope. Its extension to all larger angular momenta uses the monotonicity argument in D04.
 
 [A09](#rotation) checks the capped determinant columns and the six-particle counterexample. The scripts check selected algebraic identities and exact arithmetic. The general dimension bound, cross-flux argument, injectivity and asymptotic estimates require review of the proofs. The collection has no whole-paper formal verification.

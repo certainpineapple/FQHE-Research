@@ -1,10 +1,16 @@
 # Lean coverage · 形式化证明索引
 
-[Overview](../README.md) · [Build and audit · 编译与核验](README.md) · [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) · [A05](#a05) · [A06](#a06) · [A08](#a08) · [A10](#a10) · [B01](#b01) · [B02](#b02) · [B04](#b04) · [D01](#d01) · [E01](#e01) · [E04](#e04) · [H01](#h01)
+[Overview](../README.md) · [Build and audit · 编译与核验](README.md) · [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) · [A05](#a05) · [A06](#a06) · [A07](#a07) · [A08](#a08) · [A09](#a09) · [A10](#a10) · [B01](#b01) · [B02](#b02) · [B03](#b03) · [B04](#b04) · [B05](#b05) · [B06](#b06) · [C01](#c01) · [C02](#c02) · [D01](#d01) · [D02](#d02) · [D03](#d03) · [E01](#e01) · [E02](#e02) · [E03](#e03) · [E04](#e04) · [E05](#e05) · [H01](#h01) · [H04](#h04)
 
-Lean covers 15 of the 76 [indexed results](../RESULTS.md). The table for each result identifies the hypotheses, the main declarations and their source lines. The [audit](Audit.lean) includes every theorem in the imported project modules.
+Lean covers 28 of the 94 [indexed results](../RESULTS.md). The 18 results [JK01–JK18](../JK.md) are outside this audit. The table for each result identifies the hypotheses, the main declarations and their source lines. The [audit](Audit.lean) includes every theorem in the imported project modules.
 
-[成果索引](../RESULTS.md)所列 76 项中，已有 15 项完整的 Lean 证明。以下逐项列出假设、公开声明及源码位置。[公理检查](Audit.lean)覆盖已导入模块中的全部工程定理。
+[成果索引](../RESULTS.md)所列 94 项中，已有 28 项完整的 Lean 证明。[JK01–JK18](../JK.md) 这 18 组未纳入本次形式化核验。以下逐项列出假设、公开声明及源码位置。[公理检查](Audit.lean)覆盖已导入模块中的全部工程定理。
+
+**Scope of I05 · I05 的范围**
+
+The zero-twist ranks 7 and 77 come from [N01](../RESULTS.md#n01). The implication from those ranks to the Chern numbers does not include the construction and rank proofs. [I05](../RESULTS.md#i05) is excluded from this Lean count.
+
+[I05](../RESULTS.md#i05) 的陈数推导使用 [N01](../RESULTS.md#n01) 的零扭转秩 7 和 77。投影态构造及这两个秩尚未在本次 Lean 证明中闭合，I05 未计入完整覆盖数。
 
 ## A01–A03 conventions · A01–A03 的约定
 
@@ -192,6 +198,62 @@ The pair exclusions and one multiplet at each of 3p−3, 6p−2, 10p and 15p+3 h
 | Four-term construction · 四项构造 | `four_terms_kernel` | [JainA06ShellMinimum.lean#L41](FQHEResearch/JainA06ShellMinimum.lean#L41) |
 | Closed-shell minimum · 闭壳最少项数 | `minimum_closed_shells` | [JainA06ShellMinimum.lean#L53](FQHEResearch/JainA06ShellMinimum.lean#L53) |
 
+## A07
+
+**Explicit local contact operators · 显式局域接触算符**
+
+[Lean · A07](FQHEResearch/Results/A07.lean) · [Paper I](../papers/01-jain.en.md#contact) · [第一篇](../papers/01-jain.md#contact)
+
+Contact derivatives reproduce the reduced operator on the full lowest Landau level. The explicit six-particle rows are evaluated in the prescribed exchange sector. The pair terms are unchanged. The remaining derivative orders are 3p−3, 6p−2, 10p and 15p+3. At p = 2 and flux six, the four-fermion operators with unit couplings have different positive spectra, counted with multiplicity. The strict inequality follows from a nonzero omitted projector component and the spectral theorem.
+
+接触导数在整个最低朗道能级上还原精简算符。显式的六体三行公式用于给定交换统计的子空间。保留二体项，另四项的导数阶数依次为 3p−3、6p−2、10p、15p+3。取 p = 2、磁通 6、四个费米子且各耦合为 1，被省去的投影有非零分量，因此两算符的迹严格不同。谱定理进一步给出按重数计的正谱不同。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Radial integral · 径向积分 | `radial_choose` | [JainA07Radial.lean#L51](FQHEResearch/JainA07Radial.lean#L51) |
+| Phase integral · 相位积分 | `phase_integral` | [JainA07Angular.lean#L23](FQHEResearch/JainA07Angular.lean#L23) |
+| Spherical pairing · 球面积分配对 | `sphere_pair` | [JainA07Sphere.lean#L33](FQHEResearch/JainA07Sphere.lean#L33) |
+| Chart weight · 坐标图权重 | `chart_weight` | [JainA07Affine.lean#L20](FQHEResearch/JainA07Affine.lean#L20) |
+| Orbital spin · 轨道自旋 | `spin_eq` | [JainA07Descendants.lean#L19](FQHEResearch/JainA07Descendants.lean#L19) |
+| Orthogonal descendants · 后裔正交 | `descendant_orthogonal` | [JainA07Descendants.lean#L51](FQHEResearch/JainA07Descendants.lean#L51) |
+| Descendant norm · 后裔范数平方 | `descendant_square` | [JainA07Descendants.lean#L78](FQHEResearch/JainA07Descendants.lean#L78) |
+| End of ladder · 梯链终止 | `descendant_zero` | [JainA07Descendants.lean#L69](FQHEResearch/JainA07Descendants.lean#L69) |
+| Coincident derivative · 重合点导数 | `D_coeff_zero` | [JainA07Coincide.lean#L39](FQHEResearch/JainA07Coincide.lean#L39) |
+| Derivative order · 导数阶数 | `differential_order` | [JainA07Orders.lean#L15](FQHEResearch/JainA07Orders.lean#L15) |
+| Reduced list and orders · 精简项与阶数 | `reduced_orders` | [JainA07Orders.lean#L26](FQHEResearch/JainA07Orders.lean#L26) |
+| Differential readout · 微分读数 | `differential_readout` | [JainA07Readout.lean#L18](FQHEResearch/JainA07Readout.lean#L18) |
+| Weighted norm · 带权范数 | `Z_weighted` | [JainA07Norm.lean#L15](FQHEResearch/JainA07Norm.lean#L15) |
+| Row normalization · 行归一化 | `Z_rows` | [JainA07Norm.lean#L38](FQHEResearch/JainA07Norm.lean#L38) |
+| Nonzero direction · 非零方向的正性 | `Z_positive` | [JainA07Norm.lean#L48](FQHEResearch/JainA07Norm.lean#L48) |
+| Six-body normalization · 六体归一化正性 | `six_Z_positive` | [JainA07Norm.lean#L54](FQHEResearch/JainA07Norm.lean#L54) |
+| Multiplicity factor · 组合归一化因子 | `normalization_square` | [JainA07Annihilation.lean#L18](FQHEResearch/JainA07Annihilation.lean#L18) |
+| Lowering coefficients · 降算符系数 | `lower_coeff` | [JainA07Kernel.lean#L66](FQHEResearch/JainA07Kernel.lean#L66) |
+| Highest-weight series · 最高权级数 | `highest_series` | [JainA07Highest.lean#L38](FQHEResearch/JainA07Highest.lean#L38) |
+| Highest-weight readout · 最高权读数 | `highest_read` | [JainA07Highest.lean#L46](FQHEResearch/JainA07Highest.lean#L46) |
+| Absent six-body term · 低磁通下六体项消失 | `six_absent` | [JainA07Highest.lean#L22](FQHEResearch/JainA07Highest.lean#L22) |
+| Six-body exponents · 六体指数 | `label_eq` | [JainA07Orders.lean#L52](FQHEResearch/JainA07Orders.lean#L52) |
+| Six-body formula · 六体公式 | `six_formula` | [JainA07Orders.lean#L58](FQHEResearch/JainA07Orders.lean#L58) |
+| Six-body order · 六体导数阶数 | `six_order` | [JainA07Orders.lean#L47](FQHEResearch/JainA07Orders.lean#L47) |
+| Six-body readout · 六体读数 | `six_readout` | [JainA07Six.lean#L58](FQHEResearch/JainA07Six.lean#L58) |
+| Explicit differential · 显式微分算符 | `sixD_eq` | [JainA07Six.lean#L62](FQHEResearch/JainA07Six.lean#L62) |
+| Local resolution · 局部分解 | `local_resolution` | [JainA07Section.lean#L22](FQHEResearch/JainA07Section.lean#L22) |
+| Contact resolution · 接触分解 | `contact_resolution` | [JainA07Resolution.lean#L44](FQHEResearch/JainA07Resolution.lean#L44) |
+| Subset multiplicity · 子集重数 | `multiply_contact` | [JainA07Multiplicity.lean#L24](FQHEResearch/JainA07Multiplicity.lean#L24) |
+| Absent annihilator · 湮灭项消失 | `annihilate_absent` | [JainA07Annihilation.lean#L44](FQHEResearch/JainA07Annihilation.lean#L44) |
+| Annihilation integral · 湮灭算符积分 | `annihilate_integral` | [JainA07Annihilation.lean#L52](FQHEResearch/JainA07Annihilation.lean#L52) |
+| Six-body integral · 六体湮灭积分 | `annihilate_six_integral` | [JainA07Annihilation.lean#L60](FQHEResearch/JainA07Annihilation.lean#L60) |
+| Derivative integral · 导数积分 | `derivative_integral` | [JainA07DerivativeIntegral.lean#L47](FQHEResearch/JainA07DerivativeIntegral.lean#L47) |
+| Full LLL identity · 整个最低层的恒等式 | `reduced_integral` | [JainA07DerivativeIntegral.lean#L58](FQHEResearch/JainA07DerivativeIntegral.lean#L58) |
+| Explicit contact identity · 显式接触恒等式 | `explicit_integral` | [JainA07Explicit.lean#L56](FQHEResearch/JainA07Explicit.lean#L56) |
+| Nonzero witness · 非零例证 | `example_ne` | [JainA07Four.lean#L25](FQHEResearch/JainA07Four.lean#L25) |
+| Exchange statistics · 交换统计 | `example_stats` | [JainA07Four.lean#L19](FQHEResearch/JainA07Four.lean#L19) |
+| Full projector · 完整投影 | `example_full` | [JainA07Four.lean#L37](FQHEResearch/JainA07Four.lean#L37) |
+| Reduced projector · 精简投影 | `example_selected` | [JainA07Four.lean#L46](FQHEResearch/JainA07Four.lean#L46) |
+| Distinct projectors · 投影不同 | `distinct_projectors` | [JainA07Four.lean#L51](FQHEResearch/JainA07Four.lean#L51) |
+| Trace inequality · 迹的严格不等式 | `trace_gap` | [JainA07Trace.lean#L36](FQHEResearch/JainA07Trace.lean#L36) |
+| Positive energy sum · 正能量总和 | `positive_trace_gap` | [JainA07Spectrum.lean#L15](FQHEResearch/JainA07Spectrum.lean#L15) |
+| Different positive spectra · 正谱不同 | `positive_spectra_ne` | [JainA07Spectrum.lean#L19](FQHEResearch/JainA07Spectrum.lean#L19) |
+
 ## A08
 
 **Singlets squeezed from the Jain root · Jain 根构型下的受挤压单态**
@@ -223,6 +285,57 @@ N = 2n ≥ 4，p 为正整数。一次[挤压](FQHEResearch/JainA08SqueezeDefs.l
 The count includes states with zero root coefficient. Fixing that coefficient to one gives an affine space of dimension d−1. In the projected basis the natural index q means physical q+1, as in A02. For the unaveraged graph sum in §24, only layer 1 contributes to the root for n ≥ 3. At n = 2 the only layer is 0 and its coefficient is −8. The flux-free extension in §25 is separate.
 
 线性计数允许根系数为零，将其固定为一得到 d−1 维仿射空间。投影态基沿用 A02 的自然数编号 q，对应物理参数 q+1。第 24 节的图求和不除以置换数。n ≥ 3 时只有第 1 层贡献根系数，n = 2 时只有第 0 层，系数为 −8。第 25 节不设磁通上限的推广另计。
+
+## A09
+
+**Rotational averaging at fixed total degree · 固定总次数的旋转平均**
+
+[Lean · A09](FQHEResearch/Results/A09.lean) · [Paper I](../papers/01-jain.en.md#rotation) · [第一篇](../papers/01-jain.md#rotation)
+
+Rotational averaging of the six-particle test at degree 15p+3 has the same kernel as the original parent at closed shells with n ≥ 3. Four particles use the four-body degree 6p. With h extra flux units, n ≥ 4+5h suffices. At p = 2, N = 6 and one extra flux, the averaged and original kernels have dimensions 36 and 28.
+
+闭壳 n ≥ 3 时，六体固定次数 15p+3 的旋转平均与原母模型等核。四粒子用四体次数 6p。增加 h 个磁通时 n ≥ 4+5h 足够。p = 2、N = 6 且多一个磁通时，两核维数分别为 36 和 28。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Coefficient slice · 系数切片 | `coeff_slice` | [JainA09Slice.lean#L24](FQHEResearch/JainA09Slice.lean#L24) |
+| Test vanishing · 检验消失 | `test_zero` | [JainA09Coefficients.lean#L63](FQHEResearch/JainA09Coefficients.lean#L63) |
+| Readout kernel · 读出核 | `readout_zero` | [JainA09Readout.lean#L50](FQHEResearch/JainA09Readout.lean#L50) |
+| Six-body average · 六体旋转平均 | `six_twirl` | [JainA09Readout.lean#L57](FQHEResearch/JainA09Readout.lean#L57) |
+| Rotated pole criterion · 旋转极点判据 | `rotated_pole_iff` | [JainA09Orbit.lean#L47](FQHEResearch/JainA09Orbit.lean#L47) |
+| Average quadratic form · 平均二次型 | `twirl_form` | [JainA09Average.lean#L30](FQHEResearch/JainA09Average.lean#L30) |
+| Average kernel · 平均算符核 | `twirl_zero` | [JainA09Average.lean#L39](FQHEResearch/JainA09Average.lean#L39) |
+| Ladder nonvanishing · 梯算符非零性 | `ladder_nonzero` | [JainA09Ladder.lean#L39](FQHEResearch/JainA09Ladder.lean#L39) |
+| Crossing exclusion · 排除跨越 | `crossing_not_highest` | [JainA09Ladder.lean#L54](FQHEResearch/JainA09Ladder.lean#L54) |
+| Rotation rule · 旋转规则 | `rotation_rule` | [JainA09Rule.lean#L66](FQHEResearch/JainA09Rule.lean#L66) |
+| Four-body allowed space · 四体允许空间 | `four_allowed` | [JainA09First.lean#L37](FQHEResearch/JainA09First.lean#L37) |
+| Six-body allowed space · 六体允许空间 | `six_allowed` | [JainA09Allowed.lean#L35](FQHEResearch/JainA09Allowed.lean#L35) |
+| Physical flux cap · 物理磁通上界 | `six_cap` | [JainA09Allowed.lean#L43](FQHEResearch/JainA09Allowed.lean#L43) |
+| Two spanning directions · 两个生成方向 | `two_directions` | [JainA09Allowed.lean#L50](FQHEResearch/JainA09Allowed.lean#L50) |
+| Six-body descent · 六体下降 | `six_jet_H0` | [JainA09Descent.lean#L58](FQHEResearch/JainA09Descent.lean#L58) |
+| Six-body zero test · 六体零模检验 | `B6_zero` | [JainA09Sphere.lean#L23](FQHEResearch/JainA09Sphere.lean#L23) |
+| Closed six-body kernel · 闭壳六体核 | `closed_six` | [JainA09Sphere.lean#L41](FQHEResearch/JainA09Sphere.lean#L41) |
+| Closed four-body kernel · 闭壳四体核 | `closed_four` | [JainA09Sphere.lean#L55](FQHEResearch/JainA09Sphere.lean#L55) |
+| Six-body line · 六体唯一线 | `six_line` | [JainA09Sphere.lean#L61](FQHEResearch/JainA09Sphere.lean#L61) |
+| Four-body line · 四体唯一线 | `four_line` | [JainA09Sphere.lean#L67](FQHEResearch/JainA09Sphere.lean#L67) |
+| Extra-flux kernel · 加磁通核 | `extra` | [JainA09Sphere.lean#L30](FQHEResearch/JainA09Sphere.lean#L30) |
+| Multiplet dimension · 多重态维数 | `multiplet_dimension` | [JainA09Multiplets.lean#L27](FQHEResearch/JainA09Multiplets.lean#L27) |
+| Adjacent weight counts · 相邻权计数 | `adjacent` | [JainA09Multiplicity.lean#L66](FQHEResearch/JainA09Multiplicity.lean#L66) |
+| Slater weight count · Slater 权计数 | `weight_count` | [JainA09SlaterRank.lean#L97](FQHEResearch/JainA09SlaterRank.lean#L97) |
+| Example counts · 例中计数 | `example_counts` | [JainA09Numbers.lean#L39](FQHEResearch/JainA09Numbers.lean#L39) |
+| Example peaks · 例中最高权数 | `example_peaks` | [JainA09Numbers.lean#L41](FQHEResearch/JainA09Numbers.lean#L41) |
+| Higher peak counts · 高阶最高权计数 | `high_counts` | [JainA09Numbers.lean#L26](FQHEResearch/JainA09Numbers.lean#L26) |
+| Threshold rank · 阈值秩 | `threshold_rank` | [JainA09Rank.lean#L86](FQHEResearch/JainA09Rank.lean#L86) |
+| Rejected space · 排斥空间 | `rejected` | [JainA09LocalCount.lean#L28](FQHEResearch/JainA09LocalCount.lean#L28) |
+| Total fermion count · 费米态总数 | `total_fermions` | [JainA09Fermions.lean#L16](FQHEResearch/JainA09Fermions.lean#L16) |
+| Closed-shell rank · 闭壳秩 | `closed_rank` | [JainA09Fermions.lean#L40](FQHEResearch/JainA09Fermions.lean#L40) |
+| Single-test dimension · 单检验维数 | `single_dimension` | [JainA09Single.lean#L73](FQHEResearch/JainA09Single.lean#L73) |
+| Graph evaluation · 图求值 | `graph_value` | [JainA09Value.lean#L37](FQHEResearch/JainA09Value.lean#L37) |
+| Third order · 三阶 | `order_three` | [JainA09Counterexample.lean#L18](FQHEResearch/JainA09Counterexample.lean#L18) |
+| Spin one · 自旋一 | `spin_one` | [JainA09Counterexample.lean#L30](FQHEResearch/JainA09Counterexample.lean#L30) |
+| Counterexample · 反例 | `counterexample` | [JainA09Counterexample.lean#L47](FQHEResearch/JainA09Counterexample.lean#L47) |
+| Counts above threshold · 阈值以上计数 | `above_counts` | [JainA09HigherCounts.lean#L60](FQHEResearch/JainA09HigherCounts.lean#L60) |
+| One extra flux · 多一个磁通 | `one_extra_flux` | [JainA09Example.lean#L51](FQHEResearch/JainA09Example.lean#L51) |
 
 ## A10
 
@@ -311,6 +424,59 @@ In the removed-flux proof `s` denotes p. For p ≥ 3 the decoder first extracts 
 
 减磁通证明用 `s` 表示 p。p ≥ 3 时先对一对粒子取 p−3 阶，再对第三粒子取 2p 阶。这个取系数方式与 (B.5) 的方向不同，直接证明索引所列的反演与维数。(B.6) 指定方向的常数及 (B.9) 的附加直和分解另计。
 
+## B03
+
+**Complete single-hole kernel · 单准空穴的全部零模**
+
+[Lean · B03](FQHEResearch/Results/B03.lean) · [Paper III](../papers/02-charged.en.md#singlehole) · [第三篇](../papers/02-charged.md#singlehole)
+
+Both positive Hamiltonians have a 3n-dimensional kernel. The upper-level hole, lower-level hole and exciton-dressed hole give three irreducible angular momentum multiplets of dimensions n+2, n and n−2. The first two span the projected two-level sector. The third is the orthogonal representative of a specific coherent state modulo this sector.
+
+两种正耦合模型的核均为 3n 维。上层空穴、下层空穴与带集体激子的空穴分别给出 n+2、n、n−2 维的不可约角动量多重态。前两支张成两层投影像。第三支由指定相干态减去其在该像上的正交投影得到。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Sphere flux · 球面磁通 | `sphere` | [ChargedB03Labels.lean#L12](FQHEResearch/ChargedB03Labels.lean#L12) |
+| Flux formula · 磁通公式 | `sphere_eq` | [ChargedB03Labels.lean#L14](FQHEResearch/ChargedB03Labels.lean#L14) |
+| Physical kernel · 物理核 | `kernel` | [ChargedB03Kernel.lean#L11](FQHEResearch/ChargedB03Kernel.lean#L11) |
+| Kernel criterion · 核判据 | `kernel_iff` | [ChargedB03Kernel.lean#L19](FQHEResearch/ChargedB03Kernel.lean#L19) |
+| Local contact · 局部接触条件 | `kernel_contact` | [ChargedB03Kernel.lean#L25](FQHEResearch/ChargedB03Kernel.lean#L25) |
+| Kernel bound · 核维数上界 | `kernel_le` | [ChargedB03Kernel.lean#L35](FQHEResearch/ChargedB03Kernel.lean#L35) |
+| Upper-level hole · 上层空穴 | `upperHole` | [ChargedB03Labels.lean#L28](FQHEResearch/ChargedB03Labels.lean#L28) |
+| Lower-level hole · 下层空穴 | `lowerHole` | [ChargedB03Labels.lean#L31](FQHEResearch/ChargedB03Labels.lean#L31) |
+| Dressed hole · 带激子的空穴 | `dressedHole` | [ChargedB03Dressed.lean#L18](FQHEResearch/ChargedB03Dressed.lean#L18) |
+| Coherent input · 相干输入 | `input` | [ChargedB03Dressed.lean#L15](FQHEResearch/ChargedB03Dressed.lean#L15) |
+| Pure-level expansion · 纯层展开 | `coherent_pure` | [ChargedB03Coherent.lean#L119](FQHEResearch/ChargedB03Coherent.lean#L119) |
+| Upper highest weight · 上层最高权 | `upper_hole` | [ChargedB03Labels.lean#L34](FQHEResearch/ChargedB03Labels.lean#L34) |
+| Lower highest weight · 下层最高权 | `lower_hole` | [ChargedB03Labels.lean#L41](FQHEResearch/ChargedB03Labels.lean#L41) |
+| Dressed highest weight · 激子支最高权 | `dressed_hole` | [ChargedB03Dressed.lean#L21](FQHEResearch/ChargedB03Dressed.lean#L21) |
+| Highest-weight condition · 最高权条件 | `Peak` | [ChargedB03Peaks.lean#L13](FQHEResearch/ChargedB03Peaks.lean#L13) |
+| State identification · 物理态识别 | `Identified` | [ChargedB03Complete.lean#L38](FQHEResearch/ChargedB03Complete.lean#L38) |
+| Irreducible multiplet · 不可约多重态 | `Multiplet` | [ChargedB03Complete.lean#L24](FQHEResearch/ChargedB03Complete.lean#L24) |
+| Sector decomposition · 扇区分解 | `Decomposition` | [ChargedB03Decomposition.lean#L69](FQHEResearch/ChargedB03Decomposition.lean#L69) |
+| Complete kernel · 全部零模 | `complete_single_hole` | [ChargedB03Complete.lean#L44](FQHEResearch/ChargedB03Complete.lean#L44) |
+| Kernel dimension · 核维数 | `dimension` | [ChargedB03Complete.lean#L56](FQHEResearch/ChargedB03Complete.lean#L56) |
+| Reduced kernel · 精简核 | `reducedKernel` | [ChargedB03Reduced.lean#L12](FQHEResearch/ChargedB03Reduced.lean#L12) |
+| Kernel equality · 两核相等 | `reduced_eq` | [ChargedB03Reduced.lean#L16](FQHEResearch/ChargedB03Reduced.lean#L16) |
+| Reduced dimension · 精简核维数 | `reduced_dimension` | [ChargedB03Reduced.lean#L24](FQHEResearch/ChargedB03Reduced.lean#L24) |
+| Reduced multiplets · 精简模型多重态 | `reduced_single_hole` | [ChargedB03Reduced.lean#L31](FQHEResearch/ChargedB03Reduced.lean#L31) |
+| Occupation subspace · 占据子空间 | `occupationSpace` | [ChargedB03Occupations.lean#L29](FQHEResearch/ChargedB03Occupations.lean#L29) |
+| Two-level inclusion · 两层包含关系 | `occupation_le` | [ChargedB03Occupations.lean#L41](FQHEResearch/ChargedB03Occupations.lean#L41) |
+| Rotation invariance · 旋转不变性 | `occupation_invariant` | [ChargedB03Occupations.lean#L82](FQHEResearch/ChargedB03Occupations.lean#L82) |
+| Upper occupation · 上层占据 | `upper_occupation` | [ChargedB03OccupationBranches.lean#L14](FQHEResearch/ChargedB03OccupationBranches.lean#L14) |
+| Lower occupation · 下层占据 | `lower_occupation` | [ChargedB03OccupationBranches.lean#L21](FQHEResearch/ChargedB03OccupationBranches.lean#L21) |
+| Upper branch · 上层分支 | `upper_branch_occupation` | [ChargedB03OccupationBranches.lean#L28](FQHEResearch/ChargedB03OccupationBranches.lean#L28) |
+| Lower branch · 下层分支 | `lower_branch_occupation` | [ChargedB03OccupationBranches.lean#L33](FQHEResearch/ChargedB03OccupationBranches.lean#L33) |
+| Branch occupations · 三支与占据 | `complete_occupied` | [ChargedB03OccupationBranches.lean#L38](FQHEResearch/ChargedB03OccupationBranches.lean#L38) |
+| Ladder endpoints · 梯链端点 | `Peak.endpoints` | [ChargedB03Peaks.lean#L25](FQHEResearch/ChargedB03Peaks.lean#L25) |
+| Orthogonality · 正交性 | `Peak.orthogonal` | [ChargedB03Peaks.lean#L48](FQHEResearch/ChargedB03Peaks.lean#L48) |
+| Multiplet dimension · 多重态维数 | `Peak.dimension` | [ChargedB03Peaks.lean#L73](FQHEResearch/ChargedB03Peaks.lean#L73) |
+| Casimir eigenvalue · Casimir 本征值 | `Peak.casimir` | [ChargedB03Complete.lean#L13](FQHEResearch/ChargedB03Complete.lean#L13) |
+| Multiplet construction · 多重态构造 | `Peak.multiplet` | [ChargedB03Complete.lean#L31](FQHEResearch/ChargedB03Complete.lean#L31) |
+| Integral for two levels · 两层球面积分 | `projection_two` | [ChargedB03Projection.lean#L13](FQHEResearch/ChargedB03Projection.lean#L13) |
+| Physical promoted rows · 升层行的物理条件 | `dressed_physical` | [ChargedB03Projection.lean#L36](FQHEResearch/ChargedB03Projection.lean#L36) |
+| Three-level coherent projection · 三层相干投影的球面积分 | `projection_three` | [ChargedB03Projection.lean#L63](FQHEResearch/ChargedB03Projection.lean#L63) |
+
 ## B04
 
 **No single-quasiparticle zero mode · 单准粒子扇区无零模**
@@ -343,6 +509,206 @@ For p ≥ 1 and N = 2n+1, n ≥ 2, the single-quasiparticle flux is (2p+1)n−2.
 The projection uses s = p and m = n−2. Occupation (m+1,m+3,1) gives m+5 states. The ladder and the Casimir eigenvalue (m+4)(m+6) for 4L² give spin (m+4)/2. The readout follows the B02 derivative convention and proves the product formula for arbitrary distinct centers. A positive expectation does not determine the ordering of the excited states.
 
 投影部分以 s 表示 p，以 m 表示 n−2。占据 (m+1,m+3,1) 给出 m+5 个态。电子升降链及 4L² 的本征值 (m+4)(m+6) 确定角动量为 (m+4)/2。沿用 B02 的混合偏导约定，对任意互异中心验证读出乘积式。正期望不决定激发态的能量排序。
+
+## B05
+
+**Two extra exciton branches · 两条额外激子支**
+
+[Lean · B05](FQHEResearch/Results/B05.lean) · [Paper III](../papers/02-charged.en.md#excitons) · [第三篇](../papers/02-charged.md#excitons)
+
+At one added flux, coherent promotion from the second to the third CF level produces two extra zero-mode multiplets with spins n−2 and n−3. The projected coherent classes are independent modulo the full two-level CF image and span 4n−8 directions. The result counts these two multiplets.
+
+加一个磁通后，从第二层向第三层相干提升得到自旋 n−2、n−3 的两支额外零模多重态。投影相干态在完整两层 CF 像的商中线性无关，共 4n−8 个方向。此结论计数这两支多重态。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Ordinary space · 普通态空间 | `ordinary` | [ChargedB05Ordinary.lean#L13](FQHEResearch/ChargedB05Ordinary.lean#L13) |
+| Sector · 扇区 | `sector` | [ChargedB05Sector.lean#L46](FQHEResearch/ChargedB05Sector.lean#L46) |
+| Polynomial · 多项式 | `polynomial` | [ChargedB05Sector.lean#L19](FQHEResearch/ChargedB05Sector.lean#L19) |
+| Elementary row · 基本行 | `e` | [ChargedB05Promotion.lean#L9](FQHEResearch/ChargedB05Promotion.lean#L9) |
+| Second-order row · 二阶行 | `second` | [ChargedB05Chains.lean#L11](FQHEResearch/ChargedB05Chains.lean#L11) |
+| Row ratio · 行比值 | `ratio` | [ChargedB05Chains.lean#L14](FQHEResearch/ChargedB05Chains.lean#L14) |
+| Third-level spinor · 第三层旋量 | `third` | [ChargedB05Spinor.lean#L50](FQHEResearch/ChargedB05Spinor.lean#L50) |
+| First promotion · 第一种提升 | `promote_e` | [ChargedB05Promotion.lean#L38](FQHEResearch/ChargedB05Promotion.lean#L38) |
+| Second promotion · 第二种提升 | `promote_second` | [ChargedB05Chains.lean#L17](FQHEResearch/ChargedB05Chains.lean#L17) |
+| Coherent state · 相干态 | `coherent` | [ChargedB05Coherence.lean#L11](FQHEResearch/ChargedB05Coherence.lean#L11) |
+| Promoted state · 提升态 | `promoted` | [ChargedB05Flux.lean#L9](FQHEResearch/ChargedB05Flux.lean#L9) |
+| Integral input · 积分输入 | `IntegralInput` | [ChargedB05Pure.lean#L54](FQHEResearch/ChargedB05Pure.lean#L54) |
+| Nonzero normalization · 归一化非零 | `normFactor_ne` | [ChargedB05Integral.lean#L17](FQHEResearch/ChargedB05Integral.lean#L17) |
+| A rows · A 行 | `rowsA` | [ChargedB05Sorted.lean#L10](FQHEResearch/ChargedB05Sorted.lean#L10) |
+| B rows · B 行 | `rowsB` | [ChargedB05Sorted.lean#L11](FQHEResearch/ChargedB05Sorted.lean#L11) |
+| D rows · D 行 | `rowsD` | [ChargedB05Sorted.lean#L12](FQHEResearch/ChargedB05Sorted.lean#L12) |
+| Parameter eta · 参数 eta | `eta` | [ChargedB05Special.lean#L11](FQHEResearch/ChargedB05Special.lean#L11) |
+| First exciton · 第一激子 | `firstExciton` | [ChargedB05Formula.lean#L8](FQHEResearch/ChargedB05Formula.lean#L8) |
+| Second exciton · 第二激子 | `secondExciton` | [ChargedB05Formula.lean#L10](FQHEResearch/ChargedB05Formula.lean#L10) |
+| First formula · 第一公式 | `first_formula` | [ChargedB05Formula.lean#L14](FQHEResearch/ChargedB05Formula.lean#L14) |
+| Second formula · 第二公式 | `second_formula` | [ChargedB05Formula.lean#L22](FQHEResearch/ChargedB05Formula.lean#L22) |
+| Three inputs · 三个输入 | `three_inputs` | [ChargedB05Pure.lean#L68](FQHEResearch/ChargedB05Pure.lean#L68) |
+| First peak · 第一最高权态 | `first_peak` | [ChargedB05Branches.lean#L33](FQHEResearch/ChargedB05Branches.lean#L33) |
+| Second peak · 第二最高权态 | `second_peak` | [ChargedB05Branches.lean#L43](FQHEResearch/ChargedB05Branches.lean#L43) |
+| Highest vector · 最高权向量 | `Peak` | [ChargedB05Peak.lean#L10](FQHEResearch/ChargedB05Peak.lean#L10) |
+| Ladder · 降阶链 | `ladder` | [ChargedB05Ladder.lean#L34](FQHEResearch/ChargedB05Ladder.lean#L34) |
+| Multiplet span · 多重态张成空间 | `band` | [ChargedB05Band.lean#L10](FQHEResearch/ChargedB05Band.lean#L10) |
+| Zero mode · 零模 | `ZeroMode` | [ChargedB05Multiplet.lean#L11](FQHEResearch/ChargedB05Multiplet.lean#L11) |
+| Physical multiplet · 物理多重态 | `Multiplet` | [ChargedB05Multiplet.lean#L24](FQHEResearch/ChargedB05Multiplet.lean#L24) |
+| Coherent family · 相干态族 | `family` | [ChargedB05Family.lean#L10](FQHEResearch/ChargedB05Family.lean#L10) |
+| Orbit · 旋转轨道 | `orbit` | [ChargedB05Orbit.lean#L13](FQHEResearch/ChargedB05Orbit.lean#L13) |
+| Orbit class · 轨道商类 | `orbit_mod` | [ChargedB05Orbit.lean#L28](FQHEResearch/ChargedB05Orbit.lean#L28) |
+| Even shell state · 偶粒子壳层态 | `EvenState` | [ChargedB05Complete.lean#L12](FQHEResearch/ChargedB05Complete.lean#L12) |
+| Two directions · 两个方向 | `Directions` | [ChargedB05Complete.lean#L13](FQHEResearch/ChargedB05Complete.lean#L13) |
+| Exciton polynomials · 激子多项式 | `excitons` | [ChargedB05Complete.lean#L15](FQHEResearch/ChargedB05Complete.lean#L15) |
+| Quotient classes · 商空间类 | `classes` | [ChargedB05Complete.lean#L19](FQHEResearch/ChargedB05Complete.lean#L19) |
+| Two branches · 两条分支 | `TwoBranches` | [ChargedB05Complete.lean#L22](FQHEResearch/ChargedB05Complete.lean#L22) |
+| Two extra branches · 两支额外分支 | `two_extra_branches` | [ChargedB05Complete.lean#L37](FQHEResearch/ChargedB05Complete.lean#L37) |
+| Ladder termination · 降阶链终止 | `Peak.terminates` | [ChargedB05Ladder.lean#L10](FQHEResearch/ChargedB05Ladder.lean#L10) |
+| Casimir eigenvalue · Casimir 本征值 | `Peak.casimir` | [ChargedB05Ladder.lean#L37](FQHEResearch/ChargedB05Ladder.lean#L37) |
+| Ladder orthogonality · 降阶态正交 | `Peak.orthogonal` | [ChargedB05Ladder.lean#L42](FQHEResearch/ChargedB05Ladder.lean#L42) |
+| Distinct spins · 不同自旋正交 | `Peak.disjoint` | [ChargedB05Ladder.lean#L59](FQHEResearch/ChargedB05Ladder.lean#L59) |
+| Band dimension · 多重态维数 | `Peak.band_dimension` | [ChargedB05Band.lean#L23](FQHEResearch/ChargedB05Band.lean#L23) |
+| Band invariance · 多重态不变性 | `Peak.band_invariant` | [ChargedB05Band.lean#L47](FQHEResearch/ChargedB05Band.lean#L47) |
+| Band irreducibility · 多重态不可约性 | `Peak.band_irreducible` | [ChargedB05Irreducible.lean#L31](FQHEResearch/ChargedB05Irreducible.lean#L31) |
+| Band Casimir · 多重态 Casimir | `Peak.band_casimir` | [ChargedB05Band.lean#L29](FQHEResearch/ChargedB05Band.lean#L29) |
+
+## B06
+
+**Exact counts at small sizes · 小尺寸的逐自旋计数**
+
+[Lean · B06](FQHEResearch/Results/B06.lean) · [Paper III](../papers/02-charged.en.md#smallshells) · [第三篇](../papers/02-charged.md#smallshells)
+
+The seven-particle kernel has dimension 10 and the eight-particle kernel dimension 60 for every p ≥ 1. Two-level occupations span 15+24+6 = 45 of the latter. The orthogonal complement carries 2V₂ ⊕ V₁ ⊕ 2V₀, with the quotient map intertwining rotations.
+
+每个 p ≥ 1 下，七粒子核为 10 维，八粒子核为 60 维。后者的两层占据构型张成 15+24+6 = 45 维。正交补为 2V₂ ⊕ V₁ ⊕ 2V₀，商映射保持旋转生成元。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Small-shell statements · 小壳层命题 | `SmallShells` | [ChargedB06Exact.lean#L12](FQHEResearch/ChargedB06Exact.lean#L12) |
+| Small-shell results · 小壳层结论 | `small_shells` | [ChargedB06Exact.lean#L35](FQHEResearch/ChargedB06Exact.lean#L35) |
+| Seven-particle kernel · 七粒子核 | `seven` | [ChargedB06Counts.lean#L17](FQHEResearch/ChargedB06Counts.lean#L17) |
+| Eight-particle kernel · 八粒子核 | `eight` | [ChargedB06Counts.lean#L20](FQHEResearch/ChargedB06Counts.lean#L20) |
+| Highest-weight spaces · 最高权空间 | `peaks` | [ChargedB06Peaks.lean#L17](FQHEResearch/ChargedB06Peaks.lean#L17) |
+| Spin multiplicity · 自旋重数 | `multiplicity` | [ChargedB06Counts.lean#L23](FQHEResearch/ChargedB06Counts.lean#L23) |
+| Spin sum · 自旋直和 | `SpinSum` | [ChargedB06SpinSum.lean#L15](FQHEResearch/ChargedB06SpinSum.lean#L15) |
+| Seven-particle dimension · 七粒子维数 | `seven_dimension` | [ChargedB06Counts.lean#L47](FQHEResearch/ChargedB06Counts.lean#L47) |
+| Eight-particle dimension · 八粒子维数 | `eight_dimension` | [ChargedB06Counts.lean#L60](FQHEResearch/ChargedB06Counts.lean#L60) |
+| Seven-particle decomposition · 七粒子分解 | `seven_decomposition` | [ChargedB06Multiplets.lean#L28](FQHEResearch/ChargedB06Multiplets.lean#L28) |
+| Eight-particle decomposition · 八粒子分解 | `eight_decomposition` | [ChargedB06Multiplets.lean#L38](FQHEResearch/ChargedB06Multiplets.lean#L38) |
+| CF decomposition · CF 分解 | `cf_decomposition` | [ChargedB06Multiplets.lean#L16](FQHEResearch/ChargedB06Multiplets.lean#L16) |
+| CF spins · CF 自旋 | `cf_spins` | [ChargedB06Difference.lean#L19](FQHEResearch/ChargedB06Difference.lean#L19) |
+| Remainder · 正交补 | `remainder` | [ChargedB06Difference.lean#L14](FQHEResearch/ChargedB06Difference.lean#L14) |
+| Remainder dimension · 正交补维数 | `remainder_dimension` | [ChargedB06Difference.lean#L39](FQHEResearch/ChargedB06Difference.lean#L39) |
+| Remainder spins · 正交补自旋 | `remainder_spins` | [ChargedB06Difference.lean#L54](FQHEResearch/ChargedB06Difference.lean#L54) |
+| Remainder decomposition · 正交补分解 | `remainder_decomposition` | [ChargedB06Multiplets.lean#L48](FQHEResearch/ChargedB06Multiplets.lean#L48) |
+| Quotient space · 商空间 | `quotientSpace` | [ChargedB06Difference.lean#L16](FQHEResearch/ChargedB06Difference.lean#L16) |
+| Quotient dimension · 商空间维数 | `quotient_dimension` | [ChargedB06Difference.lean#L45](FQHEResearch/ChargedB06Difference.lean#L45) |
+| Class map · 商类映射 | `classMap` | [ChargedB06Quotient.lean#L14](FQHEResearch/ChargedB06Quotient.lean#L14) |
+| Class equivalence · 商类等价 | `classEquiv` | [ChargedB06Quotient.lean#L36](FQHEResearch/ChargedB06Quotient.lean#L36) |
+| Rotation equivalence · 旋转等价 | `rotation_equiv` | [ChargedB06Quotient.lean#L49](FQHEResearch/ChargedB06Quotient.lean#L49) |
+| Leading test criterion · 首项检验判据 | `H0_iff_leading` | [ChargedB06Local.lean#L61](FQHEResearch/ChargedB06Local.lean#L61) |
+| Physical criterion · 物理判据 | `physical_iff` | [ChargedB06Peaks.lean#L40](FQHEResearch/ChargedB06Peaks.lean#L40) |
+| Peak dimension · 最高权维数 | `peak_dimension` | [ChargedB06Peaks.lean#L60](FQHEResearch/ChargedB06Peaks.lean#L60) |
+| Kernel invariance · 核的旋转不变性 | `kernel_invariant` | [ChargedB06Invariant.lean#L61](FQHEResearch/ChargedB06Invariant.lean#L61) |
+| Seven-particle spin counts · 七粒子自旋计数 | `seven_spin` | [ChargedB06Counts.lean#L29](FQHEResearch/ChargedB06Counts.lean#L29) |
+| Eight-particle spin counts · 八粒子自旋计数 | `eight_spin` | [ChargedB06Counts.lean#L36](FQHEResearch/ChargedB06Counts.lean#L36) |
+| Higher spins vanish · 更高自旋消失 | `eight_above` | [ChargedB06Counts.lean#L43](FQHEResearch/ChargedB06Counts.lean#L43) |
+| Seven-particle multiplicities · 七粒子重数 | `seven_multiplicities` | [ChargedB06Seven.lean#L34](FQHEResearch/ChargedB06Seven.lean#L34) |
+| Eight-particle multiplicities · 八粒子重数 | `eight_multiplicities` | [ChargedB06Eight.lean#L20](FQHEResearch/ChargedB06Eight.lean#L20) |
+| CF space · CF 空间 | `cf` | [ChargedB06Ordinary.lean#L17](FQHEResearch/ChargedB06Ordinary.lean#L17) |
+| CF inclusion · CF 包含关系 | `cf_le` | [ChargedB06Ordinary.lean#L19](FQHEResearch/ChargedB06Ordinary.lean#L19) |
+| CF invariance · CF 旋转不变性 | `cf_invariant` | [ChargedB06Ordinary.lean#L24](FQHEResearch/ChargedB06Ordinary.lean#L24) |
+| CF dimension · CF 维数 | `cf_dimension` | [ChargedB06Ordinary.lean#L49](FQHEResearch/ChargedB06Ordinary.lean#L49) |
+| CF image · CF 像 | `cf_image` | [ChargedB06Ordinary.lean#L28](FQHEResearch/ChargedB06Ordinary.lean#L28) |
+| Ordinary image · 普通态像 | `ordinary_image` | [ChargedB06Ordinary.lean#L36](FQHEResearch/ChargedB06Ordinary.lean#L36) |
+| Projected independence · 投影线性无关 | `projected_independent` | [ChargedB06ShellBasis.lean#L88](FQHEResearch/ChargedB06ShellBasis.lean#L88) |
+| Occupations exhaust · 占据构型完备 | `occupations_exhaust` | [ChargedB06Occupations.lean#L34](FQHEResearch/ChargedB06Occupations.lean#L34) |
+| Occupation dimensions · 占据构型维数 | `occupation_dimensions` | [ChargedB06Occupations.lean#L18](FQHEResearch/ChargedB06Occupations.lean#L18) |
+| Lowest image · 最低分支像 | `lowest_image` | [ChargedB06Occupations.lean#L61](FQHEResearch/ChargedB06Occupations.lean#L61) |
+| Magnetic count · 磁量子数计数 | `magnetic_count` | [ChargedB06Eigen.lean#L59](FQHEResearch/ChargedB06Eigen.lean#L59) |
+| Two-level spins · 两层自旋 | `two_level_spins` | [ChargedB06Character.lean#L33](FQHEResearch/ChargedB06Character.lean#L33) |
+
+## C01
+
+**Many-hole bound for positive terms · 局域正项的多空穴下界**
+
+[Lean · C01](FQHEResearch/Results/C01.lean) · [Paper III](../papers/02-charged.en.md#support) · [第三篇](../papers/02-charged.md#support)
+
+Fix highest-weight linear conditions independently of flux. Each active condition must annihilate every sufficiently large closed shell. Positive terms on their metric duals and descendants then have a common kernel containing the capped Jain space. At two holes the bound is (9n²−11n+8)/2 for n ≥ 4. At fixed hole number h the liminf of the kernel dimension divided by the two-level image dimension is at least (3/2)^h. Thresholds may depend on the condition and positive couplings may vary with flux.
+
+固定与磁通无关的最高权线性条件。每个条件须在所有充分大的闭壳上有效并湮灭该态。其度量对偶及下降态上的正项共同核包含带次数上界的 Jain 空间。n ≥ 4 时双空穴下界为 (9n²−11n+8)/2。固定空穴数 h 时，核维数与两层像维数之比的下极限至少为 (3/2)^h。各条件可有不同阈值，正耦合可随磁通变化。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Local condition · 局域条件 | `Condition` | [ChargedC01Condition.lean#L13](FQHEResearch/ChargedC01Condition.lean#L13) |
+| Representation by a functional · 泛函表示 | `Represents` | [ChargedC01Shell.lean#L18](FQHEResearch/ChargedC01Shell.lean#L18) |
+| Admissible direction · 许可方向 | `Admissible` | [ChargedC01Shell.lean#L25](FQHEResearch/ChargedC01Shell.lean#L25) |
+| Common kernel · 共同核 | `common` | [ChargedC01Kernel.lean#L14](FQHEResearch/ChargedC01Kernel.lean#L14) |
+| Null space · 零空间 | `nullspace` | [ChargedC01Model.lean#L17](FQHEResearch/ChargedC01Model.lean#L17) |
+| Positive zero modes · 正项零模 | `zeroModes` | [ChargedC01Model.lean#L28](FQHEResearch/ChargedC01Model.lean#L28) |
+| Jain-space inclusion · Jain 空间包含 | `inclusion` | [ChargedC01Model.lean#L21](FQHEResearch/ChargedC01Model.lean#L21) |
+| Positive kernel equality · 正项核等式 | `zeroModes_eq` | [ChargedC01Model.lean#L31](FQHEResearch/ChargedC01Model.lean#L31) |
+| Jain space in common kernel · Jain 空间在共同核内 | `U_le_common` | [ChargedC01Kernel.lean#L28](FQHEResearch/ChargedC01Kernel.lean#L28) |
+| Hamiltonian vanishing · 哈密顿量湮灭 | `U_hamiltonian` | [ChargedC01Kernel.lean#L35](FQHEResearch/ChargedC01Kernel.lean#L35) |
+| Common kernel as sector · 共同核等于扇区 | `common_eq_sector` | [ChargedC01Kernel.lean#L22](FQHEResearch/ChargedC01Kernel.lean#L22) |
+| Dimension inclusion · 维数包含 | `common_finrank` | [ChargedC01Kernel.lean#L56](FQHEResearch/ChargedC01Kernel.lean#L56) |
+| Distinct-point count · 不同点计数 | `distinctCount` | [ChargedC01Count.lean#L10](FQHEResearch/ChargedC01Count.lean#L10) |
+| Count formula · 计数公式 | `distinctCount_eq` | [ChargedC01Positive.lean#L12](FQHEResearch/ChargedC01Positive.lean#L12) |
+| Independent short family · 独立短族 | `short_family` | [ChargedC01Short.lean#L12](FQHEResearch/ChargedC01Short.lean#L12) |
+| Label count · 标号计数 | `label_card` | [ChargedC01Short.lean#L25](FQHEResearch/ChargedC01Short.lean#L25) |
+| Many-hole Jain bound · 多空穴 Jain 下界 | `W_bound` | [ChargedC01Count.lean#L35](FQHEResearch/ChargedC01Count.lean#L35) |
+| Common-kernel bound · 共同核下界 | `common_bound` | [ChargedC01Count.lean#L43](FQHEResearch/ChargedC01Count.lean#L43) |
+| Positive-term bound · 正项下界 | `positive_bound` | [ChargedC01Positive.lean#L24](FQHEResearch/ChargedC01Positive.lean#L24) |
+| Many-hole theorem · 多空穴定理 | `many_holes` | [ChargedC01Model.lean#L37](FQHEResearch/ChargedC01Model.lean#L37) |
+| Two-hole image bound · 双空穴像下界 | `two_W` | [ChargedC01Two.lean#L17](FQHEResearch/ChargedC01Two.lean#L17) |
+| Two-hole capped bound · 双空穴次数截断下界 | `two_capped` | [ChargedC01Two.lean#L23](FQHEResearch/ChargedC01Two.lean#L23) |
+| Two-hole common kernel · 双空穴共同核 | `two_common` | [ChargedC01Two.lean#L35](FQHEResearch/ChargedC01Two.lean#L35) |
+| Two-hole positive kernel · 双空穴正项核 | `two_positive` | [ChargedC01Two.lean#L39](FQHEResearch/ChargedC01Two.lean#L39) |
+| Two-hole theorem · 双空穴定理 | `two_holes` | [ChargedC01Model.lean#L41](FQHEResearch/ChargedC01Model.lean#L41) |
+| Count ratio limit · 计数比极限 | `ratio_limit` | [ChargedC01Limit.lean#L39](FQHEResearch/ChargedC01Limit.lean#L39) |
+| Common-kernel liminf · 共同核下极限 | `common_liminf` | [ChargedC01Positive.lean#L32](FQHEResearch/ChargedC01Positive.lean#L32) |
+| Positive-kernel liminf · 正项核下极限 | `positive_liminf` | [ChargedC01Positive.lean#L39](FQHEResearch/ChargedC01Positive.lean#L39) |
+| Fixed-hole bound · 固定空穴下界 | `fixed_holes` | [ChargedC01Model.lean#L46](FQHEResearch/ChargedC01Model.lean#L46) |
+| Condition direction · 条件方向 | `direction` | [ChargedC01Condition.lean#L32](FQHEResearch/ChargedC01Condition.lean#L32) |
+| Positive term · 正项 | `term` | [ChargedC01Condition.lean#L34](FQHEResearch/ChargedC01Condition.lean#L34) |
+| Closed-shell condition · 闭壳条件 | `Closed` | [ChargedC01Condition.lean#L57](FQHEResearch/ChargedC01Condition.lean#L57) |
+| Duality identity · 对偶恒等式 | `duality` | [ChargedC01Condition.lean#L36](FQHEResearch/ChargedC01Condition.lean#L36) |
+| Functional representation · 泛函表示 | `represents` | [ChargedC01Condition.lean#L49](FQHEResearch/ChargedC01Condition.lean#L49) |
+| Admissibility · 许可性 | `admissible` | [ChargedC01Condition.lean#L61](FQHEResearch/ChargedC01Condition.lean#L61) |
+
+## C02
+
+**Degeneracy with signed terms · 允许正负抵消时的简并**
+
+[Lean · C02](FQHEResearch/Results/C02.lean) · [Paper III](../papers/02-charged.en.md#locality) · [第三篇](../papers/02-charged.md#locality)
+
+For a rotationally invariant uniform local rule with fixed cutoffs, each highest-weight matrix entry follows one algebraic branch in flux. If all sufficiently large closed shells are eigenstates, the entire capped Jain space lies in the scalar eigenspace at sufficiently large flux. The resulting one- and two-hole multiplicities are at least 3n and (9n²−11n+8)/2 for sufficiently large n. Couplings may have either sign, and the common energy need not be minimal.
+
+旋转不变且对粒子数均匀的局域规则具有固定截断，每个最高权矩阵元沿同一磁通代数分支。若所有充分大的闭壳都是本征态，则充分大磁通下整个带次数上界的 Jain 空间都在相应标量本征空间中。充分大 n 时单、双空穴简并数至少为 3n、(9n²−11n+8)/2。允许正负耦合，共同能量未必最低。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Algebraic branch · 代数分支 | `Branch` | [ChargedC02Branch.lean#L14](FQHEResearch/ChargedC02Branch.lean#L14) |
+| Channel hypothesis · 通道假设 | `AlgebraicChannel` | [ChargedC02Channel.lean#L18](FQHEResearch/ChargedC02Channel.lean#L18) |
+| Block hypothesis · 分块假设 | `AlgebraicBlocks` | [ChargedC02Channel.lean#L56](FQHEResearch/ChargedC02Channel.lean#L56) |
+| Uniform local rule · 均匀局域规则 | `Rule` | [ChargedC02Rule.lean#L15](FQHEResearch/ChargedC02Rule.lean#L15) |
+| Closed-shell blocks · 闭壳分块 | `closed_blocks` | [ChargedC02Shell.lean#L62](FQHEResearch/ChargedC02Shell.lean#L62) |
+| Channel transfer · 通道传递 | `channel_transfer` | [ChargedC02Channel.lean#L32](FQHEResearch/ChargedC02Channel.lean#L32) |
+| Block transfer · 分块传递 | `blocks_transfer` | [ChargedC02Channel.lean#L59](FQHEResearch/ChargedC02Channel.lean#L59) |
+| Independent joined family · 联合独立族 | `joined` | [ChargedC02Union.lean#L19](FQHEResearch/ChargedC02Union.lean#L19) |
+| One-hole count · 单空穴计数 | `one_count` | [ChargedC02Counts.lean#L22](FQHEResearch/ChargedC02Counts.lean#L22) |
+| Two-hole count · 双空穴计数 | `two_count` | [ChargedC02Counts.lean#L37](FQHEResearch/ChargedC02Counts.lean#L37) |
+| Cofinal zeros · 共尾零点 | `eq_zero_of_cofinal` | [ChargedC02Branch.lean#L56](FQHEResearch/ChargedC02Branch.lean#L56) |
+| Kernel transfer · 核传递 | `kernel_transfer` | [ChargedC02Matrix.lean#L47](FQHEResearch/ChargedC02Matrix.lean#L47) |
+| Hamiltonian · 哈密顿量 | `hamiltonian` | [ChargedC02Rule.lean#L34](FQHEResearch/ChargedC02Rule.lean#L34) |
+| Closed-shell eigenstates · 闭壳本征态 | `ClosedEigen` | [ChargedC02Rule.lean#L37](FQHEResearch/ChargedC02Rule.lean#L37) |
+| Multiplicity · 本征态数 | `multiplicity` | [ChargedC02Holes.lean#L33](FQHEResearch/ChargedC02Holes.lean#L33) |
+| Closed-shell silence · 闭壳局域湮灭 | `closed_silent` | [ChargedC02Rule.lean#L40](FQHEResearch/ChargedC02Rule.lean#L40) |
+| Silence at large flux · 大磁通湮灭 | `silent` | [ChargedC02Rule.lean#L46](FQHEResearch/ChargedC02Rule.lean#L46) |
+| Termwise vanishing · 逐项消失 | `termwise` | [ChargedC02Rule.lean#L53](FQHEResearch/ChargedC02Rule.lean#L53) |
+| Jain-space inclusion · Jain 空间包含 | `inclusion` | [ChargedC02Rule.lean#L73](FQHEResearch/ChargedC02Rule.lean#L73) |
+| Fixed-hole bound · 固定空穴下界 | `hole_bound` | [ChargedC02Holes.lean#L36](FQHEResearch/ChargedC02Holes.lean#L36) |
+| Many-hole bound · 多空穴下界 | `many_holes` | [ChargedC02Signed.lean#L15](FQHEResearch/ChargedC02Signed.lean#L15) |
+| One-hole degeneracy · 单空穴简并 | `one_hole` | [ChargedC02Signed.lean#L23](FQHEResearch/ChargedC02Signed.lean#L23) |
+| Two-hole degeneracy · 双空穴简并 | `two_holes` | [ChargedC02Signed.lean#L32](FQHEResearch/ChargedC02Signed.lean#L32) |
+| Signed degeneracy · 有符号项简并 | `signed_degeneracy` | [ChargedC02Signed.lean#L39](FQHEResearch/ChargedC02Signed.lean#L39) |
 
 ## D01
 
@@ -390,6 +756,120 @@ The abstract minimum holds for arbitrary finite-dimensional positive semidefinit
 | Plane energy · 平面能量 | `plane_energy` | [StaticD01PlaneMinimum.lean#L69](FQHEResearch/StaticD01PlaneMinimum.lean#L69) |
 | Plane minimum · 平面极小值 | `plane_minimum` | [StaticD01PlaneMinimum.lean#L98](FQHEResearch/StaticD01PlaneMinimum.lean#L98) |
 
+## D02
+
+**Exact kernel after elimination · 消元后的精确零模**
+
+[Lean · D02](FQHEResearch/Results/D02.lean) · [Paper IV](../papers/03-schur.en.md#kernel) · [第四篇](../papers/03-schur.md#kernel)
+
+For nonnegative effective flux the static Schur kernel is the full projected two-level CF space. Its dimension is C(2m+4,N) when N ≥ m+4. At closed shells with n ≥ 2 the kernel is one-dimensional, the single-hole kernel has complementary branches of dimensions n and n+2, and the single-quasiparticle kernel vanishes. Added flux d gives C(2n+2d,2d) states when d+2 ≤ n.
+
+有效磁通 m ≥ 0 时，静态 Schur 核等于完整两层 CF 投影像。N ≥ m+4 时维数为 C(2m+4,N)。指定闭壳的核为一维，单空穴核的两支互补，维数为 n 和 n+2，单准粒子核为零。d+2 ≤ n 时加 d 个磁通得到 C(2n+2d,2d) 个态。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Schur kernel · Schur 核 | `all_flux_kernel` | [StaticD02Exact.lean#L12](FQHEResearch/StaticD02Exact.lean#L12) |
+| Slice tests · 切片检验 | `slice_tests` | [StaticD02SliceTests.lean#L42](FQHEResearch/StaticD02SliceTests.lean#L42) |
+| Entry vanishing · 矩阵元消失 | `entries_vanish` | [StaticD02SliceZero.lean#L55](FQHEResearch/StaticD02SliceZero.lean#L55) |
+| Vandermonde extraction · 提取范德蒙德因子 | `extract_J` | [StaticD02Extract.lean#L57](FQHEResearch/StaticD02Extract.lean#L57) |
+| Descent · 降阶分解 | `descend` | [StaticD02Powers.lean#L54](FQHEResearch/StaticD02Powers.lean#L54) |
+| Product vanishing · 乘积满足消失条件 | `multiply_vanish` | [StaticD02Powers.lean#L44](FQHEResearch/StaticD02Powers.lean#L44) |
+| Pair product · 对差乘积 | `delta_product` | [StaticD02Product.lean#L35](FQHEResearch/StaticD02Product.lean#L35) |
+| Parent wave function · 母态波函数 | `parent_product` | [StaticD02Product.lean#L51](FQHEResearch/StaticD02Product.lean#L51) |
+| Parent injectivity · 母态映射单射 | `parent_injective` | [StaticD02Kernel.lean#L31](FQHEResearch/StaticD02Kernel.lean#L31) |
+| Unique factorization · 唯一因子分解 | `factorization_iff` | [StaticD02Exact.lean#L31](FQHEResearch/StaticD02Exact.lean#L31) |
+| Parent kernel · 母模型核 | `parent_kernel` | [StaticD02Kernel.lean#L38](FQHEResearch/StaticD02Kernel.lean#L38) |
+| Parent rank · 母模型秩 | `parent_rank` | [StaticD02Kernel.lean#L59](FQHEResearch/StaticD02Kernel.lean#L59) |
+| Projected kernel · 投影核 | `projected_kernel` | [StaticD02Kernel.lean#L47](FQHEResearch/StaticD02Kernel.lean#L47) |
+| Projection overlap · 投影重叠 | `project_overlap` | [StaticD02Projection.lean#L13](FQHEResearch/StaticD02Projection.lean#L13) |
+| Coefficient readout · 系数读出 | `read_coeff` | [StaticD02Read.lean#L13](FQHEResearch/StaticD02Read.lean#L13) |
+| Readout injectivity · 读出单射 | `read_injective` | [StaticD02Read.lean#L29](FQHEResearch/StaticD02Read.lean#L29) |
+| Arbitrary CF projection · 任意 CF 投影 | `arbitrary_projection` | [StaticD02AllRows.lean#L22](FQHEResearch/StaticD02AllRows.lean#L22) |
+| Actual projection · 实际投影 | `actual_projection` | [StaticD02Projection.lean#L46](FQHEResearch/StaticD02Projection.lean#L46) |
+| CF kernel · CF 核 | `cf_kernel` | [StaticD02CF.lean#L42](FQHEResearch/StaticD02CF.lean#L42) |
+| Kernel membership · 核成员判据 | `mem_kernel_iff` | [StaticD02CF.lean#L53](FQHEResearch/StaticD02CF.lean#L53) |
+| Canonical projection · 标准投影 | `canonical_projection` | [StaticD02Canonical.lean#L24](FQHEResearch/StaticD02Canonical.lean#L24) |
+| Canonical range · 标准像空间 | `canonical_range` | [StaticD02Canonical.lean#L30](FQHEResearch/StaticD02Canonical.lean#L30) |
+| Canonical kernel · 标准核 | `canonical_kernel` | [StaticD02Canonical.lean#L40](FQHEResearch/StaticD02Canonical.lean#L40) |
+| CF readout kernel · CF 核读出 | `read_cf_kernel` | [StaticD02Exact.lean#L61](FQHEResearch/StaticD02Exact.lean#L61) |
+| Readout membership · 读出成员判据 | `read_mem_iff` | [StaticD02Exact.lean#L71](FQHEResearch/StaticD02Exact.lean#L71) |
+| Canonical injectivity · 标准映射单射 | `canonical_injective` | [StaticD02Canonical.lean#L44](FQHEResearch/StaticD02Canonical.lean#L44) |
+| Canonical rank · 标准像秩 | `canonical_rank` | [StaticD02Canonical.lean#L51](FQHEResearch/StaticD02Canonical.lean#L51) |
+| Projected injectivity · 投影单射 | `projected_injective` | [StaticD02Rank.lean#L26](FQHEResearch/StaticD02Rank.lean#L26) |
+| Readout kernel · 读出核 | `read_kernel` | [StaticD02Rank.lean#L33](FQHEResearch/StaticD02Rank.lean#L33) |
+| Projected rank · 投影像秩 | `projected_rank` | [StaticD02Rank.lean#L46](FQHEResearch/StaticD02Rank.lean#L46) |
+| Lower-level decomposition · 下层分解 | `lower_eq` | [StaticD02Orbits.lean#L40](FQHEResearch/StaticD02Orbits.lean#L40) |
+| Lower-level rank · 下层秩 | `lower_rank` | [StaticD02Orbits.lean#L43](FQHEResearch/StaticD02Orbits.lean#L43) |
+| Upper-level rank · 上层秩 | `upper_rank` | [StaticD02Orbits.lean#L46](FQHEResearch/StaticD02Orbits.lean#L46) |
+| Lower-level states · 下层态 | `level_lower` | [StaticD02Orbits.lean#L75](FQHEResearch/StaticD02Orbits.lean#L75) |
+| Upper-level states · 上层态 | `level_upper` | [StaticD02Orbits.lean#L80](FQHEResearch/StaticD02Orbits.lean#L80) |
+| Orbital state · 轨道态 | `orbit_state` | [StaticD02Determinant.lean#L14](FQHEResearch/StaticD02Determinant.lean#L14) |
+| Orbital evaluation · 轨道求值 | `orbit_evaluation` | [StaticD02Determinant.lean#L20](FQHEResearch/StaticD02Determinant.lean#L20) |
+| Slater determinant · Slater 行列式 | `slater_det` | [StaticD02Determinant.lean#L30](FQHEResearch/StaticD02Determinant.lean#L30) |
+| Projected Slater span · 投影 Slater 张成空间 | `projected_slater_span` | [StaticD02Filled.lean#L30](FQHEResearch/StaticD02Filled.lean#L30) |
+| Projected Slater independence · 投影 Slater 线性无关 | `projected_slater_independent` | [StaticD02Filled.lean#L34](FQHEResearch/StaticD02Filled.lean#L34) |
+| Filled shell · 满壳层 | `filled_shell` | [StaticD02Filled.lean#L52](FQHEResearch/StaticD02Filled.lean#L52) |
+| Occupied labels · 占据标号 | `occupied_iff` | [StaticD02Occupied.lean#L17](FQHEResearch/StaticD02Occupied.lean#L17) |
+| Wedge basis action · 外积基作用 | `wedgeBasis_apply` | [StaticD02Occupied.lean#L45](FQHEResearch/StaticD02Occupied.lean#L45) |
+| Hole lift · 空穴提升 | `hole_lift` | [StaticD02Determinant.lean#L41](FQHEResearch/StaticD02Determinant.lean#L41) |
+| Hole basis action · 空穴基作用 | `holeBasis_apply` | [StaticD02Branches.lean#L17](FQHEResearch/StaticD02Branches.lean#L17) |
+| Hole independence · 空穴态线性无关 | `hole_independent` | [StaticD02Branches.lean#L21](FQHEResearch/StaticD02Branches.lean#L21) |
+| Hole span · 空穴张成空间 | `hole_span` | [StaticD02Branches.lean#L26](FQHEResearch/StaticD02Branches.lean#L26) |
+| Hole branches · 两支空穴 | `hole_branches` | [StaticD02Branches.lean#L50](FQHEResearch/StaticD02Branches.lean#L50) |
+| General rank · 一般维数 | `rank_at` | [StaticD02Counts.lean#L11](FQHEResearch/StaticD02Counts.lean#L11) |
+| Closed shell · 闭壳唯一性 | `closed_shell` | [StaticD02Counts.lean#L18](FQHEResearch/StaticD02Counts.lean#L18) |
+| Single hole · 单空穴计数 | `single_hole` | [StaticD02Counts.lean#L23](FQHEResearch/StaticD02Counts.lean#L23) |
+| Single particle · 单准粒子无零模 | `single_particle` | [StaticD02Counts.lean#L33](FQHEResearch/StaticD02Counts.lean#L33) |
+| Added flux · 加磁通计数 | `added_flux` | [StaticD02Counts.lean#L42](FQHEResearch/StaticD02Counts.lean#L42) |
+
+## D03
+
+**Nonadditivity at infinite separation · 无限远仍有能量差**
+
+[Lean · D03](FQHEResearch/Results/D03.lean) · [Paper IV](../papers/03-schur.en.md#sphere) · [第四篇](../papers/03-schur.md#sphere)
+
+With five particles fixed, the alternating combination of four normalized opposite-pole expectations of the Moore–Penrose Schur reduction tends to a strictly positive number. The plane pair scale is V<sub>p−1</sub> = 1. For p = 2 the limit equals 54130344250743 / 935358180945625. The proof uses two-level spinor orbitals, full occupation constraints and a finite Gram calculation. This fixed-particle limit gives no bulk-gap estimate.
+
+固定五个粒子，在平面二体赝势 V<sub>p−1</sub> = 1 的标度下，球面两极四个归一化 Moore–Penrose Schur 期望的交替和趋于严格正数。p = 2 时极限为 54130344250743 / 935358180945625。证明由两层自旋子轨道、完整占据约束和有限 Gram 矩阵计算给出。该极限不能用于估计体能隙。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Active pair contact · 活跃二体接触 | `active_pair_jet` | [StaticD03Input.lean#L64](FQHEResearch/StaticD03Input.lean#L64) |
+| Pair normalization · 二体归一化 | `pair_unit` | [StaticD03Input.lean#L80](FQHEResearch/StaticD03Input.lean#L80) |
+| Inactive triple · 非活跃三体态 | `inactive_triple` | [StaticD03Input.lean#L37](FQHEResearch/StaticD03Input.lean#L37) |
+| Inactive pair · 非活跃二体态 | `inactive_pair` | [StaticD03Input.lean#L51](FQHEResearch/StaticD03Input.lean#L51) |
+| Zero-energy lift · 零能提升 | `lifted_zero` | [StaticD03Projection.lean#L27](FQHEResearch/StaticD03Projection.lean#L27) |
+| Projection of the lift · 提升的投影 | `lifted_project` | [StaticD03Projection.lean#L37](FQHEResearch/StaticD03Projection.lean#L37) |
+| Trimer zero mode · 三粒子零模 | `trimer_zero` | [StaticD03NoKernel.lean#L58](FQHEResearch/StaticD03NoKernel.lean#L58) |
+| Positive local difference · 局部差严格为正 | `difference_pos` | [StaticD03Poles.lean#L27](FQHEResearch/StaticD03Poles.lean#L27) |
+| Positivity for all p · 一般 p 的正性 | `deltaP_pos` | [StaticD03Poles.lean#L40](FQHEResearch/StaticD03Poles.lean#L40) |
+| Spinor expansion · 自旋子展开 | `spinor_expansion` | [StaticD03SpinorJet.lean#L35](FQHEResearch/StaticD03SpinorJet.lean#L35) |
+| Flux dependence of weights · 权重随磁通的变化 | `weight_flux` | [StaticD03ChartContact.lean#L46](FQHEResearch/StaticD03ChartContact.lean#L46) |
+| Planar difference at p = 2 · p = 2 的平面差值 | `planar_difference` | [StaticD03TKPlanar.lean#L45](FQHEResearch/StaticD03TKPlanar.lean#L45) |
+| Exact local fraction · 局部精确分数 | `exact_difference` | [StaticD03TKMatch.lean#L43](FQHEResearch/StaticD03TKMatch.lean#L43) |
+| Orbital Taylor coefficients · 轨道 Taylor 系数 | `orbital_taylor` | [StaticD03SpinorContact.lean#L16](FQHEResearch/StaticD03SpinorContact.lean#L16) |
+| Spherical integral · 球面积分 | `physical_integral` | [StaticD03SpinorContact.lean#L49](FQHEResearch/StaticD03SpinorContact.lean#L49) |
+| Lower-level norm · 低层范数 | `lower_mass` | [StaticD03ShellMass.lean#L13](FQHEResearch/StaticD03ShellMass.lean#L13) |
+| Upper-level norm · 高层范数 | `upper_mass` | [StaticD03ShellMass.lean#L22](FQHEResearch/StaticD03ShellMass.lean#L22) |
+| Upper-level endpoints · 高层端点 | `upper_edge` | [StaticD03ShellMass.lean#L36](FQHEResearch/StaticD03ShellMass.lean#L36) |
+| Orthogonality of shells · 层间正交 | `shells_orthogonal` | [StaticD03ShellIntegral.lean#L26](FQHEResearch/StaticD03ShellIntegral.lean#L26) |
+| Occupation constraints · 占据约束 | `constraints` | [StaticD03Free.lean#L22](FQHEResearch/StaticD03Free.lean#L22) |
+| Coverage of free lifts · 自由提升的完备性 | `free_cover` | [StaticD03Free.lean#L34](FQHEResearch/StaticD03Free.lean#L34) |
+| Input normalization · 输入归一化 | `normalization` | [StaticD03Normalization.lean#L19](FQHEResearch/StaticD03Normalization.lean#L19) |
+| Positive input norm · 输入范数为正 | `input_positive` | [StaticD03Normalization.lean#L45](FQHEResearch/StaticD03Normalization.lean#L45) |
+| Operator variational minimum · 算子变分极小值 | `operator_minimum` | [StaticD03Schur.lean#L55](FQHEResearch/StaticD03Schur.lean#L55) |
+| Schur expectation · Schur 期望值 | `schur_value` | [StaticD03Schur.lean#L70](FQHEResearch/StaticD03Schur.lean#L70) |
+| Cross-pole decay · 跨极衰减 | `cross_decay` | [StaticD03FluxLimit.lean#L13](FQHEResearch/StaticD03FluxLimit.lean#L13) |
+| Limit for the strict block · 正定块的极限 | `strict_limit` | [StaticD03FluxLimit.lean#L21](FQHEResearch/StaticD03FluxLimit.lean#L21) |
+| Limit with a zero lift · 有零提升时的极限 | `zero_limit` | [StaticD03FluxLimit.lean#L32](FQHEResearch/StaticD03FluxLimit.lean#L32) |
+| Four-term limit · 四项混合差极限 | `mixed_limit` | [StaticD03Difference.lean#L18](FQHEResearch/StaticD03Difference.lean#L18) |
+| Opposite-pole nonadditivity · 两极非加和性 | `opposite_poles` | [StaticD03Difference.lean#L43](FQHEResearch/StaticD03Difference.lean#L43) |
+| Value at p = 2 · p = 2 的数值 | `tk_fraction` | [StaticD03Difference.lean#L51](FQHEResearch/StaticD03Difference.lean#L51) |
+| Opposite poles at p = 2 · p = 2 的两极极限 | `tk_opposite_poles` | [StaticD03Difference.lean#L54](FQHEResearch/StaticD03Difference.lean#L54) |
+| Schur limit in sector coordinates · 扇区坐标中的 Schur 极限 | `mixed_schur_limit` | [StaticD03SchurLimit.lean#L21](FQHEResearch/StaticD03SchurLimit.lean#L21) |
+| Five-particle Schur limit · 五粒子 Schur 极限 | `five_body_limit` | [StaticD03SchurLimit.lean#L36](FQHEResearch/StaticD03SchurLimit.lean#L36) |
+| Exact five-particle limit at p = 2 · p = 2 的五粒子精确极限 | `tk_five_body_limit` | [StaticD03SchurLimit.lean#L42](FQHEResearch/StaticD03SchurLimit.lean#L42) |
+
 ## E01
 
 **Finite orbital counting bound · 有限轨道计数上界**
@@ -416,6 +896,78 @@ A 和 B 为切口两侧的轨道数。Δ<sup>m</sup> 的带标号系数矩阵与
 | Singular values and rank · 非零奇异值个数与秩 | `singularCount_eq_rank` | [LaughlinE01Singular.lean#L18](FQHEResearch/LaughlinE01Singular.lean#L18) |
 | Singular-value count · 非零奇异值个数上界 | `singular_count_le` | [LaughlinE01Singular.lean#L31](FQHEResearch/LaughlinE01Singular.lean#L31) |
 
+## E02
+
+**Exact counting at bosonic 1/2 · 玻色 1/2 的等号**
+
+[Lean · E02](FQHEResearch/Results/E02.lean) · [Paper X](../papers/08-laughlin-oes.en.md#bosons) · [第十篇](../papers/08-laughlin-oes.md#bosons)
+
+At filling 1/2 the rank in each block equals the smaller of the two partition counts. Reversing the cut if necessary puts the shorter window on the row side. Transposing the partitions on the other side gives a positive definite Schur minor with a Gram factorization. Nonzero row and column weights preserve the rank and the number of nonzero singular values.
+
+在填充数 1/2 下，逐块秩等于两侧分拆数的较小者。必要时反向切割，使较短的轨道窗口对应行。在另一侧转置分拆，所得 Schur 子矩阵正定，并具有 Gram 分解。非零行权和列权保持矩阵秩与非零奇异值个数。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Gram factor · Gram 分解 | `gram_factor` | [LaughlinE02Gram.lean#L81](FQHEResearch/LaughlinE02Gram.lean#L81) |
+| Strict positivity · 严格正性 | `gram_positive` | [LaughlinE02Equality.lean#L15](FQHEResearch/LaughlinE02Equality.lean#L15) |
+| Gram rank · Gram 秩 | `gram_rank` | [LaughlinE02Equality.lean#L25](FQHEResearch/LaughlinE02Equality.lean#L25) |
+| Short-side rank · 短侧秩 | `block_rank_short` | [LaughlinE02Equality.lean#L39](FQHEResearch/LaughlinE02Equality.lean#L39) |
+| Every block rank · 全部分块秩 | `block_rank_eq` | [LaughlinE02Equality.lean#L47](FQHEResearch/LaughlinE02Equality.lean#L47) |
+| Amplitude rank · 振幅秩 | `amplitudes_rank_eq` | [LaughlinE02Equality.lean#L57](FQHEResearch/LaughlinE02Equality.lean#L57) |
+| Density rank · 密度矩阵秩 | `density_rank_eq` | [LaughlinE02Equality.lean#L63](FQHEResearch/LaughlinE02Equality.lean#L63) |
+| Singular count · 奇异值计数 | `singular_count_eq` | [LaughlinE02Complete.lean#L37](FQHEResearch/LaughlinE02Complete.lean#L37) |
+| Schur determinant · Schur 行列式 | `schur_det` | [LaughlinE02Schur.lean#L45](FQHEResearch/LaughlinE02Schur.lean#L45) |
+| Schur window rank · Schur 窗口秩 | `schur_rank` | [LaughlinE02Basis.lean#L53](FQHEResearch/LaughlinE02Basis.lean#L53) |
+| Schur reconstruction · Schur 重构 | `schur_reconstruct` | [LaughlinE02Coordinates.lean#L40](FQHEResearch/LaughlinE02Coordinates.lean#L40) |
+| Unique coordinates · 坐标唯一性 | `schur_unique` | [LaughlinE02Coordinates.lean#L45](FQHEResearch/LaughlinE02Coordinates.lean#L45) |
+| Full reconstruction · 全空间重构 | `full_reconstruct` | [LaughlinE02Full.lean#L37](FQHEResearch/LaughlinE02Full.lean#L37) |
+| Coordinate restriction · 坐标限制 | `coordinates_submatrix` | [LaughlinE02Full.lean#L56](FQHEResearch/LaughlinE02Full.lean#L56) |
+| Coordinate rank · 坐标秩 | `coordinates_rank` | [LaughlinE02Full.lean#L70](FQHEResearch/LaughlinE02Full.lean#L70) |
+| Transposed labels · 转置标号单射 | `transposeLabel_injective` | [LaughlinE02Transposed.lean#L16](FQHEResearch/LaughlinE02Transposed.lean#L16) |
+| Full-space minor · 全空间子矩阵 | `schurMinor_full` | [LaughlinE02Full.lean#L79](FQHEResearch/LaughlinE02Full.lean#L79) |
+| Gram identity · Gram 恒等式 | `schur_gram` | [LaughlinE02Positive.lean#L28](FQHEResearch/LaughlinE02Positive.lean#L28) |
+| Positive quadratic form · 正二次型 | `schur_positive` | [LaughlinE02Positive.lean#L54](FQHEResearch/LaughlinE02Positive.lean#L54) |
+| Positive definite minor · 正定子矩阵 | `schur_posDef` | [LaughlinE02Complete.lean#L14](FQHEResearch/LaughlinE02Complete.lean#L14) |
+| Either-side Gram minor · 双侧择一正定子矩阵 | `transposed_gram` | [LaughlinE02Complete.lean#L22](FQHEResearch/LaughlinE02Complete.lean#L22) |
+
+## E03
+
+**Exact counting at fermionic 1/3 · 费米 1/3 的等号**
+
+[Lean · E03](FQHEResearch/Results/E03.lean) · [Paper X](../papers/08-laughlin-oes.en.md#fermions) · [第十篇](../papers/08-laughlin-oes.md#fermions)
+
+At filling 1/3 every block saturates the partition bound at any single orbital cut. For N = a+b ≥ 1, the transposed rectangles have A = N−1+a and B = N−1+b. A quotient-ring recursion gives the lower bound needed to show that the ranks over 0 ≤ d ≤ ab sum to C(a+b,a). The count also holds for nonzero singular values after nonzero row and column rescaling.
+
+在填充数 1/3 下，任意单次轨道切割的每个分块都达到分拆计数上界。令 N = a+b ≥ 1，互为转置的矩形对应 A = N−1+a、B = N−1+b。商环递推给出所需下界，证明 0 ≤ d ≤ ab 上各块秩之和为 C(a+b,a)。任意非零行列缩放后，非零奇异值总数仍相同。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Colon ideal · 冒号理想 | `colon` | [LaughlinE03Colon.lean#L43](FQHEResearch/LaughlinE03Colon.lean#L43) |
+| Hilbert recursion · Hilbert 递推 | `H_rec` | [LaughlinE03Recursion.lean#L30](FQHEResearch/LaughlinE03Recursion.lean#L30) |
+| Hilbert lower bound · Hilbert 函数下界 | `hilbert_bound` | [LaughlinE03Choose.lean#L39](FQHEResearch/LaughlinE03Choose.lean#L39) |
+| Matched bound · 匹配下界 | `matched_bound` | [LaughlinE03Choose.lean#L67](FQHEResearch/LaughlinE03Choose.lean#L67) |
+| Prefix vanishing · 前缀消失 | `prefix_vanish` | [LaughlinE03Vanish.lean#L52](FQHEResearch/LaughlinE03Vanish.lean#L52) |
+| Grid lower bound · 网格下界 | `grid_lower` | [LaughlinE03Recover.lean#L67](FQHEResearch/LaughlinE03Recover.lean#L67) |
+| Confluent determinant · 合流行列式 | `confluent_det` | [LaughlinE03Newton.lean#L68](FQHEResearch/LaughlinE03Newton.lean#L68) |
+| de Bruijn identity · de Bruijn 恒等式 | `deBruijn` | [LaughlinE03DeBruijn.lean#L32](FQHEResearch/LaughlinE03DeBruijn.lean#L32) |
+| Basis moments · 基的矩 | `basisMoment` | [LaughlinE03Kernel.lean#L16](FQHEResearch/LaughlinE03Kernel.lean#L16) |
+| Grid realization · 网格实现 | `realization` | [LaughlinE03Realization.lean#L29](FQHEResearch/LaughlinE03Realization.lean#L29) |
+| Grid in row space · 网格位于行空间 | `grid_in_rows` | [LaughlinE03Projection.lean#L26](FQHEResearch/LaughlinE03Projection.lean#L26) |
+| Total lower bound · 总秩下界 | `matched_total_lower` | [LaughlinE03Projection.lean#L46](FQHEResearch/LaughlinE03Projection.lean#L46) |
+| Matched total · 匹配总秩 | `matched_total` | [LaughlinE03Matched.lean#L34](FQHEResearch/LaughlinE03Matched.lean#L34) |
+| Matched Hilbert dimension · 匹配 Hilbert 维数 | `matched_hilbert` | [LaughlinE03Total.lean#L40](FQHEResearch/LaughlinE03Total.lean#L40) |
+| Offset rank · 偏移分块秩 | `matched_offset` | [LaughlinE03Total.lean#L13](FQHEResearch/LaughlinE03Total.lean#L13) |
+| Total rank · 总秩 | `total_rank` | [LaughlinE03Total.lean#L64](FQHEResearch/LaughlinE03Total.lean#L64) |
+| Top coefficient · 最高系数 | `freeze_top` | [LaughlinE03Top.lean#L46](FQHEResearch/LaughlinE03Top.lean#L46) |
+| Frozen rank bound · 冻结秩界 | `freeze_rank` | [LaughlinE03Freeze.lean#L66](FQHEResearch/LaughlinE03Freeze.lean#L66) |
+| Short-side rank · 短侧秩 | `block_rank_short` | [LaughlinE03Cut.lean#L22](FQHEResearch/LaughlinE03Cut.lean#L22) |
+| Every block rank · 全部分块秩 | `block_rank_eq` | [LaughlinE03Cut.lean#L56](FQHEResearch/LaughlinE03Cut.lean#L56) |
+| Occupation rank · 占据矩阵秩 | `occupation_rank_eq` | [LaughlinE03Physical.lean#L13](FQHEResearch/LaughlinE03Physical.lean#L13) |
+| Amplitude rank · 振幅秩 | `amplitudes_rank_eq` | [LaughlinE03Physical.lean#L18](FQHEResearch/LaughlinE03Physical.lean#L18) |
+| Density rank · 密度矩阵秩 | `density_rank_eq` | [LaughlinE03Physical.lean#L24](FQHEResearch/LaughlinE03Physical.lean#L24) |
+| Singular count · 奇异值计数 | `singular_count_eq` | [LaughlinE03Physical.lean#L30](FQHEResearch/LaughlinE03Physical.lean#L30) |
+| Total singular count · 奇异值总数 | `total_singular_count` | [LaughlinE03Physical.lean#L37](FQHEResearch/LaughlinE03Physical.lean#L37) |
+
 ## E04
 
 **Polar orbital ranks at odd Laughlin denominators · 奇分母 Laughlin 态的极区轨道纠缠秩**
@@ -439,6 +991,40 @@ For a positive retained particle count a, `polar_rank` gives the number of parti
 | Below the root · 低于根构型 | `below_root_rank` | [LaughlinE04Polar.lean#L53](FQHEResearch/LaughlinE04Polar.lean#L53) |
 | Vacuum · 真空 | `vacuum_rank` | [LaughlinE04Polar.lean#L58](FQHEResearch/LaughlinE04Polar.lean#L58) |
 | Vacuum at positive sum · 真空正轨道和 | `vacuum_positive_sum` | [LaughlinE04Polar.lean#L67](FQHEResearch/LaughlinE04Polar.lean#L67) |
+
+## E05
+
+**Minimum interaction order for the orbital support · 选出轨道纠缠支撑的最低相互作用体数**
+
+[Lean · E05](FQHEResearch/Results/E05.lean) · [Paper X](../papers/08-laughlin-oes.en.md#oddorder) · [第十篇](../papers/08-laughlin-oes.md#oddorder)
+
+A single collection of local matrices acts in all particle sectors, with positive semidefiniteness imposed on the total number-conserving Hamiltonian. Write q = ⌈ℓ/r⌉ and δ = ℓ−1−r(q−1). The least order is r for q ≥ r and q + 𝟙[δ ≥ q] otherwise. At ℓ ≥ r(r−1) the quotient by all lower-order consequences has dimension ℓ−r(r−1)+1. For m = 5 and ℓ ≥ 6 the explicit pair and triple squares, including the boundary pair combination, select the density-matrix support.
+
+各粒子数扇区共用一组局域矩阵，要求守粒子数的总哈密顿量正半定。记 q = ⌈ℓ/r⌉、δ = ℓ−1−r(q−1)。当 q ≥ r 时最低体数为 r，否则为 q + 𝟙[δ ≥ q]。在 ℓ ≥ r(r−1) 时，模去低体条件的全部推论，独立新条件有 ℓ−r(r−1)+1 个。m = 5 且 ℓ ≥ 6 时，含边界二体组合的显式二体与三体平方和选出密度矩阵的支撑。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Least interaction order · 最低体数 | `minimum_interaction_order` | [LaughlinE05Physical.lean#L32](FQHEResearch/LaughlinE05Physical.lean#L32) |
+| Order at large cuts · 大切口的体数 | `minimum_large` | [LaughlinE05Physical.lean#L48](FQHEResearch/LaughlinE05Physical.lean#L48) |
+| New independent conditions · 独立新条件数 | `new_conditions_count` | [LaughlinE05Final.lean#L11](FQHEResearch/LaughlinE05Final.lean#L11) |
+| Quotient by old conditions · 商去旧条件 | `new_conditions_quotient` | [LaughlinE05Annihilators.lean#L38](FQHEResearch/LaughlinE05Annihilators.lean#L38) |
+| Annihilator of lower-order consequences · 低体推论的零化子 | `consequences_annihilator` | [LaughlinE05Annihilators.lean#L9](FQHEResearch/LaughlinE05Annihilators.lean#L9) |
+| Relation space and annihilator · 关系空间与零化子 | `relations_annihilator` | [LaughlinE05Annihilators.lean#L26](FQHEResearch/LaughlinE05Annihilators.lean#L26) |
+| Density-matrix support · 密度矩阵支撑 | `density_support` | [LaughlinE05Density.lean#L45](FQHEResearch/LaughlinE05Density.lean#L45) |
+| Positive Hamiltonian at 1/5 · 五分之一填充的正半定哈密顿量 | `fifth_physical` | [LaughlinE05Final.lean#L21](FQHEResearch/LaughlinE05Final.lean#L21) |
+| Kernel in density coordinates · 密度矩阵坐标下的核 | `fifth_density` | [LaughlinE05Final.lean#L32](FQHEResearch/LaughlinE05Final.lean#L32) |
+| Minimality at 1/5 · 五分之一填充的最小性 | `fifth_minimal` | [LaughlinE05Final.lean#L39](FQHEResearch/LaughlinE05Final.lean#L39) |
+| All sectors of the explicit model · 显式模型的各粒子数扇区 | `fifth_realizes` | [LaughlinE05FifthKernel.lean#L60](FQHEResearch/LaughlinE05FifthKernel.lean#L60) |
+| Local terms · 局域项 | `fifth_local` | [LaughlinE05Fifth.lean#L29](FQHEResearch/LaughlinE05Fifth.lean#L29) |
+| Pair quadratic form · 二体二次型 | `fifth_pair_diag` | [LaughlinE05Formula.lean#L24](FQHEResearch/LaughlinE05Formula.lean#L24) |
+| Triple quadratic form · 三体二次型 | `fifth_triple_diag` | [LaughlinE05Formula.lean#L33](FQHEResearch/LaughlinE05Formula.lean#L33) |
+| Weighted pair annihilator · 带权二体湮灭算符 | `pairOp_physical` | [LaughlinE05SlaterFormula.lean#L10](FQHEResearch/LaughlinE05SlaterFormula.lean#L10) |
+| Weighted triple annihilator · 带权三体湮灭算符 | `tripleOp_physical` | [LaughlinE05SlaterFormula.lean#L28](FQHEResearch/LaughlinE05SlaterFormula.lean#L28) |
+| Ordered orbital triples · 有序三轨道 | `tripleOp_ordered` | [LaughlinE05OrderedTriple.lean#L61](FQHEResearch/LaughlinE05OrderedTriple.lean#L61) |
+| Independence modulo pair consequences · 模去二体推论后的独立性 | `tripleOp_independent` | [LaughlinE05TripleRank.lean#L28](FQHEResearch/LaughlinE05TripleRank.lean#L28) |
+| Triple operators in the quotient · 三体算符的商类 | `tripleClass_eq` | [LaughlinE05TripleRank.lean#L17](FQHEResearch/LaughlinE05TripleRank.lean#L17) |
+| Complete pair test · 完整二体检验 | `pairPass_iff` | [LaughlinE05PairKernel.lean#L26](FQHEResearch/LaughlinE05PairKernel.lean#L26) |
+| Complete triple test · 完整三体检验 | `triplePass_iff` | [LaughlinE05TripleKernel.lean#L10](FQHEResearch/LaughlinE05TripleKernel.lean#L10) |
 
 ## H01
 
@@ -469,3 +1055,39 @@ The six-body row is given in the electronic coefficient coordinates of (K.11). T
 | Regular line · 普通态直线 | `closed_shell_line` | [PairedH01ClosedShell.lean#L45](FQHEResearch/PairedH01ClosedShell.lean#L45) |
 | Infinity · 无穷远点 | `closed_shell_infinity` | [PairedH01ClosedShell.lean#L50](FQHEResearch/PairedH01ClosedShell.lean#L50) |
 | Two-state basis · 两支成基 | `closed_shell_basis` | [PairedH01ClosedShell.lean#L57](FQHEResearch/PairedH01ClosedShell.lean#L57) |
+
+## H04
+
+**Four- and seven-body selection · 四体和七体接触选支**
+
+[Lean · H04](FQHEResearch/Results/H04.lean) · [Paper VIII](../papers/06-pairing.en.md#seven) · [第八篇](../papers/06-pairing.md#seven)
+
+At spherical coexistence the four-body contact annihilates the paired branch and excludes the regular branch. The seven-body contact annihilates the regular branch and excludes the paired branch. Each positive addition selects its indicated line in the physical statistics sector. The seven-body term vanishes on the original kernel at finite t ≠ 2/3.
+
+球面共存时，四体接触湮灭配对支并排除普通支，七体接触湮灭普通支并排除配对支。各正项在物理交换统计扇区内选出相应直线。有限 t ≠ 2/3 时，七体项在原核上自动消失。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Four-body selected kernel · 四体选支核 | `kernelA` | [PairedH04Selection.lean#L21](FQHEResearch/PairedH04Selection.lean#L21) |
+| Seven-body selected kernel · 七体选支核 | `kernelB` | [PairedH04Selection.lean#L25](FQHEResearch/PairedH04Selection.lean#L25) |
+| Paired selection · 配对支选取 | `select_paired` | [PairedH04Selection.lean#L35](FQHEResearch/PairedH04Selection.lean#L35) |
+| Empty four-body kernel · 四体无零模 | `select_empty` | [PairedH04Selection.lean#L47](FQHEResearch/PairedH04Selection.lean#L47) |
+| Regular selection · 普通支选取 | `select_regular` | [PairedH04Selection.lean#L60](FQHEResearch/PairedH04Selection.lean#L60) |
+| Coexistence selection · 共存核选支 | `coexistence_selection` | [PairedH04Selection.lean#L74](FQHEResearch/PairedH04Selection.lean#L74) |
+| Four-body paired zero · 配对态四体零响应 | `A_paired` | [PairedH04Responses.lean#L31](FQHEResearch/PairedH04Responses.lean#L31) |
+| Four-body regular signal · 普通态四体非零响应 | `A_regular` | [PairedH04Responses.lean#L38](FQHEResearch/PairedH04Responses.lean#L38) |
+| Seven-body regular zero · 普通态七体零响应 | `B_regular` | [PairedH04Responses.lean#L45](FQHEResearch/PairedH04Responses.lean#L45) |
+| Seven-body paired signal · 配对态七体非零响应 | `B_paired` | [PairedH04Responses.lean#L51](FQHEResearch/PairedH04Responses.lean#L51) |
+| Automatic seven-body zero · 七体自动消失 | `B_automatic` | [PairedH04Responses.lean#L59](FQHEResearch/PairedH04Responses.lean#L59) |
+| Four-body degree · 四体次数 | `four_degree` | [PairedH04Four.lean#L44](FQHEResearch/PairedH04Four.lean#L44) |
+| Seven-body degree · 七体次数 | `seven_degree` | [PairedH04SevenLabels.lean#L29](FQHEResearch/PairedH04SevenLabels.lean#L29) |
+| Double-pair evaluation · 双对读数 | `four_quotient` | [PairedH04Evaluation.lean#L98](FQHEResearch/PairedH04Evaluation.lean#L98) |
+| Seven-body test identity · 七体检验恒等式 | `seven_test_eq` | [PairedH04SevenLabels.lean#L65](FQHEResearch/PairedH04SevenLabels.lean#L65) |
+| Common factor · 公共因子 | `seven_factor` | [PairedH04Seven.lean#L65](FQHEResearch/PairedH04Seven.lean#L65) |
+| Seven-body relation · 七体关系 | `three_b_plus_c` | [PairedH04Seven.lean#L54](FQHEResearch/PairedH04Seven.lean#L54) |
+| Singlet translation · 单态平移不变性 | `translate_singlet` | [PairedH04Taylor.lean#L41](FQHEResearch/PairedH04Taylor.lean#L41) |
+| Center tests · 中心检验 | `pass_iff` | [PairedH04Taylor.lean#L74](FQHEResearch/PairedH04Taylor.lean#L74) |
+| Contact kernel equivalence · 接触核等价 | `contact_iff` | [PairedH04Penalty.lean#L85](FQHEResearch/PairedH04Penalty.lean#L85) |
+| Strictly positive response · 严格正响应 | `contact_positive` | [PairedH04Penalty.lean#L74](FQHEResearch/PairedH04Penalty.lean#L74) |
+| Contact expectation · 接触期望值 | `contact_expectation` | [PairedH04Penalty.lean#L54](FQHEResearch/PairedH04Penalty.lean#L54) |
+| Seven-label Vandermonde divisor · 七标号 Vandermonde 因子 | `seven_dvd` | [PairedH04Edges.lean#L67](FQHEResearch/PairedH04Edges.lean#L67) |
