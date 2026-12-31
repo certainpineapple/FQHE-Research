@@ -1,10 +1,10 @@
 # Lean coverage · 形式化证明索引
 
-[Overview](../README.md) · [Build and audit · 编译与核验](README.md) · [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) · [A05](#a05) · [A06](#a06) · [A07](#a07) · [A08](#a08) · [A09](#a09) · [A10](#a10) · [B01](#b01) · [B02](#b02) · [B03](#b03) · [B04](#b04) · [B05](#b05) · [B06](#b06) · [C01](#c01) · [C02](#c02) · [D01](#d01) · [D02](#d02) · [D03](#d03) · [E01](#e01) · [E02](#e02) · [E03](#e03) · [E04](#e04) · [E05](#e05) · [H01](#h01) · [H04](#h04)
+[Overview](../README.md) · [Build and audit · 编译与核验](README.md) · [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) · [A05](#a05) · [A06](#a06) · [A07](#a07) · [A08](#a08) · [A09](#a09) · [A10](#a10) · [B01](#b01) · [B02](#b02) · [B03](#b03) · [B04](#b04) · [B05](#b05) · [B06](#b06) · [B09](#b09) · [C01](#c01) · [C02](#c02) · [D01](#d01) · [D02](#d02) · [D03](#d03) · [D04](#d04) · [D05](#d05) · [D06](#d06) · [E01](#e01) · [E02](#e02) · [E03](#e03) · [E04](#e04) · [E05](#e05) · [F05](#f05) · [H01](#h01) · [H03](#h03) · [H04](#h04) · [JK01](#jk01) · [JK02](#jk02) · [JK04](#jk04)
 
-Lean covers 28 of the 94 [indexed results](../RESULTS.md). The 18 results [JK01–JK18](../JK.md) are outside this audit. The table for each result identifies the hypotheses, the main declarations and their source lines. The [audit](Audit.lean) includes every theorem in the imported project modules.
+Lean covers 37 of the 94 [indexed results](../RESULTS.md). Coverage follows each result ID through changes in paper layout. Of the 18 [projection results](../JK.md), [JK01](#jk01), [JK02](#jk02) and [JK04](#jk04) have complete Lean proofs. Each table links the named declarations to their source lines. The [audit](Audit.lean) checks every theorem in the imported project modules.
 
-[成果索引](../RESULTS.md)所列 94 项中，已有 28 项完整的 Lean 证明。[JK01–JK18](../JK.md) 这 18 组未纳入本次形式化核验。以下逐项列出假设、公开声明及源码位置。[公理检查](Audit.lean)覆盖已导入模块中的全部工程定理。
+[成果索引](../RESULTS.md)所列 94 项中，37 项有完整 Lean 证明。形式化证明按稳定的成果编号索引，论文重排时沿用原编号。[投影专题](../JK.md)的 18 项中已覆盖 [JK01](#jk01)、[JK02](#jk02)、[JK04](#jk04)。下表逐项列出适用范围、公开声明及源码位置。[公理检查](Audit.lean)覆盖已导入模块中的全部工程定理。
 
 **Scope of I05 · I05 的范围**
 
@@ -625,6 +625,31 @@ The seven-particle kernel has dimension 10 and the eight-particle kernel dimensi
 | Magnetic count · 磁量子数计数 | `magnetic_count` | [ChargedB06Eigen.lean#L59](FQHEResearch/ChargedB06Eigen.lean#L59) |
 | Two-level spins · 两层自旋 | `two_level_spins` | [ChargedB06Character.lean#L33](FQHEResearch/ChargedB06Character.lean#L33) |
 
+## B09
+
+**The last singlet in the eight-electron kernel · 八电子零模空间的最后一个单态**
+
+[Lean · B09](FQHEResearch/Results/B09.lean) · [Paper III](../papers/02-charged.en.md#eightcf) · [第三篇](../papers/02-charged.md#eightcf)
+
+Here N = 8, p = 2 and the effective and electron fluxes are 3 and 17. The space `H 7 17` has eight particle slots. [`shellCut a d`](FQHEResearch/ChargedB09ShellSpan.lean#L17) allows at most a electrons above Λ₁, through Λ<sub>d</sub>. [`jointPhysical`](FQHEResearch/ChargedB09JointWindow.lean#L16) intersects the projected span with the parent kernel. The cutoff 14 represents the unrestricted span exactly. In (X.21) the dimensions grow from 45 to 54, 59 and 60. The corresponding new spins are (0, 1, 2), then 2, then 0. One promotion through Λ₃ saturates the full single-promotion space. Two through Λ₂ supply the final singlet. This is a fixed-size theorem.
+
+固定 N = 8、p = 2，有效磁通和电子磁通分别为 3、17。`H 7 17` 有八个粒子位置。`shellCut a d` 允许至多 a 人升到 Λ₁ 以上，最高至 Λ<sub>d</sub>。`jointPhysical` 把投影像与母模型的核取交。截到第 14 层与不设上限严格等价。式 (X.21) 的维数依次为 45、54、59、60，逐级增加的角动量多重态依次为 (0, 1, 2)、2、0。单人升到 Λ₃ 已经饱和，最后一个单态靠两人升至 Λ₂ 补齐。结论限于该尺寸。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Finite shell cutoff equals unrestricted promotions · 有限层截断与任意升层等价 | `shellCut14_eq_unrestricted` | [ChargedB09ShellSpan.lean#L105](FQHEResearch/ChargedB09ShellSpan.lean#L105) |
+| Dimensions 45, 54, 59 and 60 · 四级空间维数 | `original_B09_finite` | [ChargedB09OriginalFinite.lean#L47](FQHEResearch/ChargedB09OriginalFinite.lean#L47) |
+| Spin content before promotion · 未升层空间的自旋分解 | `X21_ordinary_spin` | [ChargedB09X21Quotient.lean#L163](FQHEResearch/ChargedB09X21Quotient.lean#L163) |
+| First quotient, L = 0, 1, 2 · 第一商空间的自旋 | `X21_first_spin` | [ChargedB09X21Quotient.lean#L88](FQHEResearch/ChargedB09X21Quotient.lean#L88) |
+| Second quotient, L = 2 · 第二商空间的自旋 | `X21_second_spin` | [ChargedB09X21Quotient.lean#L112](FQHEResearch/ChargedB09X21Quotient.lean#L112) |
+| Final quotient, L = 0 · 末级商空间的单态 | `X21_last_spin` | [ChargedB09X21Quotient.lean#L128](FQHEResearch/ChargedB09X21Quotient.lean#L128) |
+| Two filled levels as the unpromoted image · 无升层时的两层像 | `X21Ordinary_eq_shell` | [ChargedB09X21AllRows.lean#L12](FQHEResearch/ChargedB09X21AllRows.lean#L12) |
+| Single promotions saturated at Λ₃ · 单人升到 Λ₃ 即饱和 | `X21Single_pure_shell3` | [ChargedB09X21PureShell.lean#L42](FQHEResearch/ChargedB09X21PureShell.lean#L42) |
+| Two promotions span the full intersection · 双人升层张成完整交空间 | `X21Double_eq_full` | [ChargedB09X21AllRows.lean#L22](FQHEResearch/ChargedB09X21AllRows.lean#L22) |
+| A two-promotion singlet through Λ₂ · 两人升到 Λ₂ 的单态 | `X21_double_singlet_physical` | [ChargedB09OriginalPhysical.lean#L15](FQHEResearch/ChargedB09OriginalPhysical.lean#L15) |
+| Physical shell filtration in (X.21) · 式 (X.21) 的逐层物理空间 | `X21_all_rows_physical` | [ChargedB09X21AllRows.lean#L37](FQHEResearch/ChargedB09X21AllRows.lean#L37) |
+| Rotation on the quotient · 商空间上的旋转 | `rotation` | [ChargedB09X21Quotient.lean#L152](FQHEResearch/ChargedB09X21Quotient.lean#L152) |
+
 ## C01
 
 **Many-hole bound for positive terms · 局域正项的多空穴下界**
@@ -870,6 +895,123 @@ With five particles fixed, the alternating combination of four normalized opposi
 | Five-particle Schur limit · 五粒子 Schur 极限 | `five_body_limit` | [StaticD03SchurLimit.lean#L36](FQHEResearch/StaticD03SchurLimit.lean#L36) |
 | Exact five-particle limit at p = 2 · p = 2 的五粒子精确极限 | `tk_five_body_limit` | [StaticD03SchurLimit.lean#L42](FQHEResearch/StaticD03SchurLimit.lean#L42) |
 
+## D04
+
+**Persistent connected spectral widths · 不衰减的不可约谱宽**
+
+[Lean · D04](FQHEResearch/Results/D04.lean) · [Paper IV](../papers/03-schur.en.md#plane) · [第四篇](../papers/03-schur.md#plane)
+
+At relative degree M each subset contributes the minimum of its contact energy over [lifts of the given LLL vector](FQHEResearch/StaticD05Relative.lean#L58). The [connected form](FQHEResearch/StaticD05Sector.lean#L25) uses inclusion and exclusion over subsets of size at least two. The [width](FQHEResearch/StaticD05Sector.lean#L34) is the supremum minus the infimum on unit relative states with exchange sign (−1)^(p−1). In (D.2) the [contact](FQHEResearch/StaticD05Contact.lean#L53) has prefactor [`planeWeight p`](FQHEResearch/StaticD01Weights.lean#L12) divided by two, or (p−1)!/2^(p−1). [D05](#d05) and [D06](#d06) use the same normalization.
+
+在相对次数 M 固定时，对每个粒子子集，在给定 LLL 分量的所有提升中极小化接触能。对至少两人的各子集作容斥得到不可约项。交换符号取 (−1)^(p−1)，在归一化相对态上以期望值的上确界减下确界定义谱宽。式 (D.2) 的接触积分系数为 `planeWeight p` 的一半，即 (p−1)!/2^(p−1)。[D05](#d05)、[D06](#d06) 沿用这一归一化。
+
+As M grows, the five-body width has lower limit at least δₚ > 0 for p ≥ 1. The four-body lower limit is positive for p ≥ 3. At p = 2 the five-body width is strictly greater than 5787/100000 for every M ≥ 200. These widths describe the statically eliminated blocks. They give no many-body gap bound.
+
+当 M 增大时，p ≥ 1 的五体谱宽下极限至少为 δₚ > 0，p ≥ 3 的四体谱宽下极限也严格为正。p = 2 时，对每个 M ≥ 200，五体谱宽严格大于 5787/100000。这里研究静态消元后各不可约块的谱宽，不能据此推出多体能隙。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Five-body lower limit · 五体谱宽下极限 | `d04_original_five` | [StaticD04Original.lean#L52](FQHEResearch/StaticD04Original.lean#L52) |
+| Four-body lower limit · 四体谱宽下极限 | `d04_original_four` | [StaticD04Original.lean#L59](FQHEResearch/StaticD04Original.lean#L59) |
+| TK bound for M ≥ 200 · M ≥ 200 的 TK 下界 | `d04_original_tk` | [StaticD04Original.lean#L77](FQHEResearch/StaticD04Original.lean#L77) |
+| Half-width bound after any scalar shift · 任意常数平移后的半谱宽下界 | `d04_scalar_shift_half_width` | [StaticD04Original.lean#L18](FQHEResearch/StaticD04Original.lean#L18) |
+| Four-body lower bound at p = 3 · p = 3 的四体下界 | `d04_original_four_three` | [StaticD04Original.lean#L65](FQHEResearch/StaticD04Original.lean#L65) |
+| Four-body lower bound at p = 4 · p = 4 的四体下界 | `d04_original_four_four` | [StaticD04Original.lean#L71](FQHEResearch/StaticD04Original.lean#L71) |
+| Identification with the polar defect · 五体常数与极点缺陷的对应 | `d04_five_delta_eq_pole` | [StaticD04Original.lean#L44](FQHEResearch/StaticD04Original.lean#L44) |
+| Asymptotic estimate using the chart constant · 坐标图常数给出的五体估计 | `d04_five_exact_liminf` | [StaticD04FiveExactLiminf.lean#L11](FQHEResearch/StaticD04FiveExactLiminf.lean#L11) |
+| Asymptotic four-body estimate · 四体渐近估计 | `d04_four_exact_liminf` | [StaticD04FourExactLiminf.lean#L20](FQHEResearch/StaticD04FourExactLiminf.lean#L20) |
+| Finite-threshold TK estimate · TK 有限阈值估计 | `tk_width_200_original` | [StaticD04TKWidth200.lean#L44](FQHEResearch/StaticD04TKWidth200.lean#L44) |
+| Upper estimate on the four-body average · 四体平均的上界 | `tk_four_average_upper` | [StaticD04TKFiveFourUpper.lean#L70](FQHEResearch/StaticD04TKFiveFourUpper.lean#L70) |
+| Fixed lift for a four-particle subset · 四粒子子集的指定提升 | `tk_four_subset_fixed_lift` | [StaticD04TKContainedTripleLift.lean#L60](FQHEResearch/StaticD04TKContainedTripleLift.lean#L60) |
+| Zero connected expectation at large M · 大 M 时连通项期望值为零的试探态 | `delta5_all_large_null` | [StaticD04FiveAllDegreeNull.lean#L72](FQHEResearch/StaticD04FiveAllDegreeNull.lean#L72) |
+| Strict bound with arbitrary positive tolerance · 任意正误差下的严格五体下界 | `d04_five_exact_strict_liminf` | [StaticD04FourExactLiminf.lean#L42](FQHEResearch/StaticD04FourExactLiminf.lean#L42) |
+| Unit sphere in the physical relative sector · 物理相对扇区的单位球 | `units_eq` | [StaticD05GaussianFive.lean#L52](FQHEResearch/StaticD05GaussianFive.lean#L52) |
+| Five-body inclusion and exclusion · 五体连通项的容斥展开 | `all_connected_five_averages` | [StaticD04FiveAllConnected.lean#L16](FQHEResearch/StaticD04FiveAllConnected.lean#L16) |
+| Normalization of the TK trial vector · TK 试探态归一化 | `tk_trial_unit_at_gate` | [StaticD04TKWidth200.lean#L28](FQHEResearch/StaticD04TKWidth200.lean#L28) |
+| Width bounds an expectation difference · 谱宽控制期望值之差 | `all_width_ge_difference` | [StaticD04AllPWidthBounded.lean#L69](FQHEResearch/StaticD04AllPWidthBounded.lean#L69) |
+| Exact difference of the local minima · 局域极小值的精确差 | `exact_five_local_minimum_gap` | [StaticD04FiveExactMinGap.lean#L55](FQHEResearch/StaticD04FiveExactMinGap.lean#L55) |
+| Four-body constant in the D06 convention · D06 约定下的四体常数 | `four_delta_eq_d06` | [StaticD04FourDeltaD06Binding.lean#L47](FQHEResearch/StaticD04FourDeltaD06Binding.lean#L47) |
+| Rational form of the TK defect · TK 缺陷的有理数表达式 | `tk_general_delta_fraction` | [StaticD04TKWidth200.lean#L13](FQHEResearch/StaticD04TKWidth200.lean#L13) |
+| Lower estimate on the five-body average · 五体平均下界 | `tk_full_average_lower` | [StaticD04TKFiveFullLower.lean#L43](FQHEResearch/StaticD04TKFiveFullLower.lean#L43) |
+| Lower estimate on the three-body average · 三体平均下界 | `tk_triple_average_lower` | [StaticD04TKFiveTripleLower.lean#L41](FQHEResearch/StaticD04TKFiveTripleLower.lean#L41) |
+| Pair projection across clusters · 跨团簇的粒子对投影估计 | `exact_pair_band_cross` | [StaticD04TKPhysicalCrossWindow.lean#L12](FQHEResearch/StaticD04TKPhysicalCrossWindow.lean#L12) |
+| Cross-cluster TK contact · 跨团簇的 TK 接触项 | `five_tk_cross_contact` | [StaticD04TKPhysicalCrossWindow.lean#L80](FQHEResearch/StaticD04TKPhysicalCrossWindow.lean#L80) |
+| TK contact controlled by a finite pair window · 有限二体窗口控制 TK 接触项 | `tk_sharp_contact_window` | [StaticD04TKSharpContact.lean#L74](FQHEResearch/StaticD04TKSharpContact.lean#L74) |
+| Relative degree of the trial state · 试探态的相对次数 | `five_trial_relative` | [StaticD05FivePhysicalTrial.lean#L25](FQHEResearch/StaticD05FivePhysicalTrial.lean#L25) |
+| Exchange symmetry of the trial state · 试探态的交换对称性 | `five_trial_physical` | [StaticD05FivePhysicalTrial.lean#L29](FQHEResearch/StaticD05FivePhysicalTrial.lean#L29) |
+
+## D05
+
+**First body order with persistent width · 谱宽不衰减的最低体数**
+
+[Lean · D05](FQHEResearch/Results/D05.lean) · [Paper IV](../papers/03-schur.en.md#threshold) · [第四篇](../papers/03-schur.md#threshold)
+
+Use the [D04](#d04) sector and normalization. [`persistent p n`](FQHEResearch/StaticD05Sector.lean#L36) means that the n-body width does not tend to zero as M → ∞. The two- and three-body connected terms vanish for M ≥ p−1 and M ≥ 3p+8, respectively. For p = 1, 2 the four-body form decays exponentially on the unit sector. The least persistent order is five for p = 1, 2 and four for p ≥ 3.
+
+沿用 [D04](#d04) 的扇区与归一化。`persistent p n` 表示当 M 趋于无穷时，n 体谱宽不趋于零。二体、三体不可约项分别在 M ≥ p−1、M ≥ 3p+8 时恒为零。对 p = 1、2，四体项在单位扇区上指数衰减。因此，最低不衰减体数对 p = 1、2 为五，对 p ≥ 3 为四。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Eventual positive five-body expectation · 五体试探期望值的正下界 | `five_connected_positive_eventually` | [StaticD05FirstFiveOriginal.lean#L15](FQHEResearch/StaticD05FirstFiveOriginal.lean#L15) |
+| Persistent width at order five · 五体谱宽不衰减 | `five_width_persistent` | [StaticD05FirstFiveOriginal.lean#L28](FQHEResearch/StaticD05FirstFiveOriginal.lean#L28) |
+| Order five is minimal for p = 1, 2 · p = 1、2 的最低体数为五 | `first_five` | [StaticD05FirstFiveOriginal.lean#L50](FQHEResearch/StaticD05FirstFiveOriginal.lean#L50) |
+| First persistent order for every p ≥ 1 · 任意 p ≥ 1 的最低不衰减体数 | `first_order_original` | [StaticD05FirstFiveOriginal.lean#L57](FQHEResearch/StaticD05FirstFiveOriginal.lean#L57) |
+| Two-body cutoff · 二体截断 | `two_cutoff` | [StaticD05FirstFour.lean#L18](FQHEResearch/StaticD05FirstFour.lean#L18) |
+| Three-body cutoff at 3p+8 · 三体截断阈值 3p+8 | `three_cutoff` | [StaticD05FirstFour.lean#L22](FQHEResearch/StaticD05FirstFour.lean#L22) |
+| Exponential bound for four particles · 四体指数衰减上界 | `four_exponential` | [StaticD05FirstFour.lean#L26](FQHEResearch/StaticD05FirstFour.lean#L26) |
+| All lower orders have vanishing widths · 更低体数的谱宽均趋于零 | `below_first` | [StaticD05FirstFour.lean#L46](FQHEResearch/StaticD05FirstFour.lean#L46) |
+| Order four is minimal for p ≥ 3 · p ≥ 3 的最低体数为四 | `first_four` | [StaticD05FirstFour.lean#L62](FQHEResearch/StaticD05FirstFour.lean#L62) |
+| Variational lower bound on five-body width · 五体谱宽的变分下界 | `five_width_ge_difference` | [StaticD05FiveWidthBounded.lean#L62](FQHEResearch/StaticD05FiveWidthBounded.lean#L62) |
+
+## D06
+
+**Parity limits for the four-body width · 四体谱宽的奇偶极限**
+
+[Lean · D06](FQHEResearch/Results/D06.lean) · [Paper IV](../papers/03-schur.en.md#widths) · [第四篇](../papers/03-schur.md#widths)
+
+For p ≥ 3 take M = 2n+ε with ε = 0 or 1. The [finite pair set](FQHEResearch/StaticD06Candidates.lean#L14) has 0 ≤ j ≤ k ≤ p−1, both indices of parity p−1. Equal indices occur only for ε = 0. The maximum of the scaled pair excess on this set is the limit of the [D04](#d04) four-body width. The declaration `sector_width` identifies the common width with the planar one for M ≥ p. At p = 4 (filling 2/9), the even and odd limits are 19684/39429 and 5453/217646.
+
+取 p ≥ 3、M = 2n+ε，ε 为 0 或 1。有限粒子对集合满足 0 ≤ j ≤ k ≤ p−1，两个指标均与 p−1 同奇偶，只有 ε = 0 时可以相等。两对粒子的超额能量按式 (D.2) 归一化后，在该集合上的最大值就是 [D04](#d04) 四体谱宽的子列极限。`sector_width` 在 M ≥ p 时把共用的谱宽定义与平面计算对接。p = 4 即填充 2/9 时，偶数、奇数两列极限分别为 19684/39429 与 5453/217646。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Planar contact in oscillator coordinates · 振子坐标下的平面接触项 | `planar_eq` | [StaticD06JetChannels.lean#L50](FQHEResearch/StaticD06JetChannels.lean#L50) |
+| Four-body connected form in those coordinates · 振子坐标下的四体连通项 | `planar_four_eq` | [StaticD06Theorem.lean#L25](FQHEResearch/StaticD06Theorem.lean#L25) |
+| Pair energy in one derivative channel · 单个导数通道的二体能量 | `pair_contact` | [StaticD06Jets.lean#L56](FQHEResearch/StaticD06Jets.lean#L56) |
+| Pair cutoff at j ≥ p · j ≥ p 的二体截断 | `pair_cutoff` | [StaticD06Jets.lean#L61](FQHEResearch/StaticD06Jets.lean#L61) |
+| Local excess for one pair of channels · 给定两通道的局域超额能量 | `local_value` | [StaticD06Local.lean#L82](FQHEResearch/StaticD06Local.lean#L82) |
+| Vanishing excess at k ≥ p · k ≥ p 时超额项为零 | `local_cutoff` | [StaticD06Local.lean#L70](FQHEResearch/StaticD06Local.lean#L70) |
+| Excess for one matching · 一种配对的超额项 | `matching_value` | [StaticD06Simultaneous.lean#L47](FQHEResearch/StaticD06Simultaneous.lean#L47) |
+| Width of the separated form · 分离形式的谱宽 | `separated_width` | [StaticD06Reduction.lean#L32](FQHEResearch/StaticD06Reduction.lean#L32) |
+| Error after connected subtraction · 连通项相减后的误差 | `connected_difference` | [StaticD06CancelOsc.lean#L62](FQHEResearch/StaticD06CancelOsc.lean#L62) |
+| Oscillator comparison bound · 振子表示的比较估计 | `comparison_osc` | [StaticD06Estimate.lean#L27](FQHEResearch/StaticD06Estimate.lean#L27) |
+| Comparison for all sufficiently large M · 充分大 M 的比较估计 | `eventual_comparison` | [StaticD06Estimate.lean#L40](FQHEResearch/StaticD06Estimate.lean#L40) |
+| Approximation of the planar value set · 平面期望值集合的逼近 | `planar_approx` | [StaticD06Theorem.lean#L32](FQHEResearch/StaticD06Theorem.lean#L32) |
+| Finite maximization · 有限集上的最大值 | `prediction_finite` | [StaticD06Candidates.lean#L52](FQHEResearch/StaticD06Candidates.lean#L52) |
+| Limit from the finite pair problem · 有限粒子对问题给出的极限 | `finite_pair_limits` | [StaticD06Theorem.lean#L56](FQHEResearch/StaticD06Theorem.lean#L56) |
+| Even and odd planar limits · 平面模型的奇偶极限 | `planar_limits` | [StaticD06Theorem.lean#L50](FQHEResearch/StaticD06Theorem.lean#L50) |
+| Planar limits at 2/9 · 2/9 的平面极限 | `planar_two_ninths` | [StaticD06Theorem.lean#L63](FQHEResearch/StaticD06Theorem.lean#L63) |
+| Two equal pair channels at 2/9 · 2/9 的相同二体通道 | `two_ninths_equal` | [StaticD06TwoNinths.lean#L18](FQHEResearch/StaticD06TwoNinths.lean#L18) |
+| Two different pair channels at 2/9 · 2/9 的不同二体通道 | `two_ninths_mixed` | [StaticD06TwoNinths.lean#L24](FQHEResearch/StaticD06TwoNinths.lean#L24) |
+| Even value at 2/9 · 2/9 偶数 M 的数值 | `two_ninths_even` | [StaticD06TwoNinths.lean#L36](FQHEResearch/StaticD06TwoNinths.lean#L36) |
+| Odd value at 2/9 · 2/9 奇数 M 的数值 | `two_ninths_odd` | [StaticD06TwoNinths.lean#L47](FQHEResearch/StaticD06TwoNinths.lean#L47) |
+| Both values at p = 3 · p = 3 的两个值 | `predictions_three` | [StaticD06Table.lean#L20](FQHEResearch/StaticD06Table.lean#L20) |
+| Both values at p = 5 · p = 5 的两个值 | `predictions_five` | [StaticD06Table.lean#L27](FQHEResearch/StaticD06Table.lean#L27) |
+| Both values at p = 6 · p = 6 的两个值 | `predictions_six` | [StaticD06Table.lean#L34](FQHEResearch/StaticD06Table.lean#L34) |
+| Odd p ≥ 7 · 不小于 7 的奇数 p | `predictions_odd` | [StaticD06Table.lean#L57](FQHEResearch/StaticD06Table.lean#L57) |
+| Even p ≥ 8 · 不小于 8 的偶数 p | `predictions_even` | [StaticD06Table.lean#L65](FQHEResearch/StaticD06Table.lean#L65) |
+| Integral definition of a pair contact · 二体接触的积分定义 | `contact_integral` | [StaticD06Integral.lean#L43](FQHEResearch/StaticD06Integral.lean#L43) |
+| Integral and planar connected forms · 积分表示与平面四体连通项 | `integral_four_eq` | [StaticD06Bridge.lean#L15](FQHEResearch/StaticD06Bridge.lean#L15) |
+| Gaussian measure and Fock norm · 高斯测度与 Fock 范数 | `gaussian_mass` | [StaticD06Bridge.lean#L30](FQHEResearch/StaticD06Bridge.lean#L30) |
+| Unit-sector values from the integral · 积分表示的单位扇区取值 | `integral_values` | [StaticD06Bridge.lean#L52](FQHEResearch/StaticD06Bridge.lean#L52) |
+| Width in the integral convention · 积分约定下的谱宽 | `integral_width` | [StaticD06Bridge.lean#L62](FQHEResearch/StaticD06Bridge.lean#L62) |
+| Shared sector width in D04–D06 · D04–D06 共用的扇区谱宽 | `sector_width` | [StaticD06Bridge.lean#L67](FQHEResearch/StaticD06Bridge.lean#L67) |
+| Limit in either parity class · 指定奇偶子列的极限 | `integral_parity` | [StaticD06IntegralLimits.lean#L13](FQHEResearch/StaticD06IntegralLimits.lean#L13) |
+| Both integral limits · 积分谱宽的两个极限 | `integral_limits` | [StaticD06IntegralLimits.lean#L20](FQHEResearch/StaticD06IntegralLimits.lean#L20) |
+| Integral limits at 2/9 · 2/9 的积分谱宽极限 | `integral_two_ninths` | [StaticD06IntegralLimits.lean#L28](FQHEResearch/StaticD06IntegralLimits.lean#L28) |
+| Finite pair formula for the physical width · 物理谱宽的有限粒子对公式 | `four_body_limit` | [StaticD06IntegralLimits.lean#L35](FQHEResearch/StaticD06IntegralLimits.lean#L35) |
+| Both physical limits at 2/9 · 2/9 的两个物理谱宽极限 | `four_body_two_ninths` | [StaticD06IntegralLimits.lean#L43](FQHEResearch/StaticD06IntegralLimits.lean#L43) |
+
 ## E01
 
 **Finite orbital counting bound · 有限轨道计数上界**
@@ -1026,6 +1168,26 @@ A single collection of local matrices acts in all particle sectors, with positiv
 | Complete pair test · 完整二体检验 | `pairPass_iff` | [LaughlinE05PairKernel.lean#L26](FQHEResearch/LaughlinE05PairKernel.lean#L26) |
 | Complete triple test · 完整三体检验 | `triplePass_iff` | [LaughlinE05TripleKernel.lean#L10](FQHEResearch/LaughlinE05TripleKernel.lean#L10) |
 
+## F05
+
+**Body order required to select orbital Schmidt supports · 选出轨道 Schmidt 支撑所需的体数**
+
+[Lean · F05](FQHEResearch/Results/F05.lean) · [Paper V](../papers/05-edge.en.md#window) · [第五篇](../papers/05-edge.md#window)
+
+Fix even p ≥ 2 and the first ℓ polar orbitals. The [support](FQHEResearch/ChargedF05Support.lean#L21) is the span of conditional columns of the fully projected Jain state with all complementary orbitals outside the window. Its basis can be rescaled by nonzero orbital factors. The [selection condition](FQHEResearch/ChargedF05Layers.lean#L23) imposes one number-conserving interaction with that kernel in every sector from 0 to ℓ, allowing signed terms.
+
+取正偶数 p，固定极区前 ℓ 个轨道。对完全投影 Jain 态，把其余粒子固定到窗外轨道，所得系数列张成 Schmidt 支撑。各轨道允许非零重标度。要求同一个守粒子数相互作用在 0 至 ℓ 的每个扇区均以相应支撑为核，允许正负抵消。
+
+For each ℓ take a shell parameter at least [`shellSize p ℓ`](FQHEResearch/ChargedF05Size.lean#L39). The [Schmidt sectors then stabilize](FQHEResearch/ChargedF05Stabilize.lean#L40). For 3 ≤ a ≤ ℓ the [threshold in (W.1)](FQHEResearch/ChargedF05Degrees.lean#L17) gives b<sub>ℓ</sub> ≥ a whenever ℓ ≥ L<sub>p,a</sub>. Every eventually valid order sequence, including the minima, obeys liminf b<sub>ℓ</sub>/√ℓ ≥ 2 as ℓ → ∞. The shell threshold depends on ℓ.
+
+对每个 ℓ，先把闭壳层参数取到 `shellSize p ℓ` 以上，此时各扇区的 Schmidt 支撑已经稳定。取 3 ≤ a ≤ ℓ，若 ℓ ≥ L<sub>p,a</sub>，式 (W.1) 给出 b<sub>ℓ</sub> ≥ a。任何从某个窗宽起满足选态条件的体数序列在 ℓ → ∞ 时均满足 liminf b<sub>ℓ</sub>/√ℓ ≥ 2，最小体数也满足这一界。球面尺寸阈值依赖于 ℓ。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Witness outside the next Schmidt support · 下一粒子数扇区的支撑外见证态 | `all_witness` | [ChargedF05OriginalWindow.lean#L15](FQHEResearch/ChargedF05OriginalWindow.lean#L15) |
+| Lower bound on a common interaction order · 共同作用的体数下界 | `all_window_orders` | [ChargedF05OriginalWindow.lean#L29](FQHEResearch/ChargedF05OriginalWindow.lean#L29) |
+| Lower limit after division by √ℓ · 除以 √ℓ 后的下极限 | `original_window_liminf` | [ChargedF05OriginalWindow.lean#L42](FQHEResearch/ChargedF05OriginalWindow.lean#L42) |
+
 ## H01
 
 **Six-body direction and spherical closed-shell degeneracy · 六体方向与球面闭壳简并**
@@ -1055,6 +1217,51 @@ The six-body row is given in the electronic coefficient coordinates of (K.11). T
 | Regular line · 普通态直线 | `closed_shell_line` | [PairedH01ClosedShell.lean#L45](FQHEResearch/PairedH01ClosedShell.lean#L45) |
 | Infinity · 无穷远点 | `closed_shell_infinity` | [PairedH01ClosedShell.lean#L50](FQHEResearch/PairedH01ClosedShell.lean#L50) |
 | Two-state basis · 两支成基 | `closed_shell_basis` | [PairedH01ClosedShell.lean#L57](FQHEResearch/PairedH01ClosedShell.lean#L57) |
+
+## H03
+
+**Regular and paired branches on the disk · 圆盘普通分支与配对分支**
+
+[Lean · H03](FQHEResearch/Results/H03.lean) · [Paper V](../papers/05-edge.en.md#diskbound) · [第五篇](../papers/05-edge.md#diskbound)
+
+No orbital cutoff is imposed. For even p ≥ 2 and complex t ≠ 0, use m = N+1 electrons. The statement covers all integer offsets 0 ≤ j ≤ R if m > 4R+2+5⌊1+√(1+4R)⌋. Setting R = j gives the bound in the paper. The kernels for the individual local tests and their grouped version coincide.
+
+圆盘不设轨道截断。取正偶数 p、有限非零复数 t，Lean 中电子数为 m = N+1。当 m > 4R+2+5⌊1+√(1+4R)⌋ 时，结论同时覆盖所有整数偏移 0 ≤ j ≤ R。取 R = j 即得原文阈值。逐项检验的局域算符与合并约束的算符具有相同的核。
+
+In (V.3) [`count false`](FQHEResearch/PairedH03Lattice.lean#L30) sums the two-partition coefficients with twice the neutral charge d satisfying d+m ≡ 0 (mod 2). Only at t = 2/3 is `count true` added, with [d+m ≡ 0 (mod 4)](FQHEResearch/PairedH03Lattice.lean#L10). For even m the total at this coupling is 3/2 of the regular count.
+
+式 (V.3) 的 `count false` 对中性荷的两倍 d 求和，取 d+m 为偶数的双分拆系数。仅在 t = 2/3 时另加 `count true`，其条件为 d+m 被 4 整除。偶数 m 在该点的总计数为普通计数的 3/2。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Disk count after removing the Jastrow factor · 提出 Jastrow 因子后的圆盘计数 | `disk_exact` | [PairedH03OriginalLocal.lean#L17](FQHEResearch/PairedH03OriginalLocal.lean#L17) |
+| Count in the electron sector · 电子扇区计数 | `electron_exact` | [PairedH03OriginalLocal.lean#L42](FQHEResearch/PairedH03OriginalLocal.lean#L42) |
+| Critical count at even particle number · 偶数粒子临界计数 | `even_electron_exact` | [PairedH03OriginalLocal.lean#L48](FQHEResearch/PairedH03OriginalLocal.lean#L48) |
+| Degree, antisymmetry and full disk count · 次数、反对称性与完整圆盘计数 | `original_local_disk_count` | [PairedH03OriginalLocal.lean#L58](FQHEResearch/PairedH03OriginalLocal.lean#L58) |
+| Canonical choice of two pairs · 两对粒子的标准选取 | `canonicalPairs_spec` | [PairedH03CanonicalTaylor.lean#L18](FQHEResearch/PairedH03CanonicalTaylor.lean#L18) |
+| Contact test in the chosen ordering · 标准次序下的接触检验 | `canonical_contact_iff` | [PairedH03CanonicalTaylor.lean#L21](FQHEResearch/PairedH03CanonicalTaylor.lean#L21) |
+| Restriction to the diagonal is idempotent · 对角限制的幂等性 | `diagonal_idem` | [PairedH03CanonicalTaylor.lean#L49](FQHEResearch/PairedH03CanonicalTaylor.lean#L49) |
+| Remainder after diagonal restriction · 对角限制的余项 | `diagonal_remainder` | [PairedH03CanonicalTaylor.lean#L59](FQHEResearch/PairedH03CanonicalTaylor.lean#L59) |
+| Order of the three channels · 三个通道的消失阶数 | `channels_order` | [PairedH03CanonicalTaylor.lean#L81](FQHEResearch/PairedH03CanonicalTaylor.lean#L81) |
+| Remainder of the restricted Taylor term · 限制后泰勒项的余项 | `jet_diagonal_remainder` | [PairedH03CanonicalTaylor.lean#L128](FQHEResearch/PairedH03CanonicalTaylor.lean#L128) |
+| Equivalent Taylor contact condition · 等价的泰勒接触条件 | `contact_taylor_iff` | [PairedH03CanonicalTaylor.lean#L148](FQHEResearch/PairedH03CanonicalTaylor.lean#L148) |
+| Kernel of one penalty · 单个惩罚项的核 | `passPenalty_zero` | [PairedH03DiskPositive.lean#L22](FQHEResearch/PairedH03DiskPositive.lean#L22) |
+| Expectation of one penalty · 单个惩罚项的期望值 | `passPenalty_expectation` | [PairedH03DiskPositive.lean#L28](FQHEResearch/PairedH03DiskPositive.lean#L28) |
+| Positive sum of projectors · 投影之和的正性 | `projectorSum_expectation` | [PairedH03DiskPositive.lean#L47](FQHEResearch/PairedH03DiskPositive.lean#L47) |
+| Common kernel of the projector sum · 投影之和的公共核 | `projectorSum_zero` | [PairedH03DiskPositive.lean#L53](FQHEResearch/PairedH03DiskPositive.lean#L53) |
+| One grouped constraint in electron coordinates · 电子坐标中的一个分组约束 | `physicalPass_mem` | [PairedH03DiskPositive.lean#L130](FQHEResearch/PairedH03DiskPositive.lean#L130) |
+| All grouped constraints · 全部分组约束 | `pass_all_iff` | [PairedH03DiskPositive.lean#L144](FQHEResearch/PairedH03DiskPositive.lean#L144) |
+| Kernel of the grouped disk operator · 分组圆盘算符的核 | `diskHamiltonian_zero` | [PairedH03DiskPositive.lean#L175](FQHEResearch/PairedH03DiskPositive.lean#L175) |
+| Kernel dimension in electron coordinates · 电子坐标下的核维数 | `diskHamiltonian_finrank` | [PairedH03DiskPositive.lean#L181](FQHEResearch/PairedH03DiskPositive.lean#L181) |
+| Count for the grouped Hamiltonian · 分组哈密顿量的计数 | `diskHamiltonian_count` | [PairedH03DiskPositive.lean#L197](FQHEResearch/PairedH03DiskPositive.lean#L197) |
+| Local tests on the quotient polynomial · 商多项式的局域检验 | `localQPart_all_iff` | [PairedH03IndividualLocal.lean#L44](FQHEResearch/PairedH03IndividualLocal.lean#L44) |
+| One local constraint on electrons · 电子的单项局域约束 | `localPhysicalPass_mem` | [PairedH03IndividualLocal.lean#L86](FQHEResearch/PairedH03IndividualLocal.lean#L86) |
+| Intersection of all local constraints · 所有局域约束的交 | `local_pass_all_iff` | [PairedH03IndividualLocal.lean#L100](FQHEResearch/PairedH03IndividualLocal.lean#L100) |
+| Sum of local squared norms · 局域范数平方之和 | `localDiskHamiltonian_expectation` | [PairedH03IndividualLocal.lean#L125](FQHEResearch/PairedH03IndividualLocal.lean#L125) |
+| Kernel for the individual local tests · 逐项局域检验的核 | `localDiskHamiltonian_zero` | [PairedH03IndividualLocal.lean#L131](FQHEResearch/PairedH03IndividualLocal.lean#L131) |
+| Equality with the grouped kernel · 与分组约束等核 | `local_grouped_kernel_eq` | [PairedH03IndividualLocal.lean#L139](FQHEResearch/PairedH03IndividualLocal.lean#L139) |
+| Low-sector count for local tests · 局域约束的低阶计数 | `localDiskHamiltonian_count` | [PairedH03IndividualLocal.lean#L145](FQHEResearch/PairedH03IndividualLocal.lean#L145) |
+| Even-sector count at the critical coupling · 临界耦合下偶数粒子的计数 | `localDiskHamiltonian_even_count` | [PairedH03IndividualLocal.lean#L153](FQHEResearch/PairedH03IndividualLocal.lean#L153) |
 
 ## H04
 
@@ -1091,3 +1298,119 @@ At spherical coexistence the four-body contact annihilates the paired branch and
 | Strictly positive response · 严格正响应 | `contact_positive` | [PairedH04Penalty.lean#L74](FQHEResearch/PairedH04Penalty.lean#L74) |
 | Contact expectation · 接触期望值 | `contact_expectation` | [PairedH04Penalty.lean#L54](FQHEResearch/PairedH04Penalty.lean#L54) |
 | Seven-label Vandermonde divisor · 七标号 Vandermonde 因子 | `seven_dvd` | [PairedH04Edges.lean#L67](FQHEResearch/PairedH04Edges.lean#L67) |
+
+## JK01
+
+**Physical projection and the JK and HC endpoints · 物理投影及 JK、HC 两端点**
+
+[Lean · JK01](FQHEResearch/Results/JK01.lean) · [Paper XI](../papers/jk-two.en.md#microscopic) · [第十一篇](../papers/jk-two.md#microscopic) · [Proof](../papers/jk-two.en.md#projectionproof) · [证明](../papers/jk-two.md#projectionproof)
+
+On the sphere let N = 2n ≥ 6, p = 2r ≥ 2 and let Δ denote the Vandermonde factor. Write P<sub>q</sub> for the full LLL projection of Φ₂Δ<sup>q</sup> at flux q(N−1)+n−2. The physical normalization uses C<sub>q</sub> = q(N−1)+n. Lean uses n = k+3. For a positive paper exponent q, the [parameter index](FQHEResearch/JainCuspNormal.lean#L36) is q−1, while [`nativePhysicalProjection`](FQHEResearch/JainJK01Samples.lean#L16) takes q itself.
+
+在球面取 N = 2n ≥ 6、p = 2r ≥ 2。记 Δ 为范德蒙德因子，P<sub>q</sub> 为 Φ₂Δ<sup>q</sup> 在磁通 q(N−1)+n−2 下的完全 LLL 投影，取 C<sub>q</sub> = q(N−1)+n。Lean 中 n = k+3。原文的正整数 q 在 `physicalParameter` 中用 q−1 索引，在 `nativePhysicalProjection` 中直接用 q。
+
+The cross-multiplied identity is Δ<sup>q−1</sup> Ψ(3+1/q) = (C<sub>q</sub>/q)<sup>n+1</sup> Δ<sup>p−1</sup> P<sub>q</sub>. Polynomial cancellation gives exact division for q > p. The samples q = p and q = 1 give full projection and one-factor HC. The limit q → ∞ at fixed N is the JK column state with the scalar in `literal_JK_endpoint`. HC has nonzero pair weight at relative M = p−1.
+
+交叉相乘得到 Δ<sup>q−1</sup> Ψ(3+1/q) = (C<sub>q</sub>/q)<sup>n+1</sup> Δ<sup>p−1</sup> P<sub>q</sub>。在多项式环中约分即得 q > p 时的整除性。q = p 为完全投影，q = 1 为单幂 HC。固定 N 令 q 趋于无穷，得到逐列 JK 态，整体因子见 `literal_JK_endpoint`。HC 在二体相对角动量 M = p−1 通道的权重严格非零。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Coefficients of the physical LLL projection · 物理 LLL 投影系数 | `native_physical_coeff` | [JainJK01Samples.lean#L20](FQHEResearch/JainJK01Samples.lean#L20) |
+| Cross-multiplied identity for the projected samples · 投影样本的交叉相乘恒等式 | `native_sample_cross` | [JainJK01Samples.lean#L44](FQHEResearch/JainJK01Samples.lean#L44) |
+| Normalization of the JK column determinant · JK 逐列行列式的归一化 | `literal_JK_endpoint` | [JainJK01Original.lean#L19](FQHEResearch/JainJK01Original.lean#L19) |
+| JK limit at fixed particle number · 固定粒子数的 JK 极限 | `JK_native_limit` | [JainJK01Original.lean#L69](FQHEResearch/JainJK01Original.lean#L69) |
+| Nonzero pair weight in the HC state · HC 态非零的二体通道权重 | `HC_pair_weight` | [JainJK01Original.lean#L75](FQHEResearch/JainJK01Original.lean#L75) |
+
+## JK02
+
+**One six-particle multiplet selects a unique densest state · 一个六体多重态选出唯一最密态**
+
+[Lean · JK02](FQHEResearch/Results/JK02.lean) · [Paper XI](../papers/jk-two.en.md#parent) · [第十一篇](../papers/jk-two.md#parent) · [Proof](../papers/jk-two.en.md#parentproof) · [证明](../papers/jk-two.md#parentproof)
+
+Use the [JK01](#jk01) shells at flux N<sub>φ</sub> = p(N−1)+n−2. The two- through five-particle penalties are positive in every prohibited channel. Their common kernel consists of ⌊(n+1)/2⌋ singlets. With n = k+3 this count is natural-number division `(k+4)/2`. For each real 3 ≤ t ≤ 4 the [Hamiltonian](FQHEResearch/JainJK02LiteralHamiltonian.lean#L12) adds one positive six-body penalty at relative M = 15p+3. The Riesz representative in the spherical metric is projected onto the physical highest weights. The penalty includes all normalized magnetic descendants.
+
+沿用 [JK01](#jk01) 的闭壳条件，电子磁通为 N<sub>φ</sub> = p(N−1)+n−2。二至五体所有受罚通道的权重均为正，公共核含 ⌊(n+1)/2⌋ 个单态。令 n = k+3，Lean 中该维数写成自然数除法 `(k+4)/2`。对每个实参数 3 ≤ t ≤ 4，在六体相对角动量 M = 15p+3 处加入一项正惩罚。其方向由球面内积的 Riesz 代表元向物理最高权子空间投影得到，惩罚覆盖归一化后的全部磁量子数分量。
+
+The selected state is nonzero, spans the kernel and has no zero-mode competitor at smaller flux. The separate four-particle check reuses `nativeFour_ne`, `nativeFour_mem`, `originalH_four_lower_flux` in [A01](#a01) and `four_physical_singlet` in [A02](#a02).
+
+所选态非零并张成整个核，更低磁通无零模。另列的四粒子边界共用 [A01](#a01) 的 `nativeFour_ne`、`nativeFour_mem`、`originalH_four_lower_flux` 和 [A02](#a02) 的 `four_physical_singlet`。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Physical polynomial on the curve · 曲线上的物理多项式 | `physicalCurve_val` | [JainJK02Original.lean#L22](FQHEResearch/JainJK02Original.lean#L22) |
+| Nonzero physical state · 物理态非零 | `physicalCurve_ne` | [JainJK02Original.lean#L25](FQHEResearch/JainJK02Original.lean#L25) |
+| Dimension before six-body selection · 加入六体选择前的核维数 | `lowerKernel_dim` | [JainJK02Original.lean#L36](FQHEResearch/JainJK02Original.lean#L36) |
+| Criterion for the lower-body kernel · 低体数公共核判据 | `lowerKernel_iff` | [JainJK02Original.lean#L43](FQHEResearch/JainJK02Original.lean#L43) |
+| Every vector in the lower kernel is a singlet · 低体数公共核全为单态 | `lowerKernel_singlet` | [JainJK02Original.lean#L59](FQHEResearch/JainJK02Original.lean#L59) |
+| The prescribed point is a zero mode · 指定参数点给出零模 | `physicalCurve_selected` | [JainJK02Original.lean#L67](FQHEResearch/JainJK02Original.lean#L67) |
+| Exclusion at lower flux · 更低磁通无零模 | `literalH_lower_flux` | [JainJK02Original.lean#L78](FQHEResearch/JainJK02Original.lean#L78) |
+| Expectation as a sum of local penalties · 局域惩罚项之和的期望值 | `literalH_expectation` | [JainJK02LiteralHamiltonian.lean#L16](FQHEResearch/JainJK02LiteralHamiltonian.lean#L16) |
+| Six-particle test on one subset · 指定六粒子组的检验 | `subsetAt_zero_iff` | [JainJK02LiteralHamiltonian.lean#L28](FQHEResearch/JainJK02LiteralHamiltonian.lean#L28) |
+| Relation between the two Hamiltonian kernels · 两种哈密顿量定义的核对应 | `literalH_kernel_eq` | [JainJK02LiteralHamiltonian.lean#L36](FQHEResearch/JainJK02LiteralHamiltonian.lean#L36) |
+| Uniqueness of the chosen ray · 指定射线的唯一性 | `literalH_curve_line` | [JainJK02LiteralHamiltonian.lean#L76](FQHEResearch/JainJK02LiteralHamiltonian.lean#L76) |
+| Evaluation of the polynomial family · 多项式族的求值 | `curveState_value` | [JainJK02Curve.lean#L30](FQHEResearch/JainJK02Curve.lean#L30) |
+| Values at the integer samples · 正整数样本处的取值 | `curveState_sample` | [JainJK02Curve.lean#L38](FQHEResearch/JainJK02Curve.lean#L38) |
+| Span of the real segment · 实参数线段张成的空间 | `arcSpan_eq_W` | [JainJK02Curve.lean#L66](FQHEResearch/JainJK02Curve.lean#L66) |
+| Nonvanishing along the curve · 曲线各点非零 | `curve_nonzero_all` | [JainJK02Distinct.lean#L26](FQHEResearch/JainJK02Distinct.lean#L26) |
+| Distinct parameters give distinct rays · 不同参数对应不同射线 | `curve_ray_injective` | [JainJK02Distinct.lean#L40](FQHEResearch/JainJK02Distinct.lean#L40) |
+| Riesz representative in the spherical metric · 球面内积下的 Riesz 代表元 | `rawLocalRieszAt_inner` | [JainJK02RieszAt.lean#L35](FQHEResearch/JainJK02RieszAt.lean#L35) |
+| Projection to the physical highest weights · 投影至物理最高权子空间 | `localDirectionAt_mem` | [JainJK02RieszAt.lean#L51](FQHEResearch/JainJK02RieszAt.lean#L51) |
+| Action of the projected representative · 投影后代表元的作用 | `localDirectionAt_inner` | [JainJK02RieszAt.lean#L57](FQHEResearch/JainJK02RieszAt.lean#L57) |
+| Total spin of the multiplet · 多重态的总角动量 | `directionAt_spin` | [JainJK02NormalizedMultiplet.lean#L13](FQHEResearch/JainJK02NormalizedMultiplet.lean#L13) |
+| Kernel of the multiplet projector · 多重态投影的核 | `directionAt_projector_zero` | [JainJK02NormalizedMultiplet.lean#L20](FQHEResearch/JainJK02NormalizedMultiplet.lean#L20) |
+| Normalized magnetic descendants · 归一化磁量子数分量 | `normalizedDesc_literal` | [JainJK02NormalizedMultiplet.lean#L32](FQHEResearch/JainJK02NormalizedMultiplet.lean#L32) |
+| One rank-one term · 单个秩一项 | `normalizedDesc_rank_one` | [JainJK02NormalizedMultiplet.lean#L42](FQHEResearch/JainJK02NormalizedMultiplet.lean#L42) |
+| Full multiplet projector · 完整多重态投影 | `normalizedDesc_sum` | [JainJK02NormalizedMultiplet.lean#L75](FQHEResearch/JainJK02NormalizedMultiplet.lean#L75) |
+| Matching formula for the curve · 曲线的配对求和公式 | `curve_matching` | [JainJK02MatchingInterpolation.lean#L51](FQHEResearch/JainJK02MatchingInterpolation.lean#L51) |
+| Unique regular extension of the matching formula · 配对式的唯一正则延拓 | `literal_matching_regular_unique` | [JainJK02MatchingRegular.lean#L48](FQHEResearch/JainJK02MatchingRegular.lean#L48) |
+| Matching sum at the discrete samples · 离散投影样本的配对和 | `curve_sample_matching` | [JainJK02NativeMatchingSample.lean#L63](FQHEResearch/JainJK02NativeMatchingSample.lean#L63) |
+| Four particles have no six-body penalty · 四粒子情形没有六体惩罚 | `literalH_four_eq_lower` | [JainJK02FourBoundary.lean#L11](FQHEResearch/JainJK02FourBoundary.lean#L11) |
+| Kernel at four particles · 四粒子的核 | `literalH_four_line` | [JainJK02FourBoundary.lean#L22](FQHEResearch/JainJK02FourBoundary.lean#L22) |
+| Four-particle kernel as a line · 四粒子核为一维 | `four_eq_line` | [JainA02FourCompletion.lean#L32](FQHEResearch/JainA02FourCompletion.lean#L32) |
+| Lower-flux obstruction from the lower terms · 低体数项对更低磁通的限制 | `original_lower_flux_no_zero` | [JainA01LowerFlux.lean#L98](FQHEResearch/JainA01LowerFlux.lean#L98) |
+| Zero direction forces a trivial test · 方向为零时检验恒为零 | `directionalQAt_zero_direction` | [JainJK02DirectionNonzero.lean#L10](FQHEResearch/JainJK02DirectionNonzero.lean#L10) |
+| Nonzero penalized direction on the real segment · 实参数线段上受罚方向非零 | `localDirectionAt_ne` | [JainJK02DirectionNonzero.lean#L26](FQHEResearch/JainJK02DirectionNonzero.lean#L26) |
+| Four-particle determinant · 四粒子行列式 | `four_det_raw` | [JainJK02FourSample.lean#L14](FQHEResearch/JainJK02FourSample.lean#L14) |
+| Nonzero four-particle scale · 四粒子比例因子非零 | `fourScale_ne` | [JainJK02FourSample.lean#L32](FQHEResearch/JainJK02FourSample.lean#L32) |
+| Rescaled four-particle determinant · 四粒子行列式的重标度 | `four_det_scaled` | [JainJK02FourSample.lean#L37](FQHEResearch/JainJK02FourSample.lean#L37) |
+| Four-particle sample on the matching line · 四粒子配对射线上的样本 | `four_matching_sample` | [JainJK02FourSample.lean#L47](FQHEResearch/JainJK02FourSample.lean#L47) |
+| Nonzero evaluation at distinct points · 互异点处的非零取值 | `four_eval_witness` | [JainJK02FourInterpolation.lean#L13](FQHEResearch/JainJK02FourInterpolation.lean#L13) |
+| Four-particle interpolation identity · 四粒子插值恒等式 | `four_matching_cross` | [JainJK02FourInterpolation.lean#L28](FQHEResearch/JainJK02FourInterpolation.lean#L28) |
+| Matching sum on the four-particle line · 四粒子射线上的配对和 | `four_matching_line` | [JainJK02FourInterpolation.lean#L54](FQHEResearch/JainJK02FourInterpolation.lean#L54) |
+| Empty matching at the endpoint · 端点仅保留空配对 | `matching_empty_only` | [JainJK02FourEndpoint.lean#L12](FQHEResearch/JainJK02FourEndpoint.lean#L12) |
+| Distinct coordinates for the four-particle test · 四粒子检验坐标互异 | `z4_injective` | [JainJK02FourEndpoint.lean#L26](FQHEResearch/JainJK02FourEndpoint.lean#L26) |
+| Logarithmic derivatives at the test points · 检验点的对数导数 | `field4` | [JainJK02FourEndpoint.lean#L32](FQHEResearch/JainJK02FourEndpoint.lean#L32) |
+| Evaluation of the matching matrix · 配对矩阵的求值 | `matchingMatrix_z4` | [JainJK02FourEndpoint.lean#L45](FQHEResearch/JainJK02FourEndpoint.lean#L45) |
+| Determinant of the evaluated matrix · 数值代入后的行列式 | `numericMatrix_det` | [JainJK02FourEndpoint.lean#L55](FQHEResearch/JainJK02FourEndpoint.lean#L55) |
+| Nonzero four-particle JK endpoint · 四粒子 JK 端点非零 | `four_endpoint_nonzero` | [JainJK02FourEndpoint.lean#L78](FQHEResearch/JainJK02FourEndpoint.lean#L78) |
+| Four-particle endpoint on the same ray · 四粒子端点属于同一射线 | `four_matching_endpoint` | [JainJK02FourEndpoint.lean#L92](FQHEResearch/JainJK02FourEndpoint.lean#L92) |
+
+## JK04
+
+**Minimum uniform rank preserving every kernel · 保持全部核的最小统一秩上限**
+
+[Lean · JK04](FQHEResearch/Results/JK04.lean) · [Paper XI](../papers/jk-two.en.md#reduction) · [第十一篇](../papers/jk-two.md#reduction) · [Proof](../papers/jk-two.en.md#reductionproof) · [证明](../papers/jk-two.md#reductionproof)
+
+Fix 3 ≤ t ≤ 4 and p = 2r ≥ 2. At each flux use one rotationally invariant [list](FQHEResearch/JainJK04SignedTotal.lean#L9) across particle numbers after subtracting the scalar. Signed coefficients are allowed. The cost is the sum of [multiplicity-block ranks](FQHEResearch/JainJK04SignedRank.lean#L40), counted on highest weights. The reduced list preserves the [JK02](#jk02) kernel everywhere with cost at most r+3. Testing N = 2,…,6 at flux 5p+1 already forces that lower bound on any uniform cap.
+
+固定 3 ≤ t ≤ 4、p = 2r ≥ 2。扣除常数项后，每个磁通下各粒子数共用一份旋转标量清单，允许正负系数。代价是各最高权重数块的秩之和。精简清单在所有磁通和粒子数下保留 [JK02](#jk02) 的核，代价至多 r+3。仅在磁通 5p+1 检验 N = 2,…,6，就迫使统一上限至少为 r+3。
+
+In the Lean labels, n counts particles minus one and the argument M of `LocalFamily` is the magnetic flux. For 2/5 the physical labels (body order, relative M) are (3,3), (4,10), (5,20) and (6,33), with one direction per block. Equality of kernels leaves positive energies unspecified.
+
+Lean 中局域算符的下标 n 对应 n+1 个粒子，`LocalFamily` 的参数 M 表示磁通。在 2/5，物理标号（体数，相对角动量 M）为 (3,3)、(4,10)、(5,20)、(6,33)，每块取一个方向。等核条件不固定正能谱。
+
+| Statement · 命题 | Declaration · 声明 | Source · 源码 |
+|---|---|---|
+| Uniform minimum with signed coefficients · 允许正负系数的统一最小值 | `literal_signed_minimum` | [JainJK04Original.lean#L13](FQHEResearch/JainJK04Original.lean#L13) |
+| Four directions at 2/5 · 2/5 的四个方向 | `two_fifths_list` | [JainJK04Original.lean#L26](FQHEResearch/JainJK04Original.lean#L26) |
+| Equality of the kernels · 两个模型的核相同 | `reducedAt_equal_kernel` | [JainJK04Reduced.lean#L75](FQHEResearch/JainJK04Reduced.lean#L75) |
+| Size of the reduced list · 精简清单的条数 | `reducedAt_count` | [JainJK04Reduced.lean#L22](FQHEResearch/JainJK04Reduced.lean#L22) |
+| Constraints imposed by the reduced list · 精简清单施加的约束 | `reducedAt_levels` | [JainJK04Reduced.lean#L44](FQHEResearch/JainJK04Reduced.lean#L44) |
+| Constraints imposed by the original list · 原清单施加的约束 | `literalAt_levels` | [JainJK04Reduced.lean#L62](FQHEResearch/JainJK04Reduced.lean#L62) |
+| Body order and relative angular momentum · 体数与相对角动量 | `reducedAt_label` | [JainJK04Budget.lean#L7](FQHEResearch/JainJK04Budget.lean#L7) |
+| Distinct multiplicity blocks · 互不相同的重数块 | `reducedAt_distinct_labels` | [JainJK04Budget.lean#L13](FQHEResearch/JainJK04Budget.lean#L13) |
+| Upper bound on the sum of block ranks · 重数块秩之和的上界 | `reducedAt_rank_budget` | [JainJK04Budget.lean#L24](FQHEResearch/JainJK04Budget.lean#L24) |
+| Physical exchange and spin conditions · 物理交换与角动量条件 | `reducedAt_physical` | [JainJK04ReducedPhysical.lean#L20](FQHEResearch/JainJK04ReducedPhysical.lean#L20) |
+| One multiplet has highest-weight rank at most one · 单个多重态的最高权秩至多为一 | `multiplet_peak_rank_le` | [JainJK04ReducedRankOnly.lean#L12](FQHEResearch/JainJK04ReducedRankOnly.lean#L12) |
+| Lifting a local multiplet projector · 局域多重态投影的提升 | `projector_lift` | [JainJK04MultipletLift.lean#L11](FQHEResearch/JainJK04MultipletLift.lean#L11) |
+| Lower bound for a signed list · 带符号清单的秩下界 | `signed_rank_lower` | [JainJK04SignedRank.lean#L93](FQHEResearch/JainJK04SignedRank.lean#L93) |

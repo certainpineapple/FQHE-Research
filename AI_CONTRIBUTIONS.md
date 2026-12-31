@@ -38,9 +38,9 @@ Xiang-Jian Hou requested a physics-led presentation with explicit distinctions b
 
 ## Lean 4
 
-ChatGPT 参与了 [28 项成果](lean/COVERAGE.md)的 Lean 证明编写、整理和公理检查。对照表逐项列出假设、物理对象和 Lean 声明，便于核对形式化范围。
+ChatGPT 参与了 [37 项成果](lean/COVERAGE.md)的 Lean 证明编写、整理和公理检查。对照表逐项列出假设、物理对象和 Lean 声明，便于核对形式化范围。
 
-ChatGPT contributed to writing, organizing and auditing the Lean proofs of [28 results](lean/COVERAGE.md). The coverage tables map the assumptions and physical objects to the corresponding Lean declarations.
+ChatGPT contributed to writing, organizing and auditing the Lean proofs of [37 results](lean/COVERAGE.md). The coverage tables map the assumptions and physical objects to the corresponding Lean declarations.
 
 ## Three-level Jain results · 三层 Jain 结果
 

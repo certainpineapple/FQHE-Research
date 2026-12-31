@@ -24,23 +24,23 @@ The build checks the 57 source references assigned to JK01–JK18 and resolves t
 
 The technical index links 22 additions, including the two-level B10. That revision retained the 54 existing IDs and the five Lean proofs then available. The review records the source rebuild of the previously outstanding matrices, the shared calculations and the superseded historical test. The original working derivations are archived in Chinese. The revised manuscripts contain both English and Chinese accounts of the arguments and the scope of the computations.
 
-## Lean 4 · 28/94
+## Lean 4 · 37/94
 
 [逐项命题与源码 · Statements and sources](lean/COVERAGE.md) · [编译和公理检查 · Build and audit](lean/README.md)
 
-[A01](lean/COVERAGE.md#a01) · [A02](lean/COVERAGE.md#a02) · [A03](lean/COVERAGE.md#a03) · [A04](lean/COVERAGE.md#a04) · [A05](lean/COVERAGE.md#a05) · [A06](lean/COVERAGE.md#a06) · [A07](lean/COVERAGE.md#a07) · [A08](lean/COVERAGE.md#a08) · [A09](lean/COVERAGE.md#a09) · [A10](lean/COVERAGE.md#a10) · [B01](lean/COVERAGE.md#b01) · [B02](lean/COVERAGE.md#b02) · [B03](lean/COVERAGE.md#b03) · [B04](lean/COVERAGE.md#b04) · [B05](lean/COVERAGE.md#b05) · [B06](lean/COVERAGE.md#b06) · [C01](lean/COVERAGE.md#c01) · [C02](lean/COVERAGE.md#c02) · [D01](lean/COVERAGE.md#d01) · [D02](lean/COVERAGE.md#d02) · [D03](lean/COVERAGE.md#d03) · [E01](lean/COVERAGE.md#e01) · [E02](lean/COVERAGE.md#e02) · [E03](lean/COVERAGE.md#e03) · [E04](lean/COVERAGE.md#e04) · [E05](lean/COVERAGE.md#e05) · [H01](lean/COVERAGE.md#h01) · [H04](lean/COVERAGE.md#h04)
+[A01](lean/COVERAGE.md#a01) · [A02](lean/COVERAGE.md#a02) · [A03](lean/COVERAGE.md#a03) · [A04](lean/COVERAGE.md#a04) · [A05](lean/COVERAGE.md#a05) · [A06](lean/COVERAGE.md#a06) · [A07](lean/COVERAGE.md#a07) · [A08](lean/COVERAGE.md#a08) · [A09](lean/COVERAGE.md#a09) · [A10](lean/COVERAGE.md#a10) · [B01](lean/COVERAGE.md#b01) · [B02](lean/COVERAGE.md#b02) · [B03](lean/COVERAGE.md#b03) · [B04](lean/COVERAGE.md#b04) · [B05](lean/COVERAGE.md#b05) · [B06](lean/COVERAGE.md#b06) · [B09](lean/COVERAGE.md#b09) · [C01](lean/COVERAGE.md#c01) · [C02](lean/COVERAGE.md#c02) · [D01](lean/COVERAGE.md#d01) · [D02](lean/COVERAGE.md#d02) · [D03](lean/COVERAGE.md#d03) · [D04](lean/COVERAGE.md#d04) · [D05](lean/COVERAGE.md#d05) · [D06](lean/COVERAGE.md#d06) · [E01](lean/COVERAGE.md#e01) · [E02](lean/COVERAGE.md#e02) · [E03](lean/COVERAGE.md#e03) · [E04](lean/COVERAGE.md#e04) · [E05](lean/COVERAGE.md#e05) · [F05](lean/COVERAGE.md#f05) · [H01](lean/COVERAGE.md#h01) · [H03](lean/COVERAGE.md#h03) · [H04](lean/COVERAGE.md#h04) · [JK01](lean/COVERAGE.md#jk01) · [JK02](lean/COVERAGE.md#jk02) · [JK04](lean/COVERAGE.md#jk04)
 
-默认构建导入上列 28 项。各项的参数范围、物理模型与声明位置见对应链接。另行运行 [Audit.lean](lean/Audit.lean) 检查 668 个公开声明及所有导入的工程定理依赖的公理。较早的复算表记录各轮复算时的覆盖范围。
+本次新增 [B09](lean/COVERAGE.md#b09) · [D04](lean/COVERAGE.md#d04) · [D05](lean/COVERAGE.md#d05) · [D06](lean/COVERAGE.md#d06) · [F05](lean/COVERAGE.md#f05) · [H03](lean/COVERAGE.md#h03) · [JK01](lean/COVERAGE.md#jk01) · [JK02](lean/COVERAGE.md#jk02) · [JK04](lean/COVERAGE.md#jk04)。其中 B09 限于 N = 8、p = 2、电子磁通 17。F05 先固定轨道窗，再取满足阈值的大球面。JK04 对每个磁通要求各粒子数共用同一清单。使用某个编号下的引理不代表已覆盖该编号的全部结论。
 
-The default build imports the 28 results listed above. Each link gives the parameter range, physical model and source declarations. Run the separate [audit](lean/Audit.lean) to check the axiom dependencies of all 668 public declarations and every imported project theorem. The earlier verification tables describe the coverage at the time of those checks.
+The nine additions are B09, D04–D06, F05, H03, JK01, JK02 and JK04. B09 concerns N = 8, p = 2 and electron flux 17. F05 fixes the orbital window before taking a sufficiently large sphere. At each flux JK04 requires a common list across particle numbers. A supporting lemma counts toward its own result ID only once the full statement is covered.
 
-Lean 4.19.0 联合审计遍历 18,568 条工程定理，使用的公理仅有 `propext`、`Classical.choice` 和 `Quot.sound`。公开声明与工程定理存在重叠。形式化命题与物理定义的对应见[逐项说明](lean/COVERAGE.md)。
+使用锁定的依赖从源码重建，以 Lean 4.19.0 分别导入 37 个入口并检查其声明。[联合审计](lean/Audit.lean)遍历 850 个不同的公开声明和 30,155 条工程定理，两组有重叠。公理依赖限于 `propext`、`Classical.choice` 和 `Quot.sound`。形式化假设与论文物理定义的对应见[逐项说明](lean/COVERAGE.md)。
 
-The joint audit in Lean 4.19.0 checked 18,568 project theorems. It found only `propext`, `Classical.choice` and `Quot.sound`. The two counts overlap because the public declarations include theorems. See the [coverage tables](lean/COVERAGE.md) for the correspondence with the physical definitions.
+After a source rebuild against pinned dependencies, Lean 4.19.0 checked the 37 result modules separately. The [joint audit](lean/Audit.lean) covered 850 distinct public declarations and 30,155 project theorems. The two sets overlap. Their axiom dependencies were limited to `propext`, `Classical.choice` and `Quot.sound`. The [tables](lean/COVERAGE.md) relate the formal assumptions to the physical statements.
 
-本批增加的 13 个正式编号属于原主辑。JK01–JK18 的证明和计算复核另见[审查记录](supplement/REVIEW.md)。这 18 组未纳入 Lean。
+JK01–JK18 的[稿件复核](supplement/REVIEW.md)与 Lean 分开记录。现有 Lean 覆盖其中三项，即 JK01、JK02、JK04。
 
-The 13 additions to the Lean audit cover earlier results. The [internal review](supplement/REVIEW.md) of JK01–JK18 is separate from the Lean audit.
+The [manuscript review](supplement/REVIEW.md) of JK01–JK18 is recorded separately. The Lean audit covers three of those results, JK01, JK02 and JK04.
 
 ### I05 and N01 · 扭转陈数与零扭转秩
 

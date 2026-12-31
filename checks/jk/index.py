@@ -1,6 +1,7 @@
 """Build the bilingual projection guide from the result and proof registers."""
 from pathlib import Path
 import json
+import re
 
 repo = Path(__file__).resolve().parents[2]
 checks = repo / 'checks'
@@ -13,6 +14,10 @@ for i in range(0, len(data), 3):
         assert anchor == loc[code]['body']
         items[code] = ([zh, en], data[i+1:i+3])
 
+imports = (repo / 'lean/FQHEResearch.lean').read_text('utf8')
+formal = sorted(set(re.findall(r'(?m)^import FQHEResearch\.Results\.(JK\d+)$', imports)))
+if not set(formal) <= set(items):
+    raise ValueError('Unindexed Lean projection result')
 guide = [
     '# Jain–Kamilla and hard-core projection · JK 与单幂硬核投影',
     '[Overview · 总览](README.md) · [All results · 成果索引](RESULTS.md) · '
@@ -41,6 +46,9 @@ for paper, slug, lo, hi, en, zh in sections:
                  f'| [{zh}](papers/{slug}.md#{entry}) · [PDF](pdf/{slug}.pdf) | '
                  + ' · '.join(f'[JK{i:02d}](#jk{i:02d})' for i in range(lo,hi+1))+' |')
 out = guide[:4] + ['\n'.join(guide[4:])]
+if formal:
+    out.append('**Lean 4 · 完整形式化证明** · ' +
+               ' · '.join(f'[{k}](lean/COVERAGE.md#{k.lower()})' for k in formal))
 out += [
     'The Jastrow exponent p is positive and even. JK denotes the Jain–Kamilla prescription '
     'on the sphere. The torus requires the Pu–Wu–Jain correction. HC retains one '
@@ -64,5 +72,7 @@ for paper, slug, lo, hi, en, zh in sections:
                               for section, label in spec.get('also', {}).items())
             out += [f"**[{title[lng]}]({entry}#{spec['body'].lower()})** · "
                     f"[{proof}]({entry}#{spec['proof'].lower()}){further}", statements[lng]]
+        if k in formal:
+            out.append(f'[Lean 4 · {k}](lean/COVERAGE.md#{k.lower()})')
 assert len(loc) == len(items) == 18
 (repo/'JK.md').write_text('\n\n'.join(out)+'\n',encoding='utf-8',newline='\n')

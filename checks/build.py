@@ -309,18 +309,27 @@ lean_results = {
  'B04': 'p ≥ 1, N = 2n+1, n ≥ 2, N<sub>φ</sub> = (2p+1)n−2',
  'B05': 'p ≥ 1, N = 2n ≥ 8, N<sub>φ</sub> = p(2n−1)+n−1',
  'B06': 'p ≥ 1, N = 7 at 6p+2 or N = 8 at 7p+3',
+ 'B09': 'N = 8, p = 2, N<sub>φ</sub> = 17. Exact finite shell · 固定球面体系',
  'C01': 'p ≥ 1, two holes for n ≥ 4, or fixed hole number',
  'C02': 'p ≥ 1, fixed cutoffs and one algebraic branch, sufficiently large n',
  'D01': 'p ≥ 1, N<sub>φ</sub> ≥ 1 on the sphere, TK weights at p = 2',
  'D02': 'p ≥ 1, m = N<sub>φ</sub><sup>∗</sup> ≥ 0. Rank for N ≥ m+4',
  'D03': 'N = 5, p ≥ 1, V<sub>p−1</sub> = 1',
+ 'D04': 'Plane · 平面, five particles for p ≥ 1, four for p ≥ 3. TK at p = 2, M ≥ 200',
+ 'D05': 'Plane · 平面, p ≥ 1, M → ∞ at fixed body order',
+ 'D06': 'Plane · 平面, p ≥ 3, M = 2n or 2n+1, n → ∞',
  'E01': 'm ≥ 1, A+B = m(N−1)+1',
  'E02': 'm = 2, A+B = 2(N−1)+1, d ∈ ℤ',
  'E03': 'm = 3, A+B = 3(N−1)+1, d ∈ ℤ',
  'E04': 'm = 2r−1 ≥ 3, 2 ≤ ℓ ≤ N−1',
  'E05': 'm = 2r−1 ≥ 3, 2 ≤ ℓ ≤ N−1',
+ 'F05': 'Even p ≥ 2. Fixed polar window ℓ, sufficiently large sphere, then ℓ → ∞',
  'H01': 'N = 2n ≥ 6, even p ≥ 2, t ∈ ℂ ∪ {∞}',
+ 'H03': 'Disk · 圆盘, even p ≥ 2, finite t ≠ 0, m &gt; 4j+2+5⌊1+√(1+4j)⌋',
  'H04': 'even p ≥ 2, N = 4j+2 ≥ 10, t = 2/3, positive couplings',
+ 'JK01': 'N = 2n ≥ 6, even p ≥ 2. Integer q ≥ 1, then q → ∞ at fixed N',
+ 'JK02': 'N = 2n ≥ 6, even p ≥ 2, 3 ≤ t ≤ 4, positive penalties',
+ 'JK04': 'Even p ≥ 2, 3 ≤ t ≤ 4, all fluxes and particle numbers · 全磁通与全粒子数',
 }
 
 def check_lean_coverage():
@@ -338,6 +347,24 @@ def check_lean_coverage():
             raise ValueError('Missing Lean result module ' + key)
         if 'FQHEResearch/Results/' + key + '.lean' not in guide:
             raise ValueError('Incomplete Lean coverage table for ' + key)
+    # The audit checks Lean names. Also check that each public name has a
+    # source link to the right line in the reader's table for the same ID.
+    checked = re.findall(r'\x60\x60FQHEResearch\.Results\.(\w+)\.([\w.\x27]+)', checks)
+    sections = re.split(r'(?m)^## ([A-Z]+\d\d)\s*$', guide)
+    if sections[1::2] != sorted(targets):
+        raise ValueError('Missing or out-of-order Lean coverage section')
+    files = {}
+    for key, body in zip(sections[1::2], sections[2::2]):
+        rows = re.findall(r'(?m)^\| [^|\n]+ \| \x60([^\x60]+)\x60 \| \[[^]\n]+\]\((FQHEResearch/[\w./]+\.lean)#L(\d+)\) \|$', body)
+        public = [name.split('.')[-1] for owner, name in checked if owner == key]
+        if not public or sorted(public) != sorted(name.split('.')[-1] for name, _, _ in rows):
+            raise ValueError('Missing or extra public declaration in ' + key)
+        for name, path, line in rows:
+            if path not in files:
+                files[path] = (src / path).read_text('utf8').splitlines()
+            n = int(line)
+            if not 1 <= n <= len(files[path]) or name.split('.')[-1] not in files[path][n-1]:
+                raise ValueError(f'{key}: stale link for {name} in {path} at {line}')
     if f'{len(targets)} of the {len(results)} [indexed results]' not in guide:
         raise ValueError('Lean coverage counts are stale')
 
@@ -425,8 +452,8 @@ def overview(titles):
                 index.append(f'[Lean 4 · {k}](lean/COVERAGE.md#{k.lower()})')
     parts.extend(['## Lean 4', lean_coverage(),
                   'Manuscripts and proofs are research material. ChatGPT assisted with derivation and writing. [Roles and limits](AI_CONTRIBUTIONS.md) · [核验边界](VERIFICATION.md#scope-of-checks)'])
-    (base/'RESULTS.md').write_text('\n\n'.join(index)+'\n','utf8')
-    (base/'README.md').write_text('\n\n'.join(parts)+'\n','utf8')
+    (base/'RESULTS.md').write_text('\n\n'.join(index)+'\n','utf8',newline='\n')
+    (base/'README.md').write_text('\n\n'.join(parts)+'\n','utf8',newline='\n')
 
 
 def main():

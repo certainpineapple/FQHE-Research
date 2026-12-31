@@ -13,6 +13,8 @@ For fully polarized electrons at positive effective field, projecting each colum
 | VI | [Torus kernels](papers/04-torus.en.md#densest) · [PDF](pdf/04-torus.en.pdf) | [环面最密核](papers/04-torus.md#densest) · [PDF](pdf/04-torus.pdf) | [JK11](#jk11) |
 | XII | [Three or more filled levels](papers/jk-higher.en.md#vortexrules) · [PDF](pdf/jk-higher.en.pdf) | [三层及更高层](papers/jk-higher.md#vortexrules) · [PDF](pdf/jk-higher.pdf) | [JK12](#jk12) · [JK13](#jk13) · [JK14](#jk14) · [JK15](#jk15) · [JK16](#jk16) · [JK17](#jk17) · [JK18](#jk18) |
 
+**Lean 4 · 完整形式化证明** · [JK01](lean/COVERAGE.md#jk01) · [JK02](lean/COVERAGE.md#jk02) · [JK04](lean/COVERAGE.md#jk04)
+
 The Jastrow exponent p is positive and even. JK denotes the Jain–Kamilla prescription on the sphere. The torus requires the Pu–Wu–Jain correction. HC retains one Vandermonde factor inside the full projection and the other p−1 outside it. Overlaps refer to absolute amplitudes between normalized states.
 
 p 表示实际 Jastrow 指数，取正偶数。球面 JK 指 Jain–Kamilla 逐列投影，环面另用 Pu–Wu–Jain 修正。单幂 HC 把一份范德蒙德因子放入整体投影，另 p−1 份留在投影外。重叠均指归一化态内积的绝对值。
@@ -29,6 +31,8 @@ For two filled levels on the sphere, take N=2n≥6 and positive even p, with lim
 
 球面两层闭壳 N=2n≥6，p 为正偶数，极限填充率 2/(2p+1)。令 Φ₂ 为满两层行列式，Δ 为一份差积。对正整数 q，把 Φ₂Δ<sup>q</sup> 投影到磁通 q(N−1)+n−2 的最低朗道能级，再乘 Δ<sup>p−q</sup>。q&gt;p 时整除。写 t=3+1/q，固定 N 取 q→∞ 得 JK，q=p 得完全投影，q=1 得单幂硬核投影（HC）。HC 在二体 M=p−1 有非零权重。
 
+[Lean 4 · JK01](lean/COVERAGE.md#jk01)
+
 ### JK02
 
 **[Selecting each point by varying one six-body multiplet](papers/jk-two.en.md#parent)** · [Proof](papers/jk-two.en.md#parentproof)
@@ -38,6 +42,8 @@ At N<sub>φ</sub>=p(N−1)+n−2 under JK01, the two- through five-body constrai
 **[逐点改变一个六体多重态选出曲线上各态](papers/jk-two.md#parent)** · [证明](papers/jk-two.md#parentproof)
 
 JK01 所述两层球面闭壳取 N<sub>φ</sub>=p(N−1)+n−2。二至五体约束共同留下 ⌊(n+1)/2⌋ 个单态。改变六体 M=15p+3 内一个完整多重态的受罚方向，对每个 3≤t≤4 都有唯一最密零模。该方向由球面物理内积及最高权投影确定。
+
+[Lean 4 · JK02](lean/COVERAGE.md#jk02)
 
 ### JK03
 
@@ -58,6 +64,8 @@ At fixed t in JK02, use the same rotationally invariant list across particle num
 **[保持全部零模的最少赝势方向](papers/jk-two.md#reduction)** · [证明](papers/jk-two.md#reductionproof)
 
 对 JK02 的 3≤t≤4 模型，要求每个磁通下各粒子数共用旋转标量清单并在全部磁通和人数上等核。扣除常数项后，以各重数块秩之和计，最小统一上限为 p/2+3。2/5 仅需 (k,M)=(3,3)、(4,10)、(5,20)、(6,33) 各一条指定方向。相同的零模空间不固定正能谱。
+
+[Lean 4 · JK04](lean/COVERAGE.md#jk04)
 
 ### JK05
 

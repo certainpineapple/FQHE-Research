@@ -4,9 +4,9 @@ prepared by Xiang-Jian Hou with advice from Ying-Hai Wu
 
 [English guide](pdf/overview-en.pdf) · [中文导读](pdf/overview-zh.pdf) · [Collected papers](pdf/FQHE-en.pdf) · [中文合订本](pdf/FQHE-zh.pdf) · [Results by ID · 按编号查证明](RESULTS.md) · [JK & HC · 投影与母模型](JK.md)
 
-**12 bilingual papers · 94 results · [Lean 4 proofs for 28 results](lean/COVERAGE.md)**
+**12 bilingual papers · 94 results · [Lean 4 proofs for 37 results](lean/COVERAGE.md)**
 
-**中英双语研究稿 12 篇 · 共 94 项结论 · [其中 28 项有完整 Lean 证明](lean/COVERAGE.md)**
+**中英双语研究稿 12 篇 · 共 94 项结论 · [其中 37 项有完整 Lean 证明](lean/COVERAGE.md)**
 
 ## Overview
 
@@ -162,7 +162,7 @@ At 3/7 a common parent permits local selection among three projections. To selec
 
 ## Lean 4
 
-**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **28 of 94 results**. 本仓库列出的 **94 项成果**中，以下 **28 项**有完整的 Lean 证明。
+**[Lean 4](lean/COVERAGE.md)** · This repository includes complete Lean proofs for **37 of 94 results**. 本仓库列出的 **94 项成果**中，以下 **37 项**有完整的 Lean 证明。
 
 | ID | Result | 结论 | Scope · 适用范围 |
 |---|---|---|---|
@@ -182,17 +182,26 @@ At 3/7 a common parent permits local selection among three projections. To selec
 | [B04](lean/COVERAGE.md#b04) | No single-quasiparticle zero mode | 单准粒子扇区无零模 | p ≥ 1, N = 2n+1, n ≥ 2, N<sub>φ</sub> = (2p+1)n−2 |
 | [B05](lean/COVERAGE.md#b05) | Two extra exciton branches | 两条额外激子支 | p ≥ 1, N = 2n ≥ 8, N<sub>φ</sub> = p(2n−1)+n−1 |
 | [B06](lean/COVERAGE.md#b06) | Exact counts at small sizes | 小尺寸的逐自旋计数 | p ≥ 1, N = 7 at 6p+2 or N = 8 at 7p+3 |
+| [B09](lean/COVERAGE.md#b09) | The final singlet for eight electrons and two holes | 八电子双空穴中的最后一个单态 | N = 8, p = 2, N<sub>φ</sub> = 17. Exact finite shell · 固定球面体系 |
 | [C01](lean/COVERAGE.md#c01) | Many-hole bound for positive terms | 局域正项的多空穴下界 | p ≥ 1, two holes for n ≥ 4, or fixed hole number |
 | [C02](lean/COVERAGE.md#c02) | Degeneracy with signed terms | 允许正负抵消时的简并 | p ≥ 1, fixed cutoffs and one algebraic branch, sufficiently large n |
 | [D01](lean/COVERAGE.md#d01) | Static effective operator | 静态有效算符 | p ≥ 1, N<sub>φ</sub> ≥ 1 on the sphere, TK weights at p = 2 |
 | [D02](lean/COVERAGE.md#d02) | Exact kernel after elimination | 消元后的精确零模 | p ≥ 1, m = N<sub>φ</sub><sup>∗</sup> ≥ 0. Rank for N ≥ m+4 |
 | [D03](lean/COVERAGE.md#d03) | Nonadditivity at infinite separation | 无限远仍有能量差 | N = 5, p ≥ 1, V<sub>p−1</sub> = 1 |
+| [D04](lean/COVERAGE.md#d04) | Long-range four- and five-body widths | 四体和五体的长程谱宽 | Plane · 平面, five particles for p ≥ 1, four for p ≥ 3. TK at p = 2, M ≥ 200 |
+| [D05](lean/COVERAGE.md#d05) | First persistent spectral width | 首次不衰减的体数 | Plane · 平面, p ≥ 1, M → ∞ at fixed body order |
+| [D06](lean/COVERAGE.md#d06) | Even and odd four-body limits | 四体谱宽的两个极限 | Plane · 平面, p ≥ 3, M = 2n or 2n+1, n → ∞ |
 | [E01](lean/COVERAGE.md#e01) | Finite orbital counting bound | 有限轨道计数上界 | m ≥ 1, A+B = m(N−1)+1 |
 | [E02](lean/COVERAGE.md#e02) | Exact counting at bosonic 1/2 | 玻色 1/2 的等号 | m = 2, A+B = 2(N−1)+1, d ∈ ℤ |
 | [E03](lean/COVERAGE.md#e03) | Exact counting at fermionic 1/3 | 费米 1/3 的等号 | m = 3, A+B = 3(N−1)+1, d ∈ ℤ |
 | [E04](lean/COVERAGE.md#e04) | Polar orbital ranks at odd Laughlin denominators | 奇分母 Laughlin 态的极区轨道纠缠秩 | m = 2r−1 ≥ 3, 2 ≤ ℓ ≤ N−1 |
 | [E05](lean/COVERAGE.md#e05) | Minimum interaction order for the orbital support | 选出轨道纠缠支撑的最低相互作用体数 | m = 2r−1 ≥ 3, 2 ≤ ℓ ≤ N−1 |
+| [F05](lean/COVERAGE.md#f05) | Body-order lower bound in an orbital window | 轨道窗内的体数下界 | Even p ≥ 2. Fixed polar window ℓ, sufficiently large sphere, then ℓ → ∞ |
 | [H01](lean/COVERAGE.md#h01) | Six-body direction and spherical closed-shell degeneracy | 六体方向与球面闭壳简并 | N = 2n ≥ 6, even p ≥ 2, t ∈ ℂ ∪ {∞} |
+| [H03](lean/COVERAGE.md#h03) | Paired contribution to low disk counts | 圆盘低阶零模的配对分支 | Disk · 圆盘, even p ≥ 2, finite t ≠ 0, m &gt; 4j+2+5⌊1+√(1+4j)⌋ |
 | [H04](lean/COVERAGE.md#h04) | Four- and seven-body selection | 四体和七体接触选支 | even p ≥ 2, N = 4j+2 ≥ 10, t = 2/3, positive couplings |
+| [JK01](lean/COVERAGE.md#jk01) | From JK to one-factor hard-core projection | 从 JK 到单幂硬核投影 | N = 2n ≥ 6, even p ≥ 2. Integer q ≥ 1, then q → ∞ at fixed N |
+| [JK02](lean/COVERAGE.md#jk02) | Selecting each point by varying one six-body multiplet | 逐点改变一个六体多重态选出曲线上各态 | N = 2n ≥ 6, even p ≥ 2, 3 ≤ t ≤ 4, positive penalties |
+| [JK04](lean/COVERAGE.md#jk04) | Minimum number of directions preserving every zero mode | 保持全部零模的最少赝势方向 | Even p ≥ 2, 3 ≤ t ≤ 4, all fluxes and particle numbers · 全磁通与全粒子数 |
 
 Manuscripts and proofs are research material. ChatGPT assisted with derivation and writing. [Roles and limits](AI_CONTRIBUTIONS.md) · [核验边界](VERIFICATION.md#scope-of-checks)

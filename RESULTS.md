@@ -304,6 +304,8 @@ For N = 8, p = 2 and N<sub>φ</sub> = 17 on a sphere the two-level image has dim
 
 球面 N = 8，p = 2，N<sub>φ</sub> = 17。两层像有 45 维。一人升到 Λ₂ 后交空间为 54 维，允许所有单人升层后为 59 维，升到 Λ₃ 已足够。最后一个 L = 0 方向需两人升层，升至 Λ₂ 即可。
 
+[Lean 4 · B09](lean/COVERAGE.md#b09)
+
 ### G02
 
 **[Third branch of a free torus quasihole](papers/02-charged.en.md#freetorushole)**
@@ -500,6 +502,8 @@ The connected planar five-body spectral width has limit inferior at least δₚ 
 
 平面不可约五体块谱宽的下极限至少为 δₚ > 0。p ≥ 3 时不可约四体的谱宽下极限也严格为正。p = 2 的五体谱宽在所有 M ≥ 200 大于 0.05787。
 
+[Lean 4 · D04](lean/COVERAGE.md#d04)
+
 ### D05
 
 **[First persistent spectral width](papers/03-schur.en.md#threshold)**
@@ -510,6 +514,8 @@ The connected three-body term vanishes at M ≥ 3p+8. Four-body terms decay expo
 
 三体不可约项在 M ≥ 3p+8 恒为零。p = 1、2 时四体项指数衰减。故静态消元后谱宽不衰减的最低体数在 p = 1、2 时为五，p ≥ 3 时为四。
 
+[Lean 4 · D05](lean/COVERAGE.md#d05)
+
 ### D06
 
 **[Even and odd four-body limits](papers/03-schur.en.md#widths)**
@@ -519,6 +525,8 @@ For the contacts (D.2) at every p ≥ 3, finite pair matrices determine both lim
 **[四体谱宽的两个极限](papers/03-schur.md#widths)**
 
 对式 (D.2) 和每个 p ≥ 3，两个极限都由有限对矩阵给出。在费米 2/9，偶数 M 的四体谱宽趋于 19684/39429，奇数 M 时趋于 5453/217646。
+
+[Lean 4 · D06](lean/COVERAGE.md#d06)
 
 ### D07
 
@@ -590,6 +598,8 @@ For even p ≥ 2, finite nonzero t, fixed offset j and disk size m > 4j+2+5⌊1+
 
 正偶数 p、有限非零 t、固定偏移 j，圆盘电子数 m > 4j+2+5⌊1+√(1+4j)⌋。普通分支的计数为 (V.3) 的双分拆级数系数。仅 t = 2/3 时另加配对级数。偶数 m 的完整计数在该点为普通计数的 3/2。
 
+[Lean 4 · H03](lean/COVERAGE.md#h03)
+
 ### F07
 
 **[Low-order ranks for three entanglement cuts](papers/05-edge.en.md#schmidt)** · [Proof](papers/05-edge.en.md#cutsproof)
@@ -609,6 +619,8 @@ On a sphere at even p ≥ 2, first take a sufficiently large Jain closed shell f
 **[轨道窗内的体数下界](papers/05-edge.md#window)**
 
 正偶数 p 的球面闭壳 Jain 态。固定 ℓ 个极区轨道，先取足够大球面。一个守粒子数的哈密顿量同时在所有粒子数扇区以 Schmidt 支撑为核所需最低体数 b<sub>ℓ</sub> 满足 liminf b<sub>ℓ</sub>/√ℓ ≥ 2。允许正负抵消。
+
+[Lean 4 · F05](lean/COVERAGE.md#f05)
 
 ### F08
 
@@ -936,6 +948,8 @@ For two filled levels on the sphere, take N=2n≥6 and positive even p, with lim
 
 [Derivation and certificates · 技术附录](supplement/README.md#jk01)
 
+[Lean 4 · JK01](lean/COVERAGE.md#jk01)
+
 ### JK02
 
 **[Selecting each point by varying one six-body multiplet](papers/jk-two.en.md#parent)** · [Proof](papers/jk-two.en.md#parentproof)
@@ -947,6 +961,8 @@ At N<sub>φ</sub>=p(N−1)+n−2 under JK01, the two- through five-body constrai
 JK01 所述两层球面闭壳取 N<sub>φ</sub>=p(N−1)+n−2。二至五体约束共同留下 ⌊(n+1)/2⌋ 个单态。改变六体 M=15p+3 内一个完整多重态的受罚方向，对每个 3≤t≤4 都有唯一最密零模。该方向由球面物理内积及最高权投影确定。
 
 [Derivation and certificates · 技术附录](supplement/README.md#jk02)
+
+[Lean 4 · JK02](lean/COVERAGE.md#jk02)
 
 ### JK03
 
@@ -971,6 +987,8 @@ At fixed t in JK02, use the same rotationally invariant list across particle num
 对 JK02 的 3≤t≤4 模型，要求每个磁通下各粒子数共用旋转标量清单并在全部磁通和人数上等核。扣除常数项后，以各重数块秩之和计，最小统一上限为 p/2+3。2/5 仅需 (k,M)=(3,3)、(4,10)、(5,20)、(6,33) 各一条指定方向。相同的零模空间不固定正能谱。
 
 [Derivation and certificates · 技术附录](supplement/README.md#jk04)
+
+[Lean 4 · JK04](lean/COVERAGE.md#jk04)
 
 ### JK05
 
